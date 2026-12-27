@@ -17,6 +17,7 @@ h1{font-size:21px;line-height:1.1;margin:0;flex:none}
 #stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 #bau{position:absolute;left:12px;top:2px;width:min(44%,380px);max-height:calc(100% - 14px);aspect-ratio:26/33;display:flex;flex-direction:column;background:var(--bg);border-radius:20px;box-shadow:0 4px 16px #0004;pointer-events:none;overflow:hidden}
 #zahl b{position:absolute;left:0;top:0;padding:3px 9px;border-radius:14px;color:#fff;border:2.5px solid #fff;font-size:19px;line-height:1.1;font-weight:800;pointer-events:none;white-space:nowrap}
+#zahl b.mass{background:#ffd60a;color:#12293d;border-color:#12293d;min-width:30px;box-sizing:border-box;padding:3px 7px;text-align:center}
 #bau.re{left:auto;right:12px}#bau.re~#reset{right:auto;left:14px}
 #bau.gross{inset:0;width:100%;max-height:none;aspect-ratio:auto;border-radius:0;box-shadow:none;background:var(--sky)}
 #bau b{font-size:20px;line-height:1;padding:14px 10px 0;text-align:center}#bau canvas{position:static;flex:1;min-height:0;width:100%;height:auto;object-fit:contain}
@@ -385,32 +386,45 @@ function make3d(){
   // Alles, was schon steht, soll ins Bild. Am Anfang mindestens 12 Noppen breit, damit ein Stein nicht riesig wirkt
   pts=[];const a=[99,99],b=[0,0];S.forEach((s,k)=>{if(i===0||i===DONE||k<i)s.parts.forEach(q=>{const f=foot(q),z=q.pos[2]/3*H,t=z+T[q.part].h*H+.3;for(const x of[q.pos[0],q.pos[0]+f[0]])for(const y of[q.pos[1],q.pos[1]+f[1]]){pts.push([x,z,y],[x,t,y]);a[0]=Math.min(a[0],x);a[1]=Math.min(a[1],y);b[0]=Math.max(b[0],x);b[1]=Math.max(b[1],y)}})});
   const e=[0,1].map(k=>Math.max(1,(12-b[k]+a[k])/2));for(const x of[a[0]-e[0],b[0]+e[0]])for(const y of[a[1]-e[1],b[1]+e[1]])pts.push([x,0,y]);
-  kontur.visible=i>0&&i<DONE;schilder(i>0&&i<DONE?S[i-1].parts:[],i>0&&i<DONE&&objekt(S[i-1]));
+  kontur.visible=i>0&&i<DONE;schilder(i>0&&i<DONE?S[i-1].parts:[],i>0&&i<DONE&&objekt(S[i-1]),i);
   // Das Fenster kommt auf die Seite, auf der das neue Objekt nicht steht
   if(ziel){const quer=(x,z)=>x*Math.cos(ruhe.a)-z*Math.sin(ruhe.a),l=pts.map(p=>quer(p[0],p[2]));seite=quer(ziel.x,ziel.z)<(Math.min(...l)+Math.max(...l))/2?-1:1;$('#bau').classList.toggle('re',seite<0)}
   // Am Anfang die ganze Platte zeigen, danach die Kontur, bei großen Bahnen später nur noch die gebauten Teile
   if(i>0&&i<=2)for(const x of[px,px+32])for(const y of[py,py+32])pts.push([x,0,y]);
   else if(i>0&&i<DONE&&(i<=4||Math.max(hi[0]-lo[0],hi[1]-lo[1])<=18))for(const x of[lo[0],hi[0]])for(const y of[lo[1],hi[1]])pts.push([x,0,y]);
+  // Objekt einbauen: erst Überblick, dann näher an die Einbaustelle, damit man die Noppen zählen kann
+  nah=null;traeg=90;if(i>0&&i<DONE&&(objekt(S[i-1])||B.abstand&&B.abstand[i-1].length)){const l=[],u=[99,99],o=[0,0],c=(x,y,z,t)=>{l.push([x,z,y],[x,t,y]);u[0]=Math.min(u[0],x);u[1]=Math.min(u[1],y);o[0]=Math.max(o[0],x);o[1]=Math.max(o[1],y)};
+   S[i-1].parts.forEach(q=>{const f=foot(q),z=q.pos[2]/3*H,t=z+T[q.part].h*H+.3;for(const x of[0,f[0]])for(const y of[0,f[1]])c(q.pos[0]+x,q.pos[1]+y,z,t)});mitteNeu.set((u[0]+o[0])/2,0,(u[1]+o[1])/2);
+   (B.abstand&&B.abstand[i-1]||[]).forEach(g=>g.forEach(([x,y])=>{c(x,y,0,.3);c(x+1,y+1,0,.3)}));for(const x of[u[0]-3,o[0]+3])for(const y of[u[1]-3,o[1]+3])l.push([x,0,y]);nah={l,t:t0+1500}}
   moved();dirty=true};
- const moved=()=>{$('#reset').hidden=(!!soll||v.a===ruhe.a&&v.b===ruhe.b)&&v.z===1};
+ let nah=null,traeg=90;const moved=()=>{$('#reset').hidden=(!!soll||v.a===ruhe.a&&v.b===ruhe.b)&&v.z===1};
  const loop=t=>{if(dead)return;requestAnimationFrame(loop);
   if(fresh.length){const p=still?1:Math.max(0,Math.min(1,(t-t0)/800)),e=1-(1-p)**3;fresh.forEach(g=>g.position.y=g.userData.y+(1-e)*5);if(p>=1)fresh=[];dirty=true}
   if(roll&&balls.length&&t>=roll){for(const o of balls){const s0=o.run.s;let left=Math.min(.1,(t-prev)/1000);
    while(left>0&&!o.run.done){step(o.way,o.run,Math.min(left,1/480));left-=1/480}put(o,o.run.s-s0)}if(balls.every(o=>o.run.done))roll=0;dirty=true}
   const dt=t-prev;prev=t;
   if(soll){const k=1-Math.exp(-Math.min(dt,100)/190);v.a+=(soll.a-v.a)*k;v.b+=(soll.b-v.b)*k;if(Math.abs(soll.a-v.a)+Math.abs(soll.b-v.b)<.004){v.a=soll.a;v.b=soll.b;soll=null}dirty=true}
+  if(nah&&t>nah.t){pts=nah.l;nah=null;traeg=420;dirty=true}
   if(!dirty||!pts.length)return;dirty=false;
   // Ziel und Abstand so, dass bei jeder Drehung alles ins Bild passt. Sprünge werden weich
-  const g=aim(),k=still||!now3?1:1-Math.exp(-Math.min(dt,100)/90);now3=now3?now3.map((x,j)=>x+(g[j]-x)*k):g;if(now3.some((x,j)=>Math.abs(x-g[j])>.01))dirty=true;
+  const g=aim(),k=still||!now3?1:1-Math.exp(-Math.min(dt,100)/traeg);now3=now3?now3.map((x,j)=>x+(g[j]-x)*k):g;if(now3.some((x,j)=>Math.abs(x-g[j])>.01))dirty=true;
   const[x,y,z,d]=now3;cam.position.set(x+d*Math.cos(v.b)*Math.sin(v.a),y+d*Math.sin(v.b),z+d*Math.cos(v.b)*Math.cos(v.a));cam.lookAt(x,y,z);
   {const q=v.a-home.a,c=Math.cos(q),s=Math.sin(q);l.position.set(mid[0]-6*c+7*s,16,mid[1]+6*s+7*c)} // Licht wandert mit, sonst liegen neue Teile von hinten im Schatten
   r.render(sc,cam);if(hot.length)edge.draw(sc,cam,hot);pfeil();zahlen()};
- let schild=[];
- const schilder=(l,ob)=>{schild=zaehle(l).filter(q=>!ob||!q.stapel);$('#zahl').innerHTML=schild.map((q,k)=>`<b style="background:${FARBE[k%4]}">${q.n}×</b>`).join('');$('#rahmen').innerHTML=schild.map((q,k)=>`<path fill="none" stroke-linejoin="round" stroke="#fff" stroke-width="8"/><path fill="none" stroke-linejoin="round" stroke="${FARBE[k%4]}" stroke-width="4.5"/>`).join('');[...$('#zahl').children].forEach((e,k)=>{schild[k].e=e;schild[k].w=e.offsetWidth;schild[k].h=e.offsetHeight})};
+ let schild=[],mitteNeu=new THREE.Vector3();
+ // Abstand: die freien Noppen zwischen neuem Objekt und stehenden Teilen leuchten gelb
+ const gelb=new THREE.InstancedMesh(new THREE.CylinderGeometry(.4,.4,.3,20),new THREE.MeshBasicMaterial({color:'#ffd60a'}),24);gelb.frustumCulled=false;gelb.count=0;sc.add(gelb);
+ const schilder=(l,ob,i)=>{schild=zaehle(l).filter(q=>!ob||!q.stapel);const ab=l.length&&B.abstand&&B.abstand[i-1]||[];let n=0;ab.forEach(g=>{g.forEach(([x,y])=>gelb.setMatrixAt(n++,m4.makeTranslation(x+.5,.15,y+.5)));const a=g[0],b=g[g.length-1];schild.push({mass:true,n:g.length,enden:[a,b].map(c=>new THREE.Vector3(c[0]+.5,.2,c[1]+.5)),p:new THREE.Vector3((a[0]+b[0])/2+.5,.2,(a[1]+b[1])/2+.5)})});gelb.count=n;gelb.instanceMatrix.needsUpdate=true;$('#zahl').innerHTML=schild.map((q,k)=>q.mass?`<b class="mass">${q.n}</b>`:`<b style="background:${FARBE[k%4]}">${q.n}×</b>`).join('');$('#rahmen').innerHTML=schild.map((q,k)=>`<path fill="none" stroke-linejoin="round" stroke="#fff" stroke-width="8"/><path fill="none" stroke-linejoin="round" stroke="${FARBE[k%4]}" stroke-width="4.5"/>`).join('');[...$('#zahl').children].forEach((e,k)=>{schild[k].e=e;schild[k].w=e.offsetWidth;schild[k].h=e.offsetHeight})};
  const zahlen=()=>{const w=box.clientWidth,h=box.clientHeight,f=$('#bau'),da=f.hidden?[]:[[f.offsetLeft,f.offsetTop,f.offsetLeft+f.offsetWidth,f.offsetTop+f.offsetHeight]];
-  schild.forEach((q,k)=>{const f=foot(q.bis),a=q.von.pos,b=q.bis.pos,l=[];for(const x of[a[0],b[0]+f[0]])for(const y of[a[1],b[1]+f[1]])for(const z of[a[2]/3*H,(b[2]/3+T[q.bis.part].h)*H]){const v=new THREE.Vector3(x,z,y).project(cam);l.push([(v.x+1)/2*w,(1-v.y)/2*h])}
+  schild.forEach((q,k)=>{if(q.mass)return;const f=foot(q.bis),a=q.von.pos,b=q.bis.pos,l=[];for(const x of[a[0],b[0]+f[0]])for(const y of[a[1],b[1]+f[1]])for(const z of[a[2]/3*H,(b[2]/3+T[q.bis.part].h)*H]){const v=new THREE.Vector3(x,z,y).project(cam);l.push([(v.x+1)/2*w,(1-v.y)/2*h])}
    const d='M'+umriss(l).map(v=>v.map(n=>n.toFixed(1)).join(' ')).join('L')+'Z';[0,1].forEach(j=>$('#rahmen').children[k*2+j].setAttribute('d',d))});
-  for(const q of schild){const p=q.p.clone().project(cam),x=Math.min(w-q.w-4,Math.max(4,(p.x+1)/2*w-q.w/2)),y0=(1-p.y)/2*h-(q.stapel?q.h/2:q.h+12);let ok=false;
+  // Zahl neben die gelbe Strecke, möglichst auf die Seite, auf der das neue Objekt nicht steht
+  const bild=v=>{const p=v.clone().project(cam);return[(p.x+1)/2*w,(1-p.y)/2*h]};
+  const linien=schild.filter(q=>q.mass).map(q=>q.enden.map(bild));linien.forEach(([a,b])=>{for(let k=0;k<=8;k++){const x=a[0]+(b[0]-a[0])*k/8,y=a[1]+(b[1]-a[1])*k/8;da.push([x-4,y-4,x+4,y+4])}});
+  for(const q of schild.filter(q=>q.mass)){const[a,b]=q.enden.map(bild),o=bild(mitteNeu),n=Math.hypot(b[0]-a[0],b[1]-a[1]),t=n<4?[1,0]:[-(b[1]-a[1])/n,(b[0]-a[0])/n],m=[(a[0]+b[0])/2,(a[1]+b[1])/2],s=(m[0]-o[0])*t[0]+(m[1]-o[1])*t[1]<0?-1:1;let ok=false;
+   for(const[v,g]of[[s*27,0],[-s*27,0],[s*27,.35],[s*27,-.35],[s*40,0],[-s*40,0]]){const x=m[0]+t[0]*v+(b[0]-a[0])*g-q.w/2,y=m[1]+t[1]*v+(b[1]-a[1])*g-q.h/2,k=[x,y,x+q.w,y+q.h];if(x>2&&k[2]<w-2&&y>2&&k[3]<h-2&&!da.some(o=>o[0]<k[2]&&o[2]>k[0]&&o[1]<k[3]&&o[3]>k[1])){da.push(k);q.e.style.transform=`translate(${x}px,${y}px)`;ok=true;break}}
+   q.e.style.visibility=ok?'':'hidden'}
+  for(const q of schild){if(q.mass)continue;const p=q.p.clone().project(cam),x=Math.min(w-q.w-4,Math.max(4,(p.x+1)/2*w-q.w/2)),y0=(1-p.y)/2*h-(q.stapel?q.h/2:q.h+12);let ok=false;
    for(const v of[0,q.h+3,-q.h-3]){const y=y0+v,k=[x,y,x+q.w,y+q.h];if(y>2&&k[3]<h-2&&!da.some(o=>o[0]<k[2]&&o[2]>k[0]&&o[1]<k[3]&&o[3]>k[1])){da.push(k);q.e.style.transform=`translate(${x}px,${y}px)`;ok=true;break}}
    q.e.style.visibility=ok?'':'hidden'}};
  // Pfeil vom Fenster zu der Stelle, an die das Objekt kommt
@@ -451,7 +465,7 @@ function panel(){
  document.body.classList.toggle('collect',i===1);
  if(i===0)el.innerHTML=`<h2>Das wird eure Bahn</h2><p>${PARTS.length} Teile, ${S.length} Schritte. Dreht sie mit dem Finger und schaut sie euch von allen Seiten an.</p>${nav('','Teile suchen')}`;
  else if(i===1)el.innerHTML=`<h2>Sucht diese ${PARTS.length} Teile</h2><p>${B.note||'Die Farbe ist egal, nur die Form zählt.'}</p><div class="parts${Object.keys(NEED).length>12?' four':''}">${Object.entries(NEED).map(([k,q])=>`<button data-k="${k}" aria-pressed="${st.got.includes(k)}">${img(k)}<b>${q}×</b>${T[k].n}</button>`).join('')}</div>${nav('Zurück','Losbauen')}`;
- else if(i<LAST){const s=S[i-2],k=s.parts[0].part,zahl={};s.parts.forEach(a=>zahl[a.part]=(zahl[a.part]||0)+1);el.innerHTML=`<div class="step">${objekt(s)&&teil<2?'':img(s.gruppe||s.satz?'g:'+(i-2):k)}<div>${teil||s.area?`<span class="area">${[s.area,['','Erst bauen','Jetzt einbauen'][teil]].filter(Boolean).join(' · ')}</span>`:''}<h2>${s.title}</h2>${objekt(s)&&teil<2?`<ul class="box${Object.keys(zahl).length>3?' eng':''}" style="--n:${Object.keys(zahl).length>4?3:Object.keys(zahl).length}" aria-label="Diese Teile braucht ihr">${Object.entries(zahl).map(([k,q])=>`<li>${img(k)}<span><b>${q}×</b> ${T[k].n}</span></li>`).join('')}</ul>`:''}<p>${objekt(s)?'':Object.entries(zahl).map(([k,q])=>`${q}× ${T[k].n}`).join(', ')+'. '}${teil===1?s.gruppe?'Baut es zusammen, wie oben im Bild.':'Baut die Teile zusammen, wie oben im Bild.':teil||!s.gruppe?'':'Baut es zusammen, wie oben im Fenster. '}${teil===1?'':(B.blick?richtung(s.hint,B.blick[i-2][0]):s.hint).replace(teil?'Baut sie einzeln und stellt sie hintereinander.':'\0','Stellt sie hintereinander.')}</p></div></div>${i===2&&teil<2?`<small>Für Eltern: ${B.place||'Die weiße Linie zeigt, wie viel Platz die fertige Bahn braucht. Die genaue Stelle ist egal, sie muss nur ganz auf die Platte passen.'}</small>`:''}${nav('Zurück',i===LAST-1&&teil!==1?'Fertig':'Weiter')}`}
+ else if(i<LAST){const s=S[i-2],k=s.parts[0].part,zahl={};s.parts.forEach(a=>zahl[a.part]=(zahl[a.part]||0)+1);el.innerHTML=`<div class="step">${objekt(s)&&teil<2?'':img(s.gruppe||s.satz?'g:'+(i-2):k)}<div>${teil||s.area?`<span class="area">${[s.area,['','Erst bauen','Jetzt einbauen'][teil]].filter(Boolean).join(' · ')}</span>`:''}<h2>${s.title}</h2>${objekt(s)&&teil<2?`<ul class="box${Object.keys(zahl).length>3?' eng':''}" style="--n:${Object.keys(zahl).length>4?3:Object.keys(zahl).length}" aria-label="Diese Teile braucht ihr">${Object.entries(zahl).map(([k,q])=>`<li>${img(k)}<span><b>${q}×</b> ${T[k].n}</span></li>`).join('')}</ul>`:''}<p>${objekt(s)?'':Object.entries(zahl).map(([k,q])=>`${q}× ${T[k].n}`).join(', ')+'. '}${teil===1?s.gruppe?'Baut es zusammen, wie oben im Bild.':'Baut die Teile zusammen, wie oben im Bild.':teil||!s.gruppe?'':'Baut es zusammen, wie oben im Fenster. '}${teil===1?'':(B.blick?richtung(s.hint,B.blick[i-2][0]):s.hint).replace(teil?'Baut sie einzeln und stellt sie hintereinander.':'\0','Stellt sie hintereinander.')}${teil!==1&&B.abstand&&B.abstand[i-2].length?' Zählt die gelben Noppen, so viel Platz bleibt frei.':''}</p></div></div>${i===2&&teil<2?`<small>Für Eltern: ${B.place||'Die weiße Linie zeigt, wie viel Platz die fertige Bahn braucht. Die genaue Stelle ist egal, sie muss nur ganz auf die Platte passen.'}</small>`:''}${nav('Zurück',i===LAST-1&&teil!==1?'Fertig':'Weiter')}`}
  else el.innerHTML=`<h2>Murmel los!</h2>
   <p>${WAYS.length>2&&B.race?'Legt in jeden Start eine Murmel und stupst alle vier gleichzeitig an. In der Mitte sausen sie durcheinander!':B.crash?'Legt zwei Murmeln oben hinein und stupst sie gleichzeitig an. In der Mitte knallen sie zusammen!':B.race?'Legt zwei Murmeln oben hinein und stupst sie gleichzeitig an. Welche ist zuerst im Ziel?':MULTI?`Legt eine Murmel oben in die Kreuzung und stupst sie sanft <b>${WAYS[turnNo()].name}</b>. Sie kommt ${WAYS[turnNo()].end} an.`:'Legt eine Murmel oben hinein und stupst sie sanft an.'}</p>
   <div class="row"><button id="roll">${WAYS.length>2&&B.race?'Murmeln':B.race?'Rennen':'Murmel'} zeigen</button><button id="built" class="mark" style="margin:0" aria-pressed="${built(B)}" aria-label="Als gebaut markieren">${STAR}${built(B)?'Gebaut':'Gebaut?'}</button></div>

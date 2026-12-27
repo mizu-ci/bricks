@@ -29,5 +29,26 @@ export function blicke(b, T, foot) {
   verlust.forEach((l, nr) => { const alt = kosten, w = []; kosten = kand.map((k, i) => { let m = 1e9; (nr ? kand : [kand[start]]).forEach((p, j) => { const c = (nr ? alt[j] : 0) + (i === j ? 0 : .06) + weit(k[0], p[0]) * .16 + Math.abs(k[1] - p[1]) * .1; if (c < m) { m = c; w[i] = nr ? j : start; } }); return m + l[i] + weit(k[0], home) * .05 + (k[1] > 1 ? .03 : 0); }); woher.push(w); });
   let i = kosten.indexOf(Math.min(...kosten)); const out = [];
   for (let nr = b.steps.length - 1; nr >= 0; nr--) { out[nr] = [+kand[i][0].toFixed(2), kand[i][1]]; if (nr) i = woher[nr][i]; }
-  return { blick: out, vorher: verlust.reduce((n, l) => n + (l[start] > .3), 0), nachher: verlust.reduce((n, l, k) => n + (l[kand.findIndex(q => +q[0].toFixed(2) === out[k][0] && q[1] === out[k][1])] > .3), 0) };
+  // Abstand am Boden: freie Noppen zwischen neuen und stehenden Teilen, je Richtung (längs, quer) höchstens eine gut sichtbare Strecke
+  const alt = new Set(), boxen = [], zelle = (a, f) => { const [w, d] = foot(a); for (let x = 0; x < w; x++) for (let y = 0; y < d; y++) f(a.pos[0] + x, a.pos[1] + y); };
+  const abstand = b.steps.map((s, nr) => {
+    const boden = s.parts.filter(a => a.pos[2] === 0), neu = new Set(), start = new Set(alt), wahl = [];
+    boden.forEach(a => zelle(a, (x, y) => neu.add(x + ',' + y))); boxen.push(...s.parts.map(kiste)); boden.forEach(a => zelle(a, (x, y) => alt.add(x + ',' + y)));
+    if (!nr || !boden.length) return wahl;
+    const [a, h] = out[nr], r = [Math.cos(h) * Math.sin(a), Math.cos(h) * Math.cos(a), Math.sin(h)];
+    const frei = (x, y) => !boxen.some(k => { let von = 1e-6, bis = 1e9; const p = [x + .5, y + .5, .25]; for (const j of [0, 1, 2]) { const u = (k[j] - p[j]) / r[j], v = (k[j + 3] - p[j]) / r[j]; von = Math.max(von, Math.min(u, v)); bis = Math.min(bis, Math.max(u, v)); } return bis > von + 1e-6; });
+    let stoesst = false;
+    for (const achse of [[1, 0], [0, 1]]) {
+      let best = null, dicht = false;
+      for (const c of neu) for (const v of [1, -1]) { const [x, y] = c.split(',').map(Number), l = [];
+        for (let n = 1; n <= 11; n++) { const X = x + achse[0] * v * n, Y = y + achse[1] * v * n, k = X + ',' + Y, rand = b.place && (X < 0 || Y < 0 || X > 31 || Y > 31);
+          if (neu.has(k)) break;
+          if (start.has(k) || rand) { if (n === 1) { dicht = dicht || !rand; break; } const sicht = l.filter(q => frei(...q)).length / l.length, note = l.length + (1 - sicht) * 12 + (rand ? 6 : 0); if (sicht > .7 && (!best || note < best.note)) best = { note, l }; break; }
+          l.push([X, Y]); } }
+      stoesst ||= dicht; if (best && !dicht) wahl.push(best.l);
+    }
+    // Stößt etwas direkt an, hilft nur noch eine kurze Strecke, bis Stufe 4 gar keine
+    return stoesst ? wahl.filter(l => b.level > 4 && l.length <= 6) : wahl;
+  });
+  return { abstand, blick: out, vorher: verlust.reduce((n, l) => n + (l[start] > .3), 0), nachher: verlust.reduce((n, l, k) => n + (l[kand.findIndex(q => +q[0].toFixed(2) === out[k][0] && q[1] === out[k][1])] > .3), 0) };
 }
