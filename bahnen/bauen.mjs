@@ -121,7 +121,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     page(b.id, `Murmelbricks: ${b.name}`, `Bauanleitung für die Murmelbahn „${b.name}“ aus ${parts.length} Klemmbausteinen, Schritt für Schritt in drehbarem 3D. Erst Teile sammeln und abhaken, dann bauen und am Ende die Murmel rollen lassen. Bunte, kindgerechte Seite fürs Handy, ähnlich einem Bauheft für Bausteine.`, [b]);
     console.log(`${b.id} „${b.name}“ ok: ${parts.length} Teile, ${b.steps.length} Schritte, ${sims.map(s => `Lauf ${s.t.toFixed(1)} s, Tempo ${s.vmin.toFixed(1)} bis ${s.vmax.toFixed(1)}`).join(' | ')}, schlecht zu sehen ${sicht.vorher} -> ${sicht.nachher}`);
   }
-  // Die App: Startbildschirm mit allen Bahnen
+  // Die App: Startbildschirm mit allen Bahnen, nach Stufe und Teilezahl sortiert (D39)
+  const teile = b => b.steps.reduce((n, s) => n + s.parts.length, 0);
+  gut.sort((a, b) => a.level - b.level || teile(a) - teile(b));
   page('index', 'Murmelbricks', `App mit ${gut.length} Murmelbahnen aus Klemmbausteinen zum Nachbauen. Auf dem Startbildschirm drehen sich alle Bahnen in 3D, man filtert nach Stufe und Besonderheiten und markiert gebaute Bahnen mit einem Stern. Jede Bahn öffnet eine Anleitung Schritt für Schritt mit Teileliste, drehbarem Modell und rollender Murmel. Bunt und kindgerecht fürs Handy, wie ein Bauheft.`, gut);
   console.log(`App mit ${gut.length} Bahnen: fertig/index.html`);
 }
