@@ -179,9 +179,9 @@ const only=(k,x)=>hits({...want,[k]:[x]}).length;
 const useful=()=>FIELDS.map(([k,name,all,o])=>[k,name,all,o.filter(x=>want[k].includes(x[0])||only(k,x[0]))]).filter(([k,,,o])=>k===menu||want[k].length||o.some(x=>only(k,x[0])<hits().length));
 let menu=null; // offenes Auswahlfeld
 const partsOf=b=>b.steps.flatMap(s=>s.parts);
-// Gespeicherter Stand einer Bahn. umzug: Schritte wurden zu Baugruppen zusammengelegt, alte Schrittnummern umrechnen
-const stand=b=>{const o=load(b.id,null);if(!o||!b.umzug||o.g||o.rev!==b.rev||!(o.v>=2))return o;
- const n=b.umzug.length;return{...o,g:1,i:o.i<2?o.i:o.i>n+1?b.steps.length+2:b.umzug[o.i-2]+1}};
+// Gespeicherter Stand einer Bahn. umzug: Schritte wurden zusammengelegt, je Umbau eine Liste alte -> neue Schrittnummer. g: wie viele Umbauten der Stand schon kennt
+const stand=b=>{const o=load(b.id,null);if(!o||!b.umzug||o.rev!==b.rev||!(o.v>=2))return o;
+ let i=o.i;for(const u of b.umzug.slice(o.g||0))i=i<2?i:i>u.length+1?u[u.length-1]+2:u[i-2]+1;return{...o,g:b.umzug.length,i}};
 
 // Ganze Bahn als ein einziges Netz, damit viele Modelle flüssig drehen
 function model(b){
@@ -272,7 +272,7 @@ const trash=[];let dead=false;
 const S=B.steps, PARTS=S.flatMap(s=>s.parts), NEED={};PARTS.forEach(a=>NEED[a.part]=(NEED[a.part]||0)+1);
 // Seiten: 0 = fertige Bahn, 1 = Teile suchen, ab 2 die Schritte, LAST = Murmellauf. Das 3D-Bild zählt ohne die Teileseite.
 const DONE=S.length+1, LAST=DONE+1;
-let st={v:3,g:1,rev:B.rev,i:0,got:[]}, lap=0; // rev: neu entworfene Bahn, ein alter Zwischenstand passt nicht mehr
+let st={v:3,g:(B.umzug||[]).length,rev:B.rev,i:0,got:[]}, lap=0; // rev: neu entworfene Bahn, ein alter Zwischenstand passt nicht mehr
 try{const o=stand(B);if(o&&Array.isArray(o.got)&&o.i>=0&&o.rev===B.rev){if(!o.v&&o.i>0)o.i++;// Vereinfachte Bahnen: entfallene Schritte vom gespeicherten Stand abziehen
  if(o.v!==3&&o.i>1){const n=o.i-1;if(n<=S.length+(B.removed||[]).length)o.i=Math.max(2,o.i-(B.removed||[]).filter(x=>x<=n).length);else o.i=DONE+1}o.v=3;delete o.runs;if(o.i<=LAST)st=o}}catch(e){}
 const save=()=>{try{localStorage.setItem(B.id,JSON.stringify(st))}catch(e){}};
@@ -377,7 +377,7 @@ function panel(){
  document.body.classList.toggle('collect',i===1);
  if(i===0)el.innerHTML=`<h2>Das wird eure Bahn</h2><p>${PARTS.length} Teile, ${S.length} Schritte. Dreht sie mit dem Finger und schaut sie euch von allen Seiten an.</p>${nav('','Teile suchen')}`;
  else if(i===1)el.innerHTML=`<h2>Sucht diese ${PARTS.length} Teile</h2><p>${B.note||'Die Farbe ist egal, nur die Form zählt.'}</p><div class="parts${Object.keys(NEED).length>12?' four':''}">${Object.entries(NEED).map(([k,q])=>`<button data-k="${k}" aria-pressed="${st.got.includes(k)}">${img(k)}<b>${q}×</b>${T[k].n}</button>`).join('')}</div>${nav('Zurück','Losbauen')}`;
- else if(i<LAST){const s=S[i-2],k=s.parts[0].part,zahl={};s.parts.forEach(a=>zahl[a.part]=(zahl[a.part]||0)+1);el.innerHTML=`<div class="step">${img(s.gruppe?'g:'+(i-2):k)}<div>${s.area?`<span class="area">${s.area}</span>`:''}<h2>${s.title}</h2><p>${Object.entries(zahl).map(([k,q])=>`${q}× ${T[k].n}`).join(', ')}. ${s.gruppe?'Erst zusammenstecken, dann hinstellen. ':''}${s.hint}</p></div></div>${i===2?`<small>Für Eltern: ${B.place||'Die weiße Linie zeigt, wie viel Platz die fertige Bahn braucht. Die genaue Stelle ist egal, sie muss nur ganz auf die Platte passen.'}</small>`:''}${nav('Zurück',i===LAST-1?'Fertig':'Weiter')}`}
+ else if(i<LAST){const s=S[i-2],k=s.parts[0].part,zahl={};s.parts.forEach(a=>zahl[a.part]=(zahl[a.part]||0)+1);el.innerHTML=`<div class="step">${img(s.gruppe||s.satz?'g:'+(i-2):k)}<div>${s.area?`<span class="area">${s.area}</span>`:''}<h2>${s.title}</h2><p>${Object.entries(zahl).map(([k,q])=>`${q}× ${T[k].n}`).join(', ')}. ${s.gruppe?'Erst zusammenstecken, dann hinstellen. ':''}${s.hint}</p></div></div>${i===2?`<small>Für Eltern: ${B.place||'Die weiße Linie zeigt, wie viel Platz die fertige Bahn braucht. Die genaue Stelle ist egal, sie muss nur ganz auf die Platte passen.'}</small>`:''}${nav('Zurück',i===LAST-1?'Fertig':'Weiter')}`}
  else el.innerHTML=`<h2>Murmel los!</h2>
   <p>${WAYS.length>2&&B.race?'Legt in jeden Start eine Murmel und stupst alle vier gleichzeitig an. In der Mitte sausen sie durcheinander!':B.crash?'Legt zwei Murmeln oben hinein und stupst sie gleichzeitig an. In der Mitte knallen sie zusammen!':B.race?'Legt zwei Murmeln oben hinein und stupst sie gleichzeitig an. Welche ist zuerst im Ziel?':MULTI?`Legt eine Murmel oben in die Kreuzung und stupst sie sanft <b>${WAYS[turnNo()].name}</b>. Sie kommt ${WAYS[turnNo()].end} an.`:'Legt eine Murmel oben hinein und stupst sie sanft an.'}</p>
   <div class="row"><button id="roll">${WAYS.length>2&&B.race?'Murmeln':B.race?'Rennen':'Murmel'} zeigen</button><button id="built" class="mark" style="margin:0" aria-pressed="${built(B)}" aria-label="Als gebaut markieren">${STAR}${built(B)?'Gebaut':'Gebaut?'}</button></div>

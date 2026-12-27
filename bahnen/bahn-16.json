@@ -18,41 +18,22 @@
  "steps": [
   {
    "area": "Anfang in der Ecke",
-   "title": "Ein langer Stein",
-   "hint": "Ganz in die Ecke hinten rechts, am rechten Rand entlang.",
+   "title": "Zwei Steine",
+   "hint": "Ganz in die Ecke hinten rechts, am rechten Rand entlang. Der andere kommt direkt daran.",
+   "satz": true,
    "parts": [
-    { "uid": "p1", "part": "brick-2x4", "pos": [30,0,0], "rot": 90 }
-   ]
-  },
-  {
-   "area": "Anfang in der Ecke",
-   "title": "Noch ein langer Stein",
-   "hint": "Davor, wieder ganz am Rand.",
-   "parts": [
+    { "uid": "p1", "part": "brick-2x4", "pos": [30,0,0], "rot": 90 },
     { "uid": "p2", "part": "brick-2x4", "pos": [30,4,0], "rot": 90 }
    ]
   },
   {
    "area": "Ziel 1 von 4",
-   "title": "Das Ziel",
-   "hint": "Direkt an den langen Stein, auch am Rand. Die offene Seite zeigt nach vorne.",
+   "title": "Das Ziel und der Weg dahin",
+   "hint": "Direkt an den langen Stein, auch am Rand. Die offene Seite zeigt nach vorne. Dann der Reihe nach weiter, wie im Bild.",
+   "satz": true,
    "parts": [
-    { "uid": "p3", "part": "track-end", "pos": [30,8,0], "rot": 90 }
-   ]
-  },
-  {
-   "area": "Ziel 1 von 4",
-   "title": "Großer Bogen",
-   "hint": "An das Ziel. Die andere Öffnung zeigt nach links.",
-   "parts": [
-    { "uid": "p4", "part": "track-arc", "pos": [28,10,0], "rot": 90 }
-   ]
-  },
-  {
-   "area": "Ziel 1 von 4",
-   "title": "Vier Geraden",
-   "hint": "An den Bogen, nach links. Alle hintereinander.",
-   "parts": [
+    { "uid": "p3", "part": "track-end", "pos": [30,8,0], "rot": 90 },
+    { "uid": "p4", "part": "track-arc", "pos": [28,10,0], "rot": 90 },
     { "uid": "p5", "part": "track-straight", "pos": [26,12,0], "rot": 0 },
     { "uid": "p6", "part": "track-straight", "pos": [24,12,0], "rot": 0 },
     { "uid": "p7", "part": "track-straight", "pos": [22,12,0], "rot": 0 },
@@ -104,54 +85,28 @@
   },
   {
    "area": "Ziel 2 von 4",
-   "title": "Vier Geraden",
-   "hint": "An die Kreuzung, vorne rechts. Alle hintereinander.",
+   "title": "Ein Stück Bahn",
+   "hint": "An die Kreuzung, vorne rechts. Dann der Reihe nach weiter, wie im Bild.",
+   "satz": true,
    "parts": [
     { "uid": "p17", "part": "track-straight", "pos": [18,18,0], "rot": 90 },
     { "uid": "p18", "part": "track-straight", "pos": [18,20,0], "rot": 90 },
     { "uid": "p19", "part": "track-straight", "pos": [18,22,0], "rot": 90 },
-    { "uid": "p20", "part": "track-straight", "pos": [18,24,0], "rot": 90 }
-   ]
-  },
-  {
-   "area": "Ziel 2 von 4",
-   "title": "Großer Bogen",
-   "hint": "An die Gerade. Die andere Öffnung zeigt nach rechts.",
-   "parts": [
-    { "uid": "p21", "part": "track-arc", "pos": [18,26,0], "rot": 180 }
-   ]
-  },
-  {
-   "area": "Ziel 2 von 4",
-   "title": "Das Ziel",
-   "hint": "An den Bogen.",
-   "parts": [
+    { "uid": "p20", "part": "track-straight", "pos": [18,24,0], "rot": 90 },
+    { "uid": "p21", "part": "track-arc", "pos": [18,26,0], "rot": 180 },
     { "uid": "p22", "part": "track-end", "pos": [22,28,0], "rot": 180 }
    ]
   },
   {
    "area": "Ziel 3 von 4",
-   "title": "Drei Geraden",
-   "hint": "An die Kreuzung, links vorne. Alle hintereinander.",
+   "title": "Ein Stück Bahn",
+   "hint": "An die Kreuzung, links vorne. Dann der Reihe nach weiter, wie im Bild.",
+   "satz": true,
    "parts": [
     { "uid": "p23", "part": "track-straight", "pos": [12,16,0], "rot": 0 },
     { "uid": "p24", "part": "track-straight", "pos": [10,16,0], "rot": 0 },
-    { "uid": "p25", "part": "track-straight", "pos": [8,16,0], "rot": 0 }
-   ]
-  },
-  {
-   "area": "Ziel 3 von 4",
-   "title": "Großer Bogen",
-   "hint": "An die Gerade. Die andere Öffnung zeigt nach vorne.",
-   "parts": [
-    { "uid": "p26", "part": "track-arc", "pos": [4,16,0], "rot": 270 }
-   ]
-  },
-  {
-   "area": "Ziel 3 von 4",
-   "title": "Das Ziel",
-   "hint": "An den Bogen.",
-   "parts": [
+    { "uid": "p25", "part": "track-straight", "pos": [8,16,0], "rot": 0 },
+    { "uid": "p26", "part": "track-arc", "pos": [4,16,0], "rot": 270 },
     { "uid": "p27", "part": "track-straight", "pos": [4,20,0], "rot": 270 }
    ]
   },
@@ -166,42 +121,15 @@
   },
   {
    "area": "Ziel 4 von 4",
-   "title": "Gerade",
-   "hint": "An die Kreuzung, hinten links.",
+   "title": "Ein Stück Bahn",
+   "hint": "An die Kreuzung, hinten links. Dann der Reihe nach weiter, wie im Bild.",
+   "satz": true,
    "parts": [
-    { "uid": "p30", "part": "track-straight", "pos": [14,10,0], "rot": 90 }
-   ]
-  },
-  {
-   "area": "Ziel 4 von 4",
-   "title": "Großer Bogen",
-   "hint": "An die Gerade. Die andere Öffnung zeigt nach rechts.",
-   "parts": [
-    { "uid": "p31", "part": "track-arc", "pos": [14,6,0], "rot": 270 }
-   ]
-  },
-  {
-   "area": "Ziel 4 von 4",
-   "title": "Zwei Geraden",
-   "hint": "An den Bogen. Alle hintereinander.",
-   "parts": [
+    { "uid": "p30", "part": "track-straight", "pos": [14,10,0], "rot": 90 },
+    { "uid": "p31", "part": "track-arc", "pos": [14,6,0], "rot": 270 },
     { "uid": "p32", "part": "track-straight", "pos": [18,6,0], "rot": 0 },
-    { "uid": "p33", "part": "track-straight", "pos": [20,6,0], "rot": 0 }
-   ]
-  },
-  {
-   "area": "Ziel 4 von 4",
-   "title": "Großer Bogen",
-   "hint": "An die Gerade. Die andere Öffnung zeigt nach hinten.",
-   "parts": [
-    { "uid": "p34", "part": "track-arc", "pos": [22,4,0], "rot": 90 }
-   ]
-  },
-  {
-   "area": "Ziel 4 von 4",
-   "title": "Das Ziel",
-   "hint": "An den Bogen.",
-   "parts": [
+    { "uid": "p33", "part": "track-straight", "pos": [20,6,0], "rot": 0 },
+    { "uid": "p34", "part": "track-arc", "pos": [22,4,0], "rot": 90 },
     { "uid": "p35", "part": "track-straight", "pos": [24,2,0], "rot": 90 }
    ]
   },
@@ -216,41 +144,14 @@
   },
   {
    "area": "Bahn 1 von 4: Blaue Kurven",
-   "title": "Gerade",
-   "hint": "An die freie Öffnung links.",
+   "title": "Ein Stück Bahn",
+   "hint": "An die freie Öffnung links. Dann der Reihe nach weiter, wie im Bild.",
+   "satz": true,
    "parts": [
-    { "uid": "p38", "part": "track-straight", "pos": [12,12,0], "rot": 0 }
-   ]
-  },
-  {
-   "area": "Bahn 1 von 4: Blaue Kurven",
-   "title": "Großer Bogen",
-   "hint": "An die Gerade. Die andere Öffnung zeigt nach hinten.",
-   "parts": [
-    { "uid": "p39", "part": "track-arc", "pos": [8,10,0], "rot": 180 }
-   ]
-  },
-  {
-   "area": "Bahn 1 von 4: Blaue Kurven",
-   "title": "Gerade",
-   "hint": "An den Bogen.",
-   "parts": [
-    { "uid": "p40", "part": "track-straight", "pos": [8,8,0], "rot": 90 }
-   ]
-  },
-  {
-   "area": "Bahn 1 von 4: Blaue Kurven",
-   "title": "Großer Bogen",
-   "hint": "An die Gerade. Die andere Öffnung zeigt nach rechts.",
-   "parts": [
-    { "uid": "p41", "part": "track-arc", "pos": [8,4,0], "rot": 270 }
-   ]
-  },
-  {
-   "area": "Bahn 1 von 4: Blaue Kurven",
-   "title": "Blaue Wendekurve",
-   "hint": "Die tiefe Seite kommt an den Bogen.",
-   "parts": [
+    { "uid": "p38", "part": "track-straight", "pos": [12,12,0], "rot": 0 },
+    { "uid": "p39", "part": "track-arc", "pos": [8,10,0], "rot": 180 },
+    { "uid": "p40", "part": "track-straight", "pos": [8,8,0], "rot": 90 },
+    { "uid": "p41", "part": "track-arc", "pos": [8,4,0], "rot": 270 },
     { "uid": "p42", "part": "turn-b", "pos": [12,0,0], "rot": 0 }
    ]
   },
@@ -300,44 +201,24 @@
   },
   {
    "area": "Bahn 2 von 4: Trichter",
-   "title": "Großer Bogen",
-   "hint": "An die freie Öffnung hinten. Die andere Öffnung zeigt nach rechts.",
+   "title": "Ein Stück Bahn",
+   "hint": "An die freie Öffnung hinten. Die andere Öffnung zeigt nach rechts. Dann der Reihe nach weiter, wie im Bild.",
+   "satz": true,
    "parts": [
-    { "uid": "p55", "part": "track-arc", "pos": [18,8,0], "rot": 270 }
-   ]
-  },
-  {
-   "area": "Bahn 2 von 4: Trichter",
-   "title": "Gerade",
-   "hint": "An den Bogen.",
-   "parts": [
-    { "uid": "p56", "part": "track-straight", "pos": [22,8,0], "rot": 0 }
-   ]
-  },
-  {
-   "area": "Bahn 2 von 4: Trichter",
-   "title": "Rampe",
-   "hint": "Die tiefe Seite kommt an die Gerade.",
-   "parts": [
+    { "uid": "p55", "part": "track-arc", "pos": [18,8,0], "rot": 270 },
+    { "uid": "p56", "part": "track-straight", "pos": [22,8,0], "rot": 0 },
     { "uid": "p57", "part": "track-ramp", "pos": [24,8,0], "rot": 180 }
    ]
   },
   {
    "area": "Bahn 2 von 4: Trichter",
-   "title": "Säule aus drei kleinen Steinen",
-   "hint": "Steckt sie aufeinander. An die hohe Seite der Rampe. So kann die Murmel nicht heraus.",
+   "title": "Trichter mit drei Säulen",
+   "hint": "Eine Säule steht an der hohen Seite der Rampe, damit die Murmel nicht herausrollt. Auf jede Seite der Rampe kommt eine Säule. Der Einlauf zeigt nach hinten.",
+   "satz": true,
    "parts": [
     { "uid": "p58", "part": "brick-2x2", "pos": [28,8,0], "rot": 0 },
     { "uid": "p59", "part": "brick-2x2", "pos": [28,8,3], "rot": 0 },
-    { "uid": "p60", "part": "brick-2x2", "pos": [28,8,6], "rot": 0 }
-   ]
-  },
-  {
-   "area": "Bahn 2 von 4: Trichter",
-   "title": "Trichter mit zwei Säulen",
-   "hint": "Auf jede Seite der Rampe kommt eine Säule. Der Einlauf zeigt nach hinten.",
-   "gruppe": true,
-   "parts": [
+    { "uid": "p60", "part": "brick-2x2", "pos": [28,8,6], "rot": 0 },
     { "uid": "p61", "part": "brick-2x2", "pos": [26,6,0], "rot": 0 },
     { "uid": "p62", "part": "brick-2x2", "pos": [26,6,3], "rot": 0 },
     { "uid": "p63", "part": "brick-2x2", "pos": [26,6,6], "rot": 0 },
@@ -376,17 +257,11 @@
   },
   {
    "area": "Bahn 3 von 4: Schlängelbrücke",
-   "title": "Gerade",
-   "hint": "An die freie Öffnung rechts.",
+   "title": "Ein Stück Bahn",
+   "hint": "An die freie Öffnung rechts. Dann der Reihe nach weiter, wie im Bild.",
+   "satz": true,
    "parts": [
-    { "uid": "p79", "part": "track-straight", "pos": [20,16,0], "rot": 0 }
-   ]
-  },
-  {
-   "area": "Bahn 3 von 4: Schlängelbrücke",
-   "title": "Rampe",
-   "hint": "Die tiefe Seite kommt an die Gerade.",
-   "parts": [
+    { "uid": "p79", "part": "track-straight", "pos": [20,16,0], "rot": 0 },
     { "uid": "p80", "part": "track-ramp", "pos": [22,16,0], "rot": 180 }
    ]
   },
@@ -428,18 +303,11 @@
   },
   {
    "area": "Bahn 3 von 4: Schlängelbrücke",
-   "title": "Rampe",
-   "hint": "Die tiefe Seite kommt an den Bogen. Sie steht auf der Säule.",
+   "title": "Rampe und Start",
+   "hint": "Die tiefe Seite kommt an den Bogen. Sie steht auf der Säule. Dahinter kommt der Start auf seiner Säule.",
+   "satz": true,
    "parts": [
-    { "uid": "p95", "part": "track-ramp", "pos": [26,26,6], "rot": 180 }
-   ]
-  },
-  {
-   "area": "Bahn 3 von 4: Schlängelbrücke",
-   "title": "Start mit Säule",
-   "hint": "Dicht an die hohe Seite der Rampe. Offen zur Bahn.",
-   "gruppe": true,
-   "parts": [
+    { "uid": "p95", "part": "track-ramp", "pos": [26,26,6], "rot": 180 },
     { "uid": "p96", "part": "brick-2x2", "pos": [30,26,0], "rot": 0 },
     { "uid": "p97", "part": "brick-2x2", "pos": [30,26,3], "rot": 0 },
     { "uid": "p98", "part": "brick-2x2", "pos": [30,26,6], "rot": 0 },
@@ -448,19 +316,13 @@
   },
   {
    "area": "Bahn 4 von 4: Roter Kreisel",
-   "title": "Drei Geraden",
-   "hint": "An die freie Öffnung vorne. Alle hintereinander.",
+   "title": "Ein Stück Bahn",
+   "hint": "An die freie Öffnung vorne. Dann der Reihe nach weiter, wie im Bild.",
+   "satz": true,
    "parts": [
     { "uid": "p100", "part": "track-straight", "pos": [14,18,0], "rot": 90 },
     { "uid": "p101", "part": "track-straight", "pos": [14,20,0], "rot": 90 },
-    { "uid": "p102", "part": "track-straight", "pos": [14,22,0], "rot": 90 }
-   ]
-  },
-  {
-   "area": "Bahn 4 von 4: Roter Kreisel",
-   "title": "Rote Wendekurve",
-   "hint": "Die tiefe Seite kommt an die Gerade.",
-   "parts": [
+    { "uid": "p102", "part": "track-straight", "pos": [14,22,0], "rot": 90 },
     { "uid": "p103", "part": "turn-c", "pos": [10,24,0], "rot": 90 }
    ]
   },
@@ -577,79 +439,136 @@
  ],
  "realTest": null,
  "umzug": [
-  1,
-  2,
-  3,
-  4,
-  5,
-  6,
-  7,
-  8,
-  9,
-  10,
-  11,
-  12,
-  13,
-  14,
-  15,
-  16,
-  17,
-  18,
-  19,
-  20,
-  21,
-  22,
-  23,
-  24,
-  25,
-  26,
-  27,
-  28,
-  29,
-  29,
-  30,
-  30,
-  31,
-  31,
-  32,
-  32,
-  33,
-  34,
-  35,
-  36,
-  37,
-  37,
-  37,
-  38,
-  38,
-  39,
-  39,
-  40,
-  41,
-  42,
-  42,
-  43,
-  43,
-  43,
-  43,
-  44,
-  44,
-  44,
-  44,
-  45,
-  46,
-  46,
-  47,
-  48,
-  49,
-  49,
-  50,
-  51,
-  51,
-  51,
-  52,
-  52,
-  53,
-  53
+  [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   29,
+   30,
+   30,
+   31,
+   31,
+   32,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   37,
+   37,
+   38,
+   38,
+   39,
+   39,
+   40,
+   41,
+   42,
+   42,
+   43,
+   43,
+   43,
+   43,
+   44,
+   44,
+   44,
+   44,
+   45,
+   46,
+   46,
+   47,
+   48,
+   49,
+   49,
+   50,
+   51,
+   51,
+   51,
+   52,
+   52,
+   53,
+   53
+  ],
+  [
+   1,
+   1,
+   2,
+   2,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   8,
+   8,
+   9,
+   9,
+   9,
+   10,
+   11,
+   11,
+   11,
+   11,
+   11,
+   12,
+   13,
+   13,
+   13,
+   13,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   18,
+   18,
+   19,
+   19,
+   20,
+   21,
+   22,
+   22,
+   23,
+   24,
+   25,
+   26,
+   26,
+   27,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32
+  ]
  ]
 }

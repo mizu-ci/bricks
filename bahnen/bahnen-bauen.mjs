@@ -60,10 +60,10 @@ schloss({
     { name: 'Brückenturm', ein: 'R ar S al', aus: 'S S F+ R S R' }],
   spots: ['Kreuzungen oben', 'Rampenturm', 'Kurventurm', 'Kreiselturm', 'Brückenturm', 'Im Trichter', 'Turm wackelt', 'Murmeln stoßen zusammen', 'Herausgesprungen'],
 });
-// rev 2: aus dem Rennen mit zwei Bahnen wurde eine lange Bahn
+// rev 2: aus dem Rennen mit zwei Bahnen wurde eine lange Bahn. rev 3: langer Auslauf bis in die Ecke statt Wegsteinen
 rennen({
-  id: 'bahn-20', name: 'Bergbahn', rev: 2, tags: ['Treppe', 'Kreisel', 'Trichter', 'Brücke', 'Tunnel', 'Wenden'], note, wegName: 'Der Bergweg',
+  id: 'bahn-20', name: 'Bergbahn', rev: 4, tags: ['Treppe', 'Kreisel', 'Trichter', 'Brücke', 'Tunnel', 'Wenden'], note, wegName: 'Der Bergweg',
   place: 'Nehmt die große Bauplatte (32x32), die Bahn braucht fast alles davon. Ihr braucht mehr normale Steine als in einem Set, schaut vorher in die Teileliste. Ein langer Stein geht auch als zwei kleine. Die flachen Platten machen kleine Treppen, damit die Murmel nicht stehen bleibt.',
-  bahnen: [{ name: 'Bergbahn', weg: 'R al ar S p S p S p S ar S R S yr R tl ar yl ar S S ar F- yl tr tr S p S p S p S al S', dreh: 0, ort: [0, 0] }],
+  bahnen: [{ name: 'Bergbahn', weg: 'R al ar S p S p S p S ar S R S yr R tl ar yl ar S S ar F- yl tr tr S p S p S p S al S S S S S S S S S S S', dreh: 0, ort: [0, 0] }],
   spots: ['Treppe oben', 'Treppe unten', 'Trichter', 'Blauer Kreisel', 'Im Tunnel', 'Säule wackelt', 'Herausgesprungen'],
 });

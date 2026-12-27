@@ -20,17 +20,10 @@
  "steps": [
   {
    "area": "Der Schlossweg",
-   "title": "Ein langer Stein",
-   "hint": "Damit geht es los. Ganz in die Ecke vorne links.",
+   "title": "Vier Wegsteine",
+   "hint": "Damit geht es los. Ganz in die Ecke vorne links. Von dort weiter: nach hinten.",
    "parts": [
-    { "uid": "p1", "part": "brick-2x4", "pos": [0,28,0], "rot": 90 }
-   ]
-  },
-  {
-   "area": "Der Schlossweg",
-   "title": "Drei Wegsteine",
-   "hint": "Direkt daran: nach hinten.",
-   "parts": [
+    { "uid": "p1", "part": "brick-2x4", "pos": [0,28,0], "rot": 90 },
     { "uid": "p2", "part": "brick-2x4", "pos": [0,24,0], "rot": 90 },
     { "uid": "p3", "part": "brick-2x3", "pos": [0,21,0], "rot": 90 },
     { "uid": "p4", "part": "brick-2x4", "pos": [0,17,0], "rot": 90 }
@@ -38,19 +31,12 @@
   },
   {
    "area": "Der Schlossweg",
-   "title": "Drei Wegsteine",
-   "hint": "Direkt daran: nach rechts.",
+   "title": "Fünf Wegsteine",
+   "hint": "Direkt daran: nach rechts, dann nach hinten, dann nach rechts.",
    "parts": [
     { "uid": "p5", "part": "brick-2x4", "pos": [2,19,0], "rot": 0 },
     { "uid": "p6", "part": "brick-2x3", "pos": [6,19,0], "rot": 0 },
-    { "uid": "p7", "part": "brick-2x4", "pos": [9,19,0], "rot": 0 }
-   ]
-  },
-  {
-   "area": "Der Schlossweg",
-   "title": "Zwei Wegsteine",
-   "hint": "Direkt daran: nach hinten, dann nach rechts.",
-   "parts": [
+    { "uid": "p7", "part": "brick-2x4", "pos": [9,19,0], "rot": 0 },
     { "uid": "p8", "part": "brick-2x4", "pos": [9,15,0], "rot": 90 },
     { "uid": "p9", "part": "brick-2x2", "pos": [11,15,0], "rot": 0 }
    ]
@@ -159,26 +145,20 @@
   },
   {
    "area": "Kreiselturm: der Weg ins Ziel",
-   "title": "Drei Wegsteine",
-   "hint": "Flach auf die Platte: nach hinten. Sie zeigen, wo das Ziel hinkommt.",
+   "title": "Vier Wegsteine",
+   "hint": "Flach auf die Platte: nach hinten, dann nach links. Sie zeigen, wo das Ziel hinkommt.",
    "parts": [
     { "uid": "p42", "part": "brick-2x2", "pos": [7,15,0], "rot": 0 },
     { "uid": "p43", "part": "brick-2x4", "pos": [7,11,0], "rot": 90 },
-    { "uid": "p44", "part": "brick-2x4", "pos": [7,7,0], "rot": 90 }
-   ]
-  },
-  {
-   "area": "Kreiselturm: der Weg ins Ziel",
-   "title": "Ein kleiner Stein",
-   "hint": "Direkt daran, nach links.",
-   "parts": [
+    { "uid": "p44", "part": "brick-2x4", "pos": [7,7,0], "rot": 90 },
     { "uid": "p45", "part": "brick-2x2", "pos": [5,7,0], "rot": 0 }
    ]
   },
   {
    "area": "Kreiselturm: der Weg ins Ziel",
-   "title": "Das Ziel",
-   "hint": "An den Wegstein. Die offene Seite zeigt nach vorne.",
+   "title": "Das Ziel und der Weg dahin",
+   "hint": "An den Wegstein. Die offene Seite zeigt nach vorne. Dann der Reihe nach weiter, wie im Bild.",
+   "satz": true,
    "parts": [
     {
      "uid": "p46",
@@ -189,14 +169,7 @@
       7,
       0
      ]
-    }
-   ]
-  },
-  {
-   "area": "Kreiselturm: der Weg ins Ziel",
-   "title": "Rampe",
-   "hint": "Die tiefe Seite kommt an das Ziel.",
-   "parts": [
+    },
     {
      "uid": "p47",
      "part": "track-ramp",
@@ -239,8 +212,9 @@
   },
   {
    "area": "Kreiselturm: der Weg ins Ziel",
-   "title": "Säule aus vier kleinen Steinen",
-   "hint": "Steckt sie aufeinander. An die hohe Seite der Rampe. So kann die Murmel nicht heraus.",
+   "title": "Trichter mit drei Säulen",
+   "hint": "Eine Säule steht an der hohen Seite der Rampe, damit die Murmel nicht herausrollt. Auf jede Seite der Rampe kommt eine Säule. Der Einlauf zeigt nach rechts.",
+   "satz": true,
    "parts": [
     {
      "uid": "p50",
@@ -281,15 +255,7 @@
       17,
       9
      ]
-    }
-   ]
-  },
-  {
-   "area": "Kreiselturm: der Weg ins Ziel",
-   "title": "Trichter mit zwei Säulen",
-   "hint": "Auf jede Seite der Rampe kommt eine Säule. Der Einlauf zeigt nach rechts.",
-   "gruppe": true,
-   "parts": [
+    },
     {
      "uid": "p54",
      "part": "brick-2x2",
@@ -538,8 +504,9 @@
   },
   {
    "area": "Brückenturm: der Weg ins Ziel",
-   "title": "Das Ziel",
-   "hint": "An den Wegstein. Die offene Seite zeigt nach rechts.",
+   "title": "Das Ziel und der Weg dahin",
+   "hint": "An den Wegstein. Die offene Seite zeigt nach rechts. Dann der Reihe nach weiter, wie im Bild.",
+   "satz": true,
    "parts": [
     {
      "uid": "p77",
@@ -550,14 +517,7 @@
       5,
       0
      ]
-    }
-   ]
-  },
-  {
-   "area": "Brückenturm: der Weg ins Ziel",
-   "title": "Rampe",
-   "hint": "Die tiefe Seite kommt an das Ziel.",
-   "parts": [
+    },
     {
      "uid": "p78",
      "part": "track-ramp",
@@ -666,8 +626,9 @@
   },
   {
    "area": "Brückenturm: der Weg ins Ziel",
-   "title": "Säule aus fünf kleinen Steinen",
-   "hint": "Steckt sie aufeinander. An die hohe Seite der Rampe. So kann die Murmel nicht heraus.",
+   "title": "Drei Säulen",
+   "hint": "Steckt sie aufeinander. An die hohe Seite der Rampe. So kann die Murmel nicht heraus. Die anderen direkt daneben.",
+   "satz": true,
    "parts": [
     {
      "uid": "p86",
@@ -718,14 +679,7 @@
       5,
       12
      ]
-    }
-   ]
-  },
-  {
-   "area": "Brückenturm: der Weg ins Ziel",
-   "title": "Säule aus fünf kleinen Steinen",
-   "hint": "Steckt sie aufeinander. Neben die hohe Hälfte der Rampe, Ecke an Ecke mit der Säule dahinter.",
-   "parts": [
+    },
     {
      "uid": "p91",
      "part": "brick-2x2",
@@ -775,14 +729,7 @@
       7,
       12
      ]
-    }
-   ]
-  },
-  {
-   "area": "Brückenturm: der Weg ins Ziel",
-   "title": "Säule aus fünf kleinen Steinen",
-   "hint": "Steckt sie aufeinander. Auf die andere Seite der Rampe, genau gegenüber.",
-   "parts": [
+    },
     {
      "uid": "p96",
      "part": "brick-2x2",
@@ -916,8 +863,9 @@
   },
   {
    "area": "Rampenturm: der Weg ins Ziel",
-   "title": "Säule aus vier kleinen Steinen",
-   "hint": "Steckt sie aufeinander. An die hohe Seite der Rampe. So kann die Murmel nicht heraus.",
+   "title": "Trichter mit drei Säulen",
+   "hint": "Eine Säule steht an der hohen Seite der Rampe, damit die Murmel nicht herausrollt. Auf jede Seite der Rampe kommt eine Säule. Der Einlauf zeigt nach vorne.",
+   "satz": true,
    "parts": [
     {
      "uid": "p108",
@@ -958,15 +906,7 @@
       3,
       9
      ]
-    }
-   ]
-  },
-  {
-   "area": "Rampenturm: der Weg ins Ziel",
-   "title": "Trichter mit zwei Säulen",
-   "hint": "Auf jede Seite der Rampe kommt eine Säule. Der Einlauf zeigt nach vorne.",
-   "gruppe": true,
-   "parts": [
+    },
     {
      "uid": "p112",
      "part": "brick-2x2",
@@ -1267,9 +1207,9 @@
   },
   {
    "area": "Rampenturm: der Weg ins Ziel",
-   "title": "Gerade mit Säule",
-   "hint": "An den Bogen.",
-   "gruppe": true,
+   "title": "Zwei Geraden mit Säulen",
+   "hint": "An den Bogen. Baut sie einzeln und stellt sie hintereinander.",
+   "satz": true,
    "parts": [
     {
      "uid": "p141",
@@ -1340,15 +1280,7 @@
       13,
       18
      ]
-    }
-   ]
-  },
-  {
-   "area": "Rampenturm: der Weg ins Ziel",
-   "title": "Gerade mit Säule",
-   "hint": "An die Gerade.",
-   "gruppe": true,
-   "parts": [
+    },
     {
      "uid": "p148",
      "part": "brick-2x2",
@@ -1440,9 +1372,9 @@
   },
   {
    "area": "Brückenturm: der Weg ins Ziel",
-   "title": "Gerade mit Säule",
-   "hint": "An den Einlauf vom Trichter.",
-   "gruppe": true,
+   "title": "Zwei Geraden mit Säulen",
+   "hint": "An den Einlauf vom Trichter. Baut sie einzeln und stellt sie hintereinander.",
+   "satz": true,
    "parts": [
     {
      "uid": "p156",
@@ -1513,15 +1445,7 @@
       9,
       18
      ]
-    }
-   ]
-  },
-  {
-   "area": "Brückenturm: der Weg ins Ziel",
-   "title": "Gerade mit Säule",
-   "hint": "An die Gerade.",
-   "gruppe": true,
-   "parts": [
+    },
     {
      "uid": "p163",
      "part": "brick-2x2",
@@ -2048,8 +1972,9 @@
   },
   {
    "area": "Rampenturm: der Turm",
-   "title": "Rampe",
-   "hint": "Die tiefe Seite kommt an den Bogen. Sie steht auf der Säule.",
+   "title": "Rampe und Start",
+   "hint": "Die tiefe Seite kommt an den Bogen. Sie steht auf der Säule. Dahinter kommt der Start auf seiner Säule.",
+   "satz": true,
    "parts": [
     {
      "uid": "p214",
@@ -2060,15 +1985,7 @@
       1,
       21
      ]
-    }
-   ]
-  },
-  {
-   "area": "Rampenturm: der Turm",
-   "title": "Start mit Säule",
-   "hint": "Dicht an die hohe Seite der Rampe. Offen zur Bahn.",
-   "gruppe": true,
-   "parts": [
+    },
     {
      "uid": "p215",
      "part": "brick-2x2",
@@ -2439,8 +2356,9 @@
   },
   {
    "area": "Kurventurm: der Turm",
-   "title": "Rampe",
-   "hint": "Die tiefe Seite kommt an den Bogen. Sie steht auf der Säule.",
+   "title": "Rampe und Start",
+   "hint": "Die tiefe Seite kommt an den Bogen. Sie steht auf der Säule. Dahinter kommt der Start auf seiner Säule.",
+   "satz": true,
    "parts": [
     {
      "uid": "p252",
@@ -2451,15 +2369,7 @@
       3,
       18
      ]
-    }
-   ]
-  },
-  {
-   "area": "Kurventurm: der Turm",
-   "title": "Start mit Säule",
-   "hint": "Dicht an die hohe Seite der Rampe. Offen zur Bahn.",
-   "gruppe": true,
-   "parts": [
+    },
     {
      "uid": "p253",
      "part": "brick-2x2",
@@ -3528,8 +3438,9 @@
   },
   {
    "area": "Kurventurm: der Weg ins Ziel",
-   "title": "Gerade",
-   "hint": "An das Ziel.",
+   "title": "Ein Stück Bahn",
+   "hint": "An das Ziel. Dann der Reihe nach weiter, wie im Bild.",
+   "satz": true,
    "parts": [
     {
      "uid": "p354",
@@ -3540,14 +3451,7 @@
       29,
       0
      ]
-    }
-   ]
-  },
-  {
-   "area": "Kurventurm: der Weg ins Ziel",
-   "title": "Rampe",
-   "hint": "Die tiefe Seite kommt an die Gerade.",
-   "parts": [
+    },
     {
      "uid": "p355",
      "part": "track-ramp",
@@ -3562,9 +3466,9 @@
   },
   {
    "area": "Kurventurm: der Weg ins Ziel",
-   "title": "Gerade mit Stein",
-   "hint": "An die hohe Seite der Rampe.",
-   "gruppe": true,
+   "title": "Zwei Geraden mit Säulen",
+   "hint": "An die hohe Seite der Rampe. Baut sie einzeln und stellt sie hintereinander.",
+   "satz": true,
    "parts": [
     {
      "uid": "p356",
@@ -3585,15 +3489,7 @@
       29,
       3
      ]
-    }
-   ]
-  },
-  {
-   "area": "Kurventurm: der Weg ins Ziel",
-   "title": "Gerade mit Stein",
-   "hint": "An die Gerade.",
-   "gruppe": true,
-   "parts": [
+    },
     {
      "uid": "p358",
      "part": "brick-2x2",
@@ -3684,8 +3580,9 @@
   },
   {
    "area": "Kurventurm: der Weg ins Ziel",
-   "title": "Säule aus fünf kleinen Steinen",
-   "hint": "Steckt sie aufeinander. An die hohe Seite der Rampe. So kann die Murmel nicht heraus.",
+   "title": "Trichter mit drei Säulen",
+   "hint": "Eine Säule steht an der hohen Seite der Rampe, damit die Murmel nicht herausrollt. Auf jede Seite der Rampe kommt eine Säule. Der Einlauf zeigt nach hinten.",
+   "satz": true,
    "parts": [
     {
      "uid": "p365",
@@ -3736,15 +3633,7 @@
       25,
       12
      ]
-    }
-   ]
-  },
-  {
-   "area": "Kurventurm: der Weg ins Ziel",
-   "title": "Trichter mit zwei Säulen",
-   "hint": "Auf jede Seite der Rampe kommt eine Säule. Der Einlauf zeigt nach hinten.",
-   "gruppe": true,
-   "parts": [
+    },
     {
      "uid": "p370",
      "part": "brick-2x2",
@@ -3859,9 +3748,9 @@
   },
   {
    "area": "Kurventurm: der Weg ins Ziel",
-   "title": "Gerade mit Säule",
-   "hint": "An den Einlauf vom Trichter.",
-   "gruppe": true,
+   "title": "Zwei Geraden mit Säulen",
+   "hint": "An den Einlauf vom Trichter. Baut sie einzeln und stellt sie hintereinander.",
+   "satz": true,
    "parts": [
     {
      "uid": "p381",
@@ -3932,15 +3821,7 @@
       21,
       18
      ]
-    }
-   ]
-  },
-  {
-   "area": "Kurventurm: der Weg ins Ziel",
-   "title": "Gerade mit Säule",
-   "hint": "An die Gerade.",
-   "gruppe": true,
-   "parts": [
+    },
     {
      "uid": "p388",
      "part": "brick-2x2",
@@ -4369,8 +4250,9 @@
   },
   {
    "area": "Brückenturm: der Turm",
-   "title": "Rampe",
-   "hint": "Die tiefe Seite kommt an den Bogen. Sie steht auf der Säule.",
+   "title": "Rampe und Start",
+   "hint": "Die tiefe Seite kommt an den Bogen. Sie steht auf der Säule. Dahinter kommt der Start auf seiner Säule.",
+   "satz": true,
    "parts": [
     {
      "uid": "p430",
@@ -4381,15 +4263,7 @@
       25,
       18
      ]
-    }
-   ]
-  },
-  {
-   "area": "Brückenturm: der Turm",
-   "title": "Start mit Säule",
-   "hint": "Dicht an die hohe Seite der Rampe. Offen zur Bahn.",
-   "gruppe": true,
-   "parts": [
+    },
     {
      "uid": "p431",
      "part": "brick-2x4",
@@ -4528,166 +4402,253 @@
  ],
  "realTest": null,
  "umzug": [
-  1,
-  2,
-  2,
-  2,
-  3,
-  3,
-  3,
-  4,
-  4,
-  5,
-  5,
-  5,
-  5,
-  6,
-  6,
-  7,
-  7,
-  8,
-  8,
-  9,
-  9,
-  10,
-  10,
-  11,
-  12,
-  13,
-  14,
-  15,
-  15,
-  15,
-  16,
-  17,
-  18,
-  19,
-  19,
-  20,
-  21,
-  21,
-  21,
-  22,
-  22,
-  23,
-  23,
-  24,
-  25,
-  26,
-  27,
-  27,
-  28,
-  28,
-  29,
-  29,
-  30,
-  31,
-  32,
-  33,
-  34,
-  35,
-  36,
-  37,
-  37,
-  38,
-  39,
-  39,
-  39,
-  40,
-  40,
-  41,
-  41,
-  41,
-  41,
-  42,
-  42,
-  43,
-  43,
-  44,
-  45,
-  45,
-  46,
-  46,
-  47,
-  47,
-  47,
-  47,
-  48,
-  48,
-  49,
-  49,
-  50,
-  50,
-  50,
-  50,
-  51,
-  52,
-  52,
-  53,
-  53,
-  53,
-  53,
-  54,
-  54,
-  54,
-  54,
-  55,
-  56,
-  56,
-  57,
-  57,
-  57,
-  57,
-  58,
-  58,
-  58,
-  58,
-  59,
-  59,
-  60,
-  60,
-  61,
-  62,
-  63,
-  63,
-  64,
-  64,
-  65,
-  65,
-  66,
-  66,
-  67,
-  68,
-  69,
-  70,
-  71,
-  71,
-  72,
-  72,
-  73,
-  73,
-  74,
-  74,
-  75,
-  76,
-  76,
-  76,
-  77,
-  77,
-  78,
-  78,
-  79,
-  79,
-  79,
-  79,
-  80,
-  80,
-  81,
-  81,
-  81,
-  81,
-  82,
-  83,
-  83
+  [
+   1,
+   2,
+   2,
+   2,
+   3,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5,
+   5,
+   5,
+   6,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   9,
+   10,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   15,
+   15,
+   16,
+   17,
+   18,
+   19,
+   19,
+   20,
+   21,
+   21,
+   21,
+   22,
+   22,
+   23,
+   23,
+   24,
+   25,
+   26,
+   27,
+   27,
+   28,
+   28,
+   29,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   37,
+   38,
+   39,
+   39,
+   39,
+   40,
+   40,
+   41,
+   41,
+   41,
+   41,
+   42,
+   42,
+   43,
+   43,
+   44,
+   45,
+   45,
+   46,
+   46,
+   47,
+   47,
+   47,
+   47,
+   48,
+   48,
+   49,
+   49,
+   50,
+   50,
+   50,
+   50,
+   51,
+   52,
+   52,
+   53,
+   53,
+   53,
+   53,
+   54,
+   54,
+   54,
+   54,
+   55,
+   56,
+   56,
+   57,
+   57,
+   57,
+   57,
+   58,
+   58,
+   58,
+   58,
+   59,
+   59,
+   60,
+   60,
+   61,
+   62,
+   63,
+   63,
+   64,
+   64,
+   65,
+   65,
+   66,
+   66,
+   67,
+   68,
+   69,
+   70,
+   71,
+   71,
+   72,
+   72,
+   73,
+   73,
+   74,
+   74,
+   75,
+   76,
+   76,
+   76,
+   77,
+   77,
+   78,
+   78,
+   79,
+   79,
+   79,
+   79,
+   80,
+   80,
+   81,
+   81,
+   81,
+   81,
+   82,
+   83,
+   83
+  ],
+  [
+   1,
+   1,
+   2,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   13,
+   14,
+   14,
+   15,
+   16,
+   16,
+   17,
+   18,
+   19,
+   20,
+   20,
+   21,
+   22,
+   23,
+   24,
+   24,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   30,
+   31,
+   32,
+   33,
+   33,
+   34,
+   35,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   40,
+   41,
+   42,
+   43,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   56,
+   57,
+   57,
+   58,
+   59,
+   60,
+   60,
+   61,
+   61,
+   62,
+   63,
+   64,
+   65,
+   65
+  ]
  ]
 }

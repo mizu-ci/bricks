@@ -19,18 +19,20 @@ export function check(b) {
     const nr = i + 1, before = [...done];
     // Säule: bis zu 8 gleiche Steine genau übereinander gelten als ein Teil
     const pile = s.parts.length > 1 && s.parts.every((a, k) => /^(brick|plate)/.test(a.part) && a.pos[0] === s.parts[0].pos[0] && a.pos[1] === s.parts[0].pos[1] && a.rot === s.parts[0].rot && a.pos[2] === s.parts[0].pos[2] + Math.round(T[a.part].h * 3) * k);
-    // Reihe: bis zu 5 Geraden hintereinander gelten ebenso als ein Teil
+    // Reihe: bis zu 5 Geraden (ab Stufe 5: 12) hintereinander gelten ebenso als ein Teil
     const row = s.parts.length > 1 && s.parts.every((a, k) => a.part === 'track-straight' && a.pos[2] === 0 && (!k || Math.abs(a.pos[0] - s.parts[k - 1].pos[0]) + Math.abs(a.pos[1] - s.parts[k - 1].pos[1]) === 2 && a.pos[0] - s.parts[k - 1].pos[0] === s.parts[1].pos[0] - s.parts[0].pos[0]));
     const flach = b.level > 4 && s.parts.length > 1 && s.parts.every(a => /^brick/.test(a.part) && a.pos[2] === s.parts[0].pos[2]); // Wegsteine oder ein Turmring
     let near = false;
     // Baugruppe (ab Stufe 5): wird für sich zusammengesteckt, alle Teile hängen über Noppen zusammen
-    if (s.gruppe) {
+    if (s.satz) { // mehrere Einzelteile oder Baugruppen hintereinander
+      if (b.level < 5 || s.parts.length > 50 || new Set(s.parts.map(a => a.part)).size > 6) fail('R7', nr, 'zu viel für einen Schritt');
+    } else if (s.gruppe) {
       const f = s.parts.map(a => { const t = T[a.part]; return { z: a.pos[2], o: a.pos[2] + Math.round(t.h * 3), top: t.top ? cells(a, t.top) : [], sock: new Set([t.sock || [0, 0, t.w, t.d], t.sock2 || [0, 0, 0, 0]].flatMap(q => cells(a, q))) }; }), da = new Set([0]);
       for (let k = 0; k < f.length; k++) f.forEach((p, x) => { if (!da.has(x) && [...da].some(y => { const q = f[y]; return p.z === q.o && q.top.some(c => p.sock.has(c)) || q.z === p.o && p.top.some(c => q.sock.has(c)); })) da.add(x); });
       if (b.level < 5 || da.size < f.length || f.length > 36 || new Set(s.parts.map(a => a.part)).size > 5) fail('R7', nr, 'keine gültige Baugruppe');
-    } else if (flach) { if (s.parts.length > 4) fail('R7', nr, 'höchstens 4 Steine auf einer Lage'); }
-    else if (s.parts.length < 1 || s.parts.length > (pile ? (b.level > 4 ? 12 : 8) : row ? 5 : 2) || new Set(s.parts.map(a => a.part)).size > 1) fail('R7', nr, 'höchstens 2 gleiche Teile je Schritt');
-    if (!i && s.parts.length !== 1) fail('R9', nr, 'erster Schritt braucht genau 1 Teil');
+    } else if (flach) { if (s.parts.length > 6) fail('R7', nr, 'höchstens 6 Steine auf einer Lage'); }
+    else if (s.parts.length < 1 || s.parts.length > (pile ? (b.level > 4 ? 12 : 8) : row ? (b.level > 4 ? 12 : 5) : 2) || new Set(s.parts.map(a => a.part)).size > 1) fail('R7', nr, 'höchstens 2 gleiche Teile je Schritt');
+    if (!i && s.parts.length !== 1 && b.level < 5) fail('R9', nr, 'erster Schritt braucht genau 1 Teil');
     for (const a of s.parts) {
       const t = T[a.part]; if (!t) { fail('R1', nr, `unbekanntes Teil ${a.part}`); continue; }
       const [w, d] = foot(a), z = a.pos[2] / 3;
@@ -42,10 +44,10 @@ export function check(b) {
         if (z < o.z + o.h - 1e-6 && o.z < z + n.h - 1e-6) fail('R2', nr, `${a.uid} überschneidet ${o.a.uid}`);
         else if (o.z > z) fail('R4', nr, `${o.a.uid} ist im Weg über ${a.uid}`);
       }
-      if (z > 0 && !(pile && a !== s.parts[0]) && !(s.gruppe ? done : before).some(o => Math.abs(o.z + o.h - z) < 1e-9 && o.top.some(c => sock.includes(c)))) fail('R3', nr, `${a.uid} steckt auf nichts`);
+      if (z > 0 && !(pile && a !== s.parts[0]) && !(s.gruppe || s.satz ? done : before).some(o => Math.abs(o.z + o.h - z) < 1e-9 && o.top.some(c => sock.includes(c)))) fail('R3', nr, `${a.uid} steckt auf nichts`);
       const touch = o => { const g = [Math.min(n.x + w, o.x + o.w) - Math.max(n.x, o.x), Math.min(n.y + d, o.y + o.d) - Math.max(n.y, o.y), Math.min(z + n.h, o.z + o.h) - Math.max(z, o.z)].sort((p, q) => p - q); return Math.abs(g[0]) < 1e-9 && g[1] > 0; };
       if (before.some(touch)) near = true;
-      if (i && !(pile || row || s.gruppe ? near || a !== s.parts.at(-1) : (flach ? done : before).some(touch))) fail('R9', nr, `${a.uid} berührt kein früheres Teil`);
+      if (i && !(pile || row || s.gruppe || s.satz ? near || a !== s.parts.at(-1) : (flach ? done : before).some(touch))) fail('R9', nr, `${a.uid} berührt kein früheres Teil`);
       done.push(n);
     }
   });

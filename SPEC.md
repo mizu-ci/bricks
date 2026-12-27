@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Entwurf |
 | **Owner** | Mizu |
-| **Version** | 0.58 |
+| **Version** | 0.59 |
 | **Referenzen** | Foto der Teileliste aus dem Anleitungsheft (504er-Set) |
 
 > Mit **[Annahme]** markierte Punkte sind Vorschläge und noch nicht bestätigt.
@@ -180,7 +180,7 @@ Alle Felder sind Pflicht, Listen dürfen leer sein. `role` ist `in`, `out` oder 
 - `tags`: Besonderheiten für den Filter „Extras“ (Wenden, Trichter, Kreuzung, Rennen, Tunnel).
 - `crash` (optional, nur mit `race`): Beide Wege enden am selben Punkt, die Murmeln stoßen dort zusammen. Ein Lauf im Realtest zählt, wenn sie zusammenstoßen.
 - `removed` (optional): Nummern entfallener Schritte der früheren Fassung, damit ein gespeicherter Baustand passt.
-- `umzug` (optional): neue Schrittnummer je alter Schrittnummer, nachdem Schritte zu Baugruppen zusammengelegt wurden. `gruppe` je Schritt: eine Baugruppe, das kleine Bild zeigt sie als fertiges Modell.
+- `umzug` (optional): je Umbau eine Liste mit der neuen Schrittnummer je alter Schrittnummer, nachdem Schritte zu Baugruppen zusammengelegt wurden. `gruppe` je Schritt: eine Baugruppe, das kleine Bild zeigt sie als fertiges Modell.
 - `rev` (optional): Nummer des Entwurfs. Ändert sie sich, verfällt der gespeicherte Bauschritt dieser Bahn.
 - `place` (optional): Hinweis für Eltern im ersten Schritt, falls die Lage auf der Bauplatte wichtig ist. Ohne `place` steht dort ein allgemeiner Hinweis und die Bahn liegt im Bild mittig auf der Platte. Das 3D-Bild zeigt immer die ganze Platte mit 32x32 Noppen und in den Bauschritten eine weiße Kontur um alle Felder, über denen am Ende ein Teil liegt.
 - `area` (optional, je Schritt): kleine Zeile über dem Titel, zum Beispiel „Bahn 2 von 4: Trichter“.
@@ -202,9 +202,9 @@ Alle Felder sind Pflicht, Listen dürfen leer sein. `role` ist `in`, `out` oder 
 | R4 | Jedes Teil lässt sich beim Einbau senkrecht von oben aufsetzen |
 | R5 | Durchgehender Weg vom Start zum Ziel, verbundene Anschlüsse liegen auf gleicher Höhe und zeigen zueinander. Ausnahme Treppe: Die nächste Rinne darf genau eine Platte tiefer liegen. Ausnahme Trichter: Unter dem Loch liegt eine Rinne mit Gefälle, ihr Rand dort 1 bis 2 Steine unter den Füßen. Bei mehreren Wegen gilt R5 für jeden Weg. In der Kreuzung rollt die Murmel geradeaus. Jede Seite einer Kreuzung ist an eine Rinne angeschlossen oder durch ein Teil verschlossen |
 | R6 | Der Weg führt nie bergauf |
-| R7 | 1 bis 2 Teile pro Schritt, bei 2 Teilen vom gleichen Typ. Ab Stufe 5 zusätzlich Baugruppen (`gruppe: true`): bis zu 36 Teile aus höchstens 5 Typen, die über Noppen zusammenhängen, und bis zu 4 Steine auf einer Lage. Ausnahme Säule: bis zu 8 gleiche Steine (ab Stufe 5: 12) genau übereinander sind ein Schritt. Ausnahme Reihe: bis zu 5 Geraden am Boden hintereinander sind ein Schritt |
+| R7 | 1 bis 2 Teile pro Schritt, bei 2 Teilen vom gleichen Typ. Ab Stufe 5 zusätzlich Baugruppen (`gruppe: true`): bis zu 36 Teile aus höchstens 5 Typen, die über Noppen zusammenhängen, bis zu 6 Steine auf einer Lage und Sätze (`satz: true`): mehrere Teile oder Baugruppen hintereinander, zusammen bis zu 50 Teile aus höchstens 6 Typen. Ausnahme Säule: bis zu 8 gleiche Steine (ab Stufe 5: 12) genau übereinander sind ein Schritt. Ausnahme Reihe: bis zu 5 Geraden (ab Stufe 5: 12) am Boden hintereinander sind ein Schritt |
 | R8 | Teilezahl passt zur Stufe: 1 = 10 bis 20, 2 = 21 bis 40, 3 = 36 bis 60, 4 = 61 bis 100, 5 = 81 bis 150, 6 = 151 bis 450. Stufe 5 hat mehrere Bahnen, die sich kreuzen, oder ist sehr hoch |
-| R9 | Kein Noppenzählen: Jedes Teil berührt ein Teil aus einem früheren Schritt, außer im ersten Schritt. Der erste Schritt hat genau 1 Teil. Bei einer Säule oder Reihe genügt es, wenn ein Teil davon ein früheres Teil berührt. Kommt es auf die Lage auf der Platte an (`place`), beginnt die Bahn in einer Ecke oder an einem Rand |
+| R9 | Kein Noppenzählen: Jedes Teil berührt ein Teil aus einem früheren Schritt, außer im ersten Schritt. Der erste Schritt hat bis Stufe 4 genau 1 Teil. Bei einer Säule oder Reihe genügt es, wenn ein Teil davon ein früheres Teil berührt. Kommt es auf die Lage auf der Platte an (`place`), beginnt die Bahn in einer Ecke oder an einem Rand |
 | R10 | Große Steine zuerst: Ergeben zwei benachbarte Steine zusammen genau einen größeren, wird der größere verwendet, solange der Bestand reicht. Reihen wie 2er, 4er, 2er sind nur erlaubt, wenn sonst Fugen übereinanderliegen oder die langen Steine ausgehen (nur die Zweierregel prüft `bauen.mjs`, den Rest der Entwurf). Gilt nicht für Bahnen mit `bridge: true`, dort stehen Säulen einzeln |
 | R11 | Über jeder Rinne ist mindestens 1 Stein Höhe frei, auch wenn die Bahn unter sich selbst durchläuft. Gleiche blaue oder rote Wendekurven dürfen direkt übereinander stecken (Kreisel, vom Owner bestätigt), eine Runde ist 2 Steine hoch |
 | R12 | An die Murmel im Ziel kommt eine Hand heran: Über dem Ziel liegt kein Teil, und auf einer Seite sind 4x4 Noppen frei von Teilen, die mehr als 2 Steine höher reichen. Gilt nicht für Bahnen mit `crash` |
@@ -353,6 +353,7 @@ S1 bis S5 laufen nur in der Testumgebung. In S2 wird eine Bahn real nachgebaut, 
 
 | Datum | Version | Änderung | Grund |
 |---|---|---|---|
+| 2026-12-27 | 0.59 | `bahn-20`: Auslauf mit zehn weiteren Geraden bis in die Ecke statt Wegsteinen (`rev: 4`). D28 erweitert: Wege, flache Bahnstücke, Treppen, Trichter mit drei Säulen, Rampe mit Start sind ab Stufe 5 je ein Schritt (`satz`). Im Hochhaus nur am Boden, weiter oben verdecken sich die Steine | Hinweise vom Owner: Murmel rollt am Ende deutlich weiter, noch mehr Schritte sparen |
 | 2026-12-27 | 0.58 | D27 Treppen aus Platten, D28 Baugruppen ab Stufe 5 (R5, R7), D29 Repo und GitHub-Seite. `bahn-20` ist jetzt die „Bergbahn“, eine lange Bahn statt zwei (`rev: 2`). `bahn-16` bis `bahn-19` mit weniger Schritten, alte Zwischenstände werden umgerechnet (`umzug`) | Wünsche vom Owner |
 | 2026-12-27 | 0.57 | Entwurf von `bahn-20` „Bergrennen“ (Stufe 6, Anhang): zwei lange Bahnen ineinander, Regelprüfung schneller | Wunsch vom Owner: noch eine Stufe 6 |
 | 2026-12-27 | 0.56 | Stufe 6 (D26, R1, R7, R8) und Entwurf von `bahn-19` „Murmelschloss“ (Anhang): vier Türme, vier Murmeln, Kreuzungsfeld oben auf einem Turm | Wunsch vom Owner |
@@ -917,59 +918,38 @@ Der Bau beginnt in der Ecke hinten rechts mit zwei langen Steinen am Rand, danac
 
 | Schritt | Bereich | Teile | Position des ersten Teils (x, y, z) | Drehung |
 |---|---|---|---|---|
-| 1 | Anfang in der Ecke | Stein 2x4 | (30, 0, 0) | 90° |
-| 2 | Anfang in der Ecke | Stein 2x4 | (30, 4, 0) | 90° |
-| 3 | Ziel 1 von 4 | Endstück | (30, 8, 0) | 90° |
-| 4 | Ziel 1 von 4 | Großer Bogen | (28, 10, 0) | 90° |
-| 5 | Ziel 1 von 4 | 4x Gerade | (26, 12, 0) | 0° |
-| 6 | Kreuzungsfeld | Kreuzung | (18, 12, 0) | 0° |
-| 7 | Kreuzungsfeld | 2x Gerade | (16, 12, 0) | 0° |
-| 8 | Kreuzungsfeld | 2x Kreuzung | (14, 12, 0) | 0° |
-| 9 | Kreuzungsfeld | 2x Gerade | (14, 14, 0) | 90° |
-| 10 | Kreuzungsfeld | Kreuzung | (14, 16, 0) | 0° |
-| 11 | Ziel 2 von 4 | 4x Gerade | (18, 18, 0) | 90° |
-| 12 | Ziel 2 von 4 | Großer Bogen | (18, 26, 0) | 180° |
-| 13 | Ziel 2 von 4 | Endstück | (22, 28, 0) | 180° |
-| 14 | Ziel 3 von 4 | 3x Gerade | (12, 16, 0) | 0° |
-| 15 | Ziel 3 von 4 | Großer Bogen | (4, 16, 0) | 270° |
-| 16 | Ziel 3 von 4 | Gerade | (4, 20, 0) | 270° |
-| 17 | Ziel 3 von 4 | 2x Stein 2x2 | (4, 22, 0) | 0° |
-| 18 | Ziel 4 von 4 | Gerade | (14, 10, 0) | 90° |
-| 19 | Ziel 4 von 4 | Großer Bogen | (14, 6, 0) | 270° |
-| 20 | Ziel 4 von 4 | 2x Gerade | (18, 6, 0) | 0° |
-| 21 | Ziel 4 von 4 | Großer Bogen | (22, 4, 0) | 90° |
-| 22 | Ziel 4 von 4 | Gerade | (24, 2, 0) | 90° |
-| 23 | Ziel 4 von 4 | 2x Stein 2x2 | (24, 0, 0) | 0° |
-| 24 | Bahn 1 von 4: Blaue Kurven | Gerade | (12, 12, 0) | 0° |
-| 25 | Bahn 1 von 4: Blaue Kurven | Großer Bogen | (8, 10, 0) | 180° |
-| 26 | Bahn 1 von 4: Blaue Kurven | Gerade | (8, 8, 0) | 90° |
-| 27 | Bahn 1 von 4: Blaue Kurven | Großer Bogen | (8, 4, 0) | 270° |
-| 28 | Bahn 1 von 4: Blaue Kurven | Blaue Wendekurve | (12, 0, 0) | 0° |
-| 29 | Bahn 1 von 4: Blaue Kurven | Stein 2x4, Blaue Wendekurve | (10, 0, 0) | 90° |
-| 30 | Bahn 1 von 4: Blaue Kurven | 2x Stein 2x4, Gelbe Wendekurve | (12, 6, 0) | 90° |
-| 31 | Bahn 1 von 4: Blaue Kurven | 2x Stein 2x2, Rampe | (10, 8, 0) | 0° |
-| 32 | Bahn 1 von 4: Blaue Kurven | 3x Stein 2x2, Endstück | (6, 8, 0) | 0° |
-| 33 | Bahn 2 von 4: Trichter | Großer Bogen | (18, 8, 0) | 270° |
-| 34 | Bahn 2 von 4: Trichter | Gerade | (22, 8, 0) | 0° |
-| 35 | Bahn 2 von 4: Trichter | Rampe | (24, 8, 0) | 180° |
-| 36 | Bahn 2 von 4: Trichter | 3x Stein 2x2 | (28, 8, 0) | 0° |
-| 37 | Bahn 2 von 4: Trichter | 6x Stein 2x2, Trichter | (26, 6, 0) | 0° |
-| 38 | Bahn 2 von 4: Trichter | 4x Stein 2x2, Rampe | (28, 4, 0) | 0° |
-| 39 | Bahn 2 von 4: Trichter | 5x Stein 2x2, Endstück | (28, 0, 0) | 0° |
-| 40 | Bahn 3 von 4: Schlängelbrücke | Gerade | (20, 16, 0) | 0° |
-| 41 | Bahn 3 von 4: Schlängelbrücke | Rampe | (22, 16, 0) | 180° |
-| 42 | Bahn 3 von 4: Schlängelbrücke | Stein 2x4, Rote Wendekurve | (26, 16, 0) | 90° |
-| 43 | Bahn 3 von 4: Schlängelbrücke | 4x Stein 2x2, Großer Bogen | (24, 20, 0) | 0° |
-| 44 | Bahn 3 von 4: Schlängelbrücke | 2x Stein 2x2, 2x Stein 2x4, Großer Bogen | (22, 24, 0) | 0° |
-| 45 | Bahn 3 von 4: Schlängelbrücke | Rampe | (26, 26, 6) | 180° |
-| 46 | Bahn 3 von 4: Schlängelbrücke | 3x Stein 2x2, Endstück | (30, 26, 0) | 0° |
-| 47 | Bahn 4 von 4: Roter Kreisel | 3x Gerade | (14, 18, 0) | 90° |
-| 48 | Bahn 4 von 4: Roter Kreisel | Rote Wendekurve | (10, 24, 0) | 90° |
-| 49 | Bahn 4 von 4: Roter Kreisel | Stein 2x4, Rote Wendekurve | (10, 22, 0) | 0° |
-| 50 | Bahn 4 von 4: Roter Kreisel | Rote Wendekurve | (10, 24, 6) | 90° |
-| 51 | Bahn 4 von 4: Roter Kreisel | 6x Stein 2x2, Gelbe Wendekurve | (8, 22, 0) | 0° |
-| 52 | Bahn 4 von 4: Roter Kreisel | 3x Stein 2x2, Rampe | (6, 24, 0) | 0° |
-| 53 | Bahn 4 von 4: Roter Kreisel | 4x Stein 2x2, Endstück | (6, 28, 0) | 0° |
+| 1 | Anfang in der Ecke | 2x Stein 2x4 | (30, 0, 0) | 90° |
+| 2 | Ziel 1 von 4 | Endstück, Großer Bogen, 4x Gerade | (30, 8, 0) | 90° |
+| 3 | Kreuzungsfeld | Kreuzung | (18, 12, 0) | 0° |
+| 4 | Kreuzungsfeld | 2x Gerade | (16, 12, 0) | 0° |
+| 5 | Kreuzungsfeld | 2x Kreuzung | (14, 12, 0) | 0° |
+| 6 | Kreuzungsfeld | 2x Gerade | (14, 14, 0) | 90° |
+| 7 | Kreuzungsfeld | Kreuzung | (14, 16, 0) | 0° |
+| 8 | Ziel 2 von 4 | 4x Gerade, Großer Bogen, Endstück | (18, 18, 0) | 90° |
+| 9 | Ziel 3 von 4 | 4x Gerade, Großer Bogen | (12, 16, 0) | 0° |
+| 10 | Ziel 3 von 4 | 2x Stein 2x2 | (4, 22, 0) | 0° |
+| 11 | Ziel 4 von 4 | 4x Gerade, 2x Großer Bogen | (14, 10, 0) | 90° |
+| 12 | Ziel 4 von 4 | 2x Stein 2x2 | (24, 0, 0) | 0° |
+| 13 | Bahn 1 von 4: Blaue Kurven | 2x Gerade, 2x Großer Bogen, Blaue Wendekurve | (12, 12, 0) | 0° |
+| 14 | Bahn 1 von 4: Blaue Kurven | Stein 2x4, Blaue Wendekurve | (10, 0, 0) | 90° |
+| 15 | Bahn 1 von 4: Blaue Kurven | 2x Stein 2x4, Gelbe Wendekurve | (12, 6, 0) | 90° |
+| 16 | Bahn 1 von 4: Blaue Kurven | 2x Stein 2x2, Rampe | (10, 8, 0) | 0° |
+| 17 | Bahn 1 von 4: Blaue Kurven | 3x Stein 2x2, Endstück | (6, 8, 0) | 0° |
+| 18 | Bahn 2 von 4: Trichter | Großer Bogen, Gerade, Rampe | (18, 8, 0) | 270° |
+| 19 | Bahn 2 von 4: Trichter | 9x Stein 2x2, Trichter | (28, 8, 0) | 0° |
+| 20 | Bahn 2 von 4: Trichter | 4x Stein 2x2, Rampe | (28, 4, 0) | 0° |
+| 21 | Bahn 2 von 4: Trichter | 5x Stein 2x2, Endstück | (28, 0, 0) | 0° |
+| 22 | Bahn 3 von 4: Schlängelbrücke | Gerade, Rampe | (20, 16, 0) | 0° |
+| 23 | Bahn 3 von 4: Schlängelbrücke | Stein 2x4, Rote Wendekurve | (26, 16, 0) | 90° |
+| 24 | Bahn 3 von 4: Schlängelbrücke | 4x Stein 2x2, Großer Bogen | (24, 20, 0) | 0° |
+| 25 | Bahn 3 von 4: Schlängelbrücke | 2x Stein 2x2, 2x Stein 2x4, Großer Bogen | (22, 24, 0) | 0° |
+| 26 | Bahn 3 von 4: Schlängelbrücke | Rampe, 3x Stein 2x2, Endstück | (26, 26, 6) | 180° |
+| 27 | Bahn 4 von 4: Roter Kreisel | 3x Gerade, Rote Wendekurve | (14, 18, 0) | 90° |
+| 28 | Bahn 4 von 4: Roter Kreisel | Stein 2x4, Rote Wendekurve | (10, 22, 0) | 0° |
+| 29 | Bahn 4 von 4: Roter Kreisel | Rote Wendekurve | (10, 24, 6) | 90° |
+| 30 | Bahn 4 von 4: Roter Kreisel | 6x Stein 2x2, Gelbe Wendekurve | (8, 22, 0) | 0° |
+| 31 | Bahn 4 von 4: Roter Kreisel | 3x Stein 2x2, Rampe | (6, 24, 0) | 0° |
+| 32 | Bahn 4 von 4: Roter Kreisel | 4x Stein 2x2, Endstück | (6, 28, 0) | 0° |
 
 ## Anhang: Bahn 17 „Hochhaus“ (Stufe 5, 135 Teile, Entwurf, noch nicht real getestet)
 
@@ -977,77 +957,68 @@ Grundfläche 16x12 Noppen, mittig auf der Platte, die genaue Stelle ist egal. De
 
 | Schritt | Bereich | Teile | Position des ersten Teils (x, y, z) | Drehung |
 |---|---|---|---|---|
-| 1 | Erdgeschoss | Stein 2x2 | (22, 10, 0) | 0° |
-| 2 | Erdgeschoss | Stein 2x4 | (18, 10, 0) | 0° |
-| 3 | Erdgeschoss | Stein 2x2 | (16, 10, 0) | 0° |
-| 4 | Erdgeschoss | Stein 2x4 | (16, 12, 0) | 90° |
-| 5 | Erdgeschoss | Stein 2x2 | (14, 12, 0) | 0° |
-| 6 | Erdgeschoss | 4x Stein 2x2 | (12, 12, 0) | 0° |
-| 7 | Erdgeschoss | 2x Stein 2x2 | (16, 16, 0) | 0° |
-| 8 | Erdgeschoss | 2x Stein 2x2 | (16, 18, 0) | 0° |
-| 9 | Erdgeschoss | Rampe | (16, 20, 0) | 0° |
-| 10 | Erdgeschoss | Gerade | (20, 20, 0) | 0° |
-| 11 | Erdgeschoss | Endstück | (22, 20, 0) | 180° |
-| 12 | Erdgeschoss | 2x Rote Wendekurve | (16, 16, 6) | 0° |
-| 13 | Erdgeschoss | 2x Stein 2x2, 3x Rote Wendekurve | (14, 18, 0) | 0° |
-| 14 | Erdgeschoss | 3x Stein 2x2 | (10, 14, 0) | 0° |
-| 15 | Erdgeschoss | Stein 1x2 | (8, 15, 0) | 0° |
-| 16 | Erdgeschoss | 5x Stein 2x2 | (8, 16, 0) | 0° |
-| 17 | Erdgeschoss | 2x Stein 2x3 | (14, 12, 3) | 0° |
-| 18 | Erdgeschoss | 2x Stein 2x2 | (20, 10, 3) | 0° |
-| 19 | Erdgeschoss | 5x Stein 2x2 | (16, 14, 3) | 0° |
-| 20 | Erdgeschoss | 2x Stein 2x2 | (14, 12, 6) | 0° |
-| 21 | Erdgeschoss | 5x Stein 2x2 | (16, 10, 6) | 0° |
-| 22 | Erdgeschoss | Stein 2x4 | (20, 10, 6) | 0° |
-| 23 | Erdgeschoss | 2x Stein 2x2 | (20, 10, 9) | 0° |
-| 24 | Erdgeschoss | 2x Stein 2x2 | (22, 10, 9) | 0° |
-| 25 | Erdgeschoss | Stein 2x4 | (10, 12, 9) | 90° |
-| 26 | Erdgeschoss | 4x Stein 1x2 | (10, 11, 0) | 0° |
-| 27 | Erdgeschoss | Stein 2x3 | (10, 10, 12) | 90° |
-| 28 | Erdgeschoss | Stein 1x2 | (12, 12, 12) | 90° |
-| 29 | Erdgeschoss | Stein 2x3 | (13, 12, 12) | 0° |
-| 30 | Erdgeschoss | 2x Stein 2x2 | (10, 14, 12) | 0° |
-| 31 | Erdgeschoss | Stein 2x4 | (8, 14, 15) | 90° |
-| 32 | Erdgeschoss | 4x Stein 1x2 | (10, 11, 15) | 0° |
-| 33 | Erdgeschoss | 2x Stein 2x2 | (12, 12, 15) | 0° |
-| 34 | Erdgeschoss | Stein 2x4 | (20, 10, 15) | 0° |
-| 35 | 1. Stock | Gelbe Wendekurve | (16, 12, 18) | 0° |
-| 36 | 1. Stock | Gerade | (14, 12, 18) | 0° |
-| 37 | 1. Stock | Rampe | (10, 12, 18) | 0° |
-| 38 | 1. Stock | Stein 2x3 | (9, 14, 18) | 0° |
-| 39 | 1. Stock | 4x Stein 2x2, Großer Bogen | (8, 16, 18) | 0° |
-| 40 | 1. Stock | Stein 2x2 | (16, 18, 18) | 0° |
-| 41 | 1. Stock | Stein 2x4 | (18, 10, 18) | 0° |
-| 42 | 1. Stock | 4x Stein 2x2 | (22, 10, 18) | 0° |
-| 43 | 1. Stock | 3x Stein 2x2 | (20, 10, 21) | 0° |
-| 44 | 1. Stock | Stein 2x3 | (16, 10, 21) | 0° |
-| 45 | 1. Stock | 2x Stein 2x2 | (16, 14, 21) | 0° |
-| 46 | 1. Stock | Stein 2x3 | (16, 18, 21) | 0° |
-| 47 | 1. Stock | Stein 2x2 | (14, 18, 21) | 0° |
-| 48 | 1. Stock | 2x Stein 2x2, Trichter | (10, 14, 21) | 0° |
-| 49 | 1. Stock | 2x Stein 2x2 | (16, 10, 24) | 0° |
-| 50 | 1. Stock | 2x Stein 2x3 | (17, 18, 24) | 0° |
-| 51 | 1. Stock | Stein 2x2, Rampe | (14, 18, 27) | 0° |
-| 52 | 1. Stock | 2x Stein 2x2 | (16, 18, 27) | 0° |
-| 53 | 1. Stock | Stein 2x4 | (16, 12, 27) | 90° |
-| 54 | 1. Stock | Stein 2x2 | (16, 14, 30) | 0° |
-| 55 | 1. Stock | Stein 2x3 | (16, 10, 30) | 90° |
-| 56 | 1. Stock | Stein 2x4 | (20, 10, 30) | 0° |
-| 57 | 1. Stock | Stein 2x4 | (16, 18, 30) | 0° |
-| 58 | 2. Stock | Gerade | (16, 18, 33) | 0° |
-| 59 | 2. Stock | 3x Blaue Wendekurve | (18, 14, 33) | 0° |
-| 60 | 2. Stock | Stein 2x3, 2x Blaue Wendekurve | (16, 14, 33) | 90° |
-| 61 | 2. Stock | 2x Stein 2x2 | (16, 10, 33) | 0° |
-| 62 | 2. Stock | Stein 2x2 | (20, 10, 33) | 0° |
-| 63 | 2. Stock | 4x Stein 2x2 | (22, 10, 33) | 0° |
-| 64 | 2. Stock | Stein 2x4 | (18, 10, 36) | 0° |
-| 65 | 2. Stock | 2x Stein 2x2 | (20, 10, 39) | 0° |
-| 66 | 2. Stock | Stein 2x3 | (16, 10, 39) | 0° |
-| 67 | 2. Stock | 2x Stein 2x2 | (16, 10, 42) | 0° |
-| 68 | 2. Stock | Stein 2x4 | (20, 10, 45) | 0° |
-| 69 | Dachgeschoss | Rampe | (18, 10, 48) | 180° |
-| 70 | Dachgeschoss | Gelbe Wendekurve | (13, 10, 48) | 180° |
-| 71 | Dachgeschoss | Stein 2x2, Endstück | (22, 10, 48) | 0° |
+| 1 | Erdgeschoss | 2x Stein 2x2, Stein 2x4 | (22, 10, 0) | 0° |
+| 2 | Erdgeschoss | Stein 2x4, 5x Stein 2x2 | (16, 12, 0) | 90° |
+| 3 | Erdgeschoss | 4x Stein 2x2 | (16, 16, 0) | 0° |
+| 4 | Erdgeschoss | Rampe, Gerade, Endstück | (16, 20, 0) | 0° |
+| 5 | Erdgeschoss | 2x Rote Wendekurve | (16, 16, 6) | 0° |
+| 6 | Erdgeschoss | 2x Stein 2x2, 3x Rote Wendekurve | (14, 18, 0) | 0° |
+| 7 | Erdgeschoss | 8x Stein 2x2, Stein 1x2 | (10, 14, 0) | 0° |
+| 8 | Erdgeschoss | 2x Stein 2x3 | (14, 12, 3) | 0° |
+| 9 | Erdgeschoss | 2x Stein 2x2 | (20, 10, 3) | 0° |
+| 10 | Erdgeschoss | 5x Stein 2x2 | (16, 14, 3) | 0° |
+| 11 | Erdgeschoss | 2x Stein 2x2 | (14, 12, 6) | 0° |
+| 12 | Erdgeschoss | 5x Stein 2x2 | (16, 10, 6) | 0° |
+| 13 | Erdgeschoss | Stein 2x4 | (20, 10, 6) | 0° |
+| 14 | Erdgeschoss | 2x Stein 2x2 | (20, 10, 9) | 0° |
+| 15 | Erdgeschoss | 2x Stein 2x2 | (22, 10, 9) | 0° |
+| 16 | Erdgeschoss | Stein 2x4 | (10, 12, 9) | 90° |
+| 17 | Erdgeschoss | 4x Stein 1x2 | (10, 11, 0) | 0° |
+| 18 | Erdgeschoss | Stein 2x3 | (10, 10, 12) | 90° |
+| 19 | Erdgeschoss | Stein 1x2 | (12, 12, 12) | 90° |
+| 20 | Erdgeschoss | Stein 2x3 | (13, 12, 12) | 0° |
+| 21 | Erdgeschoss | 2x Stein 2x2 | (10, 14, 12) | 0° |
+| 22 | Erdgeschoss | Stein 2x4 | (8, 14, 15) | 90° |
+| 23 | Erdgeschoss | 4x Stein 1x2 | (10, 11, 15) | 0° |
+| 24 | Erdgeschoss | 2x Stein 2x2 | (12, 12, 15) | 0° |
+| 25 | Erdgeschoss | Stein 2x4 | (20, 10, 15) | 0° |
+| 26 | 1. Stock | Gelbe Wendekurve | (16, 12, 18) | 0° |
+| 27 | 1. Stock | Gerade | (14, 12, 18) | 0° |
+| 28 | 1. Stock | Rampe | (10, 12, 18) | 0° |
+| 29 | 1. Stock | Stein 2x3 | (9, 14, 18) | 0° |
+| 30 | 1. Stock | 4x Stein 2x2, Großer Bogen | (8, 16, 18) | 0° |
+| 31 | 1. Stock | Stein 2x2 | (16, 18, 18) | 0° |
+| 32 | 1. Stock | Stein 2x4 | (18, 10, 18) | 0° |
+| 33 | 1. Stock | 4x Stein 2x2 | (22, 10, 18) | 0° |
+| 34 | 1. Stock | 3x Stein 2x2 | (20, 10, 21) | 0° |
+| 35 | 1. Stock | Stein 2x3 | (16, 10, 21) | 0° |
+| 36 | 1. Stock | 2x Stein 2x2 | (16, 14, 21) | 0° |
+| 37 | 1. Stock | Stein 2x3 | (16, 18, 21) | 0° |
+| 38 | 1. Stock | Stein 2x2 | (14, 18, 21) | 0° |
+| 39 | 1. Stock | 2x Stein 2x2, Trichter | (10, 14, 21) | 0° |
+| 40 | 1. Stock | 2x Stein 2x2 | (16, 10, 24) | 0° |
+| 41 | 1. Stock | 2x Stein 2x3 | (17, 18, 24) | 0° |
+| 42 | 1. Stock | Stein 2x2, Rampe | (14, 18, 27) | 0° |
+| 43 | 1. Stock | 2x Stein 2x2 | (16, 18, 27) | 0° |
+| 44 | 1. Stock | Stein 2x4 | (16, 12, 27) | 90° |
+| 45 | 1. Stock | Stein 2x2 | (16, 14, 30) | 0° |
+| 46 | 1. Stock | Stein 2x3 | (16, 10, 30) | 90° |
+| 47 | 1. Stock | Stein 2x4 | (20, 10, 30) | 0° |
+| 48 | 1. Stock | Stein 2x4 | (16, 18, 30) | 0° |
+| 49 | 2. Stock | Gerade | (16, 18, 33) | 0° |
+| 50 | 2. Stock | 3x Blaue Wendekurve | (18, 14, 33) | 0° |
+| 51 | 2. Stock | Stein 2x3, 2x Blaue Wendekurve | (16, 14, 33) | 90° |
+| 52 | 2. Stock | 2x Stein 2x2 | (16, 10, 33) | 0° |
+| 53 | 2. Stock | Stein 2x2 | (20, 10, 33) | 0° |
+| 54 | 2. Stock | 4x Stein 2x2 | (22, 10, 33) | 0° |
+| 55 | 2. Stock | Stein 2x4 | (18, 10, 36) | 0° |
+| 56 | 2. Stock | 2x Stein 2x2 | (20, 10, 39) | 0° |
+| 57 | 2. Stock | Stein 2x3 | (16, 10, 39) | 0° |
+| 58 | 2. Stock | 2x Stein 2x2 | (16, 10, 42) | 0° |
+| 59 | 2. Stock | Stein 2x4 | (20, 10, 45) | 0° |
+| 60 | Dachgeschoss | Rampe | (18, 10, 48) | 180° |
+| 61 | Dachgeschoss | Gelbe Wendekurve | (13, 10, 48) | 180° |
+| 62 | Dachgeschoss | Stein 2x2, Endstück | (22, 10, 48) | 0° |
 
 ## Anhang: Bahn 18 „Duell der Türme“ (Stufe 5, 138 Teile, Entwurf, noch nicht real getestet)
 
@@ -1056,36 +1027,27 @@ Beide Starts liegen auf der 9. Steinlage. Blauer Turm: Rampe, Trichter, gelbe We
 | Schritt | Bereich | Teile | Position des ersten Teils (x, y, z) | Drehung |
 |---|---|---|---|---|
 | 1 | Die Mitte | Gerade | (16, 30, 0) | 0° |
-| 2 | Die Mitte | Gerade | (14, 30, 0) | 0° |
-| 3 | Die Mitte | Großer Bogen | (18, 28, 0) | 90° |
-| 4 | Die Mitte | 3x Gerade | (20, 26, 0) | 90° |
-| 5 | Die Mitte | Großer Bogen | (18, 18, 0) | 0° |
-| 6 | Die Mitte | Kreuzung | (16, 18, 0) | 0° |
-| 7 | Die Mitte | Großer Bogen | (10, 28, 0) | 180° |
-| 8 | Die Mitte | Gerade | (10, 26, 0) | 90° |
-| 9 | Die Mitte | Großer Bogen | (10, 22, 0) | 270° |
-| 10 | Die Mitte | Großer Bogen | (14, 20, 0) | 90° |
-| 11 | Blauer Turm | Gerade | (14, 18, 0) | 0° |
-| 12 | Blauer Turm | Rampe | (10, 18, 0) | 0° |
-| 13 | Blauer Turm | Stein 2x2, Gerade | (8, 18, 0) | 0° |
-| 14 | Blauer Turm | Stein 2x4, Blaue Wendekurve | (6, 18, 0) | 90° |
-| 15 | Blauer Turm | 2x Stein 2x4, Blaue Wendekurve | (8, 20, 0) | 90° |
-| 16 | Blauer Turm | 3x Stein 2x4, Gelbe Wendekurve | (6, 14, 0) | 90° |
-| 17 | Blauer Turm | 3x Stein 2x2, Rampe | (8, 14, 0) | 0° |
-| 18 | Blauer Turm | 6x Stein 2x2 | (12, 14, 0) | 0° |
-| 19 | Blauer Turm | 12x Stein 1x2, Trichter | (10, 13, 0) | 0° |
-| 20 | Blauer Turm | 7x Stein 2x2, Rampe | (12, 10, 0) | 0° |
-| 21 | Blauer Turm | 8x Stein 2x2, Endstück | (12, 6, 0) | 0° |
-| 22 | Roter Turm | Rampe | (16, 14, 0) | 90° |
-| 23 | Roter Turm | 3x Stein 2x2 | (16, 12, 0) | 0° |
-| 24 | Roter Turm | 6x Stein 1x2, Trichter | (18, 14, 0) | 90° |
-| 25 | Roter Turm | 4x Stein 2x2, Rampe | (20, 16, 0) | 0° |
-| 26 | Roter Turm | 5x Stein 2x2, Gerade | (24, 16, 0) | 0° |
-| 27 | Roter Turm | 5x Stein 2x4, Rote Wendekurve | (26, 16, 0) | 90° |
-| 28 | Roter Turm | 12x Stein 2x2, Rote Wendekurve | (24, 20, 0) | 0° |
-| 29 | Roter Turm | 14x Stein 2x2, Gelbe Wendekurve | (26, 14, 0) | 0° |
-| 30 | Roter Turm | 7x Stein 2x2, Rampe | (24, 12, 0) | 0° |
-| 31 | Roter Turm | 8x Stein 2x2, Endstück | (20, 12, 0) | 0° |
+| 2 | Die Mitte | 4x Gerade, 2x Großer Bogen | (14, 30, 0) | 0° |
+| 3 | Die Mitte | Kreuzung | (16, 18, 0) | 0° |
+| 4 | Die Mitte | 3x Großer Bogen, Gerade | (10, 28, 0) | 180° |
+| 5 | Blauer Turm | Gerade, Rampe | (14, 18, 0) | 0° |
+| 6 | Blauer Turm | Stein 2x2, Gerade | (8, 18, 0) | 0° |
+| 7 | Blauer Turm | Stein 2x4, Blaue Wendekurve | (6, 18, 0) | 90° |
+| 8 | Blauer Turm | 2x Stein 2x4, Blaue Wendekurve | (8, 20, 0) | 90° |
+| 9 | Blauer Turm | 3x Stein 2x4, Gelbe Wendekurve | (6, 14, 0) | 90° |
+| 10 | Blauer Turm | 3x Stein 2x2, Rampe | (8, 14, 0) | 0° |
+| 11 | Blauer Turm | 6x Stein 2x2, 12x Stein 1x2, Trichter | (12, 14, 0) | 0° |
+| 12 | Blauer Turm | 7x Stein 2x2, Rampe | (12, 10, 0) | 0° |
+| 13 | Blauer Turm | 8x Stein 2x2, Endstück | (12, 6, 0) | 0° |
+| 14 | Roter Turm | Rampe | (16, 14, 0) | 90° |
+| 15 | Roter Turm | 3x Stein 2x2, 6x Stein 1x2, Trichter | (16, 12, 0) | 0° |
+| 16 | Roter Turm | 4x Stein 2x2, Rampe | (20, 16, 0) | 0° |
+| 17 | Roter Turm | 5x Stein 2x2, Gerade | (24, 16, 0) | 0° |
+| 18 | Roter Turm | 5x Stein 2x4, Rote Wendekurve | (26, 16, 0) | 90° |
+| 19 | Roter Turm | 12x Stein 2x2, Rote Wendekurve | (24, 20, 0) | 0° |
+| 20 | Roter Turm | 14x Stein 2x2, Gelbe Wendekurve | (26, 14, 0) | 0° |
+| 21 | Roter Turm | 7x Stein 2x2, Rampe | (24, 12, 0) | 0° |
+| 22 | Roter Turm | 8x Stein 2x2, Endstück | (20, 12, 0) | 0° |
 
 ## Anhang: Bahn 19 „Murmelschloss“ (Stufe 6, 429 Teile, Entwurf, noch nicht real getestet)
 
@@ -1093,130 +1055,98 @@ Ein Weg aus Steinen führt aus der Ecke vorne links zum Schlossturm in der Mitte
 
 | Schritt | Bereich | Teile | Position des ersten Teils (x, y, z) | Drehung |
 |---|---|---|---|---|
-| 1 | Der Schlossweg | Stein 2x4 | (0, 28, 0) | 90° |
-| 2 | Der Schlossweg | 2x Stein 2x4, Stein 2x3 | (0, 24, 0) | 90° |
-| 3 | Der Schlossweg | 2x Stein 2x4, Stein 2x3 | (2, 19, 0) | 0° |
-| 4 | Der Schlossweg | Stein 2x4, Stein 2x2 | (9, 15, 0) | 90° |
-| 5 | Der Schlossturm | 4x Stein 2x4 | (13, 15, 0) | 90° |
-| 6 | Der Schlossturm | 4x Stein 2x4 | (13, 13, 3) | 90° |
-| 7 | Der Schlossturm | 4x Stein 2x4 | (13, 13, 6) | 0° |
-| 8 | Der Schlossturm | 4x Stein 2x4 | (13, 13, 9) | 90° |
-| 9 | Der Schlossturm | 4x Stein 2x4 | (13, 13, 12) | 0° |
-| 10 | Der Schlossturm | 4x Stein 2x4 | (13, 13, 15) | 90° |
-| 11 | Der Schlossturm | 2x Kreuzung | (13, 13, 18) | 0° |
-| 12 | Der Schlossturm | 2x Kreuzung | (17, 13, 18) | 0° |
-| 13 | Der Schlossturm | 2x Gerade | (15, 13, 18) | 0° |
-| 14 | Der Schlossturm | 2x Gerade | (13, 15, 18) | 90° |
-| 15 | Kreiselturm: der Weg ins Ziel | Stein 2x2, 2x Stein 2x4 | (7, 15, 0) | 0° |
-| 16 | Kreiselturm: der Weg ins Ziel | Stein 2x2 | (5, 7, 0) | 0° |
-| 17 | Kreiselturm: der Weg ins Ziel | Endstück | (3, 7, 0) | 90° |
-| 18 | Kreiselturm: der Weg ins Ziel | Rampe | (3, 9, 0) | 270° |
-| 19 | Kreiselturm: der Weg ins Ziel | Stein 2x2, Rampe | (3, 13, 0) | 0° |
-| 20 | Kreiselturm: der Weg ins Ziel | 4x Stein 2x2 | (3, 17, 0) | 0° |
-| 21 | Kreiselturm: der Weg ins Ziel | 8x Stein 2x2, Trichter | (5, 15, 0) | 0° |
-| 22 | Kreiselturm: der Weg ins Ziel | 5x Stein 2x2, Rampe | (7, 17, 0) | 0° |
-| 23 | Kreiselturm: der Weg ins Ziel | 6x Stein 2x2, Gerade | (11, 17, 0) | 0° |
-| 24 | Brückenturm: der Weg ins Ziel | Stein 2x3 | (0, 7, 0) | 0° |
-| 25 | Brückenturm: der Weg ins Ziel | Endstück | (1, 5, 0) | 0° |
-| 26 | Brückenturm: der Weg ins Ziel | Rampe | (3, 5, 0) | 180° |
-| 27 | Brückenturm: der Weg ins Ziel | Stein 2x2, Gerade | (7, 5, 0) | 0° |
-| 28 | Brückenturm: der Weg ins Ziel | Stein 2x2, Rampe | (9, 5, 0) | 0° |
-| 29 | Brückenturm: der Weg ins Ziel | 2x Stein 2x2, Rampe | (13, 5, 0) | 0° |
-| 30 | Brückenturm: der Weg ins Ziel | 5x Stein 2x2 | (17, 5, 0) | 0° |
-| 31 | Brückenturm: der Weg ins Ziel | 5x Stein 2x2 | (15, 7, 0) | 0° |
-| 32 | Brückenturm: der Weg ins Ziel | 5x Stein 2x2 | (15, 3, 0) | 0° |
-| 33 | Rampenturm: der Weg ins Ziel | Stein 2x4 | (19, 5, 0) | 0° |
-| 34 | Rampenturm: der Weg ins Ziel | Gerade | (19, 3, 0) | 0° |
-| 35 | Rampenturm: der Weg ins Ziel | 2x Stein 2x2 | (17, 3, 0) | 0° |
-| 36 | Rampenturm: der Weg ins Ziel | Rampe | (21, 3, 0) | 180° |
-| 37 | Rampenturm: der Weg ins Ziel | Stein 2x2, Rampe | (25, 3, 0) | 0° |
-| 38 | Rampenturm: der Weg ins Ziel | 4x Stein 2x2 | (29, 3, 0) | 0° |
-| 39 | Rampenturm: der Weg ins Ziel | 8x Stein 2x2, Trichter | (27, 5, 0) | 0° |
-| 40 | Rampenturm: der Weg ins Ziel | 5x Stein 2x2, Rampe | (25, 7, 0) | 0° |
-| 41 | Rampenturm: der Weg ins Ziel | 12x Stein 2x2, Großer Bogen | (25, 11, 0) | 0° |
-| 42 | Rampenturm: der Weg ins Ziel | 6x Stein 2x2, Gerade | (21, 13, 0) | 0° |
-| 43 | Rampenturm: der Weg ins Ziel | 6x Stein 2x2, Gerade | (19, 13, 0) | 0° |
-| 44 | Brückenturm: der Weg ins Ziel | Trichter | (13, 3, 15) | 180° |
-| 45 | Brückenturm: der Weg ins Ziel | 6x Stein 2x2, Gerade | (13, 9, 0) | 0° |
-| 46 | Brückenturm: der Weg ins Ziel | 6x Stein 2x2, Gerade | (13, 11, 0) | 0° |
-| 47 | Rampenturm: der Turm | 12x Stein 2x2, Großer Bogen | (11, 13, 0) | 0° |
-| 48 | Rampenturm: der Turm | 6x Stein 2x2, Gerade | (9, 9, 0) | 0° |
-| 49 | Rampenturm: der Turm | 6x Stein 2x2, Rampe | (9, 7, 0) | 0° |
-| 50 | Rampenturm: der Turm | 14x Stein 2x4, Großer Bogen | (9, 3, 0) | 0° |
-| 51 | Rampenturm: der Turm | Rampe | (3, 1, 21) | 0° |
-| 52 | Rampenturm: der Turm | 8x Stein 2x2, Endstück | (1, 1, 0) | 0° |
-| 53 | Kurventurm: der Turm | 12x Stein 2x2, Großer Bogen | (17, 11, 0) | 0° |
-| 54 | Kurventurm: der Turm | 6x Stein 2x2, 6x Stein 2x4, Großer Bogen | (21, 9, 0) | 0° |
-| 55 | Kurventurm: der Turm | Rampe | (23, 3, 18) | 90° |
-| 56 | Kurventurm: der Turm | 7x Stein 2x2, Endstück | (23, 1, 0) | 0° |
-| 57 | Kreiselturm: der Turm | 12x Stein 2x2, Großer Bogen | (19, 17, 0) | 0° |
-| 58 | Kreiselturm: der Turm | 12x Stein 2x2, Großer Bogen | (21, 21, 0) | 0° |
-| 59 | Kreiselturm: der Turm | 6x Stein 2x4, Rote Wendekurve | (25, 23, 0) | 90° |
-| 60 | Kreiselturm: der Turm | 7x Stein 2x4, Rote Wendekurve | (23, 25, 0) | 90° |
-| 61 | Kreiselturm: der Turm | Rote Wendekurve | (25, 23, 24) | 0° |
-| 62 | Kreiselturm: der Turm | Rote Wendekurve | (20, 23, 27) | 180° |
-| 63 | Kreiselturm: der Turm | 10x Stein 2x4, Gelbe Wendekurve | (25, 19, 0) | 90° |
-| 64 | Kreiselturm: der Turm | 10x Stein 2x4, Gelbe Wendekurve | (23, 15, 0) | 90° |
-| 65 | Kreiselturm: der Turm | 10x Stein 2x4, Rampe | (25, 15, 0) | 90° |
-| 66 | Kreiselturm: der Turm | 11x Stein 2x4, Endstück | (29, 15, 0) | 90° |
-| 67 | Kurventurm: der Weg ins Ziel | Gerade | (23, 29, 0) | 180° |
-| 68 | Kurventurm: der Weg ins Ziel | 2x Stein 2x2 | (25, 29, 0) | 0° |
-| 69 | Kurventurm: der Weg ins Ziel | Gerade | (21, 29, 0) | 0° |
-| 70 | Kurventurm: der Weg ins Ziel | Rampe | (17, 29, 0) | 0° |
-| 71 | Kurventurm: der Weg ins Ziel | Stein 2x2, Gerade | (15, 29, 0) | 0° |
-| 72 | Kurventurm: der Weg ins Ziel | Stein 2x2, Gerade | (13, 29, 0) | 0° |
-| 73 | Kurventurm: der Weg ins Ziel | Stein 2x4, Rote Wendekurve | (11, 27, 0) | 90° |
-| 74 | Kurventurm: der Weg ins Ziel | 2x Stein 2x2, Rampe | (13, 25, 0) | 0° |
-| 75 | Kurventurm: der Weg ins Ziel | 5x Stein 2x2 | (17, 25, 0) | 0° |
-| 76 | Kurventurm: der Weg ins Ziel | 10x Stein 2x2, Trichter | (15, 23, 0) | 0° |
-| 77 | Kurventurm: der Weg ins Ziel | 6x Stein 2x2, Gerade | (17, 21, 0) | 0° |
-| 78 | Kurventurm: der Weg ins Ziel | 6x Stein 2x2, Gerade | (17, 19, 0) | 0° |
-| 79 | Brückenturm: der Turm | 12x Stein 2x2, Großer Bogen | (13, 19, 0) | 0° |
-| 80 | Brückenturm: der Turm | 6x Stein 2x2, Gerade | (9, 21, 0) | 0° |
-| 81 | Brückenturm: der Turm | 6x Stein 2x2, 6x Stein 2x4, Großer Bogen | (7, 21, 0) | 0° |
-| 82 | Brückenturm: der Turm | Rampe | (5, 25, 18) | 270° |
-| 83 | Brückenturm: der Turm | 7x Stein 2x4, Endstück | (3, 29, 0) | 0° |
+| 1 | Der Schlossweg | 3x Stein 2x4, Stein 2x3 | (0, 28, 0) | 90° |
+| 2 | Der Schlossweg | 3x Stein 2x4, Stein 2x3, Stein 2x2 | (2, 19, 0) | 0° |
+| 3 | Der Schlossturm | 4x Stein 2x4 | (13, 15, 0) | 90° |
+| 4 | Der Schlossturm | 4x Stein 2x4 | (13, 13, 3) | 90° |
+| 5 | Der Schlossturm | 4x Stein 2x4 | (13, 13, 6) | 0° |
+| 6 | Der Schlossturm | 4x Stein 2x4 | (13, 13, 9) | 90° |
+| 7 | Der Schlossturm | 4x Stein 2x4 | (13, 13, 12) | 0° |
+| 8 | Der Schlossturm | 4x Stein 2x4 | (13, 13, 15) | 90° |
+| 9 | Der Schlossturm | 2x Kreuzung | (13, 13, 18) | 0° |
+| 10 | Der Schlossturm | 2x Kreuzung | (17, 13, 18) | 0° |
+| 11 | Der Schlossturm | 2x Gerade | (15, 13, 18) | 0° |
+| 12 | Der Schlossturm | 2x Gerade | (13, 15, 18) | 90° |
+| 13 | Kreiselturm: der Weg ins Ziel | 2x Stein 2x2, 2x Stein 2x4 | (7, 15, 0) | 0° |
+| 14 | Kreiselturm: der Weg ins Ziel | Endstück, Rampe | (3, 7, 0) | 90° |
+| 15 | Kreiselturm: der Weg ins Ziel | Stein 2x2, Rampe | (3, 13, 0) | 0° |
+| 16 | Kreiselturm: der Weg ins Ziel | 12x Stein 2x2, Trichter | (3, 17, 0) | 0° |
+| 17 | Kreiselturm: der Weg ins Ziel | 5x Stein 2x2, Rampe | (7, 17, 0) | 0° |
+| 18 | Kreiselturm: der Weg ins Ziel | 6x Stein 2x2, Gerade | (11, 17, 0) | 0° |
+| 19 | Brückenturm: der Weg ins Ziel | Stein 2x3 | (0, 7, 0) | 0° |
+| 20 | Brückenturm: der Weg ins Ziel | Endstück, Rampe | (1, 5, 0) | 0° |
+| 21 | Brückenturm: der Weg ins Ziel | Stein 2x2, Gerade | (7, 5, 0) | 0° |
+| 22 | Brückenturm: der Weg ins Ziel | Stein 2x2, Rampe | (9, 5, 0) | 0° |
+| 23 | Brückenturm: der Weg ins Ziel | 2x Stein 2x2, Rampe | (13, 5, 0) | 0° |
+| 24 | Brückenturm: der Weg ins Ziel | 15x Stein 2x2 | (17, 5, 0) | 0° |
+| 25 | Rampenturm: der Weg ins Ziel | Stein 2x4 | (19, 5, 0) | 0° |
+| 26 | Rampenturm: der Weg ins Ziel | Gerade | (19, 3, 0) | 0° |
+| 27 | Rampenturm: der Weg ins Ziel | 2x Stein 2x2 | (17, 3, 0) | 0° |
+| 28 | Rampenturm: der Weg ins Ziel | Rampe | (21, 3, 0) | 180° |
+| 29 | Rampenturm: der Weg ins Ziel | Stein 2x2, Rampe | (25, 3, 0) | 0° |
+| 30 | Rampenturm: der Weg ins Ziel | 12x Stein 2x2, Trichter | (29, 3, 0) | 0° |
+| 31 | Rampenturm: der Weg ins Ziel | 5x Stein 2x2, Rampe | (25, 7, 0) | 0° |
+| 32 | Rampenturm: der Weg ins Ziel | 12x Stein 2x2, Großer Bogen | (25, 11, 0) | 0° |
+| 33 | Rampenturm: der Weg ins Ziel | 12x Stein 2x2, 2x Gerade | (21, 13, 0) | 0° |
+| 34 | Brückenturm: der Weg ins Ziel | Trichter | (13, 3, 15) | 180° |
+| 35 | Brückenturm: der Weg ins Ziel | 12x Stein 2x2, 2x Gerade | (13, 9, 0) | 0° |
+| 36 | Rampenturm: der Turm | 12x Stein 2x2, Großer Bogen | (11, 13, 0) | 0° |
+| 37 | Rampenturm: der Turm | 6x Stein 2x2, Gerade | (9, 9, 0) | 0° |
+| 38 | Rampenturm: der Turm | 6x Stein 2x2, Rampe | (9, 7, 0) | 0° |
+| 39 | Rampenturm: der Turm | 14x Stein 2x4, Großer Bogen | (9, 3, 0) | 0° |
+| 40 | Rampenturm: der Turm | Rampe, 8x Stein 2x2, Endstück | (3, 1, 21) | 0° |
+| 41 | Kurventurm: der Turm | 12x Stein 2x2, Großer Bogen | (17, 11, 0) | 0° |
+| 42 | Kurventurm: der Turm | 6x Stein 2x2, 6x Stein 2x4, Großer Bogen | (21, 9, 0) | 0° |
+| 43 | Kurventurm: der Turm | Rampe, 7x Stein 2x2, Endstück | (23, 3, 18) | 90° |
+| 44 | Kreiselturm: der Turm | 12x Stein 2x2, Großer Bogen | (19, 17, 0) | 0° |
+| 45 | Kreiselturm: der Turm | 12x Stein 2x2, Großer Bogen | (21, 21, 0) | 0° |
+| 46 | Kreiselturm: der Turm | 6x Stein 2x4, Rote Wendekurve | (25, 23, 0) | 90° |
+| 47 | Kreiselturm: der Turm | 7x Stein 2x4, Rote Wendekurve | (23, 25, 0) | 90° |
+| 48 | Kreiselturm: der Turm | Rote Wendekurve | (25, 23, 24) | 0° |
+| 49 | Kreiselturm: der Turm | Rote Wendekurve | (20, 23, 27) | 180° |
+| 50 | Kreiselturm: der Turm | 10x Stein 2x4, Gelbe Wendekurve | (25, 19, 0) | 90° |
+| 51 | Kreiselturm: der Turm | 10x Stein 2x4, Gelbe Wendekurve | (23, 15, 0) | 90° |
+| 52 | Kreiselturm: der Turm | 10x Stein 2x4, Rampe | (25, 15, 0) | 90° |
+| 53 | Kreiselturm: der Turm | 11x Stein 2x4, Endstück | (29, 15, 0) | 90° |
+| 54 | Kurventurm: der Weg ins Ziel | Gerade | (23, 29, 0) | 180° |
+| 55 | Kurventurm: der Weg ins Ziel | 2x Stein 2x2 | (25, 29, 0) | 0° |
+| 56 | Kurventurm: der Weg ins Ziel | Gerade, Rampe | (21, 29, 0) | 0° |
+| 57 | Kurventurm: der Weg ins Ziel | 2x Stein 2x2, 2x Gerade | (15, 29, 0) | 0° |
+| 58 | Kurventurm: der Weg ins Ziel | Stein 2x4, Rote Wendekurve | (11, 27, 0) | 90° |
+| 59 | Kurventurm: der Weg ins Ziel | 2x Stein 2x2, Rampe | (13, 25, 0) | 0° |
+| 60 | Kurventurm: der Weg ins Ziel | 15x Stein 2x2, Trichter | (17, 25, 0) | 0° |
+| 61 | Kurventurm: der Weg ins Ziel | 12x Stein 2x2, 2x Gerade | (17, 21, 0) | 0° |
+| 62 | Brückenturm: der Turm | 12x Stein 2x2, Großer Bogen | (13, 19, 0) | 0° |
+| 63 | Brückenturm: der Turm | 6x Stein 2x2, Gerade | (9, 21, 0) | 0° |
+| 64 | Brückenturm: der Turm | 6x Stein 2x2, 6x Stein 2x4, Großer Bogen | (7, 21, 0) | 0° |
+| 65 | Brückenturm: der Turm | Rampe, 7x Stein 2x4, Endstück | (5, 25, 18) | 270° |
 
-## Anhang: Bahn 20 „Bergbahn“ (Stufe 6, 320 Teile, Entwurf 2, noch nicht real getestet)
+## Anhang: Bahn 20 „Bergbahn“ (Stufe 6, 325 Teile, Entwurf 3, noch nicht real getestet)
 
-Eine einzige lange Bahn, in der Simulation gut 22 s vom Start auf Lage 12 bis ins Ziel. Zwei Treppen aus Platten halten die Murmel auf flachen Stücken in Bewegung. Entworfen mit `rennen` in `bahnen/strecke.mjs`, Suche in `entwurf-stufe6/`. Daten in `bahnen/bahn-20.json`, dort gilt im Zweifel der Stand.
+Eine einzige lange Bahn, in der Simulation gut 22 s vom Start auf Lage 12 bis ins Ziel. Das Ziel liegt in der Ecke vorne rechts, davor ein langer gerader Auslauf. Zwei Treppen aus Platten halten die Murmel auf flachen Stücken in Bewegung. Entworfen mit `rennen` in `bahnen/strecke.mjs`, Suche in `entwurf-stufe6/`. Daten in `bahnen/bahn-20.json`, dort gilt im Zweifel der Stand.
 
 | Schritt | Bereich | Teile | Position des ersten Teils (x, y, z) | Drehung |
 |---|---|---|---|---|
-| 1 | Der Bergweg | Stein 2x4 | (28, 30, 0) | 0° |
-| 2 | Der Bergweg | 3x Stein 2x4 | (24, 30, 0) | 0° |
-| 3 | Der Bergweg | Stein 2x4 | (12, 30, 0) | 0° |
-| 4 | Im Tal | Endstück | (10, 30, 0) | 180° |
-| 5 | Im Tal | Gerade | (8, 30, 0) | 0° |
-| 6 | Im Tal | Großer Bogen | (4, 28, 0) | 180° |
-| 7 | Im Tal | Gerade | (4, 26, 0) | 90° |
-| 8 | Im Tal | Platte 2x2, Gerade | (4, 24, 0) | 0° |
-| 9 | Im Tal | 2x Platte 2x2, Gerade | (4, 22, 0) | 0° |
-| 10 | Im Tal | Stein 2x2, Gerade | (4, 20, 0) | 0° |
-| 11 | Im Tal | Stein 2x4, Blaue Wendekurve | (2, 18, 0) | 0° |
-| 12 | Im Tal | 2x Stein 2x4, Blaue Wendekurve | (0, 20, 0) | 0° |
-| 13 | Am Hang | 3x Stein 2x4, Gelbe Wendekurve | (6, 18, 0) | 0° |
-| 14 | Am Hang | 3x Stein 2x2, Rampe | (8, 20, 0) | 0° |
-| 15 | Am Hang | 6x Stein 2x2 | (8, 24, 0) | 0° |
-| 16 | Am Hang | 12x Stein 2x2, Trichter | (10, 22, 0) | 0° |
-| 17 | Auf dem Gipfel | 7x Stein 2x2, 7x Stein 2x4, Großer Bogen | (12, 24, 0) | 0° |
-| 18 | Auf dem Gipfel | 7x Stein 2x4, Gerade | (14, 20, 0) | 0° |
-| 19 | Auf dem Gipfel | 7x Stein 2x4, Gerade | (14, 18, 0) | 0° |
-| 20 | Auf dem Gipfel | 14x Stein 2x4, Großer Bogen | (14, 16, 0) | 0° |
-| 21 | Auf dem Gipfel | 14x Stein 2x4, Gelbe Wendekurve | (10, 12, 0) | 90° |
-| 22 | Auf dem Gipfel | 7x Stein 2x2, 7x Stein 2x4, Großer Bogen | (12, 10, 0) | 0° |
-| 23 | Auf dem Gipfel | 7x Stein 2x4, Rote Wendekurve | (14, 6, 0) | 0° |
-| 24 | Auf dem Gipfel | 8x Stein 2x4, Rampe | (18, 8, 0) | 0° |
-| 25 | Auf dem Gipfel | 18x Stein 2x4, Gelbe Wendekurve | (18, 12, 0) | 0° |
-| 26 | Auf dem Gipfel | 9x Stein 2x4, Gerade | (22, 10, 0) | 0° |
-| 27 | Auf dem Gipfel | 9x Stein 2x4, Rampe | (22, 8, 0) | 0° |
-| 28 | Auf dem Gipfel | 10x Stein 2x4, Gerade | (22, 4, 0) | 0° |
-| 29 | Auf dem Gipfel | 10x Stein 2x4, 10x Stein 2x2, Großer Bogen | (22, 2, 0) | 0° |
-| 30 | Auf dem Gipfel | 10x Stein 2x2, Gerade | (18, 0, 0) | 0° |
-| 31 | Auf dem Gipfel | 10x Stein 2x2, Platte 2x2, Gerade | (16, 0, 0) | 0° |
-| 32 | Auf dem Gipfel | 10x Stein 2x2, 2x Platte 2x2, Gerade | (14, 0, 0) | 0° |
-| 33 | Auf dem Gipfel | 11x Stein 2x4, Gerade | (12, 0, 0) | 90° |
-| 34 | Auf dem Gipfel | 11x Stein 2x2, 11x Stein 2x4, Großer Bogen | (10, 0, 0) | 0° |
-| 35 | Auf dem Gipfel | 22x Stein 2x4, Großer Bogen | (8, 4, 0) | 0° |
-| 36 | Auf dem Gipfel | Rampe | (2, 6, 33) | 0° |
-| 37 | Auf dem Gipfel | 12x Stein 2x4, Endstück | (0, 6, 0) | 90° |
+| 1 | Im Tal | Endstück, 12x Gerade, Großer Bogen | (30, 30, 0) | 180° |
+| 2 | Im Tal | 3x Platte 2x2, 3x Gerade, Stein 2x2 | (4, 24, 0) | 0° |
+| 3 | Im Tal | Stein 2x4, Blaue Wendekurve | (2, 18, 0) | 0° |
+| 4 | Im Tal | 2x Stein 2x4, Blaue Wendekurve | (0, 20, 0) | 0° |
+| 5 | Am Hang | 3x Stein 2x4, Gelbe Wendekurve | (6, 18, 0) | 0° |
+| 6 | Am Hang | 3x Stein 2x2, Rampe | (8, 20, 0) | 0° |
+| 7 | Am Hang | 18x Stein 2x2, Trichter | (8, 24, 0) | 0° |
+| 8 | Auf dem Gipfel | 14x Stein 2x4, Großer Bogen | (12, 24, 0) | 90° |
+| 9 | Auf dem Gipfel | 14x Stein 2x4, 2x Gerade | (14, 20, 0) | 0° |
+| 10 | Auf dem Gipfel | 14x Stein 2x4, Großer Bogen | (14, 16, 0) | 0° |
+| 11 | Auf dem Gipfel | 14x Stein 2x4, Gelbe Wendekurve | (10, 12, 0) | 90° |
+| 12 | Auf dem Gipfel | 7x Stein 2x2, 7x Stein 2x4, Großer Bogen | (12, 10, 0) | 0° |
+| 13 | Auf dem Gipfel | 7x Stein 2x4, Rote Wendekurve | (14, 6, 0) | 0° |
+| 14 | Auf dem Gipfel | 8x Stein 2x4, Rampe | (18, 8, 0) | 0° |
+| 15 | Auf dem Gipfel | 18x Stein 2x4, Gelbe Wendekurve | (18, 12, 0) | 0° |
+| 16 | Auf dem Gipfel | 9x Stein 2x4, Gerade | (22, 10, 0) | 0° |
+| 17 | Auf dem Gipfel | 9x Stein 2x4, Rampe | (22, 8, 0) | 0° |
+| 18 | Auf dem Gipfel | 10x Stein 2x4, Gerade | (22, 4, 0) | 0° |
+| 19 | Auf dem Gipfel | 10x Stein 2x4, 10x Stein 2x2, Großer Bogen | (22, 2, 0) | 0° |
+| 20 | Auf dem Gipfel | 30x Stein 2x2, 4x Gerade, 3x Platte 2x2, 11x Stein 2x4 | (18, 0, 0) | 0° |
+| 21 | Auf dem Gipfel | 11x Stein 2x2, 11x Stein 2x4, Großer Bogen | (10, 0, 0) | 0° |
+| 22 | Auf dem Gipfel | 22x Stein 2x4, Großer Bogen | (8, 4, 0) | 0° |
+| 23 | Auf dem Gipfel | Rampe, 12x Stein 2x4, Endstück | (2, 6, 33) | 0° |

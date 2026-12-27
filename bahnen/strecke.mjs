@@ -168,10 +168,34 @@ export function gruppen(b) {
     const wohin = P.part === 'track-end' ? unten[0].hint.replace('Steckt sie aufeinander. ', '') + ' Offen zur Bahn.' : p.hint.replace(/(Auf die Säule|Auf die beiden Säulen|Sie steht auf der Säule|Ganz oben drauf)\. ?/g, '').replace('Die Füße stehen auf den beiden Säulen neben der Rampe.', 'Auf jede Seite der Rampe kommt eine Säule.').trim();
     out.push({ ...(p.area && { area: p.area }), title: name + saul, hint: wohin, gruppe: true, parts }); i = k;
   }
-  return { ...b, ...(ALT.includes(b.id) && { umzug: neu }), steps: out };
+  return { ...b, ...(ALT.includes(b.id) && { umzug: [neu] }), steps: out };
+}
+// Zweiter Durchgang: mehrere gleichartige Schritte hintereinander werden ein Schritt (satz)
+export function buendeln(b) {
+  const st = b.steps, out = [], neu = [], stein = a => /^(brick|plate)/.test(a.part), nurStein = s => s.parts.every(stein), bahn = s => s.parts.filter(a => !stein(a)), wort2 = n => zahl(n).toLowerCase();
+  const weg = s => nurStein(s) && s.parts.every(a => a.pos[2] === 0) && /^(Direkt daran|Ein Wegstein|Flach auf die Platte: nach|Damit geht es los\. Ganz in die Ecke)/.test(s.hint);
+  const boden = s => !s.gruppe && s.parts.every(a => !stein(a) && a.pos[2] === 0 && a.part !== 'track-cross'), dran = s => /^(An |Die tiefe Seite kommt an)/.test(s.hint);
+  const gerade = s => s.gruppe && bahn(s).length === 1 && bahn(s)[0].part === 'track-straight', saeule = s => nurStein(s) && !s.gruppe && !weg(s) && s.title !== 'Stopper' && !/Turm$|turm$/.test(s.area || '');
+  const teile = l => l.reduce((n, s) => n + s.parts.length, 0), folge = (i, ok, max, menge) => { let e = i + 1; while (e < st.length && e - i < max && st[e].area === st[i].area && ok(st[e]) && teile(st.slice(i, e + 1)) <= menge) e++; return e; };
+  for (let i = 0; i < st.length;) {
+    const s = st[i], t = st[i + 1]; let e = i + 1, m = null;
+    if (weg(s)) { e = folge(i, x => weg(x) && /^Direkt daran/.test(x.hint), 6, 6); const l = st.slice(i, e), r = l.flatMap(x => x.hint.match(/nach \w+/g) || []).filter((x, k, q) => x !== q[k - 1]).join(', dann '), los = /Ganz in die Ecke/.test(s.hint);
+      m = { title: `${zahl(teile(l))} Wegsteine`, hint: los ? `${s.hint} Von dort weiter: ${r}.` : /Wegstein|Sie zeigen/.test(s.hint) ? `Flach auf die Platte: ${r}. Sie zeigen, wo das Ziel hinkommt.` : `Direkt daran: ${r}.` }; }
+    else if (boden(s)) { e = folge(i, x => boden(x) && dran(x), 5, 18); m = { title: s.title === 'Das Ziel' ? 'Das Ziel und der Weg dahin' : 'Ein Stück Bahn', hint: `${s.hint.replace(' Alle hintereinander.', '')} Dann der Reihe nach weiter, wie im Bild.`, satz: true }; }
+    else if (gerade(s)) { e = folge(i, gerade, 4, 50); const l = st.slice(i, e), stufe = l.some(x => /Stufe/.test(x.hint)); m = { title: stufe ? `Treppe aus ${wort2(l.length)} Geraden` : `${zahl(l.length)} Geraden mit Säulen`, hint: `${s.hint.replace(' Hier ist eine kleine Stufe.', '')} Baut sie einzeln und stellt sie hintereinander.${stufe ? ' Es geht in kleinen Stufen nach oben.' : ''}`, satz: true }; }
+    else if (/So kann die Murmel nicht heraus/.test(s.hint) && t?.title === 'Trichter mit zwei Säulen' && t.area === s.area) { e = i + 2; m = { title: 'Trichter mit drei Säulen', hint: `Eine Säule steht an der hohen Seite der Rampe, damit die Murmel nicht herausrollt. ${t.hint}`, satz: true }; }
+    else if (s.title === 'Rampe' && /^Start mit/.test(t?.title || '') && t.area === s.area) { e = i + 2; m = { title: 'Rampe und Start', hint: `${s.hint} Dahinter kommt der Start auf seiner Säule.`, satz: true }; }
+    else if (saeule(s)) { const nurUnten = x => saeule(x) && x.parts.every(a => a.pos[2] === 0 || x.parts[0].pos[2] === 0); // im Hochhaus verdecken sich die Steine sonst gegenseitig
+      e = b.id === 'bahn-17' && !nurUnten(s) ? i + 1 : folge(i, b.id === 'bahn-17' ? nurUnten : saeule, 3, 24); const l = st.slice(i, e); m = { title: `${zahl(l.length)} Säulen`, hint: `${s.hint} Die anderen direkt daneben.`, satz: true };
+      if (l.every(x => x.parts.length < 2)) Object.assign(m, { title: `${zahl(l.length)} Steine`, hint: `${s.hint} Der andere kommt direkt daran.` });
+      if (b.id === 'bahn-17') Object.assign(m, { title: `${zahl(l.length)} Teile vom Erdgeschoss`, hint: 'Alles direkt auf die Platte. Schaut genau ins Bild.' }); }
+    const l = st.slice(i, e); for (; i < e; i++) neu.push(out.length + 1);
+    out.push(l.length < 2 ? s : { ...(s.area && { area: s.area }), ...m, parts: l.flatMap(x => x.parts) });
+  }
+  return { ...b, ...(b.umzug && { umzug: [...b.umzug, neu] }), steps: out };
 }
 function save(b) {
-  if (b.level > 4) b = gruppen(b);
+  if (b.level > 4) b = buendeln(gruppen(b));
   const t = JSON.stringify(b, null, 1).replace(/\{\s+"uid": ("p\d+"),\s+"part": ("[^"]+"),\s+"pos": \[\s+(\d+),\s+(\d+),\s+(\d+)\s+\],\s+"rot": (\d+)\s+\}/g, '{ "uid": $1, "part": $2, "pos": [$3,$4,$5], "rot": $6 }');
   writeFileSync(new URL(`${b.id}.json`, import.meta.url), t + '\n');
 }
@@ -323,7 +347,9 @@ function zusammen(spec, L, mitte, bahnen, leise) {
     return null;
   };
   const stein = ({ r }) => brick(Math.max(r[2], r[3]), r[0], r[1], 0, r[2] >= r[3] ? 0 : 90), name = r => ({ 4: 'Ein langer Stein', 3: 'Ein mittlerer Stein', 2: 'Ein kleiner Stein' })[Math.max(r[2], r[3])];
-  const ecken = [[0, 0, 'hinten links'], [28, 0, 'hinten rechts'], [0, 30, 'vorne links'], [28, 30, 'vorne rechts']].map(([x, y, n]) => ({ n, w: weg([{ ecke: 1, r: [[x, y, 4, 2], [x ? 30 : 0, y ? 28 : 0, 2, 4]] }], mitte.length ? mitte.slice(0, 4).map(s => s.parts[0]) : L.map(l => l[0].parts[0])) })).filter(e => e.w).sort((p, q) => p.w.length - q.w.length);
+  // Liegt das Ziel selbst in einer Ecke der Platte, geht es dort los, ohne Wegsteine
+  const eckZiel = !mitte.length && L.length === 1 && L[0][0].parts[0].pos.slice(0, 2).every(v => v === 0 || v === 30);
+  const ecken = eckZiel ? [{ w: [] }] : [[0, 0, 'hinten links'], [28, 0, 'hinten rechts'], [0, 30, 'vorne links'], [28, 30, 'vorne rechts']].map(([x, y, n]) => ({ n, w: weg([{ ecke: 1, r: [[x, y, 4, 2], [x ? 30 : 0, y ? 28 : 0, 2, 4]] }], mitte.length ? mitte.slice(0, 4).map(s => s.parts[0]) : L.map(l => l[0].parts[0])) })).filter(e => e.w).sort((p, q) => p.w.length - q.w.length);
   if (!ecken.length) throw Error('Kein Schlossweg');
   const wegName = spec.wegName || 'Der Schlossweg';
   const steps = ecken[0].w.map((q, i) => ({ area: wegName, title: name(q.r), hint: i ? `Direkt daran, nach ${q.d}.` : `Damit geht es los. Ganz in die Ecke ${ecken[0].n}.`, parts: [stein(q)] })); steps.forEach(s => sperr(s.parts[0], zu));
@@ -331,13 +357,14 @@ function zusammen(spec, L, mitte, bahnen, leise) {
   // Reihenfolge: am selben Abschnitt weiter, bis etwas von einem anderen darunter gehört
   const box = a => { const [w, d] = foot(a), z = a.pos[2] / 3; return [a.pos[0], a.pos[1], z, a.pos[0] + w, a.pos[1] + d, z + T[a.part].h]; };
   const unter = (s, t) => s.parts.some(a => t.parts.some(c => { const p = box(a), q = box(c); return [0, 1].every(i => Math.min(p[i + 3], q[i + 3]) > Math.max(p[i], q[i])) && q[2] < p[2]; }));
-  const q = L.map(l => [...l]); let k = mitte.length ? 0 : Math.max(0, L.findIndex(l => kante(rect(steps.at(-1).parts[0]), rect(l[0].parts[0]))));
+  if (eckZiel) { const s = L[0][0], [x, y] = s.parts[0].pos; s.hint = s.hint.replace('Damit geht es los.', `Damit geht es los. Ganz in die Ecke ${y ? 'vorne' : 'hinten'} ${x ? 'rechts' : 'links'}.`); }
+  const q = L.map(l => [...l]); let k = mitte.length || eckZiel ? 0 : Math.max(0, L.findIndex(l => kante(rect(steps.at(-1).parts[0]), rect(l[0].parts[0]))));
   const pfad = g => { const auf = steps.flatMap(t => t.parts), da = auf.filter(a => a.pos[2] === 0); if (da.some(a => kante(rect(a), rect(g)))) return []; const vor = new Set(zu); auf.forEach(a => sperr(a, zu)); const w = weg(da, [g]); zu.clear(); vor.forEach(c => zu.add(c)); return w; }; // das Ziel braucht einen Nachbarn: notfalls führen Wegsteine hin
   while (q.some(l => l.length)) {
-    let w = null; const kann = i => { if (!q[i]?.length || q.some((l, j) => j !== i && l.some(t => unter(q[i][0], t)))) return false; const s = q[i][0]; if (s.ziel == null) return true; w = pfad(s.parts[0]); return !!w && (w.length < 5 || i > 3 || !q.slice(4).some((l, j) => l.length && !q.some((m, o) => o !== j + 4 && m.some(t => unter(l[0], t))))); };
+    let w = null; const kann = i => { if (!q[i]?.length || q.some((l, j) => j !== i && l.some(t => unter(q[i][0], t)))) return false; const s = q[i][0]; if (s.ziel == null) return true; if (eckZiel) { w = []; return true; } w = pfad(s.parts[0]); return !!w && (w.length < 5 || i > 3 || !q.slice(4).some((l, j) => l.length && !q.some((m, o) => o !== j + 4 && m.some(t => unter(l[0], t))))); };
     if (!mitte.length) { const z = [k, ...q.keys()].find(i => q[i][0]?.ziel != null && kann(i)); if (z != null) k = z; } // erst alle Ziele, solange der Boden frei ist
     if (!kann(k)) { k = q.findIndex((_, i) => kann(i)); if (k < 0) throw Error(q.some(l => l[0]?.ziel != null && !pfad(l[0].parts[0])) ? 'Kein Weg zum Ziel' : 'Reihenfolge hängt'); }
-    const s = q[k].shift(); if (s.ziel != null) {
+    const s = q[k].shift(); if (s.ziel != null && !eckZiel) {
       for (const p of w) { steps.push({ area: s.area, title: name(p.r), hint: p.vor ? `Direkt daran, nach ${p.d}.` : 'Ein Wegstein, flach auf die Platte. Er zeigt, wo das Ziel hinkommt.', parts: [stein(p)] }); sperr(steps.at(-1).parts[0], zu); }
       s.hint = s.hint.replace('Damit geht es los.', w.length ? 'An den Wegstein.' : 'Dicht an die anderen Teile.'); }
     steps.push(s);

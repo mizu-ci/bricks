@@ -12,61 +12,129 @@
   "Wenden"
  ],
  "bridge": true,
- "rev": 2,
+ "rev": 4,
  "note": "Die Farbe ist egal, nur bei den Wendekurven nicht: Blau und Rot biegen in verschiedene Richtungen ab.",
  "place": "Nehmt die große Bauplatte (32x32), die Bahn braucht fast alles davon. Ihr braucht mehr normale Steine als in einem Set, schaut vorher in die Teileliste. Ein langer Stein geht auch als zwei kleine. Die flachen Platten machen kleine Treppen, damit die Murmel nicht stehen bleibt.",
  "status": "draft",
  "steps": [
   {
-   "area": "Der Bergweg",
-   "title": "Ein langer Stein",
-   "hint": "Damit geht es los. Ganz in die Ecke vorne rechts.",
-   "parts": [
-    { "uid": "p1", "part": "brick-2x4", "pos": [28,30,0], "rot": 0 }
-   ]
-  },
-  {
-   "area": "Der Bergweg",
-   "title": "Drei Wegsteine",
-   "hint": "Direkt daran: nach links.",
-   "parts": [
-    { "uid": "p2", "part": "brick-2x4", "pos": [24,30,0], "rot": 0 },
-    { "uid": "p3", "part": "brick-2x4", "pos": [20,30,0], "rot": 0 },
-    { "uid": "p4", "part": "brick-2x4", "pos": [16,30,0], "rot": 0 }
-   ]
-  },
-  {
-   "area": "Der Bergweg",
-   "title": "Ein langer Stein",
-   "hint": "Direkt daran, nach links.",
-   "parts": [
-    { "uid": "p5", "part": "brick-2x4", "pos": [12,30,0], "rot": 0 }
-   ]
-  },
-  {
    "area": "Im Tal",
-   "title": "Das Ziel",
-   "hint": "Dicht an die anderen Teile. Die offene Seite zeigt nach links.",
+   "title": "Das Ziel und der Weg dahin",
+   "hint": "Damit geht es los. Ganz in die Ecke vorne rechts. Die offene Seite zeigt nach links. Dann der Reihe nach weiter, wie im Bild.",
+   "satz": true,
    "parts": [
     {
-     "uid": "p6",
+     "uid": "p1",
      "part": "track-end",
      "rot": 180,
+     "pos": [
+      30,
+      30,
+      0
+     ]
+    },
+    {
+     "uid": "p2",
+     "part": "track-straight",
+     "rot": 0,
+     "pos": [
+      28,
+      30,
+      0
+     ]
+    },
+    {
+     "uid": "p3",
+     "part": "track-straight",
+     "rot": 0,
+     "pos": [
+      26,
+      30,
+      0
+     ]
+    },
+    {
+     "uid": "p4",
+     "part": "track-straight",
+     "rot": 0,
+     "pos": [
+      24,
+      30,
+      0
+     ]
+    },
+    {
+     "uid": "p5",
+     "part": "track-straight",
+     "rot": 0,
+     "pos": [
+      22,
+      30,
+      0
+     ]
+    },
+    {
+     "uid": "p6",
+     "part": "track-straight",
+     "rot": 0,
+     "pos": [
+      20,
+      30,
+      0
+     ]
+    },
+    {
+     "uid": "p7",
+     "part": "track-straight",
+     "rot": 0,
+     "pos": [
+      18,
+      30,
+      0
+     ]
+    },
+    {
+     "uid": "p8",
+     "part": "track-straight",
+     "rot": 0,
+     "pos": [
+      16,
+      30,
+      0
+     ]
+    },
+    {
+     "uid": "p9",
+     "part": "track-straight",
+     "rot": 0,
+     "pos": [
+      14,
+      30,
+      0
+     ]
+    },
+    {
+     "uid": "p10",
+     "part": "track-straight",
+     "rot": 0,
+     "pos": [
+      12,
+      30,
+      0
+     ]
+    },
+    {
+     "uid": "p11",
+     "part": "track-straight",
+     "rot": 0,
      "pos": [
       10,
       30,
       0
      ]
-    }
-   ]
-  },
-  {
-   "area": "Im Tal",
-   "title": "Gerade",
-   "hint": "An das Ziel.",
-   "parts": [
+    },
     {
-     "uid": "p7",
+     "uid": "p12",
      "part": "track-straight",
      "rot": 0,
      "pos": [
@@ -74,16 +142,9 @@
       30,
       0
      ]
-    }
-   ]
-  },
-  {
-   "area": "Im Tal",
-   "title": "Großer Bogen",
-   "hint": "An die Gerade. Die andere Öffnung zeigt nach hinten.",
-   "parts": [
+    },
     {
-     "uid": "p8",
+     "uid": "p13",
      "part": "track-arc",
      "rot": 180,
      "pos": [
@@ -91,16 +152,9 @@
       28,
       0
      ]
-    }
-   ]
-  },
-  {
-   "area": "Im Tal",
-   "title": "Gerade",
-   "hint": "An den Bogen.",
-   "parts": [
+    },
     {
-     "uid": "p9",
+     "uid": "p14",
      "part": "track-straight",
      "rot": 90,
      "pos": [
@@ -113,12 +167,12 @@
   },
   {
    "area": "Im Tal",
-   "title": "Gerade mit Platte",
-   "hint": "An die Gerade. Hier ist eine kleine Stufe.",
-   "gruppe": true,
+   "title": "Treppe aus drei Geraden",
+   "hint": "An die Gerade. Baut sie einzeln und stellt sie hintereinander. Es geht in kleinen Stufen nach oben.",
+   "satz": true,
    "parts": [
     {
-     "uid": "p10",
+     "uid": "p15",
      "part": "plate-2x2",
      "rot": 0,
      "pos": [
@@ -128,7 +182,7 @@
      ]
     },
     {
-     "uid": "p11",
+     "uid": "p16",
      "part": "track-straight",
      "rot": 90,
      "pos": [
@@ -136,17 +190,9 @@
       24,
       1
      ]
-    }
-   ]
-  },
-  {
-   "area": "Im Tal",
-   "title": "Gerade mit zwei Platten",
-   "hint": "An die Gerade. Hier ist eine kleine Stufe.",
-   "gruppe": true,
-   "parts": [
+    },
     {
-     "uid": "p12",
+     "uid": "p17",
      "part": "plate-2x2",
      "rot": 0,
      "pos": [
@@ -156,7 +202,7 @@
      ]
     },
     {
-     "uid": "p13",
+     "uid": "p18",
      "part": "plate-2x2",
      "rot": 0,
      "pos": [
@@ -166,7 +212,7 @@
      ]
     },
     {
-     "uid": "p14",
+     "uid": "p19",
      "part": "track-straight",
      "rot": 90,
      "pos": [
@@ -174,17 +220,9 @@
       22,
       2
      ]
-    }
-   ]
-  },
-  {
-   "area": "Im Tal",
-   "title": "Gerade mit Stein",
-   "hint": "An die Gerade. Hier ist eine kleine Stufe.",
-   "gruppe": true,
-   "parts": [
+    },
     {
-     "uid": "p15",
+     "uid": "p20",
      "part": "brick-2x2",
      "rot": 0,
      "pos": [
@@ -194,7 +232,7 @@
      ]
     },
     {
-     "uid": "p16",
+     "uid": "p21",
      "part": "track-straight",
      "rot": 90,
      "pos": [
@@ -212,7 +250,7 @@
    "gruppe": true,
    "parts": [
     {
-     "uid": "p17",
+     "uid": "p22",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -222,7 +260,7 @@
      ]
     },
     {
-     "uid": "p18",
+     "uid": "p23",
      "part": "turn-b",
      "rot": 270,
      "pos": [
@@ -240,7 +278,7 @@
    "gruppe": true,
    "parts": [
     {
-     "uid": "p19",
+     "uid": "p24",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -250,7 +288,7 @@
      ]
     },
     {
-     "uid": "p20",
+     "uid": "p25",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -260,7 +298,7 @@
      ]
     },
     {
-     "uid": "p21",
+     "uid": "p26",
      "part": "turn-b",
      "rot": 90,
      "pos": [
@@ -278,7 +316,7 @@
    "gruppe": true,
    "parts": [
     {
-     "uid": "p22",
+     "uid": "p27",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -288,7 +326,7 @@
      ]
     },
     {
-     "uid": "p23",
+     "uid": "p28",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -298,7 +336,7 @@
      ]
     },
     {
-     "uid": "p24",
+     "uid": "p29",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -308,7 +346,7 @@
      ]
     },
     {
-     "uid": "p25",
+     "uid": "p30",
      "part": "turn-a",
      "rot": 270,
      "pos": [
@@ -326,7 +364,7 @@
    "gruppe": true,
    "parts": [
     {
-     "uid": "p26",
+     "uid": "p31",
      "part": "brick-2x2",
      "rot": 0,
      "pos": [
@@ -336,7 +374,7 @@
      ]
     },
     {
-     "uid": "p27",
+     "uid": "p32",
      "part": "brick-2x2",
      "rot": 0,
      "pos": [
@@ -346,7 +384,7 @@
      ]
     },
     {
-     "uid": "p28",
+     "uid": "p33",
      "part": "brick-2x2",
      "rot": 0,
      "pos": [
@@ -356,7 +394,7 @@
      ]
     },
     {
-     "uid": "p29",
+     "uid": "p34",
      "part": "track-ramp",
      "rot": 270,
      "pos": [
@@ -369,59 +407,10 @@
   },
   {
    "area": "Am Hang",
-   "title": "Säule aus sechs kleinen Steinen",
-   "hint": "Steckt sie aufeinander. An die hohe Seite der Rampe. So kann die Murmel nicht heraus.",
+   "title": "Trichter mit drei Säulen",
+   "hint": "Eine Säule steht an der hohen Seite der Rampe, damit die Murmel nicht herausrollt. Auf jede Seite der Rampe kommt eine Säule. Der Einlauf zeigt nach rechts.",
+   "satz": true,
    "parts": [
-    {
-     "uid": "p30",
-     "part": "brick-2x2",
-     "rot": 0,
-     "pos": [
-      8,
-      24,
-      0
-     ]
-    },
-    {
-     "uid": "p31",
-     "part": "brick-2x2",
-     "rot": 0,
-     "pos": [
-      8,
-      24,
-      3
-     ]
-    },
-    {
-     "uid": "p32",
-     "part": "brick-2x2",
-     "rot": 0,
-     "pos": [
-      8,
-      24,
-      6
-     ]
-    },
-    {
-     "uid": "p33",
-     "part": "brick-2x2",
-     "rot": 0,
-     "pos": [
-      8,
-      24,
-      9
-     ]
-    },
-    {
-     "uid": "p34",
-     "part": "brick-2x2",
-     "rot": 0,
-     "pos": [
-      8,
-      24,
-      12
-     ]
-    },
     {
      "uid": "p35",
      "part": "brick-2x2",
@@ -429,25 +418,17 @@
      "pos": [
       8,
       24,
-      15
+      0
      ]
-    }
-   ]
-  },
-  {
-   "area": "Am Hang",
-   "title": "Trichter mit zwei Säulen",
-   "hint": "Auf jede Seite der Rampe kommt eine Säule. Der Einlauf zeigt nach rechts.",
-   "gruppe": true,
-   "parts": [
+    },
     {
      "uid": "p36",
      "part": "brick-2x2",
      "rot": 0,
      "pos": [
-      10,
-      22,
-      0
+      8,
+      24,
+      3
      ]
     },
     {
@@ -455,9 +436,9 @@
      "part": "brick-2x2",
      "rot": 0,
      "pos": [
-      10,
-      22,
-      3
+      8,
+      24,
+      6
      ]
     },
     {
@@ -465,9 +446,9 @@
      "part": "brick-2x2",
      "rot": 0,
      "pos": [
-      10,
-      22,
-      6
+      8,
+      24,
+      9
      ]
     },
     {
@@ -475,9 +456,9 @@
      "part": "brick-2x2",
      "rot": 0,
      "pos": [
-      10,
-      22,
-      9
+      8,
+      24,
+      12
      ]
     },
     {
@@ -485,9 +466,9 @@
      "part": "brick-2x2",
      "rot": 0,
      "pos": [
-      10,
-      22,
-      12
+      8,
+      24,
+      15
      ]
     },
     {
@@ -497,7 +478,7 @@
      "pos": [
       10,
       22,
-      15
+      0
      ]
     },
     {
@@ -505,9 +486,9 @@
      "part": "brick-2x2",
      "rot": 0,
      "pos": [
-      6,
+      10,
       22,
-      0
+      3
      ]
     },
     {
@@ -515,9 +496,9 @@
      "part": "brick-2x2",
      "rot": 0,
      "pos": [
-      6,
+      10,
       22,
-      3
+      6
      ]
     },
     {
@@ -525,9 +506,9 @@
      "part": "brick-2x2",
      "rot": 0,
      "pos": [
-      6,
+      10,
       22,
-      6
+      9
      ]
     },
     {
@@ -535,9 +516,9 @@
      "part": "brick-2x2",
      "rot": 0,
      "pos": [
-      6,
+      10,
       22,
-      9
+      12
      ]
     },
     {
@@ -545,9 +526,9 @@
      "part": "brick-2x2",
      "rot": 0,
      "pos": [
-      6,
+      10,
       22,
-      12
+      15
      ]
     },
     {
@@ -557,11 +538,61 @@
      "pos": [
       6,
       22,
-      15
+      0
      ]
     },
     {
      "uid": "p48",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      6,
+      22,
+      3
+     ]
+    },
+    {
+     "uid": "p49",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      6,
+      22,
+      6
+     ]
+    },
+    {
+     "uid": "p50",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      6,
+      22,
+      9
+     ]
+    },
+    {
+     "uid": "p51",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      6,
+      22,
+      12
+     ]
+    },
+    {
+     "uid": "p52",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      6,
+      22,
+      15
+     ]
+    },
+    {
+     "uid": "p53",
      "part": "funnel",
      "rot": 90,
      "pos": [
@@ -579,9 +610,9 @@
    "gruppe": true,
    "parts": [
     {
-     "uid": "p49",
-     "part": "brick-2x2",
-     "rot": 0,
+     "uid": "p54",
+     "part": "brick-2x4",
+     "rot": 90,
      "pos": [
       12,
       24,
@@ -589,9 +620,9 @@
      ]
     },
     {
-     "uid": "p50",
-     "part": "brick-2x2",
-     "rot": 0,
+     "uid": "p55",
+     "part": "brick-2x4",
+     "rot": 90,
      "pos": [
       12,
       24,
@@ -599,9 +630,9 @@
      ]
     },
     {
-     "uid": "p51",
-     "part": "brick-2x2",
-     "rot": 0,
+     "uid": "p56",
+     "part": "brick-2x4",
+     "rot": 90,
      "pos": [
       12,
       24,
@@ -609,9 +640,9 @@
      ]
     },
     {
-     "uid": "p52",
-     "part": "brick-2x2",
-     "rot": 0,
+     "uid": "p57",
+     "part": "brick-2x4",
+     "rot": 90,
      "pos": [
       12,
       24,
@@ -619,9 +650,9 @@
      ]
     },
     {
-     "uid": "p53",
-     "part": "brick-2x2",
-     "rot": 0,
+     "uid": "p58",
+     "part": "brick-2x4",
+     "rot": 90,
      "pos": [
       12,
       24,
@@ -629,9 +660,9 @@
      ]
     },
     {
-     "uid": "p54",
-     "part": "brick-2x2",
-     "rot": 0,
+     "uid": "p59",
+     "part": "brick-2x4",
+     "rot": 90,
      "pos": [
       12,
       24,
@@ -639,63 +670,13 @@
      ]
     },
     {
-     "uid": "p55",
-     "part": "brick-2x2",
-     "rot": 0,
+     "uid": "p60",
+     "part": "brick-2x4",
+     "rot": 90,
      "pos": [
       12,
       24,
       18
-     ]
-    },
-    {
-     "uid": "p57",
-     "part": "brick-2x4",
-     "rot": 0,
-     "pos": [
-      14,
-      22,
-      0
-     ]
-    },
-    {
-     "uid": "p58",
-     "part": "brick-2x4",
-     "rot": 0,
-     "pos": [
-      14,
-      22,
-      3
-     ]
-    },
-    {
-     "uid": "p59",
-     "part": "brick-2x4",
-     "rot": 0,
-     "pos": [
-      14,
-      22,
-      6
-     ]
-    },
-    {
-     "uid": "p60",
-     "part": "brick-2x4",
-     "rot": 0,
-     "pos": [
-      14,
-      22,
-      9
-     ]
-    },
-    {
-     "uid": "p61",
-     "part": "brick-2x4",
-     "rot": 0,
-     "pos": [
-      14,
-      22,
-      12
      ]
     },
     {
@@ -705,7 +686,7 @@
      "pos": [
       14,
       22,
-      15
+      0
      ]
     },
     {
@@ -715,11 +696,61 @@
      "pos": [
       14,
       22,
-      18
+      3
      ]
     },
     {
      "uid": "p64",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      14,
+      22,
+      6
+     ]
+    },
+    {
+     "uid": "p65",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      14,
+      22,
+      9
+     ]
+    },
+    {
+     "uid": "p66",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      14,
+      22,
+      12
+     ]
+    },
+    {
+     "uid": "p67",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      14,
+      22,
+      15
+     ]
+    },
+    {
+     "uid": "p68",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      14,
+      22,
+      18
+     ]
+    },
+    {
+     "uid": "p69",
      "part": "track-arc",
      "rot": 90,
      "pos": [
@@ -732,60 +763,10 @@
   },
   {
    "area": "Auf dem Gipfel",
-   "title": "Gerade mit Säule",
-   "hint": "An den Bogen.",
-   "gruppe": true,
+   "title": "Zwei Geraden mit Säulen",
+   "hint": "An den Bogen. Baut sie einzeln und stellt sie hintereinander.",
+   "satz": true,
    "parts": [
-    {
-     "uid": "p65",
-     "part": "brick-2x4",
-     "rot": 0,
-     "pos": [
-      14,
-      20,
-      0
-     ]
-    },
-    {
-     "uid": "p66",
-     "part": "brick-2x4",
-     "rot": 0,
-     "pos": [
-      14,
-      20,
-      3
-     ]
-    },
-    {
-     "uid": "p67",
-     "part": "brick-2x4",
-     "rot": 0,
-     "pos": [
-      14,
-      20,
-      6
-     ]
-    },
-    {
-     "uid": "p68",
-     "part": "brick-2x4",
-     "rot": 0,
-     "pos": [
-      14,
-      20,
-      9
-     ]
-    },
-    {
-     "uid": "p69",
-     "part": "brick-2x4",
-     "rot": 0,
-     "pos": [
-      14,
-      20,
-      12
-     ]
-    },
     {
      "uid": "p70",
      "part": "brick-2x4",
@@ -793,7 +774,7 @@
      "pos": [
       14,
       20,
-      15
+      0
      ]
     },
     {
@@ -803,35 +784,27 @@
      "pos": [
       14,
       20,
-      18
+      3
      ]
     },
     {
      "uid": "p72",
-     "part": "track-straight",
-     "rot": 90,
+     "part": "brick-2x4",
+     "rot": 0,
      "pos": [
       14,
       20,
-      21
+      6
      ]
-    }
-   ]
-  },
-  {
-   "area": "Auf dem Gipfel",
-   "title": "Gerade mit Säule",
-   "hint": "An die Gerade.",
-   "gruppe": true,
-   "parts": [
+    },
     {
      "uid": "p73",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
       14,
-      18,
-      0
+      20,
+      9
      ]
     },
     {
@@ -840,8 +813,8 @@
      "rot": 0,
      "pos": [
       14,
-      18,
-      3
+      20,
+      12
      ]
     },
     {
@@ -850,8 +823,8 @@
      "rot": 0,
      "pos": [
       14,
-      18,
-      6
+      20,
+      15
      ]
     },
     {
@@ -860,18 +833,18 @@
      "rot": 0,
      "pos": [
       14,
-      18,
-      9
+      20,
+      18
      ]
     },
     {
      "uid": "p77",
-     "part": "brick-2x4",
-     "rot": 0,
+     "part": "track-straight",
+     "rot": 90,
      "pos": [
       14,
-      18,
-      12
+      20,
+      21
      ]
     },
     {
@@ -881,7 +854,7 @@
      "pos": [
       14,
       18,
-      15
+      0
      ]
     },
     {
@@ -891,11 +864,61 @@
      "pos": [
       14,
       18,
-      18
+      3
      ]
     },
     {
      "uid": "p80",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      14,
+      18,
+      6
+     ]
+    },
+    {
+     "uid": "p81",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      14,
+      18,
+      9
+     ]
+    },
+    {
+     "uid": "p82",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      14,
+      18,
+      12
+     ]
+    },
+    {
+     "uid": "p83",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      14,
+      18,
+      15
+     ]
+    },
+    {
+     "uid": "p84",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      14,
+      18,
+      18
+     ]
+    },
+    {
+     "uid": "p85",
      "part": "track-straight",
      "rot": 90,
      "pos": [
@@ -913,63 +936,13 @@
    "gruppe": true,
    "parts": [
     {
-     "uid": "p81",
-     "part": "brick-2x4",
-     "rot": 0,
-     "pos": [
-      14,
-      16,
-      0
-     ]
-    },
-    {
-     "uid": "p82",
-     "part": "brick-2x4",
-     "rot": 0,
-     "pos": [
-      14,
-      16,
-      3
-     ]
-    },
-    {
-     "uid": "p83",
-     "part": "brick-2x4",
-     "rot": 0,
-     "pos": [
-      14,
-      16,
-      6
-     ]
-    },
-    {
-     "uid": "p84",
-     "part": "brick-2x4",
-     "rot": 0,
-     "pos": [
-      14,
-      16,
-      9
-     ]
-    },
-    {
-     "uid": "p85",
-     "part": "brick-2x4",
-     "rot": 0,
-     "pos": [
-      14,
-      16,
-      12
-     ]
-    },
-    {
      "uid": "p86",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
       14,
       16,
-      15
+      0
      ]
     },
     {
@@ -979,57 +952,57 @@
      "pos": [
       14,
       16,
-      18
+      3
+     ]
+    },
+    {
+     "uid": "p88",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      14,
+      16,
+      6
      ]
     },
     {
      "uid": "p89",
      "part": "brick-2x4",
-     "rot": 90,
+     "rot": 0,
      "pos": [
-      12,
-      12,
-      0
+      14,
+      16,
+      9
      ]
     },
     {
      "uid": "p90",
      "part": "brick-2x4",
-     "rot": 90,
+     "rot": 0,
      "pos": [
-      12,
-      12,
-      3
+      14,
+      16,
+      12
      ]
     },
     {
      "uid": "p91",
      "part": "brick-2x4",
-     "rot": 90,
+     "rot": 0,
      "pos": [
-      12,
-      12,
-      6
+      14,
+      16,
+      15
      ]
     },
     {
      "uid": "p92",
      "part": "brick-2x4",
-     "rot": 90,
+     "rot": 0,
      "pos": [
-      12,
-      12,
-      9
-     ]
-    },
-    {
-     "uid": "p93",
-     "part": "brick-2x4",
-     "rot": 90,
-     "pos": [
-      12,
-      12,
-      12
+      14,
+      16,
+      18
      ]
     },
     {
@@ -1039,7 +1012,7 @@
      "pos": [
       12,
       12,
-      15
+      0
      ]
     },
     {
@@ -1049,11 +1022,61 @@
      "pos": [
       12,
       12,
-      18
+      3
      ]
     },
     {
      "uid": "p96",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      12,
+      12,
+      6
+     ]
+    },
+    {
+     "uid": "p97",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      12,
+      12,
+      9
+     ]
+    },
+    {
+     "uid": "p98",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      12,
+      12,
+      12
+     ]
+    },
+    {
+     "uid": "p99",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      12,
+      12,
+      15
+     ]
+    },
+    {
+     "uid": "p100",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      12,
+      12,
+      18
+     ]
+    },
+    {
+     "uid": "p101",
      "part": "track-arc",
      "rot": 0,
      "pos": [
@@ -1071,63 +1094,13 @@
    "gruppe": true,
    "parts": [
     {
-     "uid": "p97",
-     "part": "brick-2x4",
-     "rot": 90,
-     "pos": [
-      10,
-      12,
-      0
-     ]
-    },
-    {
-     "uid": "p98",
-     "part": "brick-2x4",
-     "rot": 90,
-     "pos": [
-      10,
-      12,
-      3
-     ]
-    },
-    {
-     "uid": "p99",
-     "part": "brick-2x4",
-     "rot": 90,
-     "pos": [
-      10,
-      12,
-      6
-     ]
-    },
-    {
-     "uid": "p100",
-     "part": "brick-2x4",
-     "rot": 90,
-     "pos": [
-      10,
-      12,
-      9
-     ]
-    },
-    {
-     "uid": "p101",
-     "part": "brick-2x4",
-     "rot": 90,
-     "pos": [
-      10,
-      12,
-      12
-     ]
-    },
-    {
      "uid": "p102",
      "part": "brick-2x4",
      "rot": 90,
      "pos": [
       10,
       12,
-      15
+      0
      ]
     },
     {
@@ -1137,7 +1110,7 @@
      "pos": [
       10,
       12,
-      18
+      3
      ]
     },
     {
@@ -1146,8 +1119,8 @@
      "rot": 90,
      "pos": [
       10,
-      8,
-      0
+      12,
+      6
      ]
     },
     {
@@ -1156,8 +1129,8 @@
      "rot": 90,
      "pos": [
       10,
-      8,
-      3
+      12,
+      9
      ]
     },
     {
@@ -1166,8 +1139,8 @@
      "rot": 90,
      "pos": [
       10,
-      8,
-      6
+      12,
+      12
      ]
     },
     {
@@ -1176,8 +1149,8 @@
      "rot": 90,
      "pos": [
       10,
-      8,
-      9
+      12,
+      15
      ]
     },
     {
@@ -1186,8 +1159,8 @@
      "rot": 90,
      "pos": [
       10,
-      8,
-      12
+      12,
+      18
      ]
     },
     {
@@ -1197,7 +1170,7 @@
      "pos": [
       10,
       8,
-      15
+      0
      ]
     },
     {
@@ -1207,11 +1180,61 @@
      "pos": [
       10,
       8,
-      18
+      3
      ]
     },
     {
      "uid": "p111",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      10,
+      8,
+      6
+     ]
+    },
+    {
+     "uid": "p112",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      10,
+      8,
+      9
+     ]
+    },
+    {
+     "uid": "p113",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      10,
+      8,
+      12
+     ]
+    },
+    {
+     "uid": "p114",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      10,
+      8,
+      15
+     ]
+    },
+    {
+     "uid": "p115",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      10,
+      8,
+      18
+     ]
+    },
+    {
+     "uid": "p116",
      "part": "turn-a",
      "rot": 180,
      "pos": [
@@ -1229,63 +1252,13 @@
    "gruppe": true,
    "parts": [
     {
-     "uid": "p112",
-     "part": "brick-2x2",
-     "rot": 0,
-     "pos": [
-      12,
-      10,
-      0
-     ]
-    },
-    {
-     "uid": "p113",
-     "part": "brick-2x2",
-     "rot": 0,
-     "pos": [
-      12,
-      10,
-      3
-     ]
-    },
-    {
-     "uid": "p114",
-     "part": "brick-2x2",
-     "rot": 0,
-     "pos": [
-      12,
-      10,
-      6
-     ]
-    },
-    {
-     "uid": "p115",
-     "part": "brick-2x2",
-     "rot": 0,
-     "pos": [
-      12,
-      10,
-      9
-     ]
-    },
-    {
-     "uid": "p116",
-     "part": "brick-2x2",
-     "rot": 0,
-     "pos": [
-      12,
-      10,
-      12
-     ]
-    },
-    {
      "uid": "p117",
      "part": "brick-2x2",
      "rot": 0,
      "pos": [
       12,
       10,
-      15
+      0
      ]
     },
     {
@@ -1295,57 +1268,57 @@
      "pos": [
       12,
       10,
-      18
-     ]
-    },
-    {
-     "uid": "p120",
-     "part": "brick-2x4",
-     "rot": 0,
-     "pos": [
-      14,
-      8,
-      0
-     ]
-    },
-    {
-     "uid": "p121",
-     "part": "brick-2x4",
-     "rot": 0,
-     "pos": [
-      14,
-      8,
       3
      ]
     },
     {
-     "uid": "p122",
-     "part": "brick-2x4",
+     "uid": "p119",
+     "part": "brick-2x2",
      "rot": 0,
      "pos": [
-      14,
-      8,
+      12,
+      10,
       6
      ]
     },
     {
-     "uid": "p123",
-     "part": "brick-2x4",
+     "uid": "p120",
+     "part": "brick-2x2",
      "rot": 0,
      "pos": [
-      14,
-      8,
+      12,
+      10,
       9
      ]
     },
     {
-     "uid": "p124",
-     "part": "brick-2x4",
+     "uid": "p121",
+     "part": "brick-2x2",
      "rot": 0,
      "pos": [
-      14,
-      8,
+      12,
+      10,
       12
+     ]
+    },
+    {
+     "uid": "p122",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      12,
+      10,
+      15
+     ]
+    },
+    {
+     "uid": "p123",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      12,
+      10,
+      18
      ]
     },
     {
@@ -1355,7 +1328,7 @@
      "pos": [
       14,
       8,
-      15
+      0
      ]
     },
     {
@@ -1365,11 +1338,61 @@
      "pos": [
       14,
       8,
-      18
+      3
      ]
     },
     {
      "uid": "p127",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      14,
+      8,
+      6
+     ]
+    },
+    {
+     "uid": "p128",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      14,
+      8,
+      9
+     ]
+    },
+    {
+     "uid": "p129",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      14,
+      8,
+      12
+     ]
+    },
+    {
+     "uid": "p130",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      14,
+      8,
+      15
+     ]
+    },
+    {
+     "uid": "p131",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      14,
+      8,
+      18
+     ]
+    },
+    {
+     "uid": "p132",
      "part": "track-arc",
      "rot": 90,
      "pos": [
@@ -1387,7 +1410,7 @@
    "gruppe": true,
    "parts": [
     {
-     "uid": "p128",
+     "uid": "p133",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -1397,7 +1420,7 @@
      ]
     },
     {
-     "uid": "p129",
+     "uid": "p134",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -1407,7 +1430,7 @@
      ]
     },
     {
-     "uid": "p130",
+     "uid": "p135",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -1417,7 +1440,7 @@
      ]
     },
     {
-     "uid": "p131",
+     "uid": "p136",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -1427,7 +1450,7 @@
      ]
     },
     {
-     "uid": "p132",
+     "uid": "p137",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -1437,7 +1460,7 @@
      ]
     },
     {
-     "uid": "p133",
+     "uid": "p138",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -1447,7 +1470,7 @@
      ]
     },
     {
-     "uid": "p134",
+     "uid": "p139",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -1457,7 +1480,7 @@
      ]
     },
     {
-     "uid": "p135",
+     "uid": "p140",
      "part": "turn-c",
      "rot": 270,
      "pos": [
@@ -1475,7 +1498,7 @@
    "gruppe": true,
    "parts": [
     {
-     "uid": "p136",
+     "uid": "p141",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -1485,7 +1508,7 @@
      ]
     },
     {
-     "uid": "p137",
+     "uid": "p142",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -1495,7 +1518,7 @@
      ]
     },
     {
-     "uid": "p138",
+     "uid": "p143",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -1505,7 +1528,7 @@
      ]
     },
     {
-     "uid": "p139",
+     "uid": "p144",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -1515,7 +1538,7 @@
      ]
     },
     {
-     "uid": "p140",
+     "uid": "p145",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -1525,7 +1548,7 @@
      ]
     },
     {
-     "uid": "p141",
+     "uid": "p146",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -1535,7 +1558,7 @@
      ]
     },
     {
-     "uid": "p142",
+     "uid": "p147",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -1545,7 +1568,7 @@
      ]
     },
     {
-     "uid": "p143",
+     "uid": "p148",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -1555,7 +1578,7 @@
      ]
     },
     {
-     "uid": "p144",
+     "uid": "p149",
      "part": "track-ramp",
      "rot": 270,
      "pos": [
@@ -1573,63 +1596,13 @@
    "gruppe": true,
    "parts": [
     {
-     "uid": "p145",
-     "part": "brick-2x4",
-     "rot": 0,
-     "pos": [
-      18,
-      12,
-      0
-     ]
-    },
-    {
-     "uid": "p146",
-     "part": "brick-2x4",
-     "rot": 0,
-     "pos": [
-      18,
-      12,
-      3
-     ]
-    },
-    {
-     "uid": "p147",
-     "part": "brick-2x4",
-     "rot": 0,
-     "pos": [
-      18,
-      12,
-      6
-     ]
-    },
-    {
-     "uid": "p148",
-     "part": "brick-2x4",
-     "rot": 0,
-     "pos": [
-      18,
-      12,
-      9
-     ]
-    },
-    {
-     "uid": "p149",
-     "part": "brick-2x4",
-     "rot": 0,
-     "pos": [
-      18,
-      12,
-      12
-     ]
-    },
-    {
      "uid": "p150",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
       18,
       12,
-      15
+      0
      ]
     },
     {
@@ -1639,7 +1612,7 @@
      "pos": [
       18,
       12,
-      18
+      3
      ]
     },
     {
@@ -1649,7 +1622,7 @@
      "pos": [
       18,
       12,
-      21
+      6
      ]
     },
     {
@@ -1659,7 +1632,7 @@
      "pos": [
       18,
       12,
-      24
+      9
      ]
     },
     {
@@ -1667,9 +1640,9 @@
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
-      22,
+      18,
       12,
-      0
+      12
      ]
     },
     {
@@ -1677,9 +1650,9 @@
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
-      22,
+      18,
       12,
-      3
+      15
      ]
     },
     {
@@ -1687,9 +1660,9 @@
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
-      22,
+      18,
       12,
-      6
+      18
      ]
     },
     {
@@ -1697,9 +1670,9 @@
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
-      22,
+      18,
       12,
-      9
+      21
      ]
     },
     {
@@ -1707,9 +1680,9 @@
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
-      22,
+      18,
       12,
-      12
+      24
      ]
     },
     {
@@ -1719,7 +1692,7 @@
      "pos": [
       22,
       12,
-      15
+      0
      ]
     },
     {
@@ -1729,7 +1702,7 @@
      "pos": [
       22,
       12,
-      18
+      3
      ]
     },
     {
@@ -1739,7 +1712,7 @@
      "pos": [
       22,
       12,
-      21
+      6
      ]
     },
     {
@@ -1749,11 +1722,61 @@
      "pos": [
       22,
       12,
-      24
+      9
      ]
     },
     {
      "uid": "p163",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      22,
+      12,
+      12
+     ]
+    },
+    {
+     "uid": "p164",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      22,
+      12,
+      15
+     ]
+    },
+    {
+     "uid": "p165",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      22,
+      12,
+      18
+     ]
+    },
+    {
+     "uid": "p166",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      22,
+      12,
+      21
+     ]
+    },
+    {
+     "uid": "p167",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      22,
+      12,
+      24
+     ]
+    },
+    {
+     "uid": "p168",
      "part": "turn-a",
      "rot": 90,
      "pos": [
@@ -1771,7 +1794,7 @@
    "gruppe": true,
    "parts": [
     {
-     "uid": "p164",
+     "uid": "p169",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -1781,7 +1804,7 @@
      ]
     },
     {
-     "uid": "p165",
+     "uid": "p170",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -1791,7 +1814,7 @@
      ]
     },
     {
-     "uid": "p166",
+     "uid": "p171",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -1801,7 +1824,7 @@
      ]
     },
     {
-     "uid": "p167",
+     "uid": "p172",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -1811,7 +1834,7 @@
      ]
     },
     {
-     "uid": "p168",
+     "uid": "p173",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -1821,7 +1844,7 @@
      ]
     },
     {
-     "uid": "p169",
+     "uid": "p174",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -1831,7 +1854,7 @@
      ]
     },
     {
-     "uid": "p170",
+     "uid": "p175",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -1841,7 +1864,7 @@
      ]
     },
     {
-     "uid": "p171",
+     "uid": "p176",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -1851,7 +1874,7 @@
      ]
     },
     {
-     "uid": "p172",
+     "uid": "p177",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -1861,7 +1884,7 @@
      ]
     },
     {
-     "uid": "p173",
+     "uid": "p178",
      "part": "track-straight",
      "rot": 90,
      "pos": [
@@ -1879,7 +1902,7 @@
    "gruppe": true,
    "parts": [
     {
-     "uid": "p174",
+     "uid": "p179",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -1889,7 +1912,7 @@
      ]
     },
     {
-     "uid": "p175",
+     "uid": "p180",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -1899,7 +1922,7 @@
      ]
     },
     {
-     "uid": "p176",
+     "uid": "p181",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -1909,7 +1932,7 @@
      ]
     },
     {
-     "uid": "p177",
+     "uid": "p182",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -1919,7 +1942,7 @@
      ]
     },
     {
-     "uid": "p178",
+     "uid": "p183",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -1929,7 +1952,7 @@
      ]
     },
     {
-     "uid": "p179",
+     "uid": "p184",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -1939,7 +1962,7 @@
      ]
     },
     {
-     "uid": "p180",
+     "uid": "p185",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -1949,7 +1972,7 @@
      ]
     },
     {
-     "uid": "p181",
+     "uid": "p186",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -1959,7 +1982,7 @@
      ]
     },
     {
-     "uid": "p182",
+     "uid": "p187",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -1969,7 +1992,7 @@
      ]
     },
     {
-     "uid": "p183",
+     "uid": "p188",
      "part": "track-ramp",
      "rot": 90,
      "pos": [
@@ -1987,7 +2010,7 @@
    "gruppe": true,
    "parts": [
     {
-     "uid": "p184",
+     "uid": "p189",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -1997,7 +2020,7 @@
      ]
     },
     {
-     "uid": "p185",
+     "uid": "p190",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -2007,7 +2030,7 @@
      ]
     },
     {
-     "uid": "p186",
+     "uid": "p191",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -2017,7 +2040,7 @@
      ]
     },
     {
-     "uid": "p187",
+     "uid": "p192",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -2027,7 +2050,7 @@
      ]
     },
     {
-     "uid": "p188",
+     "uid": "p193",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -2037,7 +2060,7 @@
      ]
     },
     {
-     "uid": "p189",
+     "uid": "p194",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -2047,7 +2070,7 @@
      ]
     },
     {
-     "uid": "p190",
+     "uid": "p195",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -2057,7 +2080,7 @@
      ]
     },
     {
-     "uid": "p191",
+     "uid": "p196",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -2067,7 +2090,7 @@
      ]
     },
     {
-     "uid": "p192",
+     "uid": "p197",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -2077,7 +2100,7 @@
      ]
     },
     {
-     "uid": "p193",
+     "uid": "p198",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
@@ -2087,7 +2110,7 @@
      ]
     },
     {
-     "uid": "p194",
+     "uid": "p199",
      "part": "track-straight",
      "rot": 90,
      "pos": [
@@ -2105,63 +2128,13 @@
    "gruppe": true,
    "parts": [
     {
-     "uid": "p195",
-     "part": "brick-2x4",
-     "rot": 0,
-     "pos": [
-      22,
-      2,
-      0
-     ]
-    },
-    {
-     "uid": "p196",
-     "part": "brick-2x4",
-     "rot": 0,
-     "pos": [
-      22,
-      2,
-      3
-     ]
-    },
-    {
-     "uid": "p197",
-     "part": "brick-2x4",
-     "rot": 0,
-     "pos": [
-      22,
-      2,
-      6
-     ]
-    },
-    {
-     "uid": "p198",
-     "part": "brick-2x4",
-     "rot": 0,
-     "pos": [
-      22,
-      2,
-      9
-     ]
-    },
-    {
-     "uid": "p199",
-     "part": "brick-2x4",
-     "rot": 0,
-     "pos": [
-      22,
-      2,
-      12
-     ]
-    },
-    {
      "uid": "p200",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
       22,
       2,
-      15
+      0
      ]
     },
     {
@@ -2171,7 +2144,7 @@
      "pos": [
       22,
       2,
-      18
+      3
      ]
     },
     {
@@ -2181,7 +2154,7 @@
      "pos": [
       22,
       2,
-      21
+      6
      ]
     },
     {
@@ -2191,7 +2164,7 @@
      "pos": [
       22,
       2,
-      24
+      9
      ]
     },
     {
@@ -2201,57 +2174,57 @@
      "pos": [
       22,
       2,
-      27
+      12
+     ]
+    },
+    {
+     "uid": "p205",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      22,
+      2,
+      15
      ]
     },
     {
      "uid": "p206",
-     "part": "brick-2x2",
+     "part": "brick-2x4",
      "rot": 0,
      "pos": [
-      20,
-      0,
-      0
+      22,
+      2,
+      18
      ]
     },
     {
      "uid": "p207",
-     "part": "brick-2x2",
+     "part": "brick-2x4",
      "rot": 0,
      "pos": [
-      20,
-      0,
-      3
+      22,
+      2,
+      21
      ]
     },
     {
      "uid": "p208",
-     "part": "brick-2x2",
+     "part": "brick-2x4",
      "rot": 0,
      "pos": [
-      20,
-      0,
-      6
+      22,
+      2,
+      24
      ]
     },
     {
      "uid": "p209",
-     "part": "brick-2x2",
+     "part": "brick-2x4",
      "rot": 0,
      "pos": [
-      20,
-      0,
-      9
-     ]
-    },
-    {
-     "uid": "p210",
-     "part": "brick-2x2",
-     "rot": 0,
-     "pos": [
-      20,
-      0,
-      12
+      22,
+      2,
+      27
      ]
     },
     {
@@ -2261,7 +2234,7 @@
      "pos": [
       20,
       0,
-      15
+      0
      ]
     },
     {
@@ -2271,7 +2244,7 @@
      "pos": [
       20,
       0,
-      18
+      3
      ]
     },
     {
@@ -2281,7 +2254,7 @@
      "pos": [
       20,
       0,
-      21
+      6
      ]
     },
     {
@@ -2291,7 +2264,7 @@
      "pos": [
       20,
       0,
-      24
+      9
      ]
     },
     {
@@ -2301,11 +2274,61 @@
      "pos": [
       20,
       0,
-      27
+      12
      ]
     },
     {
      "uid": "p216",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      20,
+      0,
+      15
+     ]
+    },
+    {
+     "uid": "p217",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      20,
+      0,
+      18
+     ]
+    },
+    {
+     "uid": "p218",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      20,
+      0,
+      21
+     ]
+    },
+    {
+     "uid": "p219",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      20,
+      0,
+      24
+     ]
+    },
+    {
+     "uid": "p220",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      20,
+      0,
+      27
+     ]
+    },
+    {
+     "uid": "p221",
      "part": "track-arc",
      "rot": 0,
      "pos": [
@@ -2318,60 +2341,10 @@
   },
   {
    "area": "Auf dem Gipfel",
-   "title": "Gerade mit Säule",
-   "hint": "An den Bogen.",
-   "gruppe": true,
+   "title": "Treppe aus vier Geraden",
+   "hint": "An den Bogen. Baut sie einzeln und stellt sie hintereinander. Es geht in kleinen Stufen nach oben.",
+   "satz": true,
    "parts": [
-    {
-     "uid": "p217",
-     "part": "brick-2x2",
-     "rot": 0,
-     "pos": [
-      18,
-      0,
-      0
-     ]
-    },
-    {
-     "uid": "p218",
-     "part": "brick-2x2",
-     "rot": 0,
-     "pos": [
-      18,
-      0,
-      3
-     ]
-    },
-    {
-     "uid": "p219",
-     "part": "brick-2x2",
-     "rot": 0,
-     "pos": [
-      18,
-      0,
-      6
-     ]
-    },
-    {
-     "uid": "p220",
-     "part": "brick-2x2",
-     "rot": 0,
-     "pos": [
-      18,
-      0,
-      9
-     ]
-    },
-    {
-     "uid": "p221",
-     "part": "brick-2x2",
-     "rot": 0,
-     "pos": [
-      18,
-      0,
-      12
-     ]
-    },
     {
      "uid": "p222",
      "part": "brick-2x2",
@@ -2379,7 +2352,7 @@
      "pos": [
       18,
       0,
-      15
+      0
      ]
     },
     {
@@ -2389,7 +2362,7 @@
      "pos": [
       18,
       0,
-      18
+      3
      ]
     },
     {
@@ -2399,7 +2372,7 @@
      "pos": [
       18,
       0,
-      21
+      6
      ]
     },
     {
@@ -2409,7 +2382,7 @@
      "pos": [
       18,
       0,
-      24
+      9
      ]
     },
     {
@@ -2419,35 +2392,27 @@
      "pos": [
       18,
       0,
-      27
+      12
      ]
     },
     {
      "uid": "p227",
-     "part": "track-straight",
+     "part": "brick-2x2",
      "rot": 0,
      "pos": [
       18,
       0,
-      30
+      15
      ]
-    }
-   ]
-  },
-  {
-   "area": "Auf dem Gipfel",
-   "title": "Gerade mit Säule",
-   "hint": "An die Gerade. Hier ist eine kleine Stufe.",
-   "gruppe": true,
-   "parts": [
+    },
     {
      "uid": "p228",
      "part": "brick-2x2",
      "rot": 0,
      "pos": [
-      16,
+      18,
       0,
-      0
+      18
      ]
     },
     {
@@ -2455,9 +2420,9 @@
      "part": "brick-2x2",
      "rot": 0,
      "pos": [
-      16,
+      18,
       0,
-      3
+      21
      ]
     },
     {
@@ -2465,9 +2430,9 @@
      "part": "brick-2x2",
      "rot": 0,
      "pos": [
-      16,
+      18,
       0,
-      6
+      24
      ]
     },
     {
@@ -2475,19 +2440,19 @@
      "part": "brick-2x2",
      "rot": 0,
      "pos": [
-      16,
+      18,
       0,
-      9
+      27
      ]
     },
     {
      "uid": "p232",
-     "part": "brick-2x2",
+     "part": "track-straight",
      "rot": 0,
      "pos": [
-      16,
+      18,
       0,
-      12
+      30
      ]
     },
     {
@@ -2497,7 +2462,7 @@
      "pos": [
       16,
       0,
-      15
+      0
      ]
     },
     {
@@ -2507,7 +2472,7 @@
      "pos": [
       16,
       0,
-      18
+      3
      ]
     },
     {
@@ -2517,7 +2482,7 @@
      "pos": [
       16,
       0,
-      21
+      6
      ]
     },
     {
@@ -2527,7 +2492,7 @@
      "pos": [
       16,
       0,
-      24
+      9
      ]
     },
     {
@@ -2537,11 +2502,61 @@
      "pos": [
       16,
       0,
-      27
+      12
      ]
     },
     {
      "uid": "p238",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      16,
+      0,
+      15
+     ]
+    },
+    {
+     "uid": "p239",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      16,
+      0,
+      18
+     ]
+    },
+    {
+     "uid": "p240",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      16,
+      0,
+      21
+     ]
+    },
+    {
+     "uid": "p241",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      16,
+      0,
+      24
+     ]
+    },
+    {
+     "uid": "p242",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      16,
+      0,
+      27
+     ]
+    },
+    {
+     "uid": "p243",
      "part": "plate-2x2",
      "rot": 0,
      "pos": [
@@ -2551,71 +2566,13 @@
      ]
     },
     {
-     "uid": "p239",
+     "uid": "p244",
      "part": "track-straight",
      "rot": 0,
      "pos": [
       16,
       0,
       31
-     ]
-    }
-   ]
-  },
-  {
-   "area": "Auf dem Gipfel",
-   "title": "Gerade mit Säule",
-   "hint": "An die Gerade. Hier ist eine kleine Stufe.",
-   "gruppe": true,
-   "parts": [
-    {
-     "uid": "p240",
-     "part": "brick-2x2",
-     "rot": 0,
-     "pos": [
-      14,
-      0,
-      0
-     ]
-    },
-    {
-     "uid": "p241",
-     "part": "brick-2x2",
-     "rot": 0,
-     "pos": [
-      14,
-      0,
-      3
-     ]
-    },
-    {
-     "uid": "p242",
-     "part": "brick-2x2",
-     "rot": 0,
-     "pos": [
-      14,
-      0,
-      6
-     ]
-    },
-    {
-     "uid": "p243",
-     "part": "brick-2x2",
-     "rot": 0,
-     "pos": [
-      14,
-      0,
-      9
-     ]
-    },
-    {
-     "uid": "p244",
-     "part": "brick-2x2",
-     "rot": 0,
-     "pos": [
-      14,
-      0,
-      12
      ]
     },
     {
@@ -2625,7 +2582,7 @@
      "pos": [
       14,
       0,
-      15
+      0
      ]
     },
     {
@@ -2635,7 +2592,7 @@
      "pos": [
       14,
       0,
-      18
+      3
      ]
     },
     {
@@ -2645,7 +2602,7 @@
      "pos": [
       14,
       0,
-      21
+      6
      ]
     },
     {
@@ -2655,7 +2612,7 @@
      "pos": [
       14,
       0,
-      24
+      9
      ]
     },
     {
@@ -2665,11 +2622,61 @@
      "pos": [
       14,
       0,
-      27
+      12
      ]
     },
     {
      "uid": "p250",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      14,
+      0,
+      15
+     ]
+    },
+    {
+     "uid": "p251",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      14,
+      0,
+      18
+     ]
+    },
+    {
+     "uid": "p252",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      14,
+      0,
+      21
+     ]
+    },
+    {
+     "uid": "p253",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      14,
+      0,
+      24
+     ]
+    },
+    {
+     "uid": "p254",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      14,
+      0,
+      27
+     ]
+    },
+    {
+     "uid": "p255",
      "part": "plate-2x2",
      "rot": 0,
      "pos": [
@@ -2679,7 +2686,7 @@
      ]
     },
     {
-     "uid": "p251",
+     "uid": "p256",
      "part": "plate-2x2",
      "rot": 0,
      "pos": [
@@ -2689,71 +2696,13 @@
      ]
     },
     {
-     "uid": "p252",
+     "uid": "p257",
      "part": "track-straight",
      "rot": 0,
      "pos": [
       14,
       0,
       32
-     ]
-    }
-   ]
-  },
-  {
-   "area": "Auf dem Gipfel",
-   "title": "Gerade mit Säule",
-   "hint": "An die Gerade. Hier ist eine kleine Stufe.",
-   "gruppe": true,
-   "parts": [
-    {
-     "uid": "p253",
-     "part": "brick-2x4",
-     "rot": 90,
-     "pos": [
-      12,
-      0,
-      0
-     ]
-    },
-    {
-     "uid": "p254",
-     "part": "brick-2x4",
-     "rot": 90,
-     "pos": [
-      12,
-      0,
-      3
-     ]
-    },
-    {
-     "uid": "p255",
-     "part": "brick-2x4",
-     "rot": 90,
-     "pos": [
-      12,
-      0,
-      6
-     ]
-    },
-    {
-     "uid": "p256",
-     "part": "brick-2x4",
-     "rot": 90,
-     "pos": [
-      12,
-      0,
-      9
-     ]
-    },
-    {
-     "uid": "p257",
-     "part": "brick-2x4",
-     "rot": 90,
-     "pos": [
-      12,
-      0,
-      12
      ]
     },
     {
@@ -2763,7 +2712,7 @@
      "pos": [
       12,
       0,
-      15
+      0
      ]
     },
     {
@@ -2773,7 +2722,7 @@
      "pos": [
       12,
       0,
-      18
+      3
      ]
     },
     {
@@ -2783,7 +2732,7 @@
      "pos": [
       12,
       0,
-      21
+      6
      ]
     },
     {
@@ -2793,7 +2742,7 @@
      "pos": [
       12,
       0,
-      24
+      9
      ]
     },
     {
@@ -2803,7 +2752,7 @@
      "pos": [
       12,
       0,
-      27
+      12
      ]
     },
     {
@@ -2813,11 +2762,61 @@
      "pos": [
       12,
       0,
-      30
+      15
      ]
     },
     {
      "uid": "p264",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      12,
+      0,
+      18
+     ]
+    },
+    {
+     "uid": "p265",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      12,
+      0,
+      21
+     ]
+    },
+    {
+     "uid": "p266",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      12,
+      0,
+      24
+     ]
+    },
+    {
+     "uid": "p267",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      12,
+      0,
+      27
+     ]
+    },
+    {
+     "uid": "p268",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      12,
+      0,
+      30
+     ]
+    },
+    {
+     "uid": "p269",
      "part": "track-straight",
      "rot": 0,
      "pos": [
@@ -2835,63 +2834,13 @@
    "gruppe": true,
    "parts": [
     {
-     "uid": "p265",
-     "part": "brick-2x2",
-     "rot": 0,
-     "pos": [
-      10,
-      0,
-      0
-     ]
-    },
-    {
-     "uid": "p266",
-     "part": "brick-2x2",
-     "rot": 0,
-     "pos": [
-      10,
-      0,
-      3
-     ]
-    },
-    {
-     "uid": "p267",
-     "part": "brick-2x2",
-     "rot": 0,
-     "pos": [
-      10,
-      0,
-      6
-     ]
-    },
-    {
-     "uid": "p268",
-     "part": "brick-2x2",
-     "rot": 0,
-     "pos": [
-      10,
-      0,
-      9
-     ]
-    },
-    {
-     "uid": "p269",
-     "part": "brick-2x2",
-     "rot": 0,
-     "pos": [
-      10,
-      0,
-      12
-     ]
-    },
-    {
      "uid": "p270",
      "part": "brick-2x2",
      "rot": 0,
      "pos": [
       10,
       0,
-      15
+      0
      ]
     },
     {
@@ -2901,7 +2850,7 @@
      "pos": [
       10,
       0,
-      18
+      3
      ]
     },
     {
@@ -2911,7 +2860,7 @@
      "pos": [
       10,
       0,
-      21
+      6
      ]
     },
     {
@@ -2921,7 +2870,7 @@
      "pos": [
       10,
       0,
-      24
+      9
      ]
     },
     {
@@ -2931,7 +2880,7 @@
      "pos": [
       10,
       0,
-      27
+      12
      ]
     },
     {
@@ -2941,57 +2890,57 @@
      "pos": [
       10,
       0,
-      30
+      15
+     ]
+    },
+    {
+     "uid": "p276",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      10,
+      0,
+      18
      ]
     },
     {
      "uid": "p277",
-     "part": "brick-2x4",
+     "part": "brick-2x2",
      "rot": 0,
      "pos": [
-      6,
-      2,
-      0
+      10,
+      0,
+      21
      ]
     },
     {
      "uid": "p278",
-     "part": "brick-2x4",
+     "part": "brick-2x2",
      "rot": 0,
      "pos": [
-      6,
-      2,
-      3
+      10,
+      0,
+      24
      ]
     },
     {
      "uid": "p279",
-     "part": "brick-2x4",
+     "part": "brick-2x2",
      "rot": 0,
      "pos": [
-      6,
-      2,
-      6
+      10,
+      0,
+      27
      ]
     },
     {
      "uid": "p280",
-     "part": "brick-2x4",
+     "part": "brick-2x2",
      "rot": 0,
      "pos": [
-      6,
-      2,
-      9
-     ]
-    },
-    {
-     "uid": "p281",
-     "part": "brick-2x4",
-     "rot": 0,
-     "pos": [
-      6,
-      2,
-      12
+      10,
+      0,
+      30
      ]
     },
     {
@@ -3001,7 +2950,7 @@
      "pos": [
       6,
       2,
-      15
+      0
      ]
     },
     {
@@ -3011,7 +2960,7 @@
      "pos": [
       6,
       2,
-      18
+      3
      ]
     },
     {
@@ -3021,7 +2970,7 @@
      "pos": [
       6,
       2,
-      21
+      6
      ]
     },
     {
@@ -3031,7 +2980,7 @@
      "pos": [
       6,
       2,
-      24
+      9
      ]
     },
     {
@@ -3041,7 +2990,7 @@
      "pos": [
       6,
       2,
-      27
+      12
      ]
     },
     {
@@ -3051,11 +3000,61 @@
      "pos": [
       6,
       2,
-      30
+      15
      ]
     },
     {
      "uid": "p288",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      6,
+      2,
+      18
+     ]
+    },
+    {
+     "uid": "p289",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      6,
+      2,
+      21
+     ]
+    },
+    {
+     "uid": "p290",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      6,
+      2,
+      24
+     ]
+    },
+    {
+     "uid": "p291",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      6,
+      2,
+      27
+     ]
+    },
+    {
+     "uid": "p292",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      6,
+      2,
+      30
+     ]
+    },
+    {
+     "uid": "p293",
      "part": "track-arc",
      "rot": 270,
      "pos": [
@@ -3073,63 +3072,13 @@
    "gruppe": true,
    "parts": [
     {
-     "uid": "p289",
-     "part": "brick-2x4",
-     "rot": 0,
-     "pos": [
-      8,
-      4,
-      0
-     ]
-    },
-    {
-     "uid": "p290",
-     "part": "brick-2x4",
-     "rot": 0,
-     "pos": [
-      8,
-      4,
-      3
-     ]
-    },
-    {
-     "uid": "p291",
-     "part": "brick-2x4",
-     "rot": 0,
-     "pos": [
-      8,
-      4,
-      6
-     ]
-    },
-    {
-     "uid": "p292",
-     "part": "brick-2x4",
-     "rot": 0,
-     "pos": [
-      8,
-      4,
-      9
-     ]
-    },
-    {
-     "uid": "p293",
-     "part": "brick-2x4",
-     "rot": 0,
-     "pos": [
-      8,
-      4,
-      12
-     ]
-    },
-    {
      "uid": "p294",
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
       8,
       4,
-      15
+      0
      ]
     },
     {
@@ -3139,7 +3088,7 @@
      "pos": [
       8,
       4,
-      18
+      3
      ]
     },
     {
@@ -3149,7 +3098,7 @@
      "pos": [
       8,
       4,
-      21
+      6
      ]
     },
     {
@@ -3159,7 +3108,7 @@
      "pos": [
       8,
       4,
-      24
+      9
      ]
     },
     {
@@ -3169,7 +3118,7 @@
      "pos": [
       8,
       4,
-      27
+      12
      ]
     },
     {
@@ -3179,7 +3128,17 @@
      "pos": [
       8,
       4,
-      30
+      15
+     ]
+    },
+    {
+     "uid": "p300",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      8,
+      4,
+      18
      ]
     },
     {
@@ -3187,9 +3146,9 @@
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
+      8,
       4,
-      6,
-      0
+      21
      ]
     },
     {
@@ -3197,9 +3156,9 @@
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
+      8,
       4,
-      6,
-      3
+      24
      ]
     },
     {
@@ -3207,9 +3166,9 @@
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
+      8,
       4,
-      6,
-      6
+      27
      ]
     },
     {
@@ -3217,19 +3176,9 @@
      "part": "brick-2x4",
      "rot": 0,
      "pos": [
+      8,
       4,
-      6,
-      9
-     ]
-    },
-    {
-     "uid": "p305",
-     "part": "brick-2x4",
-     "rot": 0,
-     "pos": [
-      4,
-      6,
-      12
+      30
      ]
     },
     {
@@ -3239,7 +3188,7 @@
      "pos": [
       4,
       6,
-      15
+      0
      ]
     },
     {
@@ -3249,7 +3198,7 @@
      "pos": [
       4,
       6,
-      18
+      3
      ]
     },
     {
@@ -3259,7 +3208,7 @@
      "pos": [
       4,
       6,
-      21
+      6
      ]
     },
     {
@@ -3269,7 +3218,7 @@
      "pos": [
       4,
       6,
-      24
+      9
      ]
     },
     {
@@ -3279,7 +3228,7 @@
      "pos": [
       4,
       6,
-      27
+      12
      ]
     },
     {
@@ -3289,11 +3238,61 @@
      "pos": [
       4,
       6,
-      30
+      15
      ]
     },
     {
      "uid": "p312",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      4,
+      6,
+      18
+     ]
+    },
+    {
+     "uid": "p313",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      4,
+      6,
+      21
+     ]
+    },
+    {
+     "uid": "p314",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      4,
+      6,
+      24
+     ]
+    },
+    {
+     "uid": "p315",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      4,
+      6,
+      27
+     ]
+    },
+    {
+     "uid": "p316",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      4,
+      6,
+      30
+     ]
+    },
+    {
+     "uid": "p317",
      "part": "track-arc",
      "rot": 90,
      "pos": [
@@ -3306,75 +3305,18 @@
   },
   {
    "area": "Auf dem Gipfel",
-   "title": "Rampe",
-   "hint": "Die tiefe Seite kommt an den Bogen. Sie steht auf der Säule.",
+   "title": "Rampe und Start",
+   "hint": "Die tiefe Seite kommt an den Bogen. Sie steht auf der Säule. Dahinter kommt der Start auf seiner Säule.",
+   "satz": true,
    "parts": [
     {
-     "uid": "p313",
+     "uid": "p318",
      "part": "track-ramp",
      "rot": 0,
      "pos": [
       2,
       6,
       33
-     ]
-    }
-   ]
-  },
-  {
-   "area": "Auf dem Gipfel",
-   "title": "Start mit Säule",
-   "hint": "Dicht an die hohe Seite der Rampe. Offen zur Bahn.",
-   "gruppe": true,
-   "parts": [
-    {
-     "uid": "p314",
-     "part": "brick-2x4",
-     "rot": 90,
-     "pos": [
-      0,
-      6,
-      0
-     ]
-    },
-    {
-     "uid": "p315",
-     "part": "brick-2x4",
-     "rot": 90,
-     "pos": [
-      0,
-      6,
-      3
-     ]
-    },
-    {
-     "uid": "p316",
-     "part": "brick-2x4",
-     "rot": 90,
-     "pos": [
-      0,
-      6,
-      6
-     ]
-    },
-    {
-     "uid": "p317",
-     "part": "brick-2x4",
-     "rot": 90,
-     "pos": [
-      0,
-      6,
-      9
-     ]
-    },
-    {
-     "uid": "p318",
-     "part": "brick-2x4",
-     "rot": 90,
-     "pos": [
-      0,
-      6,
-      12
      ]
     },
     {
@@ -3384,7 +3326,7 @@
      "pos": [
       0,
       6,
-      15
+      0
      ]
     },
     {
@@ -3394,7 +3336,7 @@
      "pos": [
       0,
       6,
-      18
+      3
      ]
     },
     {
@@ -3404,7 +3346,7 @@
      "pos": [
       0,
       6,
-      21
+      6
      ]
     },
     {
@@ -3414,7 +3356,7 @@
      "pos": [
       0,
       6,
-      24
+      9
      ]
     },
     {
@@ -3424,7 +3366,7 @@
      "pos": [
       0,
       6,
-      27
+      12
      ]
     },
     {
@@ -3434,7 +3376,7 @@
      "pos": [
       0,
       6,
-      30
+      15
      ]
     },
     {
@@ -3444,11 +3386,61 @@
      "pos": [
       0,
       6,
-      33
+      18
      ]
     },
     {
      "uid": "p326",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      0,
+      6,
+      21
+     ]
+    },
+    {
+     "uid": "p327",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      0,
+      6,
+      24
+     ]
+    },
+    {
+     "uid": "p328",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      0,
+      6,
+      27
+     ]
+    },
+    {
+     "uid": "p329",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      0,
+      6,
+      30
+     ]
+    },
+    {
+     "uid": "p330",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      0,
+      6,
+      33
+     ]
+    },
+    {
+     "uid": "p331",
      "part": "track-end",
      "rot": 0,
      "pos": [
@@ -3461,10 +3453,10 @@
   }
  ],
  "start": {
-  "uid": "p326"
+  "uid": "p331"
  },
  "goal": {
-  "uid": "p6"
+  "uid": "p1"
  },
  "spots": [
   "Treppe oben",
