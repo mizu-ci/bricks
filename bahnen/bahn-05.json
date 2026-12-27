@@ -1,0 +1,182 @@
+{
+ "id": "bahn-05",
+ "name": "Kreuz und quer",
+ "level": 2,
+ "set": "set-504",
+ "tags": ["Kreuzung"],
+ "status": "draft",
+ "steps": [
+  {
+   "title": "Langer Stein auf die Platte",
+   "hint": "Er liegt quer. Damit geht es los.",
+   "parts": [
+    { "uid": "p1", "part": "brick-2x4", "pos": [8,9,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Kleiner Stein dahinter",
+   "hint": "Hinten an die rechte Hälfte. Hier wächst der Startturm.",
+   "parts": [
+    { "uid": "p2", "part": "brick-2x2", "pos": [10,7,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Zwei lange Steine",
+   "hint": "Einer geht nach rechts weiter, einer nach vorne.",
+   "parts": [
+    { "uid": "p3", "part": "brick-2x4", "pos": [12,9,0], "rot": 0 },
+    { "uid": "p4", "part": "brick-2x4", "pos": [10,11,0], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Beide Wege länger",
+   "hint": "Je ein langer Stein ans Ende.",
+   "parts": [
+    { "uid": "p5", "part": "brick-2x4", "pos": [16,9,0], "rot": 0 },
+    { "uid": "p6", "part": "brick-2x4", "pos": [10,15,0], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Um die Ecke",
+   "hint": "Je ein langer Stein quer ans Ende.",
+   "parts": [
+    { "uid": "p7", "part": "brick-2x4", "pos": [20,9,0], "rot": 90 },
+    { "uid": "p8", "part": "brick-2x4", "pos": [10,19,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Zwei kleine Steine",
+   "hint": "Je einer an die beiden Enden.",
+   "parts": [
+    { "uid": "p9", "part": "brick-2x2", "pos": [20,13,0], "rot": 0 },
+    { "uid": "p10", "part": "brick-2x2", "pos": [14,19,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Zwei Rampen nach innen",
+   "hint": "Die hohe Seite kommt an den kleinen Stein.",
+   "parts": [
+    { "uid": "p11", "part": "track-ramp", "pos": [16,13,0], "rot": 180 },
+    { "uid": "p12", "part": "track-ramp", "pos": [14,15,0], "rot": 270 }
+   ]
+  },
+  {
+   "title": "Kreuzung in die Mitte",
+   "hint": "Hier treffen sich die beiden Rampen.",
+   "parts": [
+    { "uid": "p13", "part": "track-cross", "pos": [14,13,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Zwei Ziele",
+   "hint": "Je ein Endstück an die Kreuzung, gegenüber der Rampe. Offen zur Kreuzung.",
+   "parts": [
+    { "uid": "p14", "part": "track-end", "pos": [12,13,0], "rot": 0 },
+    { "uid": "p15", "part": "track-end", "pos": [14,11,0], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Startturm: langer Stein",
+   "hint": "Ganz hinten auf den Turm. Er zeigt nach vorne.",
+   "parts": [
+    { "uid": "p16", "part": "brick-2x4", "pos": [10,7,3], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Kleiner Stein daneben",
+   "hint": "Links in die Lücke.",
+   "parts": [
+    { "uid": "p17", "part": "brick-2x2", "pos": [8,9,3], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Kreuzung auf den Startturm",
+   "hint": "Vorne auf den langen Stein. Hier starten alle Murmeln.",
+   "parts": [
+    { "uid": "p18", "part": "track-cross", "pos": [10,9,6], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Zwei Türen zu",
+   "hint": "Je ein kleiner Stein hinter und links neben die Kreuzung.",
+   "parts": [
+    { "uid": "p19", "part": "brick-2x2", "pos": [10,7,6], "rot": 0 },
+    { "uid": "p20", "part": "brick-2x2", "pos": [8,9,6], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Zwei Rampen an den Start",
+   "hint": "Die hohe Seite kommt an die Kreuzung.",
+   "parts": [
+    { "uid": "p21", "part": "track-ramp", "pos": [12,9,3], "rot": 0 },
+    { "uid": "p22", "part": "track-ramp", "pos": [10,11,3], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Zwei Geraden",
+   "hint": "Je eine unten an die Rampe.",
+   "parts": [
+    { "uid": "p23", "part": "track-straight", "pos": [16,9,3], "rot": 0 },
+    { "uid": "p24", "part": "track-straight", "pos": [10,15,3], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Zwei große Bögen",
+   "hint": "Je einer an die Gerade. Sie biegen nach innen ab.",
+   "parts": [
+    { "uid": "p25", "part": "track-arc", "pos": [18,9,3], "rot": 0 },
+    { "uid": "p26", "part": "track-arc", "pos": [10,17,3], "rot": 180 }
+   ]
+  },
+  {
+   "title": "Zwei Kurven",
+   "hint": "Sie verbinden die Bögen mit den inneren Rampen.",
+   "parts": [
+    { "uid": "p27", "part": "track-curve", "pos": [20,13,3], "rot": 90 },
+    { "uid": "p28", "part": "track-curve", "pos": [14,19,3], "rot": 90 }
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "name": "nach rechts",
+   "end": "im linken Ziel",
+   "start": {
+    "uid": "p18",
+    "dir": [
+     1,
+     0
+    ]
+   },
+   "goal": {
+    "uid": "p14"
+   }
+  },
+  {
+   "name": "nach vorne",
+   "end": "im hinteren Ziel",
+   "start": {
+    "uid": "p18",
+    "dir": [
+     0,
+     1
+    ]
+   },
+   "goal": {
+    "uid": "p15"
+   }
+  }
+ ],
+ "spots": [
+  "Kreuzung am Start",
+  "Obere Rampe",
+  "Großer Bogen",
+  "Kurve",
+  "Untere Rampe",
+  "Mittlere Kreuzung",
+  "Falsches Ziel",
+  "Zurückgeprallt",
+  "Herausgesprungen"
+ ],
+ "realTest": null
+}

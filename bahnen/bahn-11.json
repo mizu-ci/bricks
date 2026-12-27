@@ -1,0 +1,182 @@
+{
+ "id": "bahn-11",
+ "name": "Achterbahn",
+ "level": 2,
+ "set": "set-504",
+ "tags": [
+  "Brücke",
+  "Wenden"
+ ],
+ "bridge": true,
+ "note": "Die Farbe ist egal, nur bei den Wendekurven nicht: Blau und Rot biegen in verschiedene Richtungen ab.",
+ "rev": 2,
+ "status": "draft",
+ "steps": [
+  {
+   "title": "Das Ziel",
+   "hint": "Damit geht es los. Die offene Seite zeigt nach links.",
+   "parts": [
+    { "uid": "p1", "part": "track-end", "pos": [22,13,0], "rot": 180 }
+   ]
+  },
+  {
+   "title": "Großer Bogen",
+   "hint": "An das Ziel. Die andere Öffnung zeigt nach vorne.",
+   "parts": [
+    { "uid": "p2", "part": "track-arc", "pos": [18,13,0], "rot": 270 }
+   ]
+  },
+  {
+   "title": "Großer Bogen",
+   "hint": "An den Bogen. Die andere Öffnung zeigt nach links.",
+   "parts": [
+    { "uid": "p3", "part": "track-arc", "pos": [16,17,0], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Rampe",
+   "hint": "Die tiefe Seite kommt an den Bogen.",
+   "parts": [
+    { "uid": "p4", "part": "track-ramp", "pos": [12,19,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Ein kleiner Stein",
+   "hint": "Dicht an die hohe Seite der Rampe.",
+   "parts": [
+    { "uid": "p5", "part": "brick-2x2", "pos": [10,19,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Abstandsstein",
+   "hint": "Ein kleiner Stein unten an die Säule. Er zeigt, wo die nächste Säule hinkommt.",
+   "parts": [
+    { "uid": "p6", "part": "brick-2x2", "pos": [8,19,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Ein kleiner Stein",
+   "hint": "An den Abstandsstein, nach hinten.",
+   "parts": [
+    { "uid": "p7", "part": "brick-2x2", "pos": [8,17,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Großer Bogen",
+   "hint": "Auf die beiden Säulen. Eine Öffnung an die hohe Seite der Rampe, die andere zeigt nach hinten.",
+   "parts": [
+    { "uid": "p8", "part": "track-arc", "pos": [8,17,3], "rot": 180 }
+   ]
+  },
+  {
+   "title": "Ein kleiner Stein",
+   "hint": "Dicht an den Bogen.",
+   "parts": [
+    { "uid": "p9", "part": "brick-2x2", "pos": [8,15,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Gerade",
+   "hint": "An den Bogen.",
+   "parts": [
+    { "uid": "p10", "part": "track-straight", "pos": [8,15,3], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Ein kleiner Stein",
+   "hint": "Dicht an die Gerade.",
+   "parts": [
+    { "uid": "p11", "part": "brick-2x2", "pos": [8,13,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Abstandsstein",
+   "hint": "Ein kleiner Stein unten an die Säule. Er zeigt, wo die nächste Säule hinkommt.",
+   "parts": [
+    { "uid": "p12", "part": "brick-2x2", "pos": [8,11,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Ein langer Stein",
+   "hint": "An den Abstandsstein, nach rechts.",
+   "parts": [
+    { "uid": "p13", "part": "brick-2x4", "pos": [10,11,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Großer Bogen",
+   "hint": "Auf die beiden Säulen. Eine Öffnung an die Gerade, die andere zeigt nach rechts.",
+   "parts": [
+    { "uid": "p14", "part": "track-arc", "pos": [8,11,3], "rot": 270 }
+   ]
+  },
+  {
+   "title": "Rampe",
+   "hint": "Die tiefe Seite kommt an den Bogen. Sie steht auf der Säule.",
+   "parts": [
+    { "uid": "p15", "part": "track-ramp", "pos": [12,11,3], "rot": 180 }
+   ]
+  },
+  {
+   "title": "Säule aus zwei langen Steinen",
+   "hint": "Steckt sie aufeinander. Dicht an die hohe Seite der Rampe.",
+   "parts": [
+    { "uid": "p16", "part": "brick-2x4", "pos": [16,11,0], "rot": 90 },
+    { "uid": "p17", "part": "brick-2x4", "pos": [16,11,3], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Rote Wendekurve",
+   "hint": "Auf die Säule. Die tiefe Seite kommt an die hohe Seite der Rampe.",
+   "parts": [
+    { "uid": "p18", "part": "turn-c", "pos": [16,11,6], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Säule aus drei kleinen Steinen",
+   "hint": "Steckt sie aufeinander. Dicht an die hohe Seite der Wendekurve.",
+   "parts": [
+    { "uid": "p19", "part": "brick-2x2", "pos": [14,15,0], "rot": 0 },
+    { "uid": "p20", "part": "brick-2x2", "pos": [14,15,3], "rot": 0 },
+    { "uid": "p21", "part": "brick-2x2", "pos": [14,15,6], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Rampe",
+   "hint": "Die tiefe Seite kommt an die hohe Seite der Wendekurve. Sie steht auf der Säule.",
+   "parts": [
+    { "uid": "p22", "part": "track-ramp", "pos": [12,15,9], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Säule aus vier kleinen Steinen",
+   "hint": "Steckt sie aufeinander. Dicht an die hohe Seite der Rampe.",
+   "parts": [
+    { "uid": "p23", "part": "brick-2x2", "pos": [10,15,0], "rot": 0 },
+    { "uid": "p24", "part": "brick-2x2", "pos": [10,15,3], "rot": 0 },
+    { "uid": "p25", "part": "brick-2x2", "pos": [10,15,6], "rot": 0 },
+    { "uid": "p26", "part": "brick-2x2", "pos": [10,15,9], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Der Start",
+   "hint": "Ganz oben drauf. Offen zur Bahn.",
+   "parts": [
+    { "uid": "p27", "part": "track-end", "pos": [10,15,12], "rot": 0 }
+   ]
+  }
+ ],
+ "start": {
+  "uid": "p27"
+ },
+ "goal": {
+  "uid": "p1"
+ },
+ "spots": [
+  "In der Wendekurve",
+  "Im Bogen",
+  "Unter der Brücke",
+  "Herausgesprungen"
+ ],
+ "realTest": null
+}

@@ -1,0 +1,232 @@
+{
+ "id": "bahn-06",
+ "name": "Wettrennen",
+ "level": 3,
+ "set": "set-504",
+ "tags": ["Rennen", "Wenden"],
+ "note": "Die Farbe ist egal, nur bei den Wendekurven nicht: zwei gelbe, zwei blaue, zwei rote.",
+ "status": "draft",
+ "race": true,
+ "crash": true,
+ "removed": [5, 10],
+ "steps": [
+  {
+   "title": "Langer Stein auf die Platte",
+   "hint": "Er liegt quer in der Mitte. Damit geht es los.",
+   "parts": [
+    { "uid": "p1", "part": "brick-2x4", "pos": [13,8,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Zwei lange Steine",
+   "hint": "Je einer rechts und links daneben.",
+   "parts": [
+    { "uid": "p2", "part": "brick-2x4", "pos": [17,8,0], "rot": 0 },
+    { "uid": "p3", "part": "brick-2x4", "pos": [9,8,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Zwei Dreier-Steine",
+   "hint": "Je einer ganz außen an die Reihe. Sie zeigen nach vorne.",
+   "parts": [
+    { "uid": "p46", "part": "brick-2x3", "pos": [21,8,0], "rot": 90 },
+    { "uid": "p47", "part": "brick-2x3", "pos": [7,8,0], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Noch zwei Dreier-Steine",
+   "hint": "Je einer davor.",
+   "parts": [
+    { "uid": "p48", "part": "brick-2x3", "pos": [21,11,0], "rot": 90 },
+    { "uid": "p49", "part": "brick-2x3", "pos": [7,11,0], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Nach innen",
+   "hint": "Je ein kleiner Stein innen an den letzten.",
+   "parts": [
+    { "uid": "p10", "part": "brick-2x2", "pos": [19,12,0], "rot": 0 },
+    { "uid": "p11", "part": "brick-2x2", "pos": [9,12,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Zwei lange Steine nach vorne",
+   "hint": "Je einer vor den inneren Stein.",
+   "parts": [
+    { "uid": "p12", "part": "brick-2x4", "pos": [19,14,0], "rot": 90 },
+    { "uid": "p13", "part": "brick-2x4", "pos": [9,14,0], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Zwei kleine Steine nach außen",
+   "hint": "Außen an die langen Steine, vorne bündig.",
+   "parts": [
+    { "uid": "p14", "part": "brick-2x2", "pos": [21,16,0], "rot": 0 },
+    { "uid": "p15", "part": "brick-2x2", "pos": [7,16,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Zwei lange Steine",
+   "hint": "Je einer davor. Sie zeigen nach vorne.",
+   "parts": [
+    { "uid": "p50", "part": "brick-2x4", "pos": [21,18,0], "rot": 90 },
+    { "uid": "p51", "part": "brick-2x4", "pos": [7,18,0], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Zwei Rampen zur Mitte",
+   "hint": "Die hohe Seite kommt innen an die vordersten Steine.",
+   "parts": [
+    { "uid": "p20", "part": "track-ramp", "pos": [17,20,0], "rot": 180 },
+    { "uid": "p21", "part": "track-ramp", "pos": [9,20,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Zwei Geraden für den Knall",
+   "hint": "In die Mitte zwischen die Rampen, dicht aneinander. Hier knallen die Murmeln zusammen.",
+   "parts": [
+    { "uid": "p22", "part": "track-straight", "pos": [15,20,0], "rot": 0 },
+    { "uid": "p23", "part": "track-straight", "pos": [13,20,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Zwei gelbe Kurven",
+   "hint": "Außen auf die vorderen Steine. Der Bogen zeigt nach außen.",
+   "parts": [
+    { "uid": "p24", "part": "turn-a", "pos": [21,16,3], "rot": 0 },
+    { "uid": "p25", "part": "turn-a", "pos": [4,16,3], "rot": 180 }
+   ]
+  },
+  {
+   "title": "Zweite Reihe: zwei Dreier-Steine",
+   "hint": "Hinten auf die Ecken, außen bündig. Sie zeigen nach vorne.",
+   "parts": [
+    { "uid": "p52", "part": "brick-2x3", "pos": [21,8,3], "rot": 90 },
+    { "uid": "p53", "part": "brick-2x3", "pos": [7,8,3], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Noch zwei Dreier-Steine",
+   "hint": "Je einer davor.",
+   "parts": [
+    { "uid": "p54", "part": "brick-2x3", "pos": [21,11,3], "rot": 90 },
+    { "uid": "p55", "part": "brick-2x3", "pos": [7,11,3], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Zwei Dreier-Steine nach innen",
+   "hint": "Hinten, je einer an die Ecke.",
+   "parts": [
+    { "uid": "p56", "part": "brick-2x3", "pos": [18,8,3], "rot": 0 },
+    { "uid": "p57", "part": "brick-2x3", "pos": [9,8,3], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Noch zwei Dreier-Steine",
+   "hint": "In die Lücke in der Mitte. Jetzt ist die Reihe voll.",
+   "parts": [
+    { "uid": "p58", "part": "brick-2x3", "pos": [15,8,3], "rot": 0 },
+    { "uid": "p59", "part": "brick-2x3", "pos": [12,8,3], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Rechts die rote Kurve",
+   "hint": "Ihr Bogen zeigt zur Mitte. Die tiefe Seite kommt vorne an die gelbe Kurve.",
+   "parts": [
+    { "uid": "p34", "part": "turn-c", "pos": [16,12,3], "rot": 180 }
+   ]
+  },
+  {
+   "title": "Links die blaue Kurve",
+   "hint": "Genau wie rechts, nur gespiegelt.",
+   "parts": [
+    { "uid": "p35", "part": "turn-b", "pos": [9,12,3], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Dritte Reihe: langer Stein",
+   "hint": "Hinten genau in die Mitte.",
+   "parts": [
+    { "uid": "p36", "part": "brick-2x4", "pos": [13,8,6], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Zwei lange Steine",
+   "hint": "Je einer rechts und links daneben.",
+   "parts": [
+    { "uid": "p37", "part": "brick-2x4", "pos": [17,8,6], "rot": 0 },
+    { "uid": "p38", "part": "brick-2x4", "pos": [9,8,6], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Rechts die blaue Kurve",
+   "hint": "Ihr Bogen zeigt nach außen. Die tiefe Seite kommt an die rote Kurve.",
+   "parts": [
+    { "uid": "p39", "part": "turn-b", "pos": [21,8,6], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Links die rote Kurve",
+   "hint": "Genau wie rechts, nur gespiegelt.",
+   "parts": [
+    { "uid": "p40", "part": "turn-c", "pos": [4,8,6], "rot": 180 }
+   ]
+  },
+  {
+   "title": "Ein langer Stein obendrauf",
+   "hint": "Hinten genau in die Mitte. Jetzt ist der Turm 4 Steine hoch.",
+   "parts": [
+    { "uid": "p41", "part": "brick-2x4", "pos": [13,8,9], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Zwei Rampen",
+   "hint": "Die hohe Seite kommt an den Turm, die tiefe an die Kurve.",
+   "parts": [
+    { "uid": "p42", "part": "track-ramp", "pos": [17,8,9], "rot": 0 },
+    { "uid": "p43", "part": "track-ramp", "pos": [9,8,9], "rot": 180 }
+   ]
+  },
+  {
+   "title": "Zwei Starts",
+   "hint": "Oben auf den Turm, nebeneinander. Offen zu den Rampen.",
+   "parts": [
+    { "uid": "p44", "part": "track-end", "pos": [15,8,12], "rot": 0 },
+    { "uid": "p45", "part": "track-end", "pos": [13,8,12], "rot": 180 }
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "name": "rechts",
+   "end": "in der Mitte",
+   "start": {
+    "uid": "p44"
+   },
+   "goal": {
+    "uid": "p22"
+   }
+  },
+  {
+   "name": "links",
+   "end": "in der Mitte",
+   "start": {
+    "uid": "p45"
+   },
+   "goal": {
+    "uid": "p23"
+   }
+  }
+ ],
+ "spots": [
+  "Rechts: blaue Kurve",
+  "Rechts: rote Kurve",
+  "Rechts: gelbe Kurve",
+  "Links: rote Kurve",
+  "Links: blaue Kurve",
+  "Links: gelbe Kurve",
+  "Rampe",
+  "Herausgesprungen"
+ ],
+ "realTest": null
+}

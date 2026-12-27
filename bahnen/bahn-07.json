@@ -1,0 +1,274 @@
+{
+ "id": "bahn-07",
+ "name": "Tunnelfahrt",
+ "level": 3,
+ "set": "set-504",
+ "tags": ["Tunnel", "Wenden"],
+ "note": "Die Farbe ist egal, nur die Wendekurve muss rot sein. Die blaue ist spiegelverkehrt.",
+ "status": "draft",
+ "removed": [22],
+ "steps": [
+  {
+   "title": "Langer Stein auf die Platte",
+   "hint": "Er liegt quer. Damit geht es los.",
+   "parts": [
+    { "uid": "p1", "part": "brick-2x4", "pos": [9,12,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Langer Stein nach hinten",
+   "hint": "Links daneben, vorne bündig. Hier wächst der Startturm.",
+   "parts": [
+    { "uid": "p2", "part": "brick-2x4", "pos": [7,10,0], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Dreier-Stein nach hinten",
+   "hint": "Rechts an den ersten Stein, vorne bündig. Hier kommt später der Tunnel hin.",
+   "parts": [
+    { "uid": "p3", "part": "brick-2x3", "pos": [13,11,0], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Langer Stein daneben",
+   "hint": "Rechts weiter, vorne bündig.",
+   "parts": [
+    { "uid": "p4", "part": "brick-2x4", "pos": [15,12,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Kleiner Stein ans Ende",
+   "hint": "Rechts an den langen Stein.",
+   "parts": [
+    { "uid": "p5", "part": "brick-2x2", "pos": [19,12,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Dreier-Stein dahinter",
+   "hint": "Hinter den Dreier-Stein am Tunnel.",
+   "parts": [
+    { "uid": "p6", "part": "brick-2x3", "pos": [13,8,0], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Dreier-Stein nach rechts",
+   "hint": "Hinten rechts daneben, hinten bündig.",
+   "parts": [
+    { "uid": "p7", "part": "brick-2x3", "pos": [15,8,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Noch ein Dreier-Stein",
+   "hint": "Rechts weiter, hinten bündig.",
+   "parts": [
+    { "uid": "p8", "part": "brick-2x3", "pos": [18,8,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Zwei Dreier-Steine",
+   "hint": "Sie machen rechts den Rand zu.",
+   "parts": [
+    { "uid": "p9", "part": "brick-2x3", "pos": [21,8,0], "rot": 90 },
+    { "uid": "p10", "part": "brick-2x3", "pos": [21,11,0], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Rampe nach vorne",
+   "hint": "Vorne an den Tunnel. Die hohe Seite kommt an den Stein.",
+   "parts": [
+    { "uid": "p11", "part": "track-ramp", "pos": [13,14,0], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Gerade davor",
+   "hint": "Vorne an die Rampe.",
+   "parts": [
+    { "uid": "p12", "part": "track-straight", "pos": [13,18,0], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Großer Bogen",
+   "hint": "Vorne an die Gerade. Er biegt nach links ab.",
+   "parts": [
+    { "uid": "p13", "part": "track-arc", "pos": [11,20,0], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Gerade nach links",
+   "hint": "Vorne links an den Bogen.",
+   "parts": [
+    { "uid": "p14", "part": "track-straight", "pos": [9,22,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Noch ein großer Bogen",
+   "hint": "Links an die Gerade. Er biegt nach hinten ab.",
+   "parts": [
+    { "uid": "p15", "part": "track-arc", "pos": [5,20,0], "rot": 180 }
+   ]
+  },
+  {
+   "title": "Gerade nach hinten",
+   "hint": "Hinten an den Bogen.",
+   "parts": [
+    { "uid": "p16", "part": "track-straight", "pos": [5,18,0], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Noch eine Gerade",
+   "hint": "Dahinter weiter nach hinten.",
+   "parts": [
+    { "uid": "p17", "part": "track-straight", "pos": [5,16,0], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Das Ziel",
+   "hint": "Hinter die Geraden. Offen nach vorne.",
+   "parts": [
+    { "uid": "p18", "part": "track-end", "pos": [5,14,0], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Gerade für den Tunnel",
+   "hint": "Auf den Dreier-Stein, vorne dicht an die Rampe.",
+   "parts": [
+    { "uid": "p19", "part": "track-straight", "pos": [13,12,3], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Großer Bogen dahinter",
+   "hint": "Hinten an die Gerade. Er biegt nach rechts ab.",
+   "parts": [
+    { "uid": "p20", "part": "track-arc", "pos": [13,8,3], "rot": 270 }
+   ]
+  },
+  {
+   "title": "Rampe daneben",
+   "hint": "Die tiefe Seite kommt an den Bogen.",
+   "parts": [
+    { "uid": "p21", "part": "track-ramp", "pos": [17,8,3], "rot": 180 }
+   ]
+  },
+  {
+   "title": "Zwei Dreier-Steine",
+   "hint": "Auf den rechten Rand, hintereinander. Jetzt ist er 2 Steine hoch.",
+   "parts": [
+    { "uid": "p42", "part": "brick-2x3", "pos": [21,8,3], "rot": 90 },
+    { "uid": "p43", "part": "brick-2x3", "pos": [21,11,3], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Rote Kurve",
+   "hint": "Oben auf den rechten Rand. Die tiefe Seite kommt hinten an die Rampe.",
+   "parts": [
+    { "uid": "p25", "part": "turn-c", "pos": [21,8,6], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Zwei lange Steine",
+   "hint": "Einer ganz links, einer rechts an den Rand.",
+   "parts": [
+    { "uid": "p26", "part": "brick-2x4", "pos": [7,12,3], "rot": 0 },
+    { "uid": "p27", "part": "brick-2x4", "pos": [17,12,3], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Zwei kleine Steine am Tunnel",
+   "hint": "Je einer links und rechts neben die Gerade.",
+   "parts": [
+    { "uid": "p28", "part": "brick-2x2", "pos": [11,12,3], "rot": 0 },
+    { "uid": "p29", "part": "brick-2x2", "pos": [15,12,3], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Kleiner Stein hinten links",
+   "hint": "Auf den Startturm. Er stützt den Turm.",
+   "parts": [
+    { "uid": "p30", "part": "brick-2x2", "pos": [7,10,3], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Langer Stein obendrauf",
+   "hint": "Ganz links. Er zeigt nach hinten.",
+   "parts": [
+    { "uid": "p31", "part": "brick-2x4", "pos": [7,10,6], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Zwei lange Steine",
+   "hint": "Links und rechts vom Tunnel. Der Tunnel bleibt oben noch offen.",
+   "parts": [
+    { "uid": "p32", "part": "brick-2x4", "pos": [9,12,6], "rot": 0 },
+    { "uid": "p33", "part": "brick-2x4", "pos": [15,12,6], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Kleiner Stein ans Ende",
+   "hint": "Rechts daneben.",
+   "parts": [
+    { "uid": "p34", "part": "brick-2x2", "pos": [19,12,6], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Die Brücke",
+   "hint": "Ein langer Stein über den Tunnel. Er steckt nur links fest.",
+   "parts": [
+    { "uid": "p35", "part": "brick-2x4", "pos": [11,12,9], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Kleiner Stein an die Brücke",
+   "hint": "Rechts daneben.",
+   "parts": [
+    { "uid": "p36", "part": "brick-2x2", "pos": [15,12,9], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Langer Stein auf den Startturm",
+   "hint": "Links neben die Brücke.",
+   "parts": [
+    { "uid": "p37", "part": "brick-2x4", "pos": [7,12,9], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Zwei Rampen über die Brücke",
+   "hint": "Eine an die rote Kurve, eine höher auf die Brücke. Die tiefen Seiten zeigen nach rechts.",
+   "parts": [
+    { "uid": "p38", "part": "track-ramp", "pos": [17,12,9], "rot": 0 },
+    { "uid": "p39", "part": "track-ramp", "pos": [13,12,12], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Langer Stein nach oben",
+   "hint": "Links an die obere Rampe. Jetzt ist der Startturm 5 Steine hoch.",
+   "parts": [
+    { "uid": "p40", "part": "brick-2x4", "pos": [9,12,12], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Der Start",
+   "hint": "Oben auf den letzten Stein, dicht an die Rampe. Offen zur Rampe.",
+   "parts": [
+    { "uid": "p41", "part": "track-end", "pos": [11,12,15], "rot": 0 }
+   ]
+  }
+ ],
+ "start": {
+  "uid": "p41"
+ },
+ "goal": {
+  "uid": "p18"
+ },
+ "spots": [
+  "Start",
+  "Rampen auf der Brücke",
+  "Rote Kurve",
+  "Hintere Rampe",
+  "Bogen hinten",
+  "Im Tunnel",
+  "Rampe nach dem Tunnel",
+  "Bögen vorne",
+  "Herausgesprungen"
+ ],
+ "realTest": null
+}

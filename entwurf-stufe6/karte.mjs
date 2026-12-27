@@ -1,0 +1,3 @@
+import{plan,E,V,W,N}from'../bahnen/strecke.mjs';import{K}from'./s6.mjs';import{readFileSync}from'node:fs';
+const P=JSON.parse(readFileSync('paar6.json')).slice(0,+process.argv[2]||1);
+for(const p of P){const g=Array.from({length:32},()=>Array(32).fill('.'));for(const[w,k,o,c]of[[p.i,0,p.a,'a'],[p.j,p.k,p.b,'b']]){const b=plan({id:'x',name:'x',tags:[],dir:[E,V,W,N][k],rim:13,weg:w+' G',lang:999,yEnde:true,hoch:12},true),A=b.steps.flatMap(s=>s.parts),lo=[0,1].map(i=>Math.min(...A.map(a=>a.pos[i])));A.forEach((a,n)=>{if(a.pos[2])return;const[u,v]=K.foot(a);for(let x=0;x<u;x++)for(let y=0;y<v;y++)g[a.pos[1]-lo[1]+o[1]+y][a.pos[0]-lo[0]+o[0]+x]=n?c:c==='a'?'1':'2'})}console.log(p.v.toFixed(0),p.i,'|',p.j);console.log(g.map(r=>r.join('')).join('\n'))}

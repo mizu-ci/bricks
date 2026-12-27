@@ -1,0 +1,4 @@
+.DS_Store
+.claude/
+# wird von bauen.mjs erzeugt
+bahnen/fertig/

@@ -1,0 +1,324 @@
+{
+ "id": "bahn-15",
+ "name": "Riesenbahn",
+ "level": 4,
+ "set": "set-504",
+ "tags": [
+  "Kreisel",
+  "Brücke",
+  "Trichter",
+  "Wenden"
+ ],
+ "bridge": true,
+ "note": "Die Farbe ist egal, nur bei den Wendekurven nicht: Blau und Rot biegen in verschiedene Richtungen ab.",
+ "status": "draft",
+ "steps": [
+  {
+   "title": "Das Ziel",
+   "hint": "Damit geht es los. Die offene Seite zeigt nach rechts.",
+   "parts": [
+    { "uid": "p1", "part": "track-end", "pos": [7,16,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Gerade",
+   "hint": "An das Ziel.",
+   "parts": [
+    { "uid": "p2", "part": "track-straight", "pos": [9,16,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Gerade",
+   "hint": "An die Gerade.",
+   "parts": [
+    { "uid": "p3", "part": "track-straight", "pos": [11,16,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Großer Bogen",
+   "hint": "An die Gerade. Die andere Öffnung zeigt nach hinten.",
+   "parts": [
+    { "uid": "p4", "part": "track-arc", "pos": [13,14,0], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Gerade",
+   "hint": "An den Bogen.",
+   "parts": [
+    { "uid": "p5", "part": "track-straight", "pos": [15,12,0], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Rampe",
+   "hint": "Die tiefe Seite kommt an die Gerade.",
+   "parts": [
+    { "uid": "p6", "part": "track-ramp", "pos": [15,8,0], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Säule aus drei kleinen Steinen",
+   "hint": "Steckt sie aufeinander. An die hohe Seite der Rampe. So kann die Murmel nicht heraus.",
+   "parts": [
+    { "uid": "p7", "part": "brick-2x2", "pos": [15,6,0], "rot": 0 },
+    { "uid": "p8", "part": "brick-2x2", "pos": [15,6,3], "rot": 0 },
+    { "uid": "p9", "part": "brick-2x2", "pos": [15,6,6], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Säule aus drei kleinen Steinen",
+   "hint": "Steckt sie aufeinander. Neben die hohe Hälfte der Rampe, Ecke an Ecke mit der Säule dahinter.",
+   "parts": [
+    { "uid": "p10", "part": "brick-2x2", "pos": [17,8,0], "rot": 0 },
+    { "uid": "p11", "part": "brick-2x2", "pos": [17,8,3], "rot": 0 },
+    { "uid": "p12", "part": "brick-2x2", "pos": [17,8,6], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Säule aus drei kleinen Steinen",
+   "hint": "Steckt sie aufeinander. Auf die andere Seite der Rampe, genau gegenüber.",
+   "parts": [
+    { "uid": "p13", "part": "brick-2x2", "pos": [13,8,0], "rot": 0 },
+    { "uid": "p14", "part": "brick-2x2", "pos": [13,8,3], "rot": 0 },
+    { "uid": "p15", "part": "brick-2x2", "pos": [13,8,6], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Der Trichter",
+   "hint": "Die Füße stehen auf den beiden Säulen neben der Rampe. Der Einlauf zeigt nach rechts.",
+   "parts": [
+    { "uid": "p16", "part": "funnel", "pos": [13,6,9], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Säule aus vier kleinen Steinen",
+   "hint": "Steckt sie aufeinander. Dicht an den Einlauf vom Trichter.",
+   "parts": [
+    { "uid": "p17", "part": "brick-2x2", "pos": [19,10,0], "rot": 0 },
+    { "uid": "p18", "part": "brick-2x2", "pos": [19,10,3], "rot": 0 },
+    { "uid": "p19", "part": "brick-2x2", "pos": [19,10,6], "rot": 0 },
+    { "uid": "p20", "part": "brick-2x2", "pos": [19,10,9], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Gerade",
+   "hint": "An den Einlauf vom Trichter.",
+   "parts": [
+    { "uid": "p21", "part": "track-straight", "pos": [19,10,12], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Säule aus vier kleinen Steinen",
+   "hint": "Steckt sie aufeinander. Dicht an die Gerade.",
+   "parts": [
+    { "uid": "p22", "part": "brick-2x2", "pos": [21,10,0], "rot": 0 },
+    { "uid": "p23", "part": "brick-2x2", "pos": [21,10,3], "rot": 0 },
+    { "uid": "p24", "part": "brick-2x2", "pos": [21,10,6], "rot": 0 },
+    { "uid": "p25", "part": "brick-2x2", "pos": [21,10,9], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Abstandsstein",
+   "hint": "Ein kleiner Stein unten an die Säule. Er zeigt, wo die nächste Säule hinkommt.",
+   "parts": [
+    { "uid": "p26", "part": "brick-2x2", "pos": [23,10,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Säule aus vier kleinen Steinen",
+   "hint": "Steckt sie aufeinander. An den Abstandsstein, nach vorne.",
+   "parts": [
+    { "uid": "p27", "part": "brick-2x2", "pos": [23,12,0], "rot": 0 },
+    { "uid": "p28", "part": "brick-2x2", "pos": [23,12,3], "rot": 0 },
+    { "uid": "p29", "part": "brick-2x2", "pos": [23,12,6], "rot": 0 },
+    { "uid": "p30", "part": "brick-2x2", "pos": [23,12,9], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Großer Bogen",
+   "hint": "Auf die beiden Säulen. Eine Öffnung an die Gerade, die andere zeigt nach vorne.",
+   "parts": [
+    { "uid": "p31", "part": "track-arc", "pos": [21,10,12], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Säule aus vier kleinen Steinen",
+   "hint": "Steckt sie aufeinander. Dicht an den Bogen.",
+   "parts": [
+    { "uid": "p32", "part": "brick-2x2", "pos": [23,14,0], "rot": 0 },
+    { "uid": "p33", "part": "brick-2x2", "pos": [23,14,3], "rot": 0 },
+    { "uid": "p34", "part": "brick-2x2", "pos": [23,14,6], "rot": 0 },
+    { "uid": "p35", "part": "brick-2x2", "pos": [23,14,9], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Abstandsstein",
+   "hint": "Ein kleiner Stein unten an die Säule. Er zeigt, wo die nächste Säule hinkommt.",
+   "parts": [
+    { "uid": "p36", "part": "brick-2x2", "pos": [23,16,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Säule aus vier kleinen Steinen",
+   "hint": "Steckt sie aufeinander. An den Abstandsstein, nach links.",
+   "parts": [
+    { "uid": "p37", "part": "brick-2x2", "pos": [21,16,0], "rot": 0 },
+    { "uid": "p38", "part": "brick-2x2", "pos": [21,16,3], "rot": 0 },
+    { "uid": "p39", "part": "brick-2x2", "pos": [21,16,6], "rot": 0 },
+    { "uid": "p40", "part": "brick-2x2", "pos": [21,16,9], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Großer Bogen",
+   "hint": "Auf die beiden Säulen. Eine Öffnung an den Bogen, die andere zeigt nach links.",
+   "parts": [
+    { "uid": "p41", "part": "track-arc", "pos": [21,14,12], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Säule aus vier kleinen Steinen",
+   "hint": "Steckt sie aufeinander. Dicht an den Bogen.",
+   "parts": [
+    { "uid": "p42", "part": "brick-2x2", "pos": [19,16,0], "rot": 0 },
+    { "uid": "p43", "part": "brick-2x2", "pos": [19,16,3], "rot": 0 },
+    { "uid": "p44", "part": "brick-2x2", "pos": [19,16,6], "rot": 0 },
+    { "uid": "p45", "part": "brick-2x2", "pos": [19,16,9], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Gerade",
+   "hint": "An den Bogen.",
+   "parts": [
+    { "uid": "p46", "part": "track-straight", "pos": [19,16,12], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Säule aus vier langen Steinen",
+   "hint": "Steckt sie aufeinander. Dicht an die Gerade.",
+   "parts": [
+    { "uid": "p47", "part": "brick-2x4", "pos": [17,16,0], "rot": 90 },
+    { "uid": "p48", "part": "brick-2x4", "pos": [17,16,3], "rot": 90 },
+    { "uid": "p49", "part": "brick-2x4", "pos": [17,16,6], "rot": 90 },
+    { "uid": "p50", "part": "brick-2x4", "pos": [17,16,9], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Blaue Wendekurve",
+   "hint": "Auf die Säule. Die tiefe Seite kommt an die Gerade.",
+   "parts": [
+    { "uid": "p51", "part": "turn-b", "pos": [14,16,12], "rot": 180 }
+   ]
+  },
+  {
+   "title": "Säule aus fünf langen Steinen",
+   "hint": "Steckt sie aufeinander. Dicht an die hohe Seite der Wendekurve.",
+   "parts": [
+    { "uid": "p52", "part": "brick-2x4", "pos": [19,18,0], "rot": 90 },
+    { "uid": "p53", "part": "brick-2x4", "pos": [19,18,3], "rot": 90 },
+    { "uid": "p54", "part": "brick-2x4", "pos": [19,18,6], "rot": 90 },
+    { "uid": "p55", "part": "brick-2x4", "pos": [19,18,9], "rot": 90 },
+    { "uid": "p56", "part": "brick-2x4", "pos": [19,18,12], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Blaue Wendekurve",
+   "hint": "Auf die Säule. Die tiefe Seite kommt an die hohe Seite der Wendekurve.",
+   "parts": [
+    { "uid": "p57", "part": "turn-b", "pos": [19,16,15], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Noch eine blaue Kurve",
+   "hint": "Genau auf die blaue Kurve darunter. So wächst der Kreisel.",
+   "parts": [
+    { "uid": "p58", "part": "turn-b", "pos": [14,16,18], "rot": 180 }
+   ]
+  },
+  {
+   "title": "Säule aus sieben kleinen Steinen",
+   "hint": "Steckt sie aufeinander. Neben die hohe Seite der Wendekurve.",
+   "parts": [
+    { "uid": "p59", "part": "brick-2x2", "pos": [19,22,0], "rot": 0 },
+    { "uid": "p60", "part": "brick-2x2", "pos": [19,22,3], "rot": 0 },
+    { "uid": "p61", "part": "brick-2x2", "pos": [19,22,6], "rot": 0 },
+    { "uid": "p62", "part": "brick-2x2", "pos": [19,22,9], "rot": 0 },
+    { "uid": "p63", "part": "brick-2x2", "pos": [19,22,12], "rot": 0 },
+    { "uid": "p64", "part": "brick-2x2", "pos": [19,22,15], "rot": 0 },
+    { "uid": "p65", "part": "brick-2x2", "pos": [19,22,18], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Säule aus sieben kleinen Steinen",
+   "hint": "Steckt sie aufeinander. Direkt daneben, genauso hoch.",
+   "parts": [
+    { "uid": "p66", "part": "brick-2x2", "pos": [19,24,0], "rot": 0 },
+    { "uid": "p67", "part": "brick-2x2", "pos": [19,24,3], "rot": 0 },
+    { "uid": "p68", "part": "brick-2x2", "pos": [19,24,6], "rot": 0 },
+    { "uid": "p69", "part": "brick-2x2", "pos": [19,24,9], "rot": 0 },
+    { "uid": "p70", "part": "brick-2x2", "pos": [19,24,12], "rot": 0 },
+    { "uid": "p71", "part": "brick-2x2", "pos": [19,24,15], "rot": 0 },
+    { "uid": "p72", "part": "brick-2x2", "pos": [19,24,18], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Gelbe Wendekurve",
+   "hint": "Auf die Säule. Eine Öffnung kommt an die hohe Seite der Wendekurve.",
+   "parts": [
+    { "uid": "p73", "part": "turn-a", "pos": [19,20,21], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Säule aus sieben kleinen Steinen",
+   "hint": "Steckt sie aufeinander. Dicht an die gelbe Kurve.",
+   "parts": [
+    { "uid": "p74", "part": "brick-2x2", "pos": [17,24,0], "rot": 0 },
+    { "uid": "p75", "part": "brick-2x2", "pos": [17,24,3], "rot": 0 },
+    { "uid": "p76", "part": "brick-2x2", "pos": [17,24,6], "rot": 0 },
+    { "uid": "p77", "part": "brick-2x2", "pos": [17,24,9], "rot": 0 },
+    { "uid": "p78", "part": "brick-2x2", "pos": [17,24,12], "rot": 0 },
+    { "uid": "p79", "part": "brick-2x2", "pos": [17,24,15], "rot": 0 },
+    { "uid": "p80", "part": "brick-2x2", "pos": [17,24,18], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Rampe",
+   "hint": "Die tiefe Seite kommt an die gelbe Kurve. Sie steht auf der Säule.",
+   "parts": [
+    { "uid": "p81", "part": "track-ramp", "pos": [15,24,21], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Säule aus acht kleinen Steinen",
+   "hint": "Steckt sie aufeinander. Dicht an die hohe Seite der Rampe.",
+   "parts": [
+    { "uid": "p82", "part": "brick-2x2", "pos": [13,24,0], "rot": 0 },
+    { "uid": "p83", "part": "brick-2x2", "pos": [13,24,3], "rot": 0 },
+    { "uid": "p84", "part": "brick-2x2", "pos": [13,24,6], "rot": 0 },
+    { "uid": "p85", "part": "brick-2x2", "pos": [13,24,9], "rot": 0 },
+    { "uid": "p86", "part": "brick-2x2", "pos": [13,24,12], "rot": 0 },
+    { "uid": "p87", "part": "brick-2x2", "pos": [13,24,15], "rot": 0 },
+    { "uid": "p88", "part": "brick-2x2", "pos": [13,24,18], "rot": 0 },
+    { "uid": "p89", "part": "brick-2x2", "pos": [13,24,21], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Der Start",
+   "hint": "Ganz oben drauf. Offen zur Bahn.",
+   "parts": [
+    { "uid": "p90", "part": "track-end", "pos": [13,24,24], "rot": 0 }
+   ]
+  }
+ ],
+ "start": {
+  "uid": "p90"
+ },
+ "goal": {
+  "uid": "p1"
+ },
+ "spots": [
+  "Im Kreisel",
+  "Auf der Brücke",
+  "Im Trichter",
+  "Herausgesprungen"
+ ],
+ "realTest": null
+}

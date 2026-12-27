@@ -1,0 +1,120 @@
+// Prüft alle bahn-*.json gegen R1 bis R9 (SPEC.md, 6.4) und baut daraus je eine Seite in fertig/.
+// Aufruf: node bahnen/bauen.mjs
+import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+const dir = fileURLToPath(new URL('.', import.meta.url)), read = f => readFileSync(dir + f, 'utf8');
+const kern = read('kern.js');
+const { T, LINE, foot, turnXY, route, track, launch, step, crash, GAP, H, ways } = new Function(kern + ';return{T,LINE,foot,turnXY,route,track,launch,step,crash,GAP,H,ways}')();
+
+for (const k in LINE) { const f = LINE[k]; let l; LINE[k] = () => (l ??= f()).map(p => [...p]); } // Mittellinien nur einmal berechnen
+const cells = (a, [x, y, w, d]) => { // gedrehtes Feld als Noppenliste
+  const out = [];
+  for (let i = x; i < x + w; i++) for (let j = y; j < y + d; j++) out.push(turnXY(a, i + .5, j + .5).map(Math.floor).join());
+  return out;
+};
+export function check(b) {
+  const err = [], done = [], need = {};
+  const fail = (rule, s, text) => err.push(`${b.id}, Schritt ${s}, ${rule}: ${text}`);
+  b.steps.forEach((s, i) => {
+    const nr = i + 1, before = [...done];
+    // Säule: bis zu 8 gleiche Steine genau übereinander gelten als ein Teil
+    const pile = s.parts.length > 1 && s.parts.every((a, k) => /^(brick|plate)/.test(a.part) && a.pos[0] === s.parts[0].pos[0] && a.pos[1] === s.parts[0].pos[1] && a.rot === s.parts[0].rot && a.pos[2] === s.parts[0].pos[2] + Math.round(T[a.part].h * 3) * k);
+    // Reihe: bis zu 5 Geraden hintereinander gelten ebenso als ein Teil
+    const row = s.parts.length > 1 && s.parts.every((a, k) => a.part === 'track-straight' && a.pos[2] === 0 && (!k || Math.abs(a.pos[0] - s.parts[k - 1].pos[0]) + Math.abs(a.pos[1] - s.parts[k - 1].pos[1]) === 2 && a.pos[0] - s.parts[k - 1].pos[0] === s.parts[1].pos[0] - s.parts[0].pos[0]));
+    const flach = b.level > 4 && s.parts.length > 1 && s.parts.every(a => /^brick/.test(a.part) && a.pos[2] === s.parts[0].pos[2]); // Wegsteine oder ein Turmring
+    let near = false;
+    // Baugruppe (ab Stufe 5): wird für sich zusammengesteckt, alle Teile hängen über Noppen zusammen
+    if (s.gruppe) {
+      const f = s.parts.map(a => { const t = T[a.part]; return { z: a.pos[2], o: a.pos[2] + Math.round(t.h * 3), top: t.top ? cells(a, t.top) : [], sock: new Set([t.sock || [0, 0, t.w, t.d], t.sock2 || [0, 0, 0, 0]].flatMap(q => cells(a, q))) }; }), da = new Set([0]);
+      for (let k = 0; k < f.length; k++) f.forEach((p, x) => { if (!da.has(x) && [...da].some(y => { const q = f[y]; return p.z === q.o && q.top.some(c => p.sock.has(c)) || q.z === p.o && p.top.some(c => q.sock.has(c)); })) da.add(x); });
+      if (b.level < 5 || da.size < f.length || f.length > 36 || new Set(s.parts.map(a => a.part)).size > 5) fail('R7', nr, 'keine gültige Baugruppe');
+    } else if (flach) { if (s.parts.length > 4) fail('R7', nr, 'höchstens 4 Steine auf einer Lage'); }
+    else if (s.parts.length < 1 || s.parts.length > (pile ? (b.level > 4 ? 12 : 8) : row ? 5 : 2) || new Set(s.parts.map(a => a.part)).size > 1) fail('R7', nr, 'höchstens 2 gleiche Teile je Schritt');
+    if (!i && s.parts.length !== 1) fail('R9', nr, 'erster Schritt braucht genau 1 Teil');
+    for (const a of s.parts) {
+      const t = T[a.part]; if (!t) { fail('R1', nr, `unbekanntes Teil ${a.part}`); continue; }
+      const [w, d] = foot(a), z = a.pos[2] / 3;
+      const n = { a, z, h: t.h, body: new Set(cells(a, [0, 0, t.w, t.d])), top: t.top ? cells(a, t.top) : [], x: a.pos[0], y: a.pos[1], w, d };
+      const sock = [t.sock || [0, 0, t.w, t.d], t.sock2 || [0, 0, 0, 0]].flatMap(f => cells(a, f));
+      if ((need[a.part] = (need[a.part] || 0) + 1) > t.q && !(b.level > 5 && /^brick/.test(a.part))) fail('R1', nr, `nur ${t.q}x ${t.n} im Set`);
+      if (n.x < 0 || n.y < 0 || n.x + w > 32 || n.y + d > 32 || z < 0) fail('R2', nr, `${a.uid} liegt neben der Platte`);
+      for (const o of done) if ([...n.body].some(c => o.body.has(c))) {
+        if (z < o.z + o.h - 1e-6 && o.z < z + n.h - 1e-6) fail('R2', nr, `${a.uid} überschneidet ${o.a.uid}`);
+        else if (o.z > z) fail('R4', nr, `${o.a.uid} ist im Weg über ${a.uid}`);
+      }
+      if (z > 0 && !(pile && a !== s.parts[0]) && !(s.gruppe ? done : before).some(o => Math.abs(o.z + o.h - z) < 1e-9 && o.top.some(c => sock.includes(c)))) fail('R3', nr, `${a.uid} steckt auf nichts`);
+      const touch = o => { const g = [Math.min(n.x + w, o.x + o.w) - Math.max(n.x, o.x), Math.min(n.y + d, o.y + o.d) - Math.max(n.y, o.y), Math.min(z + n.h, o.z + o.h) - Math.max(z, o.z)].sort((p, q) => p - q); return Math.abs(g[0]) < 1e-9 && g[1] > 0; };
+      if (before.some(touch)) near = true;
+      if (i && !(pile || row || s.gruppe ? near || a !== s.parts.at(-1) : (flach ? done : before).some(touch))) fail('R9', nr, `${a.uid} berührt kein früheres Teil`);
+      done.push(n);
+    }
+  });
+  const parts = b.steps.flatMap(s => s.parts), last = b.steps.length, rs = ways(b).map(w => route(parts, w.start.uid, w.goal.uid, w.start.dir));
+  for (const r of rs) {
+  if (!r.ok) fail('R5', last, `Weg endet nach ${r.used.map(a => a.uid).join(' > ')}`);
+  if (r.pts.some((p, i) => i && p[2] > r.pts[i - 1][2] + 1e-4)) fail('R6', last, 'Weg führt bergauf');
+  }
+  // Beim Zusammenstoß (crash) treffen sich beide Wege am selben Punkt
+  if (b.crash && rs.every(r => r.ok) && (rs.length !== 2 || rs[0].pts.at(-1).slice(0, 3).some((v, i) => Math.abs(v - rs[1].pts.at(-1)[i]) > 1e-6))) fail('R5', last, 'Die Wege treffen sich nicht in der Mitte');
+  // Jede Seite einer Kreuzung ist an eine Rinne angeschlossen oder durch ein Teil verschlossen
+  for (const o of done.filter(o => o.a.part === 'track-cross')) for (const [x, y] of [[-1, 0], [2, 0], [0, -1], [0, 2]]) {
+    const side = [0, 1].map(k => [o.x + x + (x ? 0 : k), o.y + y + (x ? k : 0)].join());
+    if (!done.some(p => p.z <= o.z && p.z + p.h > o.z && side.every(c => p.body.has(c)))) fail('R5', last, `${o.a.uid} ist an einer Seite offen`);
+  }
+  // R10: Zwei Steine, die zusammen genau einen größeren ergeben, werden durch ihn ersetzt, solange der Bestand reicht
+  const st = done.filter(o => /^brick/.test(o.a.part));
+  if (!b.bridge) for (const o of st) for (const p of st) if (o.z === p.z) { // bei Säulen (bridge) stehen kleine Steine absichtlich nebeneinander
+    const row = o.y === p.y && o.d === p.d && o.x + o.w === p.x, col = o.x === p.x && o.w === p.w && o.y + o.d === p.y;
+    if (!row && !col) continue;
+    const big = 'brick-' + [row ? o.w + p.w : o.w, col ? o.d + p.d : o.d].sort().join('x');
+    if (T[big] && (parts.filter(a => a.part === big).length < T[big].q)) fail('R10', last, `${o.a.uid} und ${p.a.uid} ergeben zusammen einen ${T[big].n}`);
+  }
+  // R11: Über der Rinne ist mindestens 1 Stein Platz für die Murmel. Wendekurven dürfen genau übereinander stecken (Kreisel), vom Owner bestätigt
+  const bows = done.filter(o => /^turn/.test(o.a.part)).map(o => [o, LINE[o.a.part]().map(([x, y, z]) => [...turnXY(o.a, x, y), z / H + o.z])]);
+  // Nur Teile ansehen, die über dieser Noppe liegen
+  const uber = new Map(), leer = []; for (const o of done) for (const c of o.body) uber.has(c) ? uber.get(c).push(o) : uber.set(c, [o]);
+  const bogen = new Map(); for (const q of bows) for (const c of q[0].body) bogen.has(c) ? bogen.get(c).push(q) : bogen.set(c, [q]);
+  for (const r of rs) for (const [x, y, z] of r.pts.slice(0, -1)) { // der letzte Punkt liegt genau am Stopper
+    const rim = z / H, c = [Math.floor(x - 1e-6), Math.floor(y - 1e-6)].join();
+    const o = (uber.get(c) || leer).find(o => o.a.part !== 'funnel' && o.z + o.h > rim + 1e-6 && (o.z < rim + 1 - 1e-6) && !r.used.includes(o.a) && !/^turn-[bc]/.test(o.a.part))
+      // auch die eigene Bahn darf nicht direkt auf der Rinne liegen, geprüft über die Breite der Murmel (Realtest bahn-14: blieb im Tunnel stecken)
+      || [-.5, .5].flatMap(u => [-.5, .5].flatMap(v => uber.get([Math.floor(x + u), Math.floor(y + v)].join()) || leer)).find(o => o.z > rim - .01 && o.z < rim + 1 - 1e-6 && !/^turn|funnel/.test(o.a.part) && r.used.includes(o.a))
+      || (bogen.get(c) || leer).find(([o, l]) => l.some(p => Math.hypot(p[0] - x, p[1] - y) < .8 && p[2] > rim + .3 && p[2] < rim + 1.65))?.[0];
+    if (o) { fail('R11', last, `unter ${o.a.uid} ist zu wenig Platz für die Murmel`); break; }
+  }
+  // R12: An die Murmel im Ziel kommt eine Hand heran: nichts darüber und auf einer Seite 4x4 Noppen ohne Teile, die mehr als 2 Steine hoch sind
+  if (!b.crash) for (const w of ways(b)) {
+    const g = done.find(o => o.a.uid === w.goal.uid), hit = (x, y) => done.some(o => o !== g && o.z + o.h > g.z + 2 && o.body.has([x, y].join()));
+    const oben = [...g.body].some(c => done.some(o => o !== g && o.body.has(c) && o.z > g.z));
+    const frei = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([x, y]) => [-1, 0, 1, 2].every(k => [1, 2, 3, 4].every(n => !hit(g.x + (x > 0 ? 1 + n : x < 0 ? -n : k), g.y + (y > 0 ? 1 + n : y < 0 ? -n : k)))));
+    if (oben || !frei) fail('R12', last, oben ? 'über dem Ziel ist ein Teil im Weg' : 'das Ziel ist von allen Seiten zugebaut');
+  }
+  const span = [, [10, 20], [21, 40], [36, 60], [61, 100], [81, 150], [151, 450]][b.level];
+  if (parts.length < span[0] || parts.length > span[1]) fail('R8', last, `${parts.length} Teile passen nicht zu Stufe ${b.level}`);
+  return { err, parts, rs };
+}
+export function simulate(r, knall) { // nur für die Animation, ersetzt keinen Realtest
+  const k = track(r.pts.map(([x, y, z, k, l]) => [x, y, z - GAP, k, l])), q = launch(); if (knall) crash(k); let t = 0, vmin = 99, vmax = 0, da = false;
+  while (!q.done && t < 30) { step(k, q, 1 / 480); t += 1 / 480; if (q.s < k.len - 1.5 && q.v > 0) vmin = Math.min(vmin, q.v); vmax = Math.max(vmax, q.v); if (q.s >= k.len - 1e-6) da = true; }
+  return { t, rest: knall && da ? 0 : k.len - q.s, // nach dem Zusammenstoß darf die Murmel zurückrollen
+    vmin, vmax };
+}
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  mkdirSync(dir + 'fertig', { recursive: true });
+  // Skript der Vorlage muss lesbar sein, sonst bleibt die Seite leer. new Function führt nichts aus
+  new Function(read('vorlage.html').match(/<script>([\s\S]*)<\/script>/)[1].replace('/*KERN*/', () => kern));
+  const gut = [], js = b => JSON.stringify(b);
+  const page = (file, titel, suche, list) => writeFileSync(dir + `fertig/${file}.html`, read('vorlage.html').replace('/*KERN*/', () => kern).replace('/*BAHNEN*/[]', () => js(list)).replaceAll('%TITEL%', titel).replaceAll('%SUCHE%', suche));
+  for (const f of readdirSync(dir).filter(f => /^bahn-\d+\.json$/.test(f)).sort()) {
+    const b = JSON.parse(read(f)), { err, parts, rs } = check(b);
+    if (err.length) { console.error(err.join('\n')); process.exitCode = 1; continue; }
+    const sims = rs.map(r => simulate(r, b.crash)), s = sims.find(s => !(s.rest <= 1.5) || s.t >= 30) || sims[0];
+    if (!(s.rest <= 1.5) || s.t >= 30) { console.error(`${b.id}: Murmel bleibt in der Animation ${s.rest.toFixed(1)} Noppen vor dem Ziel stehen`); process.exitCode = 1; continue; }
+    gut.push(b);
+    page(b.id, `Murmelbahn: ${b.name}`, `Bauanleitung für die Murmelbahn „${b.name}“ aus ${parts.length} Klemmbausteinen, Schritt für Schritt in drehbarem 3D. Erst Teile sammeln und abhaken, dann bauen und am Ende die Murmel rollen lassen. Bunte, kindgerechte Seite fürs Handy, ähnlich einem Bauheft für Bausteine.`, [b]);
+    console.log(`${b.id} „${b.name}“ ok: ${parts.length} Teile, ${b.steps.length} Schritte, ${sims.map(s => `Lauf ${s.t.toFixed(1)} s, Tempo ${s.vmin.toFixed(1)} bis ${s.vmax.toFixed(1)}`).join(' | ')}`);
+  }
+  // Die App: Startbildschirm mit allen Bahnen
+  page('index', 'Murmelbahn', `App mit ${gut.length} Murmelbahnen aus Klemmbausteinen zum Nachbauen. Auf dem Startbildschirm drehen sich alle Bahnen in 3D, man filtert nach Stufe und Besonderheiten und markiert gebaute Bahnen mit einem Stern. Jede Bahn öffnet eine Anleitung Schritt für Schritt mit Teileliste, drehbarem Modell und rollender Murmel. Bunt und kindgerecht fürs Handy, wie ein Bauheft.`, gut);
+  console.log(`App mit ${gut.length} Bahnen: fertig/index.html`);
+}

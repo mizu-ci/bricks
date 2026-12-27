@@ -1,0 +1,655 @@
+{
+ "id": "bahn-16",
+ "name": "Vierkreuz",
+ "level": 5,
+ "set": "set-504",
+ "tags": [
+  "Kreuzung",
+  "Kreisel",
+  "Trichter",
+  "Brücke",
+  "Wenden"
+ ],
+ "bridge": true,
+ "race": true,
+ "note": "Die Farbe ist egal, nur bei den Wendekurven nicht: Blau und Rot biegen in verschiedene Richtungen ab.",
+ "place": "Nehmt die große Bauplatte (32x32) und legt sie so hin wie im Bild. Die weiße Linie zeigt, wie viel Platz die fertige Bahn braucht: fast die ganze Platte.",
+ "status": "draft",
+ "steps": [
+  {
+   "area": "Anfang in der Ecke",
+   "title": "Ein langer Stein",
+   "hint": "Ganz in die Ecke hinten rechts, am rechten Rand entlang.",
+   "parts": [
+    { "uid": "p1", "part": "brick-2x4", "pos": [30,0,0], "rot": 90 }
+   ]
+  },
+  {
+   "area": "Anfang in der Ecke",
+   "title": "Noch ein langer Stein",
+   "hint": "Davor, wieder ganz am Rand.",
+   "parts": [
+    { "uid": "p2", "part": "brick-2x4", "pos": [30,4,0], "rot": 90 }
+   ]
+  },
+  {
+   "area": "Ziel 1 von 4",
+   "title": "Das Ziel",
+   "hint": "Direkt an den langen Stein, auch am Rand. Die offene Seite zeigt nach vorne.",
+   "parts": [
+    { "uid": "p3", "part": "track-end", "pos": [30,8,0], "rot": 90 }
+   ]
+  },
+  {
+   "area": "Ziel 1 von 4",
+   "title": "Großer Bogen",
+   "hint": "An das Ziel. Die andere Öffnung zeigt nach links.",
+   "parts": [
+    { "uid": "p4", "part": "track-arc", "pos": [28,10,0], "rot": 90 }
+   ]
+  },
+  {
+   "area": "Ziel 1 von 4",
+   "title": "Vier Geraden",
+   "hint": "An den Bogen, nach links. Alle hintereinander.",
+   "parts": [
+    { "uid": "p5", "part": "track-straight", "pos": [26,12,0], "rot": 0 },
+    { "uid": "p6", "part": "track-straight", "pos": [24,12,0], "rot": 0 },
+    { "uid": "p7", "part": "track-straight", "pos": [22,12,0], "rot": 0 },
+    { "uid": "p8", "part": "track-straight", "pos": [20,12,0], "rot": 0 }
+   ]
+  },
+  {
+   "area": "Kreuzungsfeld",
+   "title": "Die erste Kreuzung",
+   "hint": "An die Geraden.",
+   "parts": [
+    { "uid": "p9", "part": "track-cross", "pos": [18,12,0], "rot": 0 }
+   ]
+  },
+  {
+   "area": "Kreuzungsfeld",
+   "title": "Zwei Geraden",
+   "hint": "Eine nach links, eine nach vorne.",
+   "parts": [
+    { "uid": "p10", "part": "track-straight", "pos": [16,12,0], "rot": 0 },
+    { "uid": "p11", "part": "track-straight", "pos": [18,14,0], "rot": 90 }
+   ]
+  },
+  {
+   "area": "Kreuzungsfeld",
+   "title": "Zwei Kreuzungen",
+   "hint": "An jede Gerade eine.",
+   "parts": [
+    { "uid": "p12", "part": "track-cross", "pos": [14,12,0], "rot": 0 },
+    { "uid": "p13", "part": "track-cross", "pos": [18,16,0], "rot": 0 }
+   ]
+  },
+  {
+   "area": "Kreuzungsfeld",
+   "title": "Zwei Geraden",
+   "hint": "Sie zeigen beide zur leeren Ecke.",
+   "parts": [
+    { "uid": "p14", "part": "track-straight", "pos": [14,14,0], "rot": 90 },
+    { "uid": "p15", "part": "track-straight", "pos": [16,16,0], "rot": 0 }
+   ]
+  },
+  {
+   "area": "Kreuzungsfeld",
+   "title": "Die letzte Kreuzung",
+   "hint": "In die Ecke. Jetzt ist es ein Quadrat mit Loch.",
+   "parts": [
+    { "uid": "p16", "part": "track-cross", "pos": [14,16,0], "rot": 0 }
+   ]
+  },
+  {
+   "area": "Ziel 2 von 4",
+   "title": "Vier Geraden",
+   "hint": "An die Kreuzung, vorne rechts. Alle hintereinander.",
+   "parts": [
+    { "uid": "p17", "part": "track-straight", "pos": [18,18,0], "rot": 90 },
+    { "uid": "p18", "part": "track-straight", "pos": [18,20,0], "rot": 90 },
+    { "uid": "p19", "part": "track-straight", "pos": [18,22,0], "rot": 90 },
+    { "uid": "p20", "part": "track-straight", "pos": [18,24,0], "rot": 90 }
+   ]
+  },
+  {
+   "area": "Ziel 2 von 4",
+   "title": "Großer Bogen",
+   "hint": "An die Gerade. Die andere Öffnung zeigt nach rechts.",
+   "parts": [
+    { "uid": "p21", "part": "track-arc", "pos": [18,26,0], "rot": 180 }
+   ]
+  },
+  {
+   "area": "Ziel 2 von 4",
+   "title": "Das Ziel",
+   "hint": "An den Bogen.",
+   "parts": [
+    { "uid": "p22", "part": "track-end", "pos": [22,28,0], "rot": 180 }
+   ]
+  },
+  {
+   "area": "Ziel 3 von 4",
+   "title": "Drei Geraden",
+   "hint": "An die Kreuzung, links vorne. Alle hintereinander.",
+   "parts": [
+    { "uid": "p23", "part": "track-straight", "pos": [12,16,0], "rot": 0 },
+    { "uid": "p24", "part": "track-straight", "pos": [10,16,0], "rot": 0 },
+    { "uid": "p25", "part": "track-straight", "pos": [8,16,0], "rot": 0 }
+   ]
+  },
+  {
+   "area": "Ziel 3 von 4",
+   "title": "Großer Bogen",
+   "hint": "An die Gerade. Die andere Öffnung zeigt nach vorne.",
+   "parts": [
+    { "uid": "p26", "part": "track-arc", "pos": [4,16,0], "rot": 270 }
+   ]
+  },
+  {
+   "area": "Ziel 3 von 4",
+   "title": "Das Ziel",
+   "hint": "An den Bogen.",
+   "parts": [
+    { "uid": "p27", "part": "track-straight", "pos": [4,20,0], "rot": 270 }
+   ]
+  },
+  {
+   "area": "Ziel 3 von 4",
+   "title": "Stopper",
+   "hint": "Zwei Steine aufeinander, dicht vor die Öffnung. Hier bleibt die Murmel liegen.",
+   "parts": [
+    { "uid": "p28", "part": "brick-2x2", "pos": [4,22,0], "rot": 0 },
+    { "uid": "p29", "part": "brick-2x2", "pos": [4,22,3], "rot": 0 }
+   ]
+  },
+  {
+   "area": "Ziel 4 von 4",
+   "title": "Gerade",
+   "hint": "An die Kreuzung, hinten links.",
+   "parts": [
+    { "uid": "p30", "part": "track-straight", "pos": [14,10,0], "rot": 90 }
+   ]
+  },
+  {
+   "area": "Ziel 4 von 4",
+   "title": "Großer Bogen",
+   "hint": "An die Gerade. Die andere Öffnung zeigt nach rechts.",
+   "parts": [
+    { "uid": "p31", "part": "track-arc", "pos": [14,6,0], "rot": 270 }
+   ]
+  },
+  {
+   "area": "Ziel 4 von 4",
+   "title": "Zwei Geraden",
+   "hint": "An den Bogen. Alle hintereinander.",
+   "parts": [
+    { "uid": "p32", "part": "track-straight", "pos": [18,6,0], "rot": 0 },
+    { "uid": "p33", "part": "track-straight", "pos": [20,6,0], "rot": 0 }
+   ]
+  },
+  {
+   "area": "Ziel 4 von 4",
+   "title": "Großer Bogen",
+   "hint": "An die Gerade. Die andere Öffnung zeigt nach hinten.",
+   "parts": [
+    { "uid": "p34", "part": "track-arc", "pos": [22,4,0], "rot": 90 }
+   ]
+  },
+  {
+   "area": "Ziel 4 von 4",
+   "title": "Das Ziel",
+   "hint": "An den Bogen.",
+   "parts": [
+    { "uid": "p35", "part": "track-straight", "pos": [24,2,0], "rot": 90 }
+   ]
+  },
+  {
+   "area": "Ziel 4 von 4",
+   "title": "Stopper",
+   "hint": "Zwei Steine aufeinander, dicht vor die Öffnung. Hier bleibt die Murmel liegen.",
+   "parts": [
+    { "uid": "p36", "part": "brick-2x2", "pos": [24,0,0], "rot": 0 },
+    { "uid": "p37", "part": "brick-2x2", "pos": [24,0,3], "rot": 0 }
+   ]
+  },
+  {
+   "area": "Bahn 1 von 4: Blaue Kurven",
+   "title": "Gerade",
+   "hint": "An die freie Öffnung links.",
+   "parts": [
+    { "uid": "p38", "part": "track-straight", "pos": [12,12,0], "rot": 0 }
+   ]
+  },
+  {
+   "area": "Bahn 1 von 4: Blaue Kurven",
+   "title": "Großer Bogen",
+   "hint": "An die Gerade. Die andere Öffnung zeigt nach hinten.",
+   "parts": [
+    { "uid": "p39", "part": "track-arc", "pos": [8,10,0], "rot": 180 }
+   ]
+  },
+  {
+   "area": "Bahn 1 von 4: Blaue Kurven",
+   "title": "Gerade",
+   "hint": "An den Bogen.",
+   "parts": [
+    { "uid": "p40", "part": "track-straight", "pos": [8,8,0], "rot": 90 }
+   ]
+  },
+  {
+   "area": "Bahn 1 von 4: Blaue Kurven",
+   "title": "Großer Bogen",
+   "hint": "An die Gerade. Die andere Öffnung zeigt nach rechts.",
+   "parts": [
+    { "uid": "p41", "part": "track-arc", "pos": [8,4,0], "rot": 270 }
+   ]
+  },
+  {
+   "area": "Bahn 1 von 4: Blaue Kurven",
+   "title": "Blaue Wendekurve",
+   "hint": "Die tiefe Seite kommt an den Bogen.",
+   "parts": [
+    { "uid": "p42", "part": "turn-b", "pos": [12,0,0], "rot": 0 }
+   ]
+  },
+  {
+   "area": "Bahn 1 von 4: Blaue Kurven",
+   "title": "Blaue Kurve mit Stein",
+   "hint": "Die tiefe Seite kommt an die hohe Seite der Wendekurve.",
+   "gruppe": true,
+   "parts": [
+    { "uid": "p43", "part": "brick-2x4", "pos": [10,0,0], "rot": 90 },
+    { "uid": "p44", "part": "turn-b", "pos": [7,0,3], "rot": 180 }
+   ]
+  },
+  {
+   "area": "Bahn 1 von 4: Blaue Kurven",
+   "title": "Gelbe Kurve mit Säule",
+   "hint": "Eine Öffnung kommt an die hohe Seite der Wendekurve.",
+   "gruppe": true,
+   "parts": [
+    { "uid": "p45", "part": "brick-2x4", "pos": [12,6,0], "rot": 90 },
+    { "uid": "p46", "part": "brick-2x4", "pos": [12,6,3], "rot": 90 },
+    { "uid": "p47", "part": "turn-a", "pos": [12,4,6], "rot": 0 }
+   ]
+  },
+  {
+   "area": "Bahn 1 von 4: Blaue Kurven",
+   "title": "Rampe mit Säule",
+   "hint": "Die tiefe Seite kommt an die gelbe Kurve.",
+   "gruppe": true,
+   "parts": [
+    { "uid": "p48", "part": "brick-2x2", "pos": [10,8,0], "rot": 0 },
+    { "uid": "p49", "part": "brick-2x2", "pos": [10,8,3], "rot": 0 },
+    { "uid": "p50", "part": "track-ramp", "pos": [8,8,6], "rot": 0 }
+   ]
+  },
+  {
+   "area": "Bahn 1 von 4: Blaue Kurven",
+   "title": "Start mit Säule",
+   "hint": "Dicht an die hohe Seite der Rampe. Offen zur Bahn.",
+   "gruppe": true,
+   "parts": [
+    { "uid": "p51", "part": "brick-2x2", "pos": [6,8,0], "rot": 0 },
+    { "uid": "p52", "part": "brick-2x2", "pos": [6,8,3], "rot": 0 },
+    { "uid": "p53", "part": "brick-2x2", "pos": [6,8,6], "rot": 0 },
+    { "uid": "p54", "part": "track-end", "pos": [6,8,9], "rot": 0 }
+   ]
+  },
+  {
+   "area": "Bahn 2 von 4: Trichter",
+   "title": "Großer Bogen",
+   "hint": "An die freie Öffnung hinten. Die andere Öffnung zeigt nach rechts.",
+   "parts": [
+    { "uid": "p55", "part": "track-arc", "pos": [18,8,0], "rot": 270 }
+   ]
+  },
+  {
+   "area": "Bahn 2 von 4: Trichter",
+   "title": "Gerade",
+   "hint": "An den Bogen.",
+   "parts": [
+    { "uid": "p56", "part": "track-straight", "pos": [22,8,0], "rot": 0 }
+   ]
+  },
+  {
+   "area": "Bahn 2 von 4: Trichter",
+   "title": "Rampe",
+   "hint": "Die tiefe Seite kommt an die Gerade.",
+   "parts": [
+    { "uid": "p57", "part": "track-ramp", "pos": [24,8,0], "rot": 180 }
+   ]
+  },
+  {
+   "area": "Bahn 2 von 4: Trichter",
+   "title": "Säule aus drei kleinen Steinen",
+   "hint": "Steckt sie aufeinander. An die hohe Seite der Rampe. So kann die Murmel nicht heraus.",
+   "parts": [
+    { "uid": "p58", "part": "brick-2x2", "pos": [28,8,0], "rot": 0 },
+    { "uid": "p59", "part": "brick-2x2", "pos": [28,8,3], "rot": 0 },
+    { "uid": "p60", "part": "brick-2x2", "pos": [28,8,6], "rot": 0 }
+   ]
+  },
+  {
+   "area": "Bahn 2 von 4: Trichter",
+   "title": "Trichter mit zwei Säulen",
+   "hint": "Auf jede Seite der Rampe kommt eine Säule. Der Einlauf zeigt nach hinten.",
+   "gruppe": true,
+   "parts": [
+    { "uid": "p61", "part": "brick-2x2", "pos": [26,6,0], "rot": 0 },
+    { "uid": "p62", "part": "brick-2x2", "pos": [26,6,3], "rot": 0 },
+    { "uid": "p63", "part": "brick-2x2", "pos": [26,6,6], "rot": 0 },
+    { "uid": "p64", "part": "brick-2x2", "pos": [26,10,0], "rot": 0 },
+    { "uid": "p65", "part": "brick-2x2", "pos": [26,10,3], "rot": 0 },
+    { "uid": "p66", "part": "brick-2x2", "pos": [26,10,6], "rot": 0 },
+    { "uid": "p67", "part": "funnel", "pos": [24,6,9], "rot": 0 }
+   ]
+  },
+  {
+   "area": "Bahn 2 von 4: Trichter",
+   "title": "Rampe mit Säule",
+   "hint": "Die tiefe Seite kommt an den Einlauf vom Trichter.",
+   "gruppe": true,
+   "parts": [
+    { "uid": "p68", "part": "brick-2x2", "pos": [28,4,0], "rot": 0 },
+    { "uid": "p69", "part": "brick-2x2", "pos": [28,4,3], "rot": 0 },
+    { "uid": "p70", "part": "brick-2x2", "pos": [28,4,6], "rot": 0 },
+    { "uid": "p71", "part": "brick-2x2", "pos": [28,4,9], "rot": 0 },
+    { "uid": "p72", "part": "track-ramp", "pos": [28,2,12], "rot": 90 }
+   ]
+  },
+  {
+   "area": "Bahn 2 von 4: Trichter",
+   "title": "Start mit Säule",
+   "hint": "Dicht an die hohe Seite der Rampe. Offen zur Bahn.",
+   "gruppe": true,
+   "parts": [
+    { "uid": "p73", "part": "brick-2x2", "pos": [28,0,0], "rot": 0 },
+    { "uid": "p74", "part": "brick-2x2", "pos": [28,0,3], "rot": 0 },
+    { "uid": "p75", "part": "brick-2x2", "pos": [28,0,6], "rot": 0 },
+    { "uid": "p76", "part": "brick-2x2", "pos": [28,0,9], "rot": 0 },
+    { "uid": "p77", "part": "brick-2x2", "pos": [28,0,12], "rot": 0 },
+    { "uid": "p78", "part": "track-end", "pos": [28,0,15], "rot": 90 }
+   ]
+  },
+  {
+   "area": "Bahn 3 von 4: Schlängelbrücke",
+   "title": "Gerade",
+   "hint": "An die freie Öffnung rechts.",
+   "parts": [
+    { "uid": "p79", "part": "track-straight", "pos": [20,16,0], "rot": 0 }
+   ]
+  },
+  {
+   "area": "Bahn 3 von 4: Schlängelbrücke",
+   "title": "Rampe",
+   "hint": "Die tiefe Seite kommt an die Gerade.",
+   "parts": [
+    { "uid": "p80", "part": "track-ramp", "pos": [22,16,0], "rot": 180 }
+   ]
+  },
+  {
+   "area": "Bahn 3 von 4: Schlängelbrücke",
+   "title": "Rote Kurve mit Stein",
+   "hint": "Die tiefe Seite kommt an die hohe Seite der Rampe.",
+   "gruppe": true,
+   "parts": [
+    { "uid": "p81", "part": "brick-2x4", "pos": [26,16,0], "rot": 90 },
+    { "uid": "p82", "part": "turn-c", "pos": [26,16,3], "rot": 0 }
+   ]
+  },
+  {
+   "area": "Bahn 3 von 4: Schlängelbrücke",
+   "title": "Bogen mit zwei Säulen",
+   "hint": "Eine Öffnung an die hohe Seite der Wendekurve, die andere zeigt nach vorne.",
+   "gruppe": true,
+   "parts": [
+    { "uid": "p83", "part": "brick-2x2", "pos": [24,20,0], "rot": 0 },
+    { "uid": "p84", "part": "brick-2x2", "pos": [24,20,3], "rot": 0 },
+    { "uid": "p86", "part": "brick-2x2", "pos": [22,22,0], "rot": 0 },
+    { "uid": "p87", "part": "brick-2x2", "pos": [22,22,3], "rot": 0 },
+    { "uid": "p88", "part": "track-arc", "pos": [22,20,6], "rot": 270 }
+   ]
+  },
+  {
+   "area": "Bahn 3 von 4: Schlängelbrücke",
+   "title": "Bogen mit zwei Säulen",
+   "hint": "Eine Öffnung an den Bogen, die andere zeigt nach rechts.",
+   "gruppe": true,
+   "parts": [
+    { "uid": "p89", "part": "brick-2x2", "pos": [22,24,0], "rot": 0 },
+    { "uid": "p90", "part": "brick-2x2", "pos": [22,24,3], "rot": 0 },
+    { "uid": "p92", "part": "brick-2x4", "pos": [24,26,0], "rot": 0 },
+    { "uid": "p93", "part": "brick-2x4", "pos": [24,26,3], "rot": 0 },
+    { "uid": "p94", "part": "track-arc", "pos": [22,24,6], "rot": 180 }
+   ]
+  },
+  {
+   "area": "Bahn 3 von 4: Schlängelbrücke",
+   "title": "Rampe",
+   "hint": "Die tiefe Seite kommt an den Bogen. Sie steht auf der Säule.",
+   "parts": [
+    { "uid": "p95", "part": "track-ramp", "pos": [26,26,6], "rot": 180 }
+   ]
+  },
+  {
+   "area": "Bahn 3 von 4: Schlängelbrücke",
+   "title": "Start mit Säule",
+   "hint": "Dicht an die hohe Seite der Rampe. Offen zur Bahn.",
+   "gruppe": true,
+   "parts": [
+    { "uid": "p96", "part": "brick-2x2", "pos": [30,26,0], "rot": 0 },
+    { "uid": "p97", "part": "brick-2x2", "pos": [30,26,3], "rot": 0 },
+    { "uid": "p98", "part": "brick-2x2", "pos": [30,26,6], "rot": 0 },
+    { "uid": "p99", "part": "track-end", "pos": [30,26,9], "rot": 180 }
+   ]
+  },
+  {
+   "area": "Bahn 4 von 4: Roter Kreisel",
+   "title": "Drei Geraden",
+   "hint": "An die freie Öffnung vorne. Alle hintereinander.",
+   "parts": [
+    { "uid": "p100", "part": "track-straight", "pos": [14,18,0], "rot": 90 },
+    { "uid": "p101", "part": "track-straight", "pos": [14,20,0], "rot": 90 },
+    { "uid": "p102", "part": "track-straight", "pos": [14,22,0], "rot": 90 }
+   ]
+  },
+  {
+   "area": "Bahn 4 von 4: Roter Kreisel",
+   "title": "Rote Wendekurve",
+   "hint": "Die tiefe Seite kommt an die Gerade.",
+   "parts": [
+    { "uid": "p103", "part": "turn-c", "pos": [10,24,0], "rot": 90 }
+   ]
+  },
+  {
+   "area": "Bahn 4 von 4: Roter Kreisel",
+   "title": "Rote Kurve mit Stein",
+   "hint": "Die tiefe Seite kommt an die hohe Seite der Wendekurve.",
+   "gruppe": true,
+   "parts": [
+    { "uid": "p104", "part": "brick-2x4", "pos": [10,22,0], "rot": 0 },
+    { "uid": "p105", "part": "turn-c", "pos": [10,19,3], "rot": 270 }
+   ]
+  },
+  {
+   "area": "Bahn 4 von 4: Roter Kreisel",
+   "title": "Noch eine rote Kurve",
+   "hint": "Genau auf die rote Kurve darunter. So wächst der Kreisel.",
+   "parts": [
+    { "uid": "p106", "part": "turn-c", "pos": [10,24,6], "rot": 90 }
+   ]
+  },
+  {
+   "area": "Bahn 4 von 4: Roter Kreisel",
+   "title": "Gelbe Kurve mit zwei Säulen",
+   "hint": "Eine Öffnung kommt an die hohe Seite der Wendekurve.",
+   "gruppe": true,
+   "parts": [
+    { "uid": "p107", "part": "brick-2x2", "pos": [8,22,0], "rot": 0 },
+    { "uid": "p108", "part": "brick-2x2", "pos": [8,22,3], "rot": 0 },
+    { "uid": "p109", "part": "brick-2x2", "pos": [8,22,6], "rot": 0 },
+    { "uid": "p110", "part": "brick-2x2", "pos": [6,22,0], "rot": 0 },
+    { "uid": "p111", "part": "brick-2x2", "pos": [6,22,3], "rot": 0 },
+    { "uid": "p112", "part": "brick-2x2", "pos": [6,22,6], "rot": 0 },
+    { "uid": "p113", "part": "turn-a", "pos": [6,19,9], "rot": 270 }
+   ]
+  },
+  {
+   "area": "Bahn 4 von 4: Roter Kreisel",
+   "title": "Rampe mit Säule",
+   "hint": "Die tiefe Seite kommt an die gelbe Kurve.",
+   "gruppe": true,
+   "parts": [
+    { "uid": "p114", "part": "brick-2x2", "pos": [6,24,0], "rot": 0 },
+    { "uid": "p115", "part": "brick-2x2", "pos": [6,24,3], "rot": 0 },
+    { "uid": "p116", "part": "brick-2x2", "pos": [6,24,6], "rot": 0 },
+    { "uid": "p117", "part": "track-ramp", "pos": [6,24,9], "rot": 270 }
+   ]
+  },
+  {
+   "area": "Bahn 4 von 4: Roter Kreisel",
+   "title": "Start mit Säule",
+   "hint": "Dicht an die hohe Seite der Rampe. Offen zur Bahn.",
+   "gruppe": true,
+   "parts": [
+    { "uid": "p118", "part": "brick-2x2", "pos": [6,28,0], "rot": 0 },
+    { "uid": "p119", "part": "brick-2x2", "pos": [6,28,3], "rot": 0 },
+    { "uid": "p120", "part": "brick-2x2", "pos": [6,28,6], "rot": 0 },
+    { "uid": "p121", "part": "brick-2x2", "pos": [6,28,9], "rot": 0 },
+    { "uid": "p122", "part": "track-end", "pos": [6,28,12], "rot": 270 }
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "name": "Blaue Kurven",
+   "end": "im Ziel 1",
+   "start": {
+    "uid": "p54"
+   },
+   "goal": {
+    "uid": "p3"
+   }
+  },
+  {
+   "name": "Trichter",
+   "end": "im Ziel 2",
+   "start": {
+    "uid": "p78"
+   },
+   "goal": {
+    "uid": "p22"
+   }
+  },
+  {
+   "name": "Schlängelbrücke",
+   "end": "im Ziel 3",
+   "start": {
+    "uid": "p99"
+   },
+   "goal": {
+    "uid": "p27"
+   }
+  },
+  {
+   "name": "Roter Kreisel",
+   "end": "im Ziel 4",
+   "start": {
+    "uid": "p122"
+   },
+   "goal": {
+    "uid": "p35"
+   }
+  }
+ ],
+ "spots": [
+  "Kreuzungsfeld",
+  "Blaue Kurven",
+  "Trichter",
+  "Schlängelbrücke",
+  "Roter Kreisel",
+  "Falsches Ziel",
+  "Murmeln stoßen zusammen",
+  "Herausgesprungen"
+ ],
+ "realTest": null,
+ "umzug": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  29,
+  30,
+  30,
+  31,
+  31,
+  32,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  37,
+  37,
+  38,
+  38,
+  39,
+  39,
+  40,
+  41,
+  42,
+  42,
+  43,
+  43,
+  43,
+  43,
+  44,
+  44,
+  44,
+  44,
+  45,
+  46,
+  46,
+  47,
+  48,
+  49,
+  49,
+  50,
+  51,
+  51,
+  51,
+  52,
+  52,
+  53,
+  53
+ ]
+}

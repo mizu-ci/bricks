@@ -1,0 +1,6 @@
+import{strecke}from'./basis3.mjs';import{readFileSync,readdirSync}from'node:fs';import{rennen}from'../bahnen/strecke.mjs';import{check}from'../bahnen/bauen.mjs';
+const src=readFileSync('../bahnen/kern.js','utf8'),MUS=[.03,.04,.05,.055,.06,.065,.07,.08],KS=MUS.map(m=>new Function(src.replace('MU=.03','MU='+m)+';return{route,track,launch,step,GAP}')());
+const halt=s=>{let ok=0;for(const[i,K]of KS.entries()){const r=K.route(s.P,s.b.start.uid,s.b.goal.uid),k=K.track(r.pts.map(([x,y,z,q,l])=>[x,y,z-K.GAP,q,l])),q=K.launch();let t=0;while(!q.done&&t<70){K.step(k,q,1/240);t+=1/240}if(k.len-q.s>1.5)break;ok=MUS[i]}return ok};
+const out=[];for(const f of readdirSync('.').filter(f=>/^trep-\d+\.json$/.test(f)))for(const g of JSON.parse(readFileSync(f))){const o={halt:halt(strecke(g.w.split(' '))),t:g.t,len:g.len,n:g.n,F:g.F,turn:g.l+g.r,y:g.y,p:g.p,side:g.side,w:g.w,bau:[]};
+ for(let d=0;d<4;d++){try{const b=rennen({id:'bahn-20',name:'x',tags:[],spots:[],wegName:'Der Bergweg',bahnen:[{name:'x',weg:g.w,dreh:d,ort:[0,0]}]},true);const e=check(b).err;o.bau.push(d+':'+(e.length?e[0].slice(9,60):b.steps.flatMap(s=>s.parts).length+'T'))}catch(e){o.bau.push(d+':'+e.message.slice(0,40))}}out.push(o)}
+out.sort((a,b)=>(b.t+b.turn*2+b.F*4+b.y+b.len/3)-(a.t+a.turn*2+a.F*4+a.y+a.len/3));for(const o of out)console.log(JSON.stringify(o));

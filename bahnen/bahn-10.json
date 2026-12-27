@@ -1,0 +1,154 @@
+{
+ "id": "bahn-10",
+ "name": "Kreiselturm",
+ "level": 2,
+ "set": "set-504",
+ "tags": [
+  "Kreisel",
+  "Wenden"
+ ],
+ "bridge": true,
+ "note": "Die Farbe ist egal, nur bei den Wendekurven nicht: Blau und Rot biegen in verschiedene Richtungen ab.",
+ "status": "draft",
+ "view": 0.5,
+ "steps": [
+  {
+   "title": "Das Ziel",
+   "hint": "Damit geht es los. Die offene Seite zeigt nach links.",
+   "parts": [
+    { "uid": "p1", "part": "track-end", "pos": [21,11,0], "rot": 180 }
+   ]
+  },
+  {
+   "title": "Gerade",
+   "hint": "An das Ziel.",
+   "parts": [
+    { "uid": "p2", "part": "track-straight", "pos": [19,11,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Gerade",
+   "hint": "An die Gerade.",
+   "parts": [
+    { "uid": "p3", "part": "track-straight", "pos": [17,11,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Gerade",
+   "hint": "An die Gerade.",
+   "parts": [
+    { "uid": "p4", "part": "track-straight", "pos": [15,11,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Blaue Wendekurve",
+   "hint": "Die tiefe Seite kommt an die Gerade.",
+   "parts": [
+    { "uid": "p5", "part": "turn-b", "pos": [10,11,0], "rot": 180 }
+   ]
+  },
+  {
+   "title": "Ein langer Stein",
+   "hint": "Dicht an die hohe Seite der Wendekurve.",
+   "parts": [
+    { "uid": "p6", "part": "brick-2x4", "pos": [15,13,0], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Blaue Wendekurve",
+   "hint": "Auf die Säule. Die tiefe Seite kommt an die hohe Seite der Wendekurve.",
+   "parts": [
+    { "uid": "p7", "part": "turn-b", "pos": [15,11,3], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Noch eine blaue Kurve",
+   "hint": "Genau auf die blaue Kurve darunter. So wächst der Kreisel.",
+   "parts": [
+    { "uid": "p8", "part": "turn-b", "pos": [10,11,6], "rot": 180 }
+   ]
+  },
+  {
+   "title": "Noch eine blaue Kurve",
+   "hint": "Genau auf die blaue Kurve darunter. So wächst der Kreisel.",
+   "parts": [
+    { "uid": "p9", "part": "turn-b", "pos": [15,11,9], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Noch eine blaue Kurve",
+   "hint": "Genau auf die blaue Kurve darunter. So wächst der Kreisel.",
+   "parts": [
+    { "uid": "p10", "part": "turn-b", "pos": [10,11,12], "rot": 180 }
+   ]
+  },
+  {
+   "title": "Säule aus fünf langen Steinen",
+   "hint": "Steckt sie aufeinander. Neben die hohe Seite der Wendekurve.",
+   "parts": [
+    { "uid": "p11", "part": "brick-2x4", "pos": [15,17,0], "rot": 90 },
+    { "uid": "p12", "part": "brick-2x4", "pos": [15,17,3], "rot": 90 },
+    { "uid": "p13", "part": "brick-2x4", "pos": [15,17,6], "rot": 90 },
+    { "uid": "p14", "part": "brick-2x4", "pos": [15,17,9], "rot": 90 },
+    { "uid": "p15", "part": "brick-2x4", "pos": [15,17,12], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Gelbe Wendekurve",
+   "hint": "Auf die Säule. Eine Öffnung kommt an die hohe Seite der Wendekurve.",
+   "parts": [
+    { "uid": "p16", "part": "turn-a", "pos": [15,15,15], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Säule aus fünf kleinen Steinen",
+   "hint": "Steckt sie aufeinander. Dicht an die gelbe Kurve.",
+   "parts": [
+    { "uid": "p17", "part": "brick-2x2", "pos": [13,19,0], "rot": 0 },
+    { "uid": "p18", "part": "brick-2x2", "pos": [13,19,3], "rot": 0 },
+    { "uid": "p19", "part": "brick-2x2", "pos": [13,19,6], "rot": 0 },
+    { "uid": "p20", "part": "brick-2x2", "pos": [13,19,9], "rot": 0 },
+    { "uid": "p21", "part": "brick-2x2", "pos": [13,19,12], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Rampe",
+   "hint": "Die tiefe Seite kommt an die gelbe Kurve. Sie steht auf der Säule.",
+   "parts": [
+    { "uid": "p22", "part": "track-ramp", "pos": [11,19,15], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Säule aus sechs kleinen Steinen",
+   "hint": "Steckt sie aufeinander. Dicht an die hohe Seite der Rampe.",
+   "parts": [
+    { "uid": "p23", "part": "brick-2x2", "pos": [9,19,0], "rot": 0 },
+    { "uid": "p24", "part": "brick-2x2", "pos": [9,19,3], "rot": 0 },
+    { "uid": "p25", "part": "brick-2x2", "pos": [9,19,6], "rot": 0 },
+    { "uid": "p26", "part": "brick-2x2", "pos": [9,19,9], "rot": 0 },
+    { "uid": "p27", "part": "brick-2x2", "pos": [9,19,12], "rot": 0 },
+    { "uid": "p28", "part": "brick-2x2", "pos": [9,19,15], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Der Start",
+   "hint": "Ganz oben drauf. Offen zur Bahn.",
+   "parts": [
+    { "uid": "p29", "part": "track-end", "pos": [9,19,18], "rot": 0 }
+   ]
+  }
+ ],
+ "start": {
+  "uid": "p29"
+ },
+ "goal": {
+  "uid": "p1"
+ },
+ "spots": [
+  "In der gelben Kurve",
+  "Im Kreisel",
+  "Unter dem Kreisel",
+  "Herausgesprungen"
+ ],
+ "realTest": null
+}

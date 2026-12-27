@@ -1,0 +1,330 @@
+{
+ "id": "bahn-08",
+ "name": "Zwillingstrichter",
+ "level": 4,
+ "set": "set-504",
+ "tags": ["Trichter", "Rennen", "Wenden"],
+ "note": "Die Farbe ist egal, nur die zwei Wendekurven müssen rot sein. Die blauen sind spiegelverkehrt.",
+ "status": "draft",
+ "race": true,
+ "removed": [9],
+ "steps": [
+  {
+   "title": "Dreier-Stein auf die Platte",
+   "hint": "Er zeigt nach vorne. Damit geht es los.",
+   "parts": [
+    { "uid": "p1", "part": "brick-2x3", "pos": [15,16,0], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Dreier-Stein dahinter",
+   "hint": "Hinten daran, in einer Linie.",
+   "parts": [
+    { "uid": "p2", "part": "brick-2x3", "pos": [15,13,0], "rot": 270 }
+   ]
+  },
+  {
+   "title": "Zwei Dreier-Steine",
+   "hint": "Je einer an jedes Ende. Das wird die Mauer für beide Seiten.",
+   "parts": [
+    { "uid": "p3", "part": "brick-2x3", "pos": [15,19,0], "rot": 90 },
+    { "uid": "p4", "part": "brick-2x3", "pos": [15,10,0], "rot": 270 }
+   ]
+  },
+  {
+   "title": "Zwei schmale Dreier",
+   "hint": "Je einer an die Enden der Mauer. Vorne links bündig, hinten rechts bündig.",
+   "parts": [
+    { "uid": "p5", "part": "brick-1x3", "pos": [15,22,0], "rot": 90 },
+    { "uid": "p6", "part": "brick-1x3", "pos": [16,7,0], "rot": 270 }
+   ]
+  },
+  {
+   "title": "Zwei schmale Steine",
+   "hint": "Quer an die schmalen Dreier. Lasst zur Mauer einen Streifen frei, wie im Bild.",
+   "parts": [
+    { "uid": "p7", "part": "brick-1x2", "pos": [13,23,0], "rot": 0 },
+    { "uid": "p8", "part": "brick-1x2", "pos": [17,8,0], "rot": 180 }
+   ]
+  },
+  {
+   "title": "Zwei schmale Steine ans Ende",
+   "hint": "Je einer in einer Linie an die schmalen Dreier.",
+   "parts": [
+    { "uid": "p9", "part": "brick-1x2", "pos": [15,25,0], "rot": 90 },
+    { "uid": "p10", "part": "brick-1x2", "pos": [16,5,0], "rot": 270 }
+   ]
+  },
+  {
+   "title": "Noch zwei schmale Steine",
+   "hint": "Quer an die Enden. Dazwischen bleibt eine Gasse.",
+   "parts": [
+    { "uid": "p11", "part": "brick-1x2", "pos": [13,26,0], "rot": 0 },
+    { "uid": "p12", "part": "brick-1x2", "pos": [17,5,0], "rot": 180 }
+   ]
+  },
+  {
+   "title": "Zwei lange Steine in die Gasse",
+   "hint": "Je einer ganz hinein. Außen schaut er heraus.",
+   "parts": [
+    { "uid": "p70", "part": "brick-2x4", "pos": [11,24,0], "rot": 0 },
+    { "uid": "p71", "part": "brick-2x4", "pos": [17,6,0], "rot": 180 }
+   ]
+  },
+  {
+   "title": "Zwei rote Kurven",
+   "hint": "Die hohe Seite kommt an die Gasse. Der Bogen zeigt nach außen.",
+   "parts": [
+    { "uid": "p17", "part": "turn-c", "pos": [6,24,0], "rot": 180 },
+    { "uid": "p18", "part": "turn-c", "pos": [21,2,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Zwei Geraden",
+   "hint": "Je eine an die tiefe Seite der roten Kurve.",
+   "parts": [
+    { "uid": "p19", "part": "track-straight", "pos": [11,28,0], "rot": 0 },
+    { "uid": "p20", "part": "track-straight", "pos": [19,2,0], "rot": 180 }
+   ]
+  },
+  {
+   "title": "Noch zwei Geraden",
+   "hint": "Je eine daran, in einer Linie.",
+   "parts": [
+    { "uid": "p21", "part": "track-straight", "pos": [13,28,0], "rot": 0 },
+    { "uid": "p22", "part": "track-straight", "pos": [17,2,0], "rot": 180 }
+   ]
+  },
+  {
+   "title": "Zwei Ziele",
+   "hint": "Je ein Endstück an die Geraden. Offen zur Geraden.",
+   "parts": [
+    { "uid": "p23", "part": "track-end", "pos": [15,28,0], "rot": 180 },
+    { "uid": "p24", "part": "track-end", "pos": [15,2,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Zwei Rampen in die Gasse",
+   "hint": "Oben auf die langen Steine in der Gasse. Die tiefe Seite kommt an die rote Kurve.",
+   "parts": [
+    { "uid": "p25", "part": "track-ramp", "pos": [11,24,3], "rot": 180 },
+    { "uid": "p26", "part": "track-ramp", "pos": [17,6,3], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Zweite Reihe: langer Stein",
+   "hint": "Genau in die Mitte der Mauer.",
+   "parts": [
+    { "uid": "p27", "part": "brick-2x4", "pos": [15,14,3], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Zwei lange Steine",
+   "hint": "Je einer vor und hinter den ersten.",
+   "parts": [
+    { "uid": "p28", "part": "brick-2x4", "pos": [15,18,3], "rot": 90 },
+    { "uid": "p29", "part": "brick-2x4", "pos": [15,10,3], "rot": 270 }
+   ]
+  },
+  {
+   "title": "Zwei schmale Steine",
+   "hint": "Quer an die Enden der Mauer.",
+   "parts": [
+    { "uid": "p30", "part": "brick-1x2", "pos": [15,22,3], "rot": 0 },
+    { "uid": "p31", "part": "brick-1x2", "pos": [15,9,3], "rot": 180 }
+   ]
+  },
+  {
+   "title": "Zwei schmale Dreier",
+   "hint": "Quer davor. Sie schauen zur Gasse heraus.",
+   "parts": [
+    { "uid": "p32", "part": "brick-1x3", "pos": [13,23,3], "rot": 0 },
+    { "uid": "p33", "part": "brick-1x3", "pos": [16,8,3], "rot": 180 }
+   ]
+  },
+  {
+   "title": "Zwei schmale Steine",
+   "hint": "Je einer hinter die hohe Seite der Rampe.",
+   "parts": [
+    { "uid": "p34", "part": "brick-1x2", "pos": [15,24,3], "rot": 90 },
+    { "uid": "p35", "part": "brick-1x2", "pos": [16,6,3], "rot": 270 }
+   ]
+  },
+  {
+   "title": "Zwei schmale Dreier",
+   "hint": "Quer ans Ende. Die Rampe liegt jetzt dazwischen.",
+   "parts": [
+    { "uid": "p36", "part": "brick-1x3", "pos": [13,26,3], "rot": 0 },
+    { "uid": "p37", "part": "brick-1x3", "pos": [16,5,3], "rot": 180 }
+   ]
+  },
+  {
+   "title": "Dritte Reihe: zwei Dreier-Steine",
+   "hint": "In die Mitte der Mauer, dicht aneinander.",
+   "parts": [
+    { "uid": "p38", "part": "brick-2x3", "pos": [15,16,6], "rot": 90 },
+    { "uid": "p39", "part": "brick-2x3", "pos": [15,13,6], "rot": 270 }
+   ]
+  },
+  {
+   "title": "Noch zwei Dreier-Steine",
+   "hint": "Je einer an jedes Ende.",
+   "parts": [
+    { "uid": "p40", "part": "brick-2x3", "pos": [15,19,6], "rot": 90 },
+    { "uid": "p41", "part": "brick-2x3", "pos": [15,10,6], "rot": 270 }
+   ]
+  },
+  {
+   "title": "Zwei schmale Dreier",
+   "hint": "Je einer an die Enden der Mauer, wie in der ersten Reihe.",
+   "parts": [
+    { "uid": "p42", "part": "brick-1x3", "pos": [15,22,6], "rot": 90 },
+    { "uid": "p43", "part": "brick-1x3", "pos": [16,7,6], "rot": 270 }
+   ]
+  },
+  {
+   "title": "Zwei schmale Steine",
+   "hint": "Quer an die schmalen Dreier, neben die Rampe.",
+   "parts": [
+    { "uid": "p44", "part": "brick-1x2", "pos": [13,23,6], "rot": 0 },
+    { "uid": "p45", "part": "brick-1x2", "pos": [17,8,6], "rot": 180 }
+   ]
+  },
+  {
+   "title": "Zwei schmale Steine ans Ende",
+   "hint": "In einer Linie an die schmalen Dreier.",
+   "parts": [
+    { "uid": "p46", "part": "brick-1x2", "pos": [15,25,6], "rot": 90 },
+    { "uid": "p47", "part": "brick-1x2", "pos": [16,5,6], "rot": 270 }
+   ]
+  },
+  {
+   "title": "Noch zwei schmale Steine",
+   "hint": "Quer ans Ende, auf die andere Seite der Rampe.",
+   "parts": [
+    { "uid": "p48", "part": "brick-1x2", "pos": [13,26,6], "rot": 0 },
+    { "uid": "p49", "part": "brick-1x2", "pos": [17,5,6], "rot": 180 }
+   ]
+  },
+  {
+   "title": "Vierte Reihe: langer Stein",
+   "hint": "Genau in die Mitte der Mauer.",
+   "parts": [
+    { "uid": "p50", "part": "brick-2x4", "pos": [15,14,9], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Zwei lange Steine",
+   "hint": "Je einer vor und hinter den ersten.",
+   "parts": [
+    { "uid": "p51", "part": "brick-2x4", "pos": [15,18,9], "rot": 90 },
+    { "uid": "p52", "part": "brick-2x4", "pos": [15,10,9], "rot": 270 }
+   ]
+  },
+  {
+   "title": "Zwei schmale Dreier",
+   "hint": "Quer. Hier steht gleich ein Fuß vom Trichter.",
+   "parts": [
+    { "uid": "p53", "part": "brick-1x3", "pos": [13,23,9], "rot": 0 },
+    { "uid": "p54", "part": "brick-1x3", "pos": [16,8,9], "rot": 180 }
+   ]
+  },
+  {
+   "title": "Zwei schmale Steine",
+   "hint": "Je einer hinter die Rampe.",
+   "parts": [
+    { "uid": "p55", "part": "brick-1x2", "pos": [15,24,9], "rot": 90 },
+    { "uid": "p56", "part": "brick-1x2", "pos": [16,6,9], "rot": 270 }
+   ]
+  },
+  {
+   "title": "Zwei schmale Dreier",
+   "hint": "Quer ans Ende. Hier steht der andere Fuß.",
+   "parts": [
+    { "uid": "p57", "part": "brick-1x3", "pos": [13,26,9], "rot": 0 },
+    { "uid": "p58", "part": "brick-1x3", "pos": [16,5,9], "rot": 180 }
+   ]
+  },
+  {
+   "title": "Fünfte Reihe: zwei lange Steine",
+   "hint": "In die Mitte der Mauer, dicht aneinander.",
+   "parts": [
+    { "uid": "p59", "part": "brick-2x4", "pos": [15,16,12], "rot": 90 },
+    { "uid": "p60", "part": "brick-2x4", "pos": [15,12,12], "rot": 270 }
+   ]
+  },
+  {
+   "title": "Zwei kleine Steine",
+   "hint": "Je einer an jedes Ende.",
+   "parts": [
+    { "uid": "p61", "part": "brick-2x2", "pos": [15,20,12], "rot": 0 },
+    { "uid": "p62", "part": "brick-2x2", "pos": [15,10,12], "rot": 180 }
+   ]
+  },
+  {
+   "title": "Zwei Trichter",
+   "hint": "Der Einlauf kommt an die Mauer. Die Füße stehen auf beiden Seiten der Rampe.",
+   "parts": [
+    { "uid": "p63", "part": "funnel", "pos": [11,22,12], "rot": 0 },
+    { "uid": "p64", "part": "funnel", "pos": [15,4,12], "rot": 180 }
+   ]
+  },
+  {
+   "title": "Langer Stein obendrauf",
+   "hint": "Genau in die Mitte. Jetzt ist der Turm 6 Steine hoch.",
+   "parts": [
+    { "uid": "p65", "part": "brick-2x4", "pos": [15,14,15], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Zwei Rampen",
+   "hint": "Die hohe Seite kommt an den obersten Stein, die tiefe an den Trichter.",
+   "parts": [
+    { "uid": "p66", "part": "track-ramp", "pos": [15,18,15], "rot": 90 },
+    { "uid": "p67", "part": "track-ramp", "pos": [15,10,15], "rot": 270 }
+   ]
+  },
+  {
+   "title": "Zwei Starts",
+   "hint": "Oben auf den Turm, Rücken an Rücken. Offen zu den Rampen.",
+   "parts": [
+    { "uid": "p68", "part": "track-end", "pos": [15,16,18], "rot": 90 },
+    { "uid": "p69", "part": "track-end", "pos": [15,14,18], "rot": 270 }
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "name": "vorne",
+   "end": "im vorderen Ziel",
+   "start": {
+    "uid": "p68"
+   },
+   "goal": {
+    "uid": "p23"
+   }
+  },
+  {
+   "name": "hinten",
+   "end": "im hinteren Ziel",
+   "start": {
+    "uid": "p69"
+   },
+   "goal": {
+    "uid": "p24"
+   }
+  }
+ ],
+ "spots": [
+  "Vorne: Trichter",
+  "Vorne: unter dem Trichter",
+  "Vorne: rote Kurve",
+  "Hinten: Trichter",
+  "Hinten: unter dem Trichter",
+  "Hinten: rote Kurve",
+  "Obere Rampe",
+  "Vor dem Ziel",
+  "Herausgesprungen"
+ ],
+ "realTest": null
+}

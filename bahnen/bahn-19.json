@@ -1,0 +1,4693 @@
+{
+ "id": "bahn-19",
+ "name": "Murmelschloss",
+ "level": 6,
+ "set": "set-504",
+ "tags": [
+  "Kreuzung",
+  "Rennen",
+  "Kreisel",
+  "Trichter",
+  "Brücke",
+  "Wenden",
+  "Tunnel"
+ ],
+ "bridge": true,
+ "race": true,
+ "note": "Die Farbe ist egal, nur bei den Wendekurven nicht: Blau und Rot biegen in verschiedene Richtungen ab.",
+ "place": "Nehmt die große Bauplatte (32x32), die Bahn braucht fast alles davon. Ihr braucht mehr normale Steine als in einem Set, schaut vorher in die Teileliste. Ein langer Stein geht auch als zwei kleine. Drückt jeden Stein fest und verteilt den Bau auf mehrere Tage.",
+ "status": "draft",
+ "steps": [
+  {
+   "area": "Der Schlossweg",
+   "title": "Ein langer Stein",
+   "hint": "Damit geht es los. Ganz in die Ecke vorne links.",
+   "parts": [
+    { "uid": "p1", "part": "brick-2x4", "pos": [0,28,0], "rot": 90 }
+   ]
+  },
+  {
+   "area": "Der Schlossweg",
+   "title": "Drei Wegsteine",
+   "hint": "Direkt daran: nach hinten.",
+   "parts": [
+    { "uid": "p2", "part": "brick-2x4", "pos": [0,24,0], "rot": 90 },
+    { "uid": "p3", "part": "brick-2x3", "pos": [0,21,0], "rot": 90 },
+    { "uid": "p4", "part": "brick-2x4", "pos": [0,17,0], "rot": 90 }
+   ]
+  },
+  {
+   "area": "Der Schlossweg",
+   "title": "Drei Wegsteine",
+   "hint": "Direkt daran: nach rechts.",
+   "parts": [
+    { "uid": "p5", "part": "brick-2x4", "pos": [2,19,0], "rot": 0 },
+    { "uid": "p6", "part": "brick-2x3", "pos": [6,19,0], "rot": 0 },
+    { "uid": "p7", "part": "brick-2x4", "pos": [9,19,0], "rot": 0 }
+   ]
+  },
+  {
+   "area": "Der Schlossweg",
+   "title": "Zwei Wegsteine",
+   "hint": "Direkt daran: nach hinten, dann nach rechts.",
+   "parts": [
+    { "uid": "p8", "part": "brick-2x4", "pos": [9,15,0], "rot": 90 },
+    { "uid": "p9", "part": "brick-2x2", "pos": [11,15,0], "rot": 0 }
+   ]
+  },
+  {
+   "area": "Der Schlossturm",
+   "title": "Hier entsteht der Turm",
+   "hint": "Ans Ende vom Schlossweg. Dicht daran, immer im Kreis herum. Jetzt ist der Ring zu. In der Mitte bleibt ein Loch.",
+   "parts": [
+    { "uid": "p10", "part": "brick-2x4", "pos": [13,15,0], "rot": 90 },
+    { "uid": "p11", "part": "brick-2x4", "pos": [13,13,0], "rot": 0 },
+    { "uid": "p12", "part": "brick-2x4", "pos": [17,13,0], "rot": 90 },
+    { "uid": "p13", "part": "brick-2x4", "pos": [15,17,0], "rot": 0 }
+   ]
+  },
+  {
+   "area": "Der Schlossturm",
+   "title": "Vier lange Steine",
+   "hint": "Oben auf den Ring, über die Fugen. So hält der Turm gut. Der zweite Ring ist fertig.",
+   "parts": [
+    { "uid": "p14", "part": "brick-2x4", "pos": [13,13,3], "rot": 90 },
+    { "uid": "p15", "part": "brick-2x4", "pos": [13,17,3], "rot": 0 },
+    { "uid": "p16", "part": "brick-2x4", "pos": [17,15,3], "rot": 90 },
+    { "uid": "p17", "part": "brick-2x4", "pos": [15,13,3], "rot": 0 }
+   ]
+  },
+  {
+   "area": "Der Schlossturm",
+   "title": "Vier lange Steine",
+   "hint": "Oben auf den Ring, über die Fugen. So hält der Turm gut. Der dritte Ring ist fertig.",
+   "parts": [
+    { "uid": "p18", "part": "brick-2x4", "pos": [13,13,6], "rot": 0 },
+    { "uid": "p19", "part": "brick-2x4", "pos": [17,13,6], "rot": 90 },
+    { "uid": "p20", "part": "brick-2x4", "pos": [15,17,6], "rot": 0 },
+    { "uid": "p21", "part": "brick-2x4", "pos": [13,15,6], "rot": 90 }
+   ]
+  },
+  {
+   "area": "Der Schlossturm",
+   "title": "Vier lange Steine",
+   "hint": "Oben auf den Ring, über die Fugen. So hält der Turm gut. Der vierte Ring ist fertig.",
+   "parts": [
+    { "uid": "p22", "part": "brick-2x4", "pos": [13,13,9], "rot": 90 },
+    { "uid": "p23", "part": "brick-2x4", "pos": [13,17,9], "rot": 0 },
+    { "uid": "p24", "part": "brick-2x4", "pos": [17,15,9], "rot": 90 },
+    { "uid": "p25", "part": "brick-2x4", "pos": [15,13,9], "rot": 0 }
+   ]
+  },
+  {
+   "area": "Der Schlossturm",
+   "title": "Vier lange Steine",
+   "hint": "Oben auf den Ring, über die Fugen. So hält der Turm gut. Der fünfte Ring ist fertig.",
+   "parts": [
+    { "uid": "p26", "part": "brick-2x4", "pos": [13,13,12], "rot": 0 },
+    { "uid": "p27", "part": "brick-2x4", "pos": [17,13,12], "rot": 90 },
+    { "uid": "p28", "part": "brick-2x4", "pos": [15,17,12], "rot": 0 },
+    { "uid": "p29", "part": "brick-2x4", "pos": [13,15,12], "rot": 90 }
+   ]
+  },
+  {
+   "area": "Der Schlossturm",
+   "title": "Vier lange Steine",
+   "hint": "Oben auf den Ring, über die Fugen. So hält der Turm gut. Der sechste Ring ist fertig.",
+   "parts": [
+    { "uid": "p30", "part": "brick-2x4", "pos": [13,13,15], "rot": 90 },
+    { "uid": "p31", "part": "brick-2x4", "pos": [13,17,15], "rot": 0 },
+    { "uid": "p32", "part": "brick-2x4", "pos": [17,15,15], "rot": 90 },
+    { "uid": "p33", "part": "brick-2x4", "pos": [15,13,15], "rot": 0 }
+   ]
+  },
+  {
+   "area": "Der Schlossturm",
+   "title": "Zwei Kreuzungen",
+   "hint": "Oben auf zwei Ecken vom Turm.",
+   "parts": [
+    { "uid": "p34", "part": "track-cross", "pos": [13,13,18], "rot": 0 },
+    { "uid": "p35", "part": "track-cross", "pos": [17,17,18], "rot": 0 }
+   ]
+  },
+  {
+   "area": "Der Schlossturm",
+   "title": "Noch zwei Kreuzungen",
+   "hint": "Auf die beiden anderen Ecken.",
+   "parts": [
+    { "uid": "p36", "part": "track-cross", "pos": [17,13,18], "rot": 0 },
+    { "uid": "p37", "part": "track-cross", "pos": [13,17,18], "rot": 0 }
+   ]
+  },
+  {
+   "area": "Der Schlossturm",
+   "title": "Zwei Geraden",
+   "hint": "Dazwischen, hinten und vorne.",
+   "parts": [
+    { "uid": "p38", "part": "track-straight", "pos": [15,13,18], "rot": 0 },
+    { "uid": "p39", "part": "track-straight", "pos": [15,17,18], "rot": 0 }
+   ]
+  },
+  {
+   "area": "Der Schlossturm",
+   "title": "Zwei Geraden",
+   "hint": "Dazwischen, links und rechts. Hier oben kreuzen sich alle vier Bahnen.",
+   "parts": [
+    { "uid": "p40", "part": "track-straight", "pos": [13,15,18], "rot": 90 },
+    { "uid": "p41", "part": "track-straight", "pos": [17,15,18], "rot": 90 }
+   ]
+  },
+  {
+   "area": "Kreiselturm: der Weg ins Ziel",
+   "title": "Drei Wegsteine",
+   "hint": "Flach auf die Platte: nach hinten. Sie zeigen, wo das Ziel hinkommt.",
+   "parts": [
+    { "uid": "p42", "part": "brick-2x2", "pos": [7,15,0], "rot": 0 },
+    { "uid": "p43", "part": "brick-2x4", "pos": [7,11,0], "rot": 90 },
+    { "uid": "p44", "part": "brick-2x4", "pos": [7,7,0], "rot": 90 }
+   ]
+  },
+  {
+   "area": "Kreiselturm: der Weg ins Ziel",
+   "title": "Ein kleiner Stein",
+   "hint": "Direkt daran, nach links.",
+   "parts": [
+    { "uid": "p45", "part": "brick-2x2", "pos": [5,7,0], "rot": 0 }
+   ]
+  },
+  {
+   "area": "Kreiselturm: der Weg ins Ziel",
+   "title": "Das Ziel",
+   "hint": "An den Wegstein. Die offene Seite zeigt nach vorne.",
+   "parts": [
+    {
+     "uid": "p46",
+     "part": "track-end",
+     "rot": 90,
+     "pos": [
+      3,
+      7,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Kreiselturm: der Weg ins Ziel",
+   "title": "Rampe",
+   "hint": "Die tiefe Seite kommt an das Ziel.",
+   "parts": [
+    {
+     "uid": "p47",
+     "part": "track-ramp",
+     "rot": 270,
+     "pos": [
+      3,
+      9,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Kreiselturm: der Weg ins Ziel",
+   "title": "Rampe mit Stein",
+   "hint": "Die tiefe Seite kommt an die hohe Seite der Rampe.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p48",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      3,
+      13,
+      0
+     ]
+    },
+    {
+     "uid": "p49",
+     "part": "track-ramp",
+     "rot": 270,
+     "pos": [
+      3,
+      13,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Kreiselturm: der Weg ins Ziel",
+   "title": "Säule aus vier kleinen Steinen",
+   "hint": "Steckt sie aufeinander. An die hohe Seite der Rampe. So kann die Murmel nicht heraus.",
+   "parts": [
+    {
+     "uid": "p50",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      3,
+      17,
+      0
+     ]
+    },
+    {
+     "uid": "p51",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      3,
+      17,
+      3
+     ]
+    },
+    {
+     "uid": "p52",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      3,
+      17,
+      6
+     ]
+    },
+    {
+     "uid": "p53",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      3,
+      17,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Kreiselturm: der Weg ins Ziel",
+   "title": "Trichter mit zwei Säulen",
+   "hint": "Auf jede Seite der Rampe kommt eine Säule. Der Einlauf zeigt nach rechts.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p54",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      5,
+      15,
+      0
+     ]
+    },
+    {
+     "uid": "p55",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      5,
+      15,
+      3
+     ]
+    },
+    {
+     "uid": "p56",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      5,
+      15,
+      6
+     ]
+    },
+    {
+     "uid": "p57",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      5,
+      15,
+      9
+     ]
+    },
+    {
+     "uid": "p58",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      1,
+      15,
+      0
+     ]
+    },
+    {
+     "uid": "p59",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      1,
+      15,
+      3
+     ]
+    },
+    {
+     "uid": "p60",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      1,
+      15,
+      6
+     ]
+    },
+    {
+     "uid": "p61",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      1,
+      15,
+      9
+     ]
+    },
+    {
+     "uid": "p62",
+     "part": "funnel",
+     "rot": 90,
+     "pos": [
+      1,
+      13,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Kreiselturm: der Weg ins Ziel",
+   "title": "Rampe mit Säule",
+   "hint": "Die tiefe Seite kommt an den Einlauf vom Trichter.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p63",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      7,
+      17,
+      0
+     ]
+    },
+    {
+     "uid": "p64",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      7,
+      17,
+      3
+     ]
+    },
+    {
+     "uid": "p65",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      7,
+      17,
+      6
+     ]
+    },
+    {
+     "uid": "p66",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      7,
+      17,
+      9
+     ]
+    },
+    {
+     "uid": "p67",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      7,
+      17,
+      12
+     ]
+    },
+    {
+     "uid": "p68",
+     "part": "track-ramp",
+     "rot": 180,
+     "pos": [
+      7,
+      17,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Kreiselturm: der Weg ins Ziel",
+   "title": "Gerade mit Säule",
+   "hint": "An die hohe Seite der Rampe.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p69",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      11,
+      17,
+      0
+     ]
+    },
+    {
+     "uid": "p70",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      11,
+      17,
+      3
+     ]
+    },
+    {
+     "uid": "p71",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      11,
+      17,
+      6
+     ]
+    },
+    {
+     "uid": "p72",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      11,
+      17,
+      9
+     ]
+    },
+    {
+     "uid": "p73",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      11,
+      17,
+      12
+     ]
+    },
+    {
+     "uid": "p74",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      11,
+      17,
+      15
+     ]
+    },
+    {
+     "uid": "p75",
+     "part": "track-straight",
+     "rot": 0,
+     "pos": [
+      11,
+      17,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Brückenturm: der Weg ins Ziel",
+   "title": "Ein mittlerer Stein",
+   "hint": "Ein Wegstein, flach auf die Platte. Er zeigt, wo das Ziel hinkommt.",
+   "parts": [
+    { "uid": "p76", "part": "brick-2x3", "pos": [0,7,0], "rot": 0 }
+   ]
+  },
+  {
+   "area": "Brückenturm: der Weg ins Ziel",
+   "title": "Das Ziel",
+   "hint": "An den Wegstein. Die offene Seite zeigt nach rechts.",
+   "parts": [
+    {
+     "uid": "p77",
+     "part": "track-end",
+     "rot": 0,
+     "pos": [
+      1,
+      5,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Brückenturm: der Weg ins Ziel",
+   "title": "Rampe",
+   "hint": "Die tiefe Seite kommt an das Ziel.",
+   "parts": [
+    {
+     "uid": "p78",
+     "part": "track-ramp",
+     "rot": 180,
+     "pos": [
+      3,
+      5,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Brückenturm: der Weg ins Ziel",
+   "title": "Gerade mit Stein",
+   "hint": "An die hohe Seite der Rampe.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p79",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      7,
+      5,
+      0
+     ]
+    },
+    {
+     "uid": "p80",
+     "part": "track-straight",
+     "rot": 0,
+     "pos": [
+      7,
+      5,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Brückenturm: der Weg ins Ziel",
+   "title": "Rampe mit Stein",
+   "hint": "Die tiefe Seite kommt an die Gerade.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p81",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      9,
+      5,
+      0
+     ]
+    },
+    {
+     "uid": "p82",
+     "part": "track-ramp",
+     "rot": 180,
+     "pos": [
+      9,
+      5,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Brückenturm: der Weg ins Ziel",
+   "title": "Rampe mit Säule",
+   "hint": "Die tiefe Seite kommt an die hohe Seite der Rampe.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p83",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      13,
+      5,
+      0
+     ]
+    },
+    {
+     "uid": "p84",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      13,
+      5,
+      3
+     ]
+    },
+    {
+     "uid": "p85",
+     "part": "track-ramp",
+     "rot": 180,
+     "pos": [
+      13,
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Brückenturm: der Weg ins Ziel",
+   "title": "Säule aus fünf kleinen Steinen",
+   "hint": "Steckt sie aufeinander. An die hohe Seite der Rampe. So kann die Murmel nicht heraus.",
+   "parts": [
+    {
+     "uid": "p86",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      17,
+      5,
+      0
+     ]
+    },
+    {
+     "uid": "p87",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      17,
+      5,
+      3
+     ]
+    },
+    {
+     "uid": "p88",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      17,
+      5,
+      6
+     ]
+    },
+    {
+     "uid": "p89",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      17,
+      5,
+      9
+     ]
+    },
+    {
+     "uid": "p90",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      17,
+      5,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Brückenturm: der Weg ins Ziel",
+   "title": "Säule aus fünf kleinen Steinen",
+   "hint": "Steckt sie aufeinander. Neben die hohe Hälfte der Rampe, Ecke an Ecke mit der Säule dahinter.",
+   "parts": [
+    {
+     "uid": "p91",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      15,
+      7,
+      0
+     ]
+    },
+    {
+     "uid": "p92",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      15,
+      7,
+      3
+     ]
+    },
+    {
+     "uid": "p93",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      15,
+      7,
+      6
+     ]
+    },
+    {
+     "uid": "p94",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      15,
+      7,
+      9
+     ]
+    },
+    {
+     "uid": "p95",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      15,
+      7,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Brückenturm: der Weg ins Ziel",
+   "title": "Säule aus fünf kleinen Steinen",
+   "hint": "Steckt sie aufeinander. Auf die andere Seite der Rampe, genau gegenüber.",
+   "parts": [
+    {
+     "uid": "p96",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      15,
+      3,
+      0
+     ]
+    },
+    {
+     "uid": "p97",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      15,
+      3,
+      3
+     ]
+    },
+    {
+     "uid": "p98",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      15,
+      3,
+      6
+     ]
+    },
+    {
+     "uid": "p99",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      15,
+      3,
+      9
+     ]
+    },
+    {
+     "uid": "p100",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      15,
+      3,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Rampenturm: der Weg ins Ziel",
+   "title": "Ein langer Stein",
+   "hint": "Ein Wegstein, flach auf die Platte. Er zeigt, wo das Ziel hinkommt.",
+   "parts": [
+    { "uid": "p101", "part": "brick-2x4", "pos": [19,5,0], "rot": 0 }
+   ]
+  },
+  {
+   "area": "Rampenturm: der Weg ins Ziel",
+   "title": "Das Ziel",
+   "hint": "An den Wegstein. Die offene Seite zeigt nach rechts.",
+   "parts": [
+    {
+     "uid": "p102",
+     "part": "track-straight",
+     "rot": 0,
+     "pos": [
+      19,
+      3,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Rampenturm: der Weg ins Ziel",
+   "title": "Stopper",
+   "hint": "Zwei Steine aufeinander, dicht vor die Öffnung. Hier bleibt die Murmel liegen.",
+   "parts": [
+    { "uid": "p103", "part": "brick-2x2", "pos": [17,3,0], "rot": 0 },
+    { "uid": "p104", "part": "brick-2x2", "pos": [17,3,3], "rot": 0 }
+   ]
+  },
+  {
+   "area": "Rampenturm: der Weg ins Ziel",
+   "title": "Rampe",
+   "hint": "Die tiefe Seite kommt an das Ziel.",
+   "parts": [
+    {
+     "uid": "p105",
+     "part": "track-ramp",
+     "rot": 180,
+     "pos": [
+      21,
+      3,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Rampenturm: der Weg ins Ziel",
+   "title": "Rampe mit Stein",
+   "hint": "Die tiefe Seite kommt an die hohe Seite der Rampe.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p106",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      25,
+      3,
+      0
+     ]
+    },
+    {
+     "uid": "p107",
+     "part": "track-ramp",
+     "rot": 180,
+     "pos": [
+      25,
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Rampenturm: der Weg ins Ziel",
+   "title": "Säule aus vier kleinen Steinen",
+   "hint": "Steckt sie aufeinander. An die hohe Seite der Rampe. So kann die Murmel nicht heraus.",
+   "parts": [
+    {
+     "uid": "p108",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      29,
+      3,
+      0
+     ]
+    },
+    {
+     "uid": "p109",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      29,
+      3,
+      3
+     ]
+    },
+    {
+     "uid": "p110",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      29,
+      3,
+      6
+     ]
+    },
+    {
+     "uid": "p111",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      29,
+      3,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Rampenturm: der Weg ins Ziel",
+   "title": "Trichter mit zwei Säulen",
+   "hint": "Auf jede Seite der Rampe kommt eine Säule. Der Einlauf zeigt nach vorne.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p112",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      27,
+      5,
+      0
+     ]
+    },
+    {
+     "uid": "p113",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      27,
+      5,
+      3
+     ]
+    },
+    {
+     "uid": "p114",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      27,
+      5,
+      6
+     ]
+    },
+    {
+     "uid": "p115",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      27,
+      5,
+      9
+     ]
+    },
+    {
+     "uid": "p116",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      27,
+      1,
+      0
+     ]
+    },
+    {
+     "uid": "p117",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      27,
+      1,
+      3
+     ]
+    },
+    {
+     "uid": "p118",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      27,
+      1,
+      6
+     ]
+    },
+    {
+     "uid": "p119",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      27,
+      1,
+      9
+     ]
+    },
+    {
+     "uid": "p120",
+     "part": "funnel",
+     "rot": 180,
+     "pos": [
+      25,
+      1,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Rampenturm: der Weg ins Ziel",
+   "title": "Rampe mit Säule",
+   "hint": "Die tiefe Seite kommt an den Einlauf vom Trichter.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p121",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      25,
+      7,
+      0
+     ]
+    },
+    {
+     "uid": "p122",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      25,
+      7,
+      3
+     ]
+    },
+    {
+     "uid": "p123",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      25,
+      7,
+      6
+     ]
+    },
+    {
+     "uid": "p124",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      25,
+      7,
+      9
+     ]
+    },
+    {
+     "uid": "p125",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      25,
+      7,
+      12
+     ]
+    },
+    {
+     "uid": "p126",
+     "part": "track-ramp",
+     "rot": 270,
+     "pos": [
+      25,
+      7,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Rampenturm: der Weg ins Ziel",
+   "title": "Bogen mit zwei Säulen",
+   "hint": "Eine Öffnung an die hohe Seite der Rampe, die andere zeigt nach links.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p127",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      25,
+      11,
+      0
+     ]
+    },
+    {
+     "uid": "p128",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      25,
+      11,
+      3
+     ]
+    },
+    {
+     "uid": "p129",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      25,
+      11,
+      6
+     ]
+    },
+    {
+     "uid": "p130",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      25,
+      11,
+      9
+     ]
+    },
+    {
+     "uid": "p131",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      25,
+      11,
+      12
+     ]
+    },
+    {
+     "uid": "p132",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      25,
+      11,
+      15
+     ]
+    },
+    {
+     "uid": "p134",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      23,
+      13,
+      0
+     ]
+    },
+    {
+     "uid": "p135",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      23,
+      13,
+      3
+     ]
+    },
+    {
+     "uid": "p136",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      23,
+      13,
+      6
+     ]
+    },
+    {
+     "uid": "p137",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      23,
+      13,
+      9
+     ]
+    },
+    {
+     "uid": "p138",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      23,
+      13,
+      12
+     ]
+    },
+    {
+     "uid": "p139",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      23,
+      13,
+      15
+     ]
+    },
+    {
+     "uid": "p140",
+     "part": "track-arc",
+     "rot": 90,
+     "pos": [
+      23,
+      11,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Rampenturm: der Weg ins Ziel",
+   "title": "Gerade mit Säule",
+   "hint": "An den Bogen.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p141",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      21,
+      13,
+      0
+     ]
+    },
+    {
+     "uid": "p142",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      21,
+      13,
+      3
+     ]
+    },
+    {
+     "uid": "p143",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      21,
+      13,
+      6
+     ]
+    },
+    {
+     "uid": "p144",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      21,
+      13,
+      9
+     ]
+    },
+    {
+     "uid": "p145",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      21,
+      13,
+      12
+     ]
+    },
+    {
+     "uid": "p146",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      21,
+      13,
+      15
+     ]
+    },
+    {
+     "uid": "p147",
+     "part": "track-straight",
+     "rot": 0,
+     "pos": [
+      21,
+      13,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Rampenturm: der Weg ins Ziel",
+   "title": "Gerade mit Säule",
+   "hint": "An die Gerade.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p148",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      19,
+      13,
+      0
+     ]
+    },
+    {
+     "uid": "p149",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      19,
+      13,
+      3
+     ]
+    },
+    {
+     "uid": "p150",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      19,
+      13,
+      6
+     ]
+    },
+    {
+     "uid": "p151",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      19,
+      13,
+      9
+     ]
+    },
+    {
+     "uid": "p152",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      19,
+      13,
+      12
+     ]
+    },
+    {
+     "uid": "p153",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      19,
+      13,
+      15
+     ]
+    },
+    {
+     "uid": "p154",
+     "part": "track-straight",
+     "rot": 0,
+     "pos": [
+      19,
+      13,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Brückenturm: der Weg ins Ziel",
+   "title": "Der Trichter",
+   "hint": "Die Füße stehen auf den beiden Säulen neben der Rampe. Der Einlauf zeigt nach vorne.",
+   "parts": [
+    {
+     "uid": "p155",
+     "part": "funnel",
+     "rot": 180,
+     "pos": [
+      13,
+      3,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Brückenturm: der Weg ins Ziel",
+   "title": "Gerade mit Säule",
+   "hint": "An den Einlauf vom Trichter.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p156",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      13,
+      9,
+      0
+     ]
+    },
+    {
+     "uid": "p157",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      13,
+      9,
+      3
+     ]
+    },
+    {
+     "uid": "p158",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      13,
+      9,
+      6
+     ]
+    },
+    {
+     "uid": "p159",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      13,
+      9,
+      9
+     ]
+    },
+    {
+     "uid": "p160",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      13,
+      9,
+      12
+     ]
+    },
+    {
+     "uid": "p161",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      13,
+      9,
+      15
+     ]
+    },
+    {
+     "uid": "p162",
+     "part": "track-straight",
+     "rot": 90,
+     "pos": [
+      13,
+      9,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Brückenturm: der Weg ins Ziel",
+   "title": "Gerade mit Säule",
+   "hint": "An die Gerade.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p163",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      13,
+      11,
+      0
+     ]
+    },
+    {
+     "uid": "p164",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      13,
+      11,
+      3
+     ]
+    },
+    {
+     "uid": "p165",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      13,
+      11,
+      6
+     ]
+    },
+    {
+     "uid": "p166",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      13,
+      11,
+      9
+     ]
+    },
+    {
+     "uid": "p167",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      13,
+      11,
+      12
+     ]
+    },
+    {
+     "uid": "p168",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      13,
+      11,
+      15
+     ]
+    },
+    {
+     "uid": "p169",
+     "part": "track-straight",
+     "rot": 90,
+     "pos": [
+      13,
+      11,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Rampenturm: der Turm",
+   "title": "Bogen mit zwei Säulen",
+   "hint": "Eine Öffnung an die freie Öffnung links am Schlossturm, die andere zeigt nach hinten.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p170",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      11,
+      13,
+      0
+     ]
+    },
+    {
+     "uid": "p171",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      11,
+      13,
+      3
+     ]
+    },
+    {
+     "uid": "p172",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      11,
+      13,
+      6
+     ]
+    },
+    {
+     "uid": "p173",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      11,
+      13,
+      9
+     ]
+    },
+    {
+     "uid": "p174",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      11,
+      13,
+      12
+     ]
+    },
+    {
+     "uid": "p175",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      11,
+      13,
+      15
+     ]
+    },
+    {
+     "uid": "p177",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      9,
+      11,
+      0
+     ]
+    },
+    {
+     "uid": "p178",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      9,
+      11,
+      3
+     ]
+    },
+    {
+     "uid": "p179",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      9,
+      11,
+      6
+     ]
+    },
+    {
+     "uid": "p180",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      9,
+      11,
+      9
+     ]
+    },
+    {
+     "uid": "p181",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      9,
+      11,
+      12
+     ]
+    },
+    {
+     "uid": "p182",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      9,
+      11,
+      15
+     ]
+    },
+    {
+     "uid": "p183",
+     "part": "track-arc",
+     "rot": 180,
+     "pos": [
+      9,
+      11,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Rampenturm: der Turm",
+   "title": "Gerade mit Säule",
+   "hint": "An den Bogen.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p184",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      9,
+      9,
+      0
+     ]
+    },
+    {
+     "uid": "p185",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      9,
+      9,
+      3
+     ]
+    },
+    {
+     "uid": "p186",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      9,
+      9,
+      6
+     ]
+    },
+    {
+     "uid": "p187",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      9,
+      9,
+      9
+     ]
+    },
+    {
+     "uid": "p188",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      9,
+      9,
+      12
+     ]
+    },
+    {
+     "uid": "p189",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      9,
+      9,
+      15
+     ]
+    },
+    {
+     "uid": "p190",
+     "part": "track-straight",
+     "rot": 90,
+     "pos": [
+      9,
+      9,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Rampenturm: der Turm",
+   "title": "Rampe mit Säule",
+   "hint": "Die tiefe Seite kommt an die Gerade.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p191",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      9,
+      7,
+      0
+     ]
+    },
+    {
+     "uid": "p192",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      9,
+      7,
+      3
+     ]
+    },
+    {
+     "uid": "p193",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      9,
+      7,
+      6
+     ]
+    },
+    {
+     "uid": "p194",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      9,
+      7,
+      9
+     ]
+    },
+    {
+     "uid": "p195",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      9,
+      7,
+      12
+     ]
+    },
+    {
+     "uid": "p196",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      9,
+      7,
+      15
+     ]
+    },
+    {
+     "uid": "p197",
+     "part": "track-ramp",
+     "rot": 90,
+     "pos": [
+      9,
+      5,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Rampenturm: der Turm",
+   "title": "Bogen mit zwei Säulen",
+   "hint": "Eine Öffnung an die hohe Seite der Rampe, die andere zeigt nach links.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p198",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      9,
+      3,
+      0
+     ]
+    },
+    {
+     "uid": "p199",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      9,
+      3,
+      3
+     ]
+    },
+    {
+     "uid": "p200",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      9,
+      3,
+      6
+     ]
+    },
+    {
+     "uid": "p201",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      9,
+      3,
+      9
+     ]
+    },
+    {
+     "uid": "p202",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      9,
+      3,
+      12
+     ]
+    },
+    {
+     "uid": "p203",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      9,
+      3,
+      15
+     ]
+    },
+    {
+     "uid": "p204",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      9,
+      3,
+      18
+     ]
+    },
+    {
+     "uid": "p206",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      5,
+      1,
+      0
+     ]
+    },
+    {
+     "uid": "p207",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      5,
+      1,
+      3
+     ]
+    },
+    {
+     "uid": "p208",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      5,
+      1,
+      6
+     ]
+    },
+    {
+     "uid": "p209",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      5,
+      1,
+      9
+     ]
+    },
+    {
+     "uid": "p210",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      5,
+      1,
+      12
+     ]
+    },
+    {
+     "uid": "p211",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      5,
+      1,
+      15
+     ]
+    },
+    {
+     "uid": "p212",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      5,
+      1,
+      18
+     ]
+    },
+    {
+     "uid": "p213",
+     "part": "track-arc",
+     "rot": 0,
+     "pos": [
+      7,
+      1,
+      21
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Rampenturm: der Turm",
+   "title": "Rampe",
+   "hint": "Die tiefe Seite kommt an den Bogen. Sie steht auf der Säule.",
+   "parts": [
+    {
+     "uid": "p214",
+     "part": "track-ramp",
+     "rot": 0,
+     "pos": [
+      3,
+      1,
+      21
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Rampenturm: der Turm",
+   "title": "Start mit Säule",
+   "hint": "Dicht an die hohe Seite der Rampe. Offen zur Bahn.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p215",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      1,
+      1,
+      0
+     ]
+    },
+    {
+     "uid": "p216",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      1,
+      1,
+      3
+     ]
+    },
+    {
+     "uid": "p217",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      1,
+      1,
+      6
+     ]
+    },
+    {
+     "uid": "p218",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      1,
+      1,
+      9
+     ]
+    },
+    {
+     "uid": "p219",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      1,
+      1,
+      12
+     ]
+    },
+    {
+     "uid": "p220",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      1,
+      1,
+      15
+     ]
+    },
+    {
+     "uid": "p221",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      1,
+      1,
+      18
+     ]
+    },
+    {
+     "uid": "p222",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      1,
+      1,
+      21
+     ]
+    },
+    {
+     "uid": "p223",
+     "part": "track-end",
+     "rot": 0,
+     "pos": [
+      1,
+      1,
+      24
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Kurventurm: der Turm",
+   "title": "Bogen mit zwei Säulen",
+   "hint": "Eine Öffnung an die freie Öffnung hinten am Schlossturm, die andere zeigt nach rechts.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p224",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      17,
+      11,
+      0
+     ]
+    },
+    {
+     "uid": "p225",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      17,
+      11,
+      3
+     ]
+    },
+    {
+     "uid": "p226",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      17,
+      11,
+      6
+     ]
+    },
+    {
+     "uid": "p227",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      17,
+      11,
+      9
+     ]
+    },
+    {
+     "uid": "p228",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      17,
+      11,
+      12
+     ]
+    },
+    {
+     "uid": "p229",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      17,
+      11,
+      15
+     ]
+    },
+    {
+     "uid": "p231",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      19,
+      9,
+      0
+     ]
+    },
+    {
+     "uid": "p232",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      19,
+      9,
+      3
+     ]
+    },
+    {
+     "uid": "p233",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      19,
+      9,
+      6
+     ]
+    },
+    {
+     "uid": "p234",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      19,
+      9,
+      9
+     ]
+    },
+    {
+     "uid": "p235",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      19,
+      9,
+      12
+     ]
+    },
+    {
+     "uid": "p236",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      19,
+      9,
+      15
+     ]
+    },
+    {
+     "uid": "p237",
+     "part": "track-arc",
+     "rot": 270,
+     "pos": [
+      17,
+      9,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Kurventurm: der Turm",
+   "title": "Bogen mit zwei Säulen",
+   "hint": "Eine Öffnung an den Bogen, die andere zeigt nach hinten.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p238",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      21,
+      9,
+      0
+     ]
+    },
+    {
+     "uid": "p239",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      21,
+      9,
+      3
+     ]
+    },
+    {
+     "uid": "p240",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      21,
+      9,
+      6
+     ]
+    },
+    {
+     "uid": "p241",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      21,
+      9,
+      9
+     ]
+    },
+    {
+     "uid": "p242",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      21,
+      9,
+      12
+     ]
+    },
+    {
+     "uid": "p243",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      21,
+      9,
+      15
+     ]
+    },
+    {
+     "uid": "p245",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      23,
+      5,
+      0
+     ]
+    },
+    {
+     "uid": "p246",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      23,
+      5,
+      3
+     ]
+    },
+    {
+     "uid": "p247",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      23,
+      5,
+      6
+     ]
+    },
+    {
+     "uid": "p248",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      23,
+      5,
+      9
+     ]
+    },
+    {
+     "uid": "p249",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      23,
+      5,
+      12
+     ]
+    },
+    {
+     "uid": "p250",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      23,
+      5,
+      15
+     ]
+    },
+    {
+     "uid": "p251",
+     "part": "track-arc",
+     "rot": 90,
+     "pos": [
+      21,
+      7,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Kurventurm: der Turm",
+   "title": "Rampe",
+   "hint": "Die tiefe Seite kommt an den Bogen. Sie steht auf der Säule.",
+   "parts": [
+    {
+     "uid": "p252",
+     "part": "track-ramp",
+     "rot": 90,
+     "pos": [
+      23,
+      3,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Kurventurm: der Turm",
+   "title": "Start mit Säule",
+   "hint": "Dicht an die hohe Seite der Rampe. Offen zur Bahn.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p253",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      23,
+      1,
+      0
+     ]
+    },
+    {
+     "uid": "p254",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      23,
+      1,
+      3
+     ]
+    },
+    {
+     "uid": "p255",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      23,
+      1,
+      6
+     ]
+    },
+    {
+     "uid": "p256",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      23,
+      1,
+      9
+     ]
+    },
+    {
+     "uid": "p257",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      23,
+      1,
+      12
+     ]
+    },
+    {
+     "uid": "p258",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      23,
+      1,
+      15
+     ]
+    },
+    {
+     "uid": "p259",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      23,
+      1,
+      18
+     ]
+    },
+    {
+     "uid": "p260",
+     "part": "track-end",
+     "rot": 90,
+     "pos": [
+      23,
+      1,
+      21
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Kreiselturm: der Turm",
+   "title": "Bogen mit zwei Säulen",
+   "hint": "Eine Öffnung an die freie Öffnung rechts am Schlossturm, die andere zeigt nach vorne.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p261",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      19,
+      17,
+      0
+     ]
+    },
+    {
+     "uid": "p262",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      19,
+      17,
+      3
+     ]
+    },
+    {
+     "uid": "p263",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      19,
+      17,
+      6
+     ]
+    },
+    {
+     "uid": "p264",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      19,
+      17,
+      9
+     ]
+    },
+    {
+     "uid": "p265",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      19,
+      17,
+      12
+     ]
+    },
+    {
+     "uid": "p266",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      19,
+      17,
+      15
+     ]
+    },
+    {
+     "uid": "p268",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      21,
+      19,
+      0
+     ]
+    },
+    {
+     "uid": "p269",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      21,
+      19,
+      3
+     ]
+    },
+    {
+     "uid": "p270",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      21,
+      19,
+      6
+     ]
+    },
+    {
+     "uid": "p271",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      21,
+      19,
+      9
+     ]
+    },
+    {
+     "uid": "p272",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      21,
+      19,
+      12
+     ]
+    },
+    {
+     "uid": "p273",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      21,
+      19,
+      15
+     ]
+    },
+    {
+     "uid": "p274",
+     "part": "track-arc",
+     "rot": 0,
+     "pos": [
+      19,
+      17,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Kreiselturm: der Turm",
+   "title": "Bogen mit zwei Säulen",
+   "hint": "Eine Öffnung an den Bogen, die andere zeigt nach rechts.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p275",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      21,
+      21,
+      0
+     ]
+    },
+    {
+     "uid": "p276",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      21,
+      21,
+      3
+     ]
+    },
+    {
+     "uid": "p277",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      21,
+      21,
+      6
+     ]
+    },
+    {
+     "uid": "p278",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      21,
+      21,
+      9
+     ]
+    },
+    {
+     "uid": "p279",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      21,
+      21,
+      12
+     ]
+    },
+    {
+     "uid": "p280",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      21,
+      21,
+      15
+     ]
+    },
+    {
+     "uid": "p282",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      23,
+      23,
+      0
+     ]
+    },
+    {
+     "uid": "p283",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      23,
+      23,
+      3
+     ]
+    },
+    {
+     "uid": "p284",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      23,
+      23,
+      6
+     ]
+    },
+    {
+     "uid": "p285",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      23,
+      23,
+      9
+     ]
+    },
+    {
+     "uid": "p286",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      23,
+      23,
+      12
+     ]
+    },
+    {
+     "uid": "p287",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      23,
+      23,
+      15
+     ]
+    },
+    {
+     "uid": "p288",
+     "part": "track-arc",
+     "rot": 180,
+     "pos": [
+      21,
+      21,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Kreiselturm: der Turm",
+   "title": "Rote Kurve mit Säule",
+   "hint": "Die tiefe Seite kommt an den Bogen.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p289",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      25,
+      23,
+      0
+     ]
+    },
+    {
+     "uid": "p290",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      25,
+      23,
+      3
+     ]
+    },
+    {
+     "uid": "p291",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      25,
+      23,
+      6
+     ]
+    },
+    {
+     "uid": "p292",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      25,
+      23,
+      9
+     ]
+    },
+    {
+     "uid": "p293",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      25,
+      23,
+      12
+     ]
+    },
+    {
+     "uid": "p294",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      25,
+      23,
+      15
+     ]
+    },
+    {
+     "uid": "p295",
+     "part": "turn-c",
+     "rot": 0,
+     "pos": [
+      25,
+      23,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Kreiselturm: der Turm",
+   "title": "Rote Kurve mit Säule",
+   "hint": "Die tiefe Seite kommt an die hohe Seite der Wendekurve.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p296",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      23,
+      25,
+      0
+     ]
+    },
+    {
+     "uid": "p297",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      23,
+      25,
+      3
+     ]
+    },
+    {
+     "uid": "p298",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      23,
+      25,
+      6
+     ]
+    },
+    {
+     "uid": "p299",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      23,
+      25,
+      9
+     ]
+    },
+    {
+     "uid": "p300",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      23,
+      25,
+      12
+     ]
+    },
+    {
+     "uid": "p301",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      23,
+      25,
+      15
+     ]
+    },
+    {
+     "uid": "p302",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      23,
+      25,
+      18
+     ]
+    },
+    {
+     "uid": "p303",
+     "part": "turn-c",
+     "rot": 180,
+     "pos": [
+      20,
+      23,
+      21
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Kreiselturm: der Turm",
+   "title": "Noch eine rote Kurve",
+   "hint": "Genau auf die rote Kurve darunter. So wächst der Kreisel.",
+   "parts": [
+    {
+     "uid": "p304",
+     "part": "turn-c",
+     "rot": 0,
+     "pos": [
+      25,
+      23,
+      24
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Kreiselturm: der Turm",
+   "title": "Noch eine rote Kurve",
+   "hint": "Genau auf die rote Kurve darunter. So wächst der Kreisel.",
+   "parts": [
+    {
+     "uid": "p305",
+     "part": "turn-c",
+     "rot": 180,
+     "pos": [
+      20,
+      23,
+      27
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Kreiselturm: der Turm",
+   "title": "Gelbe Kurve mit Säule",
+   "hint": "Eine Öffnung kommt an die hohe Seite der Wendekurve.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p306",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      25,
+      19,
+      0
+     ]
+    },
+    {
+     "uid": "p307",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      25,
+      19,
+      3
+     ]
+    },
+    {
+     "uid": "p308",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      25,
+      19,
+      6
+     ]
+    },
+    {
+     "uid": "p309",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      25,
+      19,
+      9
+     ]
+    },
+    {
+     "uid": "p310",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      25,
+      19,
+      12
+     ]
+    },
+    {
+     "uid": "p311",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      25,
+      19,
+      15
+     ]
+    },
+    {
+     "uid": "p312",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      25,
+      19,
+      18
+     ]
+    },
+    {
+     "uid": "p313",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      25,
+      19,
+      21
+     ]
+    },
+    {
+     "uid": "p314",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      25,
+      19,
+      24
+     ]
+    },
+    {
+     "uid": "p315",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      25,
+      19,
+      27
+     ]
+    },
+    {
+     "uid": "p316",
+     "part": "turn-a",
+     "rot": 0,
+     "pos": [
+      25,
+      19,
+      30
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Kreiselturm: der Turm",
+   "title": "Gelbe Kurve mit Säule",
+   "hint": "Eine Öffnung kommt an die gelbe Kurve.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p317",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      23,
+      15,
+      0
+     ]
+    },
+    {
+     "uid": "p318",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      23,
+      15,
+      3
+     ]
+    },
+    {
+     "uid": "p319",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      23,
+      15,
+      6
+     ]
+    },
+    {
+     "uid": "p320",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      23,
+      15,
+      9
+     ]
+    },
+    {
+     "uid": "p321",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      23,
+      15,
+      12
+     ]
+    },
+    {
+     "uid": "p322",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      23,
+      15,
+      15
+     ]
+    },
+    {
+     "uid": "p323",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      23,
+      15,
+      18
+     ]
+    },
+    {
+     "uid": "p324",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      23,
+      15,
+      21
+     ]
+    },
+    {
+     "uid": "p325",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      23,
+      15,
+      24
+     ]
+    },
+    {
+     "uid": "p326",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      23,
+      15,
+      27
+     ]
+    },
+    {
+     "uid": "p327",
+     "part": "turn-a",
+     "rot": 180,
+     "pos": [
+      20,
+      15,
+      30
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Kreiselturm: der Turm",
+   "title": "Rampe mit Säule",
+   "hint": "Die tiefe Seite kommt an die gelbe Kurve.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p328",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      25,
+      15,
+      0
+     ]
+    },
+    {
+     "uid": "p329",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      25,
+      15,
+      3
+     ]
+    },
+    {
+     "uid": "p330",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      25,
+      15,
+      6
+     ]
+    },
+    {
+     "uid": "p331",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      25,
+      15,
+      9
+     ]
+    },
+    {
+     "uid": "p332",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      25,
+      15,
+      12
+     ]
+    },
+    {
+     "uid": "p333",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      25,
+      15,
+      15
+     ]
+    },
+    {
+     "uid": "p334",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      25,
+      15,
+      18
+     ]
+    },
+    {
+     "uid": "p335",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      25,
+      15,
+      21
+     ]
+    },
+    {
+     "uid": "p336",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      25,
+      15,
+      24
+     ]
+    },
+    {
+     "uid": "p337",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      25,
+      15,
+      27
+     ]
+    },
+    {
+     "uid": "p338",
+     "part": "track-ramp",
+     "rot": 180,
+     "pos": [
+      25,
+      15,
+      30
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Kreiselturm: der Turm",
+   "title": "Start mit Säule",
+   "hint": "Dicht an die hohe Seite der Rampe. Offen zur Bahn.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p339",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      29,
+      15,
+      0
+     ]
+    },
+    {
+     "uid": "p340",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      29,
+      15,
+      3
+     ]
+    },
+    {
+     "uid": "p341",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      29,
+      15,
+      6
+     ]
+    },
+    {
+     "uid": "p342",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      29,
+      15,
+      9
+     ]
+    },
+    {
+     "uid": "p343",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      29,
+      15,
+      12
+     ]
+    },
+    {
+     "uid": "p344",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      29,
+      15,
+      15
+     ]
+    },
+    {
+     "uid": "p345",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      29,
+      15,
+      18
+     ]
+    },
+    {
+     "uid": "p346",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      29,
+      15,
+      21
+     ]
+    },
+    {
+     "uid": "p347",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      29,
+      15,
+      24
+     ]
+    },
+    {
+     "uid": "p348",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      29,
+      15,
+      27
+     ]
+    },
+    {
+     "uid": "p349",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      29,
+      15,
+      30
+     ]
+    },
+    {
+     "uid": "p350",
+     "part": "track-end",
+     "rot": 180,
+     "pos": [
+      29,
+      15,
+      33
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Kurventurm: der Weg ins Ziel",
+   "title": "Das Ziel",
+   "hint": "Dicht an die anderen Teile. Die offene Seite zeigt nach links.",
+   "parts": [
+    {
+     "uid": "p351",
+     "part": "track-straight",
+     "rot": 180,
+     "pos": [
+      23,
+      29,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Kurventurm: der Weg ins Ziel",
+   "title": "Stopper",
+   "hint": "Zwei Steine aufeinander, dicht vor die Öffnung. Hier bleibt die Murmel liegen.",
+   "parts": [
+    { "uid": "p352", "part": "brick-2x2", "pos": [25,29,0], "rot": 0 },
+    { "uid": "p353", "part": "brick-2x2", "pos": [25,29,3], "rot": 0 }
+   ]
+  },
+  {
+   "area": "Kurventurm: der Weg ins Ziel",
+   "title": "Gerade",
+   "hint": "An das Ziel.",
+   "parts": [
+    {
+     "uid": "p354",
+     "part": "track-straight",
+     "rot": 0,
+     "pos": [
+      21,
+      29,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Kurventurm: der Weg ins Ziel",
+   "title": "Rampe",
+   "hint": "Die tiefe Seite kommt an die Gerade.",
+   "parts": [
+    {
+     "uid": "p355",
+     "part": "track-ramp",
+     "rot": 0,
+     "pos": [
+      17,
+      29,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Kurventurm: der Weg ins Ziel",
+   "title": "Gerade mit Stein",
+   "hint": "An die hohe Seite der Rampe.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p356",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      15,
+      29,
+      0
+     ]
+    },
+    {
+     "uid": "p357",
+     "part": "track-straight",
+     "rot": 0,
+     "pos": [
+      15,
+      29,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Kurventurm: der Weg ins Ziel",
+   "title": "Gerade mit Stein",
+   "hint": "An die Gerade.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p358",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      13,
+      29,
+      0
+     ]
+    },
+    {
+     "uid": "p359",
+     "part": "track-straight",
+     "rot": 0,
+     "pos": [
+      13,
+      29,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Kurventurm: der Weg ins Ziel",
+   "title": "Rote Kurve mit Stein",
+   "hint": "Die tiefe Seite kommt an die Gerade.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p360",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      11,
+      27,
+      0
+     ]
+    },
+    {
+     "uid": "p361",
+     "part": "turn-c",
+     "rot": 180,
+     "pos": [
+      8,
+      25,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Kurventurm: der Weg ins Ziel",
+   "title": "Rampe mit Säule",
+   "hint": "Die tiefe Seite kommt an die hohe Seite der Wendekurve.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p362",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      13,
+      25,
+      0
+     ]
+    },
+    {
+     "uid": "p363",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      13,
+      25,
+      3
+     ]
+    },
+    {
+     "uid": "p364",
+     "part": "track-ramp",
+     "rot": 180,
+     "pos": [
+      13,
+      25,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Kurventurm: der Weg ins Ziel",
+   "title": "Säule aus fünf kleinen Steinen",
+   "hint": "Steckt sie aufeinander. An die hohe Seite der Rampe. So kann die Murmel nicht heraus.",
+   "parts": [
+    {
+     "uid": "p365",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      17,
+      25,
+      0
+     ]
+    },
+    {
+     "uid": "p366",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      17,
+      25,
+      3
+     ]
+    },
+    {
+     "uid": "p367",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      17,
+      25,
+      6
+     ]
+    },
+    {
+     "uid": "p368",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      17,
+      25,
+      9
+     ]
+    },
+    {
+     "uid": "p369",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      17,
+      25,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Kurventurm: der Weg ins Ziel",
+   "title": "Trichter mit zwei Säulen",
+   "hint": "Auf jede Seite der Rampe kommt eine Säule. Der Einlauf zeigt nach hinten.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p370",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      15,
+      23,
+      0
+     ]
+    },
+    {
+     "uid": "p371",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      15,
+      23,
+      3
+     ]
+    },
+    {
+     "uid": "p372",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      15,
+      23,
+      6
+     ]
+    },
+    {
+     "uid": "p373",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      15,
+      23,
+      9
+     ]
+    },
+    {
+     "uid": "p374",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      15,
+      23,
+      12
+     ]
+    },
+    {
+     "uid": "p375",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      15,
+      27,
+      0
+     ]
+    },
+    {
+     "uid": "p376",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      15,
+      27,
+      3
+     ]
+    },
+    {
+     "uid": "p377",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      15,
+      27,
+      6
+     ]
+    },
+    {
+     "uid": "p378",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      15,
+      27,
+      9
+     ]
+    },
+    {
+     "uid": "p379",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      15,
+      27,
+      12
+     ]
+    },
+    {
+     "uid": "p380",
+     "part": "funnel",
+     "rot": 0,
+     "pos": [
+      13,
+      23,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Kurventurm: der Weg ins Ziel",
+   "title": "Gerade mit Säule",
+   "hint": "An den Einlauf vom Trichter.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p381",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      17,
+      21,
+      0
+     ]
+    },
+    {
+     "uid": "p382",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      17,
+      21,
+      3
+     ]
+    },
+    {
+     "uid": "p383",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      17,
+      21,
+      6
+     ]
+    },
+    {
+     "uid": "p384",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      17,
+      21,
+      9
+     ]
+    },
+    {
+     "uid": "p385",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      17,
+      21,
+      12
+     ]
+    },
+    {
+     "uid": "p386",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      17,
+      21,
+      15
+     ]
+    },
+    {
+     "uid": "p387",
+     "part": "track-straight",
+     "rot": 90,
+     "pos": [
+      17,
+      21,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Kurventurm: der Weg ins Ziel",
+   "title": "Gerade mit Säule",
+   "hint": "An die Gerade.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p388",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      17,
+      19,
+      0
+     ]
+    },
+    {
+     "uid": "p389",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      17,
+      19,
+      3
+     ]
+    },
+    {
+     "uid": "p390",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      17,
+      19,
+      6
+     ]
+    },
+    {
+     "uid": "p391",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      17,
+      19,
+      9
+     ]
+    },
+    {
+     "uid": "p392",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      17,
+      19,
+      12
+     ]
+    },
+    {
+     "uid": "p393",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      17,
+      19,
+      15
+     ]
+    },
+    {
+     "uid": "p394",
+     "part": "track-straight",
+     "rot": 90,
+     "pos": [
+      17,
+      19,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Brückenturm: der Turm",
+   "title": "Bogen mit zwei Säulen",
+   "hint": "Eine Öffnung an die freie Öffnung vorne am Schlossturm, die andere zeigt nach links.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p395",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      13,
+      19,
+      0
+     ]
+    },
+    {
+     "uid": "p396",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      13,
+      19,
+      3
+     ]
+    },
+    {
+     "uid": "p397",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      13,
+      19,
+      6
+     ]
+    },
+    {
+     "uid": "p398",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      13,
+      19,
+      9
+     ]
+    },
+    {
+     "uid": "p399",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      13,
+      19,
+      12
+     ]
+    },
+    {
+     "uid": "p400",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      13,
+      19,
+      15
+     ]
+    },
+    {
+     "uid": "p402",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      11,
+      21,
+      0
+     ]
+    },
+    {
+     "uid": "p403",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      11,
+      21,
+      3
+     ]
+    },
+    {
+     "uid": "p404",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      11,
+      21,
+      6
+     ]
+    },
+    {
+     "uid": "p405",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      11,
+      21,
+      9
+     ]
+    },
+    {
+     "uid": "p406",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      11,
+      21,
+      12
+     ]
+    },
+    {
+     "uid": "p407",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      11,
+      21,
+      15
+     ]
+    },
+    {
+     "uid": "p408",
+     "part": "track-arc",
+     "rot": 90,
+     "pos": [
+      11,
+      19,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Brückenturm: der Turm",
+   "title": "Gerade mit Säule",
+   "hint": "An den Bogen.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p409",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      9,
+      21,
+      0
+     ]
+    },
+    {
+     "uid": "p410",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      9,
+      21,
+      3
+     ]
+    },
+    {
+     "uid": "p411",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      9,
+      21,
+      6
+     ]
+    },
+    {
+     "uid": "p412",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      9,
+      21,
+      9
+     ]
+    },
+    {
+     "uid": "p413",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      9,
+      21,
+      12
+     ]
+    },
+    {
+     "uid": "p414",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      9,
+      21,
+      15
+     ]
+    },
+    {
+     "uid": "p415",
+     "part": "track-straight",
+     "rot": 0,
+     "pos": [
+      9,
+      21,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Brückenturm: der Turm",
+   "title": "Bogen mit zwei Säulen",
+   "hint": "Eine Öffnung an die Gerade, die andere zeigt nach vorne.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p416",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      7,
+      21,
+      0
+     ]
+    },
+    {
+     "uid": "p417",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      7,
+      21,
+      3
+     ]
+    },
+    {
+     "uid": "p418",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      7,
+      21,
+      6
+     ]
+    },
+    {
+     "uid": "p419",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      7,
+      21,
+      9
+     ]
+    },
+    {
+     "uid": "p420",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      7,
+      21,
+      12
+     ]
+    },
+    {
+     "uid": "p421",
+     "part": "brick-2x2",
+     "rot": 0,
+     "pos": [
+      7,
+      21,
+      15
+     ]
+    },
+    {
+     "uid": "p423",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      5,
+      23,
+      0
+     ]
+    },
+    {
+     "uid": "p424",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      5,
+      23,
+      3
+     ]
+    },
+    {
+     "uid": "p425",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      5,
+      23,
+      6
+     ]
+    },
+    {
+     "uid": "p426",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      5,
+      23,
+      9
+     ]
+    },
+    {
+     "uid": "p427",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      5,
+      23,
+      12
+     ]
+    },
+    {
+     "uid": "p428",
+     "part": "brick-2x4",
+     "rot": 90,
+     "pos": [
+      5,
+      23,
+      15
+     ]
+    },
+    {
+     "uid": "p429",
+     "part": "track-arc",
+     "rot": 270,
+     "pos": [
+      5,
+      21,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Brückenturm: der Turm",
+   "title": "Rampe",
+   "hint": "Die tiefe Seite kommt an den Bogen. Sie steht auf der Säule.",
+   "parts": [
+    {
+     "uid": "p430",
+     "part": "track-ramp",
+     "rot": 270,
+     "pos": [
+      5,
+      25,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Brückenturm: der Turm",
+   "title": "Start mit Säule",
+   "hint": "Dicht an die hohe Seite der Rampe. Offen zur Bahn.",
+   "gruppe": true,
+   "parts": [
+    {
+     "uid": "p431",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      3,
+      29,
+      0
+     ]
+    },
+    {
+     "uid": "p432",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      3,
+      29,
+      3
+     ]
+    },
+    {
+     "uid": "p433",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      3,
+      29,
+      6
+     ]
+    },
+    {
+     "uid": "p434",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      3,
+      29,
+      9
+     ]
+    },
+    {
+     "uid": "p435",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      3,
+      29,
+      12
+     ]
+    },
+    {
+     "uid": "p436",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      3,
+      29,
+      15
+     ]
+    },
+    {
+     "uid": "p437",
+     "part": "brick-2x4",
+     "rot": 0,
+     "pos": [
+      3,
+      29,
+      18
+     ]
+    },
+    {
+     "uid": "p438",
+     "part": "track-end",
+     "rot": 270,
+     "pos": [
+      5,
+      29,
+      21
+     ]
+    }
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "name": "Rampenturm",
+   "end": "im Ziel 1",
+   "start": {
+    "uid": "p223"
+   },
+   "goal": {
+    "uid": "p102"
+   }
+  },
+  {
+   "name": "Kurventurm",
+   "end": "im Ziel 2",
+   "start": {
+    "uid": "p260"
+   },
+   "goal": {
+    "uid": "p351"
+   }
+  },
+  {
+   "name": "Kreiselturm",
+   "end": "im Ziel 3",
+   "start": {
+    "uid": "p350"
+   },
+   "goal": {
+    "uid": "p46"
+   }
+  },
+  {
+   "name": "Brückenturm",
+   "end": "im Ziel 4",
+   "start": {
+    "uid": "p438"
+   },
+   "goal": {
+    "uid": "p77"
+   }
+  }
+ ],
+ "spots": [
+  "Kreuzungen oben",
+  "Rampenturm",
+  "Kurventurm",
+  "Kreiselturm",
+  "Brückenturm",
+  "Im Trichter",
+  "Turm wackelt",
+  "Murmeln stoßen zusammen",
+  "Herausgesprungen"
+ ],
+ "realTest": null,
+ "umzug": [
+  1,
+  2,
+  2,
+  2,
+  3,
+  3,
+  3,
+  4,
+  4,
+  5,
+  5,
+  5,
+  5,
+  6,
+  6,
+  7,
+  7,
+  8,
+  8,
+  9,
+  9,
+  10,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  15,
+  15,
+  16,
+  17,
+  18,
+  19,
+  19,
+  20,
+  21,
+  21,
+  21,
+  22,
+  22,
+  23,
+  23,
+  24,
+  25,
+  26,
+  27,
+  27,
+  28,
+  28,
+  29,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  37,
+  38,
+  39,
+  39,
+  39,
+  40,
+  40,
+  41,
+  41,
+  41,
+  41,
+  42,
+  42,
+  43,
+  43,
+  44,
+  45,
+  45,
+  46,
+  46,
+  47,
+  47,
+  47,
+  47,
+  48,
+  48,
+  49,
+  49,
+  50,
+  50,
+  50,
+  50,
+  51,
+  52,
+  52,
+  53,
+  53,
+  53,
+  53,
+  54,
+  54,
+  54,
+  54,
+  55,
+  56,
+  56,
+  57,
+  57,
+  57,
+  57,
+  58,
+  58,
+  58,
+  58,
+  59,
+  59,
+  60,
+  60,
+  61,
+  62,
+  63,
+  63,
+  64,
+  64,
+  65,
+  65,
+  66,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  71,
+  72,
+  72,
+  73,
+  73,
+  74,
+  74,
+  75,
+  76,
+  76,
+  76,
+  77,
+  77,
+  78,
+  78,
+  79,
+  79,
+  79,
+  79,
+  80,
+  80,
+  81,
+  81,
+  81,
+  81,
+  82,
+  83,
+  83
+ ]
+}

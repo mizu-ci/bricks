@@ -1,0 +1,7 @@
+import{schloss}from'../bahnen/strecke.mjs';import{check,simulate}from'../bahnen/bauen.mjs';import{K}from'./s6.mjs';import{readFileSync}from'node:fs';
+const all=new Map();for(const f of['N0','N1','N2','N3'])for(const g of JSON.parse(readFileSync(`s6gut-${f}.json`))){const s=g.wege.map((w,i)=>w.join('|')+(g.m>>i&1?'#':''));const r=[0,1,2,3].map(i=>[...s.slice(i),...s.slice(0,i)].join(' & ')).sort()[0];if(!all.has(r))all.set(r,g)}
+const l=[...all.values()].sort((a,b)=>b.v-a.v).slice(0,14);
+for(const g of l){let zeile='';for(const r of[0,1,2,3]){const bahnen=g.wege.map((_,i)=>{const j=(i+r)%4;return{name:'B'+i,ein:g.wege[j][0],aus:g.wege[j][1],stopp:!!(g.m>>j&1)}});let q;try{q=schloss({id:'x',name:'x',tags:[],h:6,folge:[0,1,2,3],bahnen},true)}catch(e){zeile+=' ['+r+' '+e.message+']';continue}const c=check(q);if(c.err.length){zeile+=' ['+r+' '+c.err[0]+']';continue}
+ if(!r||!zeile.includes('{')){zeile+=JSON.stringify(c.rs.map(R=>{const k=K.track(R.pts.map(([x,y,z,q,l])=>[x,y,z-K.GAP,q,l])),q=K.launch();let side=0,t=0,i=0;while(!q.done&&t<40){K.step(k,q,1/480);t+=1/480;while(i<k.s.length-1&&k.s[i]<q.s)i++;if((k.p[i][3]||1)===1&&k.sl[i]>-.6)side=Math.max(side,q.v*q.v*Math.abs(k.cu[i]||0)/K.G)}return{t:+t.toFixed(1),q:+side.toFixed(2),r:+simulate(R).rest.toFixed(1)}}))}
+ zeile+=` [${r} ok ${q.steps.length}/${c.parts.length} ${q.steps[0].hint.slice(30)} Weg ${q.steps.filter(s=>s.area==='Der Schlossweg').length}, Wegsteine ${q.steps.filter(s=>/Wegstein|Direkt daran/.test(s.hint)).length}]`}
+ console.log(g.v.toFixed(1),g.m,JSON.stringify(g.wege),zeile)}

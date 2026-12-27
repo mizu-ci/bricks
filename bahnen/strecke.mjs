@@ -1,0 +1,364 @@
+// Entwurfshilfe: macht aus einem Streckenverlauf (vom Start abwärts) eine Bahn auf Säulen.
+// Zeichen: R Rampe, S Gerade, cl/cr Kurve, al/ar großer Bogen, tl/tr Wendekurve abwärts (mehrere hintereinander ergeben einen Kreisel), yl/yr gelbe Wendekurve, F+/F- Trichter mit Rampe darunter (Auslauf in zwei Richtungen)
+// Aufruf: node strecke.mjs, schreibt die unten beschriebenen Bahnen. Danach prüft bauen.mjs alles.
+import { readFileSync, writeFileSync } from 'node:fs';
+const kern = readFileSync(new URL('kern.js', import.meta.url), 'utf8');
+const { T, foot, turnXY, LINE, H } = new Function(kern + ';return{T,foot,turnXY,LINE,H}')();
+const near = (a, b) => Math.abs(a - b) < 1e-6;
+const PART = { R: ['track-ramp'], S: ['track-straight'], X: ['track-cross'], c: ['track-curve'], a: ['track-arc'], t: ['turn-b', 'turn-c'], y: ['turn-a'], G: ['track-end'] };
+// Alle Lagen eines Teils, bei denen sein Weg am Punkt at mit Richtung dir beginnt
+const LAGE = new Map(); // Anfang, Ende und Richtungen je Teil und Drehung, einmal berechnet
+function fits(part, at, dir, rim) {
+  const out = [];
+  for (const rot of [0, 90, 180, 270]) for (const back of [false, true]) {
+    const key = part + rot + back; let g = LAGE.get(key);
+    if (!g) {
+      const a = { part, pos: [0, 0, 0], rot }; let l = LINE[part]().map(([x, y, z]) => [...turnXY(a, x, y), z / H]); if (back) l = l.reverse();
+      const n = l.length, d = (p, q) => { const x = q[0] - p[0], y = q[1] - p[1], k = Math.hypot(x, y); return [Math.round(x / k), Math.round(y / k)]; };
+      LAGE.set(key, g = { l: [l[0]], e: l[n - 1], d0: d(l[0], l[1]), d1: d(l[n - 2], l[n - 1]) });
+    }
+    const { l, e, d0, d1 } = g;
+    if (d0[0] !== dir[0] || d0[1] !== dir[1] || l[0][2] < e[2] - 1e-6) continue;
+    const pos = [Math.round(at[0] - l[0][0]), Math.round(at[1] - l[0][1]), Math.round((rim - l[0][2]) * 3)];
+    out.push({ a: { part, pos, rot }, at: [e[0] + pos[0], e[1] + pos[1]], dir: [...d1], rim: Math.round(e[2] * 3 + pos[2]) / 3 });
+  }
+  return out;
+}
+const wort = ([x, y]) => x > 0 ? 'rechts' : x < 0 ? 'links' : y > 0 ? 'vorne' : 'hinten';
+const zahl = n => ['', 'Ein', 'Zwei', 'Drei', 'Vier', 'Fünf', 'Sechs', 'Sieben', 'Acht', 'Neun', 'Zehn', 'Elf', 'Zwölf'][n] || `${n}`;
+export function plan(spec, leise) {
+  let at = [0, 0], dir = spec.dir, rim = spec.rim;
+  const cross = (d, s) => s === 'l' ? [d[1], -d[0]] : [-d[1], d[0]], way = [];
+  { const rot = { '1,0': 0, '0,1': 90, '-1,0': 180, '0,-1': 270 }[dir.join()], a = { part: 'track-end', rot, pos: [0, 0, Math.round((rim - 1) * 3)] }, e = turnXY(a, 2, 1); a.pos[0] = at[0] - e[0]; a.pos[1] = at[1] - e[1]; way.push({ k: 'start', a, in: at, dir, end: at, out: dir }); }
+  for (const w of spec.weg.split(' ')) {
+    if (w === 'p') { rim = Math.round(rim * 3 - 1) / 3; way.at(-1).stufe = true; continue; } // Treppe: ab hier eine Platte tiefer
+    if (w[0] === 'F') { // Einlauf (5,0), Richtung +y
+      const rot = { '0,1': 0, '-1,0': 90, '0,-1': 180, '1,0': 270 }[dir.join()], a = { part: 'funnel', rot, pos: [0, 0, Math.round((rim - 2) * 3)] }, e = turnXY(a, 5, 0); a.pos[0] = at[0] - e[0]; a.pos[1] = at[1] - e[1];
+      const p = (x, y) => turnXY(a, x, y), out = w[1] === '+', hoch = p(out ? 2 : 4, 3), tief = p(out ? 6 : 0, 3), d = [Math.sign(tief[0] - hoch[0]), Math.sign(tief[1] - hoch[1])];
+      const r = fits('track-ramp', hoch, d, rim - 3)[0], sq = (x, y) => p(x, y).map(v => v - 1);
+      way.push({ k: 'F', a, ramp: r.a, dir, stop: hoch.map((v, i) => v - d[i] - 1), feet: [sq(3, 1), sq(3, 5)], schmal: spec.schmal && [1, 4].map(y => { const q = [p(2, y), p(4, y + 1)]; return [0, 1].map(i => Math.round(Math.min(q[0][i], q[1][i]))); }), out: d, end: r.at });
+      at = r.at; dir = d; rim = r.rim; continue;
+    }
+    const want = 'RSGX'.includes(w[0]) ? dir : 'ty'.includes(w[0]) ? dir.map(v => -v) : cross(dir, w[1]);
+    let c;
+    if (w === 'G') { const rot = { '1,0': 180, '0,1': 270, '-1,0': 0, '0,-1': 90 }[dir.join()], a = { part: 'track-end', rot, pos: [0, 0, Math.round((rim - 1) * 3)] }, e = turnXY(a, 2, 1); a.pos[0] = at[0] - e[0]; a.pos[1] = at[1] - e[1]; c = { a, at, dir, rim }; }
+    else c = PART[w[0]].flatMap(p => fits(p, at, dir, rim)).find(f => f.dir.join() === want.join() && (!'ty'.includes(w[0]) || Math.sign((f.at[0] - at[0]) * cross(dir, w[1])[0] + (f.at[1] - at[1]) * cross(dir, w[1])[1]) > 0));
+    if (!c) throw Error(`${spec.id}: ${w} passt nicht`);
+    way.push({ k: w[0], w, a: c.a, in: at, dir, end: c.at, out: c.dir }); at = c.at; dir = c.dir; rim = c.rim;
+  }
+  // Von unten nach oben bauen: Säule, dann Teil
+  const steps = [], add = (title, hint, parts) => steps.push({ title, hint, parts });
+  const feld = (p, d, n = 1) => [p[0] - d[0] * n - 1, p[1] - d[1] * n - 1].map(Math.round); // 2x2 direkt vor dem Punkt p, Richtung d
+  const stock = { 'brick-2x4': spec.lang ?? 12 };
+  const stapel = (xy, h, hint, lang) => { // lang: zweites Feld, ergibt einen Stein 2x4
+    const voll = Math.floor(h + 1e-6), pl = Math.round((h - voll) * 3);
+    if (pl) { // Rest aus flachen Platten oben auf der Säule
+      stapel(xy, voll, hint, lang);
+      const setz = (part, pos, rot, text) => add(pl > 1 ? 'Zwei Platten' : 'Eine Platte', text, Array.from({ length: pl }, (_, i) => ({ part, pos: [...pos, voll * 3 + i], rot })));
+      const text = voll ? `Flache Steine, oben auf die Säule. So wird sie ein kleines Stück höher.` : `Flache Steine${pl > 1 ? ' aufeinander' : ''}. ${hint}`, eins = t => pl > 1 ? t : t.replace('Flache Steine', 'Ein flacher Stein');
+      if (lang && (stock['plate-2x4'] ??= 18) >= pl) { stock['plate-2x4'] -= pl; setz('plate-2x4', [Math.min(xy[0], lang[0]), Math.min(xy[1], lang[1])], xy[0] === lang[0] ? 90 : 0, eins(text)); }
+      else { setz('plate-2x2', xy, 0, eins(text)); if (lang) setz('plate-2x2', lang, 0, 'Direkt daneben, genauso hoch.'); }
+      return;
+    }
+    h = voll; if (h < 1) return;
+    let part = 'brick-2x2', pos = xy, rot = 0;
+    if (lang) { if (stock['brick-2x4'] >= h) { stock['brick-2x4'] -= h; part = 'brick-2x4'; pos = [Math.min(xy[0], lang[0]), Math.min(xy[1], lang[1])]; rot = xy[0] === lang[0] ? 90 : 0; } else { stapel(xy, h, hint); stapel(lang, h, 'Direkt daneben, genauso hoch.'); return; } }
+    if (h > (spec.hoch || 8)) { // höchstens 8 Steine je Schritt, beim Schloss 12
+      const u = Math.ceil(h / 2), art = lang ? 'langen' : 'kleinen', st = (von, bis) => Array.from({ length: bis - von }, (_, i) => ({ part, pos: [...pos, (von + i) * 3], rot }));
+      add(`Säule aus ${zahl(u).toLowerCase()} ${art} Steinen`, 'Steckt sie aufeinander. ' + hint, st(0, u)); add(`Noch ${zahl(h - u).toLowerCase()} Steine`, 'Oben auf die Säule. So wird sie richtig hoch.', st(u, h)); return;
+    }
+    add(h === 1 ? (lang ? 'Ein langer Stein' : 'Ein kleiner Stein') : `Säule aus ${zahl(h).toLowerCase()} ${lang ? 'langen' : 'kleinen'} Steinen`, (h > 1 ? 'Steckt sie aufeinander. ' : '') + hint, Array.from({ length: h }, (_, i) => ({ part, pos: [...pos, i * 3], rot })));
+  };
+  const up = [...way].reverse(); let last = 'das Ziel', skip = null;
+  const x0 = way.findIndex(p => p.k === 'X'); // Arm einer Mehrfachbahn: nur der Teil vor der Kreuzung
+  if (spec.arm) { up.splice(0, way.length - x0); last = 'die Kreuzung'; }
+  up.forEach((p, i) => { teil(p, i); if (p.stufe) steps.at(-1).hint += ' Hier ist eine kleine Stufe.'; });
+  function teil(p, i) {
+    const next = up[i + 1], b = p.a.pos[2] / 3, richt = wort(p.k === 'start' ? p.out : (p.dir || [0, 0]).map(v => -v)), ende = `Dicht an ${last}.`;
+    if (p.k === 'G') { add('Das Ziel', 'Damit geht es los. ' + `Die offene Seite zeigt nach ${wort(p.dir.map(v => -v))}.`, [p.a]); return; }
+    if (p.k === 'F') {
+      const u = p.ramp.pos[2] / 3; stapel(feld(p.end, p.out), u, ende);
+      add('Rampe', `Die tiefe Seite kommt an ${last}.${u ? ' Sie steht auf der Säule.' : ''}`, [p.ramp]);
+      stapel(p.stop.map(Math.round), u + 3, 'An die hohe Seite der Rampe. So kann die Murmel nicht heraus.');
+      if (p.schmal) for (const [j, f] of p.schmal.entries()) add(b > 1 ? `Schmaler Turm aus ${zahl(b).toLowerCase()} Steinen` : 'Ein schmaler Stein', `${b > 1 ? 'Steckt sie aufeinander. ' : ''}${j ? 'Auf die andere Seite der Rampe, genau gegenüber.' : 'Dicht neben die hohe Hälfte der Rampe.'}`, Array.from({ length: b }, (_, h) => ({ part: 'brick-1x2', pos: [...f, h * 3], rot: p.a.rot % 180 })));
+      else for (const [j, f] of p.feet.entries()) stapel(f.map(Math.round), b, j ? 'Auf die andere Seite der Rampe, genau gegenüber.' : 'Neben die hohe Hälfte der Rampe, Ecke an Ecke mit der Säule dahinter.');
+      add('Der Trichter', `Die Füße stehen auf den beiden Säulen neben der Rampe. Der Einlauf zeigt nach ${richt}.`, [p.a]); last = 'den Einlauf vom Trichter'; return;
+    }
+    const e = feld(p.end, p.out);
+    if (p.k === 'R') { if (skip !== i) stapel(e, b, ende); add('Rampe', b ? `Die tiefe Seite kommt an ${last}. Sie steht auf der Säule.` : `Die tiefe Seite kommt an ${last}.`, [p.a]); last = 'die hohe Seite der Rampe'; }
+    else if (p.k === 'a') {
+      const f = feld(p.in, p.dir, -1), m = [0, 1].map(j => p.out[j] ? e[j] : f[j]);
+      const ecke = p.dir[0] ? [e[0], f[1]] : [f[0], e[1]];
+      if (b) {
+        stapel(e, b, ende);
+        add('Abstandsstein', 'Ein kleiner Stein unten an die Säule. Er zeigt, wo die nächste Säule hinkommt.', [{ part: 'brick-2x2', pos: [...ecke, 0], rot: 0 }]);
+        const lang = next && next.k === 'R' && next.a.pos[2] / 3 === b ? feld(next.end, next.out) : null;
+        stapel(f, b, `An den Abstandsstein, nach ${richt}.`, lang); if (lang) skip = i + 1;
+      }
+      add('Großer Bogen', b ? `Auf die beiden Säulen. Eine Öffnung an ${last}, die andere zeigt nach ${richt}.` : `An ${last}. Die andere Öffnung zeigt nach ${richt}.`, [p.a]); last = 'den Bogen';
+    }
+    else if (p.k === 'y') { // Säule unter der Einlaufhälfte, der Auslauf darf frei über einen Kreisel ragen
+      const c = [1, 3, 5].map(y => turnXY(p.a, 1, y)).sort((q, r) => Math.hypot(q[0] - p.in[0], q[1] - p.in[1]) - Math.hypot(r[0] - p.in[0], r[1] - p.in[1])).map(q => q.map(v => Math.round(v - 1)));
+      const amEnde = spec.yEnde && up[i - 1]?.k !== 't' && up[i - 1]?.k !== 'y'; // ohne Kreisel darunter: Säule direkt an das Teil davor
+      stapel(c[1], b, amEnde ? ende : `Neben ${last}.`, amEnde ? c[2] : c[0]); if (amEnde) stapel(c[0], b, 'Direkt daneben, genauso hoch.');
+      add('Gelbe Wendekurve', `${b ? 'Auf die Säule. ' : ''}Eine Öffnung kommt an ${last}.`, [p.a]); last = 'die gelbe Kurve';
+    }
+    else if (p.k === 't' && up.slice(0, i).some(o => o.k === 't' && o.a.part === p.a.part && o.a.rot === p.a.rot && o.a.pos[0] === p.a.pos[0] && o.a.pos[1] === p.a.pos[1] && o.a.pos[2] === p.a.pos[2] - 6)) {
+      const f = p.a.part === 'turn-b' ? 'blaue' : 'rote'; add(`Noch eine ${f} Kurve`, `Genau auf die ${f} Kurve darunter. So wächst der Kreisel.`, [p.a]); last = 'die hohe Seite der Wendekurve';
+    }
+    else if (p.k === 't') {
+      const q = [p.a.pos[0], p.a.pos[1]], c = [2, 4].map(y => turnXY({ ...p.a }, 1, p.a.part === 'turn-b' ? y + 1 : y - 1).map(v => Math.round(v - 1)));
+      const tief = p.a.part === 'turn-b' ? [c[1], c[0]] : c; stapel(tief[0], b, ende, tief[1]);
+      add(p.a.part === 'turn-b' ? 'Blaue Wendekurve' : 'Rote Wendekurve', `${b ? 'Auf die Säule. ' : ''}Die tiefe Seite kommt an ${last}.`, [p.a]); last = 'die hohe Seite der Wendekurve';
+    }
+    else { if (skip !== i) stapel(e, b, ende);
+      add(p.k === 'start' ? 'Der Start' : p.k === 'S' ? 'Gerade' : 'Kurve', p.k === 'start' ? `Ganz oben drauf. Offen zur Bahn.` : p.k === 'S' ? `An ${last}.` : `An ${last}. Die andere Öffnung zeigt nach ${richt}.`, [p.a]); last = p.k === 'S' ? 'die Gerade' : 'die Kurve'; }
+  }
+  if (spec.arm) { // Kreuzungsfeld liegt fest, danach folgt der flache Auslauf nach außen
+    const o = spec.kreuz.map((v, i) => v - way[x0].a.pos[i]), ab = [], x1 = way.findLastIndex(p => p.k === 'X');
+    let an = 'die Kreuzung'; way.slice(x1 + 1).forEach(p => {
+      const a = `zeigt nach ${wort(p.out || p.dir)}.`;
+      if (p.k === 'G' && spec.stopp) { // Ziel ohne Endstück: Gerade mit zwei Steinen davor
+        const f = { ...p.a, part: 'track-straight' }; ab.push({ ziel: 1, title: 'Das Ziel', hint: `An ${an}.`, parts: [f] });
+        ab.push({ title: 'Stopper', hint: 'Zwei Steine aufeinander, dicht vor die Öffnung. Hier bleibt die Murmel liegen.', parts: [0, 3].map(z => ({ part: 'brick-2x2', pos: [f.pos[0] + 2 * p.dir[0], f.pos[1] + 2 * p.dir[1], z], rot: 0 })) });
+      } else if (p.k === 'G') ab.push({ ziel: 1, title: 'Das Ziel', hint: `An ${an}.`, parts: [p.a] });
+      else { ab.push({ title: p.k === 'S' ? 'Gerade' : 'Großer Bogen', hint: `An ${an}.${p.k === 'S' ? '' : ' Die andere Öffnung ' + a}`, parts: [p.a] }); an = p.k === 'S' ? 'die Gerade' : 'den Bogen'; }
+    });
+    const mv = l => l.map(q => ({ ...q, parts: q.parts.map(a => ({ ...a, pos: [a.pos[0] + o[0], a.pos[1] + o[1], a.pos[2]] })) }));
+    return { ab: mv(ab), auf: mv(steps), mitte: mv(way.slice(x0, x1 + 1).map(p => ({ parts: [p.a] }))).flatMap(q => q.parts) };
+  }
+  // Mitten auf die Platte schieben, Nummern vergeben
+  const all = steps.flatMap(s => s.parts), lo = [0, 1].map(i => Math.min(...all.map(a => a.pos[i]))), hi = [0, 1].map(i => Math.max(...all.map(a => a.pos[i] + foot(a)[i]))), off = [0, 1].map(i => Math.floor((32 - hi[i] - lo[i]) / 2));
+  let n = 0; for (const s of steps) s.parts = s.parts.map(a => ({ uid: `p${++n}`, part: a.part, pos: [a.pos[0] + off[0], a.pos[1] + off[1], a.pos[2]], rot: a.rot }));
+  const { id, name, tags, note, view, spots, rev } = spec, u = t => steps.findLast(s => s.title === t).parts[0].uid;
+  const b = { id, name, level: n <= 20 ? 1 : n <= 40 ? 2 : n <= 60 ? 3 : n <= 100 ? 4 : 5, set: 'set-504', tags, bridge: true, ...(note && { note }), ...(rev && { rev }), status: 'draft', ...(view != null && { view }), steps, start: { uid: u('Der Start') }, goal: { uid: u('Das Ziel') }, spots, realTest: null };
+  if (leise) return b;
+  save(b);
+}
+// Baugruppen ab Stufe 5: Säule und Bahnteil werden erst einzeln zusammengesteckt und dann als Ganzes hingestellt
+const ALT = ['bahn-16', 'bahn-17', 'bahn-18', 'bahn-19']; // gab es schon mit Einzelschritten: alte Schrittnummern umrechnen
+export function gruppen(b) {
+  const st = b.steps, out = [], neu = [], hoch = a => a.pos[2] + Math.round(T[a.part].h * 3), stein = s => /^(brick|plate)/.test(s.parts[0].part);
+  const zellen = (a, f) => { const o = []; for (let x = f[0]; x < f[0] + f[2]; x++) for (let y = f[1]; y < f[1] + f[3]; y++) o.push(turnXY(a, x + .5, y + .5).map(Math.floor).join()); return o; };
+  const auf = (a, c) => { if (hoch(c) !== a.pos[2] || !T[c.part].top) return false; const t = T[a.part], n = zellen(c, T[c.part].top); return [t.sock || [0, 0, t.w, t.d], ...(t.sock2 ? [t.sock2] : [])].some(f => zellen(a, f).some(z => n.includes(z))); }, was = { 'track-ramp': 'Rampe', 'track-straight': 'Gerade', 'track-arc': 'Bogen', 'track-end': 'Start', 'turn-a': 'Gelbe Kurve', 'turn-b': 'Blaue Kurve', 'turn-c': 'Rote Kurve', funnel: 'Trichter' };
+  for (let i = 0; i < st.length;) {
+    // Wegsteine (bis zu 3) und Turmringe (4 Steine auf einer Lage) sind ein Schritt
+    { const flach = s => s && s.parts.every(a => /^brick/.test(a.part) && a.pos[2] === st[i].parts[0].pos[2]) && s.area === st[i].area, daran = s => /^Direkt daran, nach/.test(s.hint); let e = i + 1, neuS = null;
+      if (i && flach(st[i]) && st[i].parts.length === 1 && (daran(st[i]) || /^Ein Wegstein/.test(st[i].hint))) { while (e < i + 3 && flach(st[e]) && st[e].parts.length === 1 && daran(st[e])) e++;
+        const l = st.slice(i, e), weg = l.filter(daran).map(s => s.hint.match(/nach \w+/)[0]).filter((r, k, q) => r !== q[k - 1]).join(', dann ');
+        if (l.length > 1) neuS = { area: l[0].area, title: `${zahl(l.length)} Wegsteine`, hint: daran(l[0]) ? `Direkt daran: ${weg}.` : `Flach auf die Platte: ${weg}. Sie zeigen, wo das Ziel hinkommt.` }; }
+      else if (/Turm$|turm$/.test(st[i].area || '') && flach(st[i])) { while (flach(st[e]) && st.slice(i, e + 1).flatMap(s => s.parts).length <= 4) e++; const l = st.slice(i, e);
+        if (l.length > 1) neuS = { area: l[0].area, title: l[0].title === 'Hier entsteht der Turm' ? l[0].title : 'Vier lange Steine', hint: [...new Set(l.map(s => s.hint))].join(' ') }; }
+      if (neuS) { for (; i < e; i++) { neu.push(out.length + 1); (neuS.parts ??= []).push(...st[i].parts); } out.push(neuS); continue; } }
+    let j = i; while (j < st.length && j - i < 7 && stein(st[j]) && st[j].area === st[i].area) j++;
+    const p = st[j], P = p?.parts[0]; let von = j;
+    if (p && !stein(p) && p.parts.length === 1 && p.area === st[i].area && was[P.part]) { // rückwärts alles mitnehmen, was dieses Teil trägt
+      const drin = [P], nimm = s => s.title === 'Abstandsstein' ? P.part === 'track-arc' : drin.some(a => s.parts[s.parts.every(c => c.pos[0] === s.parts[0].pos[0] && c.pos[1] === s.parts[0].pos[1]) ? 'some' : 'every'](c => auf(a, c)));
+      while (von > i && nimm(st[von - 1])) drin.push(...st[--von].parts);
+      while (von < j && st[von].title === 'Abstandsstein') von++;
+    }
+    if (i < von) { neu.push(out.length + 1); out.push(st[i++]); continue; }
+    // gleiche Wendekurven darauf gehören dazu
+    let k = j + 1; const kurven = [p]; while (st[k] && st[k].parts.length === 1 && st[k].area === p.area && st[k].parts[0].part === P.part && /^turn/.test(P.part) && kurven.length < 3 && auf(st[k].parts[0], st[k - 1].parts[0])) kurven.push(st[k++]);
+    const unten = st.slice(i, j).filter(s => s.title !== 'Abstandsstein'), n = new Set(unten.map(s => s.parts[0].pos.slice(0, 2).join())).size;
+    for (let x = i; x < k; x++) neu.push(out.length + 1);
+    if (!unten.length && kurven.length < 2) { out.push(p); i = k; continue; }
+    const parts = [...unten, ...kurven].flatMap(s => s.parts), name = kurven.length > 1 ? `${zahl(kurven.length)} ${{ 'turn-a': 'gelbe', 'turn-b': 'blaue', 'turn-c': 'rote' }[P.part]} Kurven` : was[P.part];
+    const saul = !unten.length ? '' : unten.every(u => /^plate/.test(u.parts[0].part)) ? (unten[0].parts.length > 1 ? ' mit zwei Platten' : ' mit Platte') : unten.some(s => hoch(s.parts.at(-1)) - s.parts[0].pos[2] > 3) ? (n > 1 ? ` mit ${zahl(n).toLowerCase()} Säulen` : ' mit Säule') : n > 1 ? ' mit Steinen' : parts.length > 2 || /^brick/.test(unten[0].parts[0].part) ? ' mit Stein' : ' mit Platte';
+    const wohin = P.part === 'track-end' ? unten[0].hint.replace('Steckt sie aufeinander. ', '') + ' Offen zur Bahn.' : p.hint.replace(/(Auf die Säule|Auf die beiden Säulen|Sie steht auf der Säule|Ganz oben drauf)\. ?/g, '').replace('Die Füße stehen auf den beiden Säulen neben der Rampe.', 'Auf jede Seite der Rampe kommt eine Säule.').trim();
+    out.push({ ...(p.area && { area: p.area }), title: name + saul, hint: wohin, gruppe: true, parts }); i = k;
+  }
+  return { ...b, ...(ALT.includes(b.id) && { umzug: neu }), steps: out };
+}
+function save(b) {
+  if (b.level > 4) b = gruppen(b);
+  const t = JSON.stringify(b, null, 1).replace(/\{\s+"uid": ("p\d+"),\s+"part": ("[^"]+"),\s+"pos": \[\s+(\d+),\s+(\d+),\s+(\d+)\s+\],\s+"rot": (\d+)\s+\}/g, '{ "uid": $1, "part": $2, "pos": [$3,$4,$5], "rot": $6 }');
+  writeFileSync(new URL(`${b.id}.json`, import.meta.url), t + '\n');
+}
+// Geraden am Boden hintereinander sind ein Schritt
+function reihen(steps) {
+  for (let i = steps.length - 1; i > 0; i--) { const s = steps[i], v = steps[i - 1], q = s.parts[0]; if (s.title === 'Gerade' && v.title === 'Gerade' && s.area === v.area && q.pos[2] === 0 && v.parts[0].pos[2] === 0) { v.zahl = (s.zahl || 1) + 1; v.parts.push(...s.parts); steps.splice(i, 1); } }
+  for (const s of steps) if (s.zahl) { s.title = `${zahl(s.zahl)} Geraden`; s.hint += ' Alle hintereinander.'; delete s.zahl; }
+}
+// Vier verschiedene Bahnen durch ein gemeinsames Feld aus vier Kreuzungen. arme: je { name, weg, stopp } im Uhrzeigersinn, der erste kommt von links.
+// weg enthält die Kreuzungen als "X S X". Gebaut wird: Feld, Ausläufe, dann die Zuläufe in der Reihenfolge folge
+export function vier(spec, leise) {
+  const D = [E, V, W, N], K = [[13, 13], [17, 13], [17, 17], [13, 17]], von = ['links', 'hinten', 'rechts', 'vorne'];
+  const fall = w => w.split(' ').reduce((n, t) => n + ('Rt'.includes(t[0]) ? 1 : t[0] === 'F' ? 4 : 0), 1);
+  const L = spec.arme.map((a, k) => plan({ id: spec.id, arm: true, kreuz: K[k], dir: D[k], rim: fall(a.weg), weg: a.weg + ' G', stopp: a.stopp, lang: 3 }));
+  const kr = (...p) => p.map(q => ({ part: 'track-cross', pos: [...q, 0], rot: 0 })), ge = (...p) => p.map(([x, y, r]) => ({ part: 'track-straight', pos: [x, y, 0], rot: r }));
+  // Anfang in der Ecke hinten rechts: lange Steine am Rand entlang bis zum ersten Ziel, von dort nach innen
+  const feld = 'Kreuzungsfeld', rand = 'Anfang in der Ecke', z1 = L[0].ab.find(s => s.ziel), lang = (y) => [{ part: 'brick-2x4', pos: [32 - spec.schub[0] - 2, y - spec.schub[1], 0], rot: 90 }];
+  const flach = L[0].ab.filter(s => s !== z1).reverse();
+  const steps = [
+    { area: rand, title: 'Ein langer Stein', hint: 'Ganz in die Ecke hinten rechts, am rechten Rand entlang.', parts: lang(0) },
+    { area: rand, title: 'Noch ein langer Stein', hint: 'Davor, wieder ganz am Rand.', parts: lang(4) },
+    { area: 'Ziel 1 von 4', title: 'Das Ziel', ziel: 1, hint: 'Direkt an den langen Stein, auch am Rand. Die offene Seite zeigt nach vorne.', parts: z1.parts },
+    ...flach.map((s, i) => ({ area: 'Ziel 1 von 4', ...s, hint: s.title === 'Gerade' ? 'An den Bogen, nach links.' : 'An das Ziel. Die andere Öffnung zeigt nach links.' })),
+    { area: feld, title: 'Die erste Kreuzung', hint: 'An die Geraden.', parts: kr(K[1]) },
+    { area: feld, title: 'Zwei Geraden', hint: 'Eine nach links, eine nach vorne.', parts: ge([15, 13, 0], [17, 15, 90]) },
+    { area: feld, title: 'Zwei Kreuzungen', hint: 'An jede Gerade eine.', parts: kr(K[0], K[2]) },
+    { area: feld, title: 'Zwei Geraden', hint: 'Sie zeigen beide zur leeren Ecke.', parts: ge([13, 15, 90], [15, 17, 0]) },
+    { area: feld, title: 'Die letzte Kreuzung', hint: 'In die Ecke. Jetzt ist es ein Quadrat mit Loch.', parts: kr(K[3]) }];
+  L.forEach((l, k) => k && l.ab.forEach((s, i) => steps.push({ area: `Ziel ${k + 1} von 4`, ...s, hint: i ? s.hint : s.hint.replace('An die Kreuzung', `An die Kreuzung, ${['', 'vorne rechts', 'links vorne', 'hinten links'][k]}`) })));
+  spec.folge.forEach((k, i) => L[k].auf.forEach((s, j) => steps.push({ area: `Bahn ${i + 1} von 4: ${spec.arme[k].name}`, ...s, hint: j ? s.hint : s.hint.replace('die Kreuzung', `die freie Öffnung ${['links', 'hinten', 'rechts', 'vorne'][k]}`) })));
+  reihen(steps);
+  let n = 0; const id = new Map(); for (const s of steps) s.parts = s.parts.map(a => { const q = { uid: `p${++n}`, part: a.part, pos: [a.pos[0] + spec.schub[0], a.pos[1] + spec.schub[1], a.pos[2]], rot: a.rot }; id.set(a, q.uid); return q; });
+  const routes = L.map((l, k) => ({ name: spec.arme[k].name, end: `im Ziel ${k + 1}`, start: { uid: id.get(l.auf.at(-1).parts[0]) }, goal: { uid: id.get(l.ab.find(s => s.ziel).parts[0]) } }));
+  for (const s of steps) delete s.ziel;
+  const b = { id: spec.id, name: spec.name, level: 5, set: 'set-504', tags: spec.tags, bridge: true, race: true, note: spec.note, place: spec.place, status: 'draft', ...(spec.view != null && { view: spec.view }), steps, routes, spots: spec.spots, realTest: null };
+  if (leise) return b;
+  save(b);
+}
+// Hochhaus: Strecke wie bei plan, aber mit eigenem Gerüst statt einzelner Säulen.
+// steine: [Teil, x, y, Lage, Drehung, Anzahl übereinander] im Feld der Strecke, Blick von hinten; wird mit der Strecke um 180 Grad gedreht
+export function haus(spec, leise) {
+  const b = plan({ ...spec, lang: 0 }, true), alle = b.steps.flatMap(s => s.parts.map(a => ({ a, s }))).filter(o => !/^brick/.test(o.a.part)), items = [];
+  const lo = [0, 1].map(i => Math.min(...alle.map(o => o.a.pos[i]))), [gx, gy] = spec.feld;
+  for (const { a, s } of alle) items.push({ z: a.pos[2] / 3, bahn: 1, title: s.title, hint: s.title === 'Das Ziel' ? 'An die Gerade. Hier kommt die Murmel an.' : s.title === 'Der Trichter' ? 'Er steht auf den beiden Säulen neben der Rampe.' : s.hint, parts: [{ ...a, pos: [a.pos[0] - lo[0], a.pos[1] - lo[1], a.pos[2]] }] });
+  for (const [t, x, y, z, rot, n = 1, titel, hint] of spec.steine) {
+    const part = `brick-${t}`, [w, d] = foot({ part, rot }), pos = [gx - x - w, gy - y - d], lang = t === '2x4' || t === '2x3';
+    items.push({ z, title: titel || (lang ? (t === '2x4' ? 'Ein langer Stein' : 'Die Klammer') : t === '1x2' ? (n > 1 ? 'Ein schmaler Turm' : 'Ein schmaler Stein') : n > 1 ? `${zahl(n)} kleine Steine` : 'Ein kleiner Stein'),
+      hint: hint || (t === '2x4' ? (z ? 'Quer oben drauf. Er hält die Säulen zusammen.' : 'Flach auf die Platte, dicht an die anderen.') : t === '2x3' ? 'Sie greift über beide Säulen und hält sie zusammen.' : `${n > 1 ? 'Steckt sie aufeinander. ' : ''}${z ? 'Oben auf die Säule.' : 'Dicht an die anderen Teile.'}`),
+      parts: Array.from({ length: n }, (_, i) => ({ part, pos: [...pos, (z + i) * 3], rot })) });
+  }
+  // Reihenfolge: nur was unten liegt und schon etwas berührt. Stockwerk für Stockwerk, Bahnteile zuerst, sonst von unten nach oben
+  const box = a => { const [w, d] = foot(a), z = a.pos[2] / 3; return [a.pos[0], a.pos[1], z, a.pos[0] + w, a.pos[1] + d, z + T[a.part].h]; }, ov = (p, q, i) => Math.min(p[i + 3], q[i + 3]) - Math.max(p[i], q[i]);
+  const paare = (s, t, f) => s.parts.some(a => t.parts.some(c => f(box(a), box(c))));
+  const unter = (s, t) => paare(s, t, (p, q) => ov(p, q, 0) > 0 && ov(p, q, 1) > 0 && q[2] < p[2]), an = (s, t) => paare(s, t, (p, q) => { const g = [0, 1, 2].map(i => ov(p, q, i)).sort((x, y) => x - y); return g[0] === 0 && g[1] > 0; });
+  const offen = [...items], fertig = offen.splice(offen.findIndex(s => s.hint === spec.anfang), 1), stufe = s => spec.stock.findLastIndex(([h]) => s.z >= h);
+  while (offen.length) {
+    const kann = offen.filter(s => (s.title !== 'Der Start' || offen.length === 1) && !offen.some(t => t !== s && unter(s, t)) && fertig.some(t => an(s, t)));
+    if (!kann.length) throw Error('Reihenfolge hängt: ' + offen.map(s => s.title + s.parts[0].pos).join(' | '));
+    const last = fertig.at(-1), nah = s => Math.hypot(...[0, 1].map(i => s.parts[0].pos[i] - last.parts[0].pos[i]));
+    kann.sort((s, t) => stufe(s) - stufe(t) || (t.bahn || 0) - (s.bahn || 0) || s.z - t.z || nah(s) - nah(t)); fertig.push(offen.splice(offen.indexOf(kann[0]), 1)[0]);
+  }
+  // Zwei gleiche Einzelsteine hintereinander auf gleicher Höhe sind ein Schritt
+  for (let i = 2; i < fertig.length; i++) { const [v, s] = [fertig[i - 1], fertig[i]]; if (v.parts.length > 1 || s.parts.length > 1 || v.z !== s.z || v.bahn || s.parts[0].part !== v.parts[0].part || !['Ein kleiner Stein', 'Die Klammer'].includes(s.title) || !fertig.slice(0, i - 1).some(t => an(s, t))) continue;
+    v.parts.push(...s.parts); if (s.title === 'Die Klammer') { v.title = 'Zwei Klammern'; v.hint = 'Sie greifen über die Säulen und halten sie zusammen.'; } else { v.title = 'Zwei kleine Steine'; v.hint = v.z ? 'Auf jede Säule einer.' : 'Beide dicht an die anderen Teile.'; } fertig.splice(i, 1); }
+  let n = 0, oben = 0; b.steps = fertig.map(({ z, title, hint, parts }) => ({ area: spec.stock[oben = Math.max(oben, spec.stock.findLastIndex(([h]) => z >= h))][1], title, hint, parts: parts.map(a => ({ uid: `p${++n}`, part: a.part, pos: [a.pos[0] + spec.schub[0], a.pos[1] + spec.schub[1], a.pos[2]], rot: a.rot })) }));
+  const u = t => b.steps.findLast(s => s.title === t).parts[0].uid; b.start = { uid: u('Der Start') }; b.goal = { uid: u('Das Ziel') }; b.level = 5; b.place = spec.place;
+  if (leise) return b;
+  save(b);
+}
+// Zwei verschiedene Bahnen, die sich an einer Kreuzung am Boden schneiden und in der Mitte zusammenstoßen.
+// wege: zwei mal { name, dir, weg }, weg endet mit der letzten Geraden vor dem Treffpunkt. Die Bahnen dürfen über- und untereinander laufen
+export function duell(spec, leise) {
+  const eben = s => s.parts.every(a => a.pos[2] === 0 && !/^brick/.test(a.part)), L = spec.wege.map((w, k) => {
+    const rim = w.weg.split(' ').reduce((n, t) => n + (t === 'R' || t[0] === 't' ? 1 : t[0] === 'F' ? 4 : 0), 1), b = plan({ id: spec.id, name: spec.name, tags: [], dir: w.dir, rim, weg: w.weg + ' G', lang: 6, schmal: true }, true);
+    const g = b.steps[0].parts[0], o = turnXY(g, 2, 1), st = b.steps.slice(1).map(s => ({ ...s, parts: s.parts.map(a => ({ part: a.part, rot: a.rot, pos: [a.pos[0] - o[0], a.pos[1] - o[1], a.pos[2]] })) }));
+    const x = st.findIndex(s => s.parts[0].part === 'track-cross'); st[x].title = 'Die Kreuzung'; st[x].hint = 'An ' + st[x].hint.split('An ')[1].split('.')[0] + '. Hier kreuzen sich die beiden Bahnen.';
+    st[x + 1].hint = st[x + 1].hint.replace('die Kurve', 'die Kreuzung'); st[0].treff = 1; st[0].title = k ? 'Noch eine Gerade' : 'Eine Gerade'; st[0].hint = k ? 'Genau gegenüber. Hier knallen später die Murmeln zusammen!' : 'Damit geht es los. Hier ist später der Treffpunkt.';
+    st.at(-1).start = 1; return { unten: st.slice(0, x + 1).map(s => ({ ...s, area: 'Die Mitte' })), oben: st.slice(x + 1).map(s => ({ ...s, area: w.name })) };
+  });
+  L[1].unten.pop(); const mitte = [L[0].unten[0], L[1].unten[0], ...L[0].unten.slice(1), ...L[1].unten.slice(1)];
+  if (!mitte.every(eben)) return null;
+  // Beide Türme wachsen abwechselnd: weiter am selben Turm, bis etwas vom anderen darunter gehört
+  const box = a => { const [w, d] = foot(a), z = a.pos[2] / 3; return [a.pos[0], a.pos[1], z, a.pos[0] + w, a.pos[1] + d, z + T[a.part].h]; };
+  const unter = (s, t) => s.parts.some(a => t.parts.some(c => { const p = box(a), q = box(c); return [0, 1].every(i => Math.min(p[i + 3], q[i + 3]) > Math.max(p[i], q[i])) && q[2] < p[2]; }));
+  const q = L.map(l => [...l.oben]), steps = [...mitte]; let k = 0;
+  while (q[0].length || q[1].length) { const frei = i => q[i].length && !q[1 - i].some(t => unter(q[i][0], t)); if (!frei(k)) k = 1 - k; if (!frei(k)) return null; steps.push(q[k].shift()); }
+  reihen(steps);
+  const all = steps.flatMap(s => s.parts), lo = [0, 1].map(i => Math.min(...all.map(a => a.pos[i]))), hi = [0, 1].map(i => Math.max(...all.map(a => a.pos[i] + foot(a)[i]))), off = [0, 1].map(i => Math.floor((32 - hi[i] - lo[i]) / 2) + (spec.schub || [0, 0])[i]);
+  if (spec.anfang) steps[0].hint = spec.anfang;
+  let n = 0; const uids = { start: [], treff: [] };
+  for (const s of steps) { s.parts = s.parts.map(a => ({ uid: `p${++n}`, part: a.part, pos: [a.pos[0] + off[0], a.pos[1] + off[1], a.pos[2]], rot: a.rot })); for (const t of ['start', 'treff']) if (s[t]) { uids[t].push([s.area, s.parts[0].uid]); delete s[t]; } }
+  const routes = spec.wege.map((w, i) => ({ name: w.name, end: 'in der Mitte', start: { uid: uids.start.find(u => u[0] === w.name)[1] }, goal: { uid: uids.treff[i][1] } }));
+  const b = { id: spec.id, name: spec.name, level: 5, set: 'set-504', tags: spec.tags, bridge: true, race: true, crash: true, note: spec.note, ...(spec.place && { place: spec.place }), status: 'draft', ...(spec.view != null && { view: spec.view }), steps, routes, spots: spec.spots, realTest: null };
+  if (leise) return b;
+  save(b);
+}
+// Schloss: vier Bahnen, die sich oben auf einem Turm in der Mitte kreuzen (Feld aus vier Kreuzungen auf Höhe h) und auf der anderen Seite wieder hinunterlaufen.
+// bahnen: vier mal { name, ein, aus, stopp }, ein = Start bis Feld, aus = Feld bis Ziel am Boden. Die erste kommt von links, dann im Uhrzeigersinn
+export function schloss(spec, leise) {
+  const D = [E, V, W, N], EIN = [[13, 14], [18, 13], [19, 18], [14, 19]], AUS = [[19, 14], [18, 19], [13, 18], [14, 13]], von = ['links', 'hinten', 'rechts', 'vorne'], h = spec.h;
+  const fall = w => w.split(' ').reduce((n, t) => n + ('Rt'.includes(t[0]) ? 1 : t[0] === 'F' ? 4 : 0), 0), brick = (n, x, y, z, rot = 0) => ({ part: `brick-2x${n}`, pos: [x, y, z * 3], rot });
+  const teil = (k, weg, ein) => { // Abschnitt planen und ans Feld schieben
+    const b = plan({ id: spec.id, name: '', tags: [], dir: D[k], rim: h + 1 + (ein ? fall(weg) : 0), weg: weg + ' G', lang: 999, yEnde: true, hoch: 12 }, true), alle = b.steps.flatMap(s => s.parts);
+    const o = turnXY(alle.find(a => a.uid === (ein ? b.goal : b.start).uid), 2, 1), z = (ein ? EIN : AUS)[k], mv = a => ({ part: a.part, rot: a.rot, pos: [a.pos[0] + z[0] - o[0], a.pos[1] + z[1] - o[1], a.pos[2]] });
+    const st = b.steps.map(s => ({ title: s.title, hint: s.hint, parts: s.parts.map(mv) }));
+    if (ein) { st.shift(); for (const s of st) s.hint = s.hint.replace('das Ziel', `die freie Öffnung ${von[k]} am Schlossturm`); st.at(-1).start = k; }
+    else { const p = st.pop().parts[0].pos; while (/^brick/.test(st.at(-1).parts[0].part) && st.at(-1).parts[0].pos.slice(0, 2).join() === p.slice(0, 2).join()) st.pop(); st[0].ziel = k; }
+    return st;
+  };
+  const turm = 'Der Schlossturm', mitte = [];
+  for (let z = 0; z < h; z++) {
+    const q = z % 2 ? [[13, 13, 90], [13, 17, 0], [17, 15, 90], [15, 13, 0]] : [[13, 13, 0], [17, 13, 90], [15, 17, 0], [13, 15, 90]], l = q.map(([x, y, r]) => brick(4, x, y, z, r));
+    if (!z) l.forEach((a, i) => mitte.push({ title: i ? 'Ein langer Stein' : 'Hier entsteht der Turm', hint: i < 3 ? 'Dicht daran, immer im Kreis herum.' : 'Jetzt ist der Ring zu. In der Mitte bleibt ein Loch.', parts: [a] }));
+    else for (const i of [0, 2]) mitte.push({ title: 'Zwei lange Steine', hint: i ? `Der ${['', '', 'zweite', 'dritte', 'vierte', 'fünfte', 'sechste', 'siebte'][z + 1]} Ring ist fertig.` : 'Oben auf den Ring, über die Fugen. So hält der Turm gut.', parts: [l[i], l[i + 1]] });
+  }
+  const oben = (t, l) => l.map(([x, y, r = 0]) => ({ part: t, pos: [x, y, h * 3], rot: r }));
+  mitte.push({ title: 'Zwei Kreuzungen', hint: 'Oben auf zwei Ecken vom Turm.', parts: oben('track-cross', [[13, 13], [17, 17]]) }, { title: 'Noch zwei Kreuzungen', hint: 'Auf die beiden anderen Ecken.', parts: oben('track-cross', [[17, 13], [13, 17]]) },
+    { title: 'Zwei Geraden', hint: 'Dazwischen, hinten und vorne.', parts: oben('track-straight', [[15, 13], [15, 17]]) }, { title: 'Zwei Geraden', hint: 'Dazwischen, links und rechts. Hier oben kreuzen sich alle vier Bahnen.', parts: oben('track-straight', [[13, 15, 90], [17, 15, 90]]) });
+  for (const s of mitte) s.area = turm;
+  const L = []; // erst alle Ausläufe, dann die Türme
+  spec.folge.forEach(k => { const b = spec.bahnen[k], st = teil(k, b.aus, false); if (b.stopp) { const g = st[0].parts[0], d = ({ 0: [-1, 0], 90: [0, -1], 180: [1, 0], 270: [0, 1] })[g.rot]; // Gerade mit zwei Steinen davor statt Endstück
+    st[0].parts = [{ ...g, part: 'track-straight' }]; st.splice(1, 0, { title: 'Stopper', hint: 'Zwei Steine aufeinander, dicht vor die Öffnung. Hier bleibt die Murmel liegen.', parts: [0, 1].map(z => brick(2, g.pos[0] + 2 * d[0] * (spec.stoppSeite || 1), g.pos[1] + 2 * d[1] * (spec.stoppSeite || 1), z)) }); }
+    st.forEach(s => s.area = `${b.name}: der Weg ins Ziel`); L.push(st); });
+  spec.folge.forEach(k => { const st = teil(k, spec.bahnen[k].ein, true); st.forEach(s => s.area = `${spec.bahnen[k].name}: der Turm`); L.push(st); });
+  return zusammen(spec, L, mitte, spec.bahnen, leise);
+}
+// Abschnitte L (je von unten nach oben) zu einer Anleitung verbinden: Säulen verstärken, Wegsteine aus der Ecke, Reihenfolge, Nummern. mitte: Schritte für einen Turm, der zuerst gebaut wird, oder leer
+function zusammen(spec, L, mitte, bahnen, leise) {
+  const D = [E, V, W, N], brick = (n, x, y, z, rot = 0) => ({ part: `brick-2x${n}`, pos: [x, y, z * 3], rot });
+  // Hohe dünne Säulen (ab 7 Steinen) werden doppelt so dick, wo Platz ist
+  { const teile = [...mitte, ...L.flat()].flatMap(s => s.parts), feld2 = a => { const [w, d] = foot(a); return [a.pos[0], a.pos[1], a.pos[0] + w, a.pos[1] + d]; };
+    for (const st of L.flat()) { const p = st.parts, n = p.length; if (n < (spec.dick || 7) || p[0].part !== 'brick-2x2') continue;
+      for (const [dx, dy] of [[0, 2], [0, -2], [2, 0], [-2, 0]]) { const [x, y] = p[0].pos, q = [x + dx, y + dy, x + dx + 2, y + dy + 2]; if (q[0] < 0 || q[1] < 0 || q[2] > 32 || q[3] > 32) continue;
+        if (L.some(l => l[0].ziel != null && [0, 1].every(i => q[i] < l[0].parts[0].pos[i] + 6 && q[i + 2] > l[0].parts[0].pos[i] - 4))) continue; // Platz für die Hand am Ziel
+        if (teile.some(a => { const f = feld2(a); return Math.min(f[2], q[2]) > Math.max(f[0], q[0]) && Math.min(f[3], q[3]) > Math.max(f[1], q[1]); })) continue;
+        p.forEach(a => { a.part = 'brick-2x4'; a.rot = dy ? 90 : 0; a.pos[0] = Math.min(x, x + dx); a.pos[1] = Math.min(y, y + dy); }); st.title = st.title.replace('kleinen', 'langen'); break; } } }
+  // Feste Teile und Freiraum am Boden, dazwischen suchen sich die Wegsteine ihren Platz
+  const zu = new Set(), sperr = (a, l) => { const [w, d] = foot(a); for (let x = 0; x < w; x++) for (let y = 0; y < d; y++) l.add([a.pos[0] + x, a.pos[1] + y].join()); }, alle = [...mitte, ...L.flat()].flatMap(s => s.parts);
+  for (const a of alle) if (a.pos[2] === 0) sperr(a, zu);
+  const kante = (a, b) => { const g = [0, 1].map(i => Math.min(a[i] + a[i + 2], b[i] + b[i + 2]) - Math.max(a[i], b[i])).sort((p, q) => p - q); return g[0] === 0 && g[1] >= 2; }, rect = a => [a.pos[0], a.pos[1], ...foot(a)];
+  const weg = (von, ziel) => { // kürzester Weg aus Steinen 2x4, 2x3 und 2x2, von: Startfelder 2x2 oder Teile
+    const offen = [], best = new Map(), frei = r => { for (let x = 0; x < r[2]; x++) for (let y = 0; y < r[3]; y++) if (r[0] + x < 0 || r[1] + y < 0 || r[0] + x > 31 || r[1] + y > 31 || zu.has([r[0] + x, r[1] + y].join())) return false; return true; };
+    // Kosten: wenige Steine, lange Steine, wenige Knicke, bündig statt versetzt
+    const dazu = (r, vor, d) => { if (!frei(r)) return; for (let p = vor; p; p = p.vor) if ([0, 1].every(i => Math.min(r[i] + r[i + 2], p.r[i] + p.r[i + 2]) > Math.max(r[i], p.r[i]))) return; const k = r.join() + d, g = (vor ? vor.g + (vor.d === d ? 0 : .3) : 0) + 1 + (4 - Math.max(r[2], r[3])) * .1 + (vor && ![0, 1].some(i => r[i] === vor.r[i] || r[i] + r[i + 2] === vor.r[i] + vor.r[i + 2]) ? 1 : 0); if ((best.get(k) ?? 99) <= g) return; best.set(k, g); offen.push({ r, vor, d, g }); };
+    const um = (r, d, n) => { const w = d[0] ? n : 2, t = d[0] ? 2 : n, out = []; if (d[0]) for (let y = r[1]; y <= r[1] + r[3] - 2; y++) out.push([d[0] > 0 ? r[0] + r[2] : r[0] - w, y, w, t]); else for (let x = r[0]; x <= r[0] + r[2] - 2; x++) out.push([x, d[1] > 0 ? r[1] + r[3] : r[1] - t, w, t]); return out; };
+    const los = (r, vor) => { for (const d of D) for (const n of [4, 3, 2]) for (const q of um(r, d, n)) dazu(q, vor, wort(d)); };
+    for (const v of von) v.ecke ? v.r.forEach(r => dazu(r, null, '')) : los(rect(v), null);
+    while (offen.length) { offen.sort((p, q) => p.g - q.g); const c = offen.shift(); if (ziel.some(z => kante(c.r, rect(z)))) { const l = []; for (let p = c; p; p = p.vor) l.unshift(p); return l; } los(c.r, c); }
+    return null;
+  };
+  const stein = ({ r }) => brick(Math.max(r[2], r[3]), r[0], r[1], 0, r[2] >= r[3] ? 0 : 90), name = r => ({ 4: 'Ein langer Stein', 3: 'Ein mittlerer Stein', 2: 'Ein kleiner Stein' })[Math.max(r[2], r[3])];
+  const ecken = [[0, 0, 'hinten links'], [28, 0, 'hinten rechts'], [0, 30, 'vorne links'], [28, 30, 'vorne rechts']].map(([x, y, n]) => ({ n, w: weg([{ ecke: 1, r: [[x, y, 4, 2], [x ? 30 : 0, y ? 28 : 0, 2, 4]] }], mitte.length ? mitte.slice(0, 4).map(s => s.parts[0]) : L.map(l => l[0].parts[0])) })).filter(e => e.w).sort((p, q) => p.w.length - q.w.length);
+  if (!ecken.length) throw Error('Kein Schlossweg');
+  const wegName = spec.wegName || 'Der Schlossweg';
+  const steps = ecken[0].w.map((q, i) => ({ area: wegName, title: name(q.r), hint: i ? `Direkt daran, nach ${q.d}.` : `Damit geht es los. Ganz in die Ecke ${ecken[0].n}.`, parts: [stein(q)] })); steps.forEach(s => sperr(s.parts[0], zu));
+  if (mitte.length) { const an = s => steps.at(-1) && kante(rect(steps.at(-1).parts[0]), rect(s.parts[0])), i = mitte.slice(0, 4).findIndex(an), r = mitte.splice(0, 4), t = r.map(s => [s.title, s.hint]); [0, 1, 2, 3].forEach(j => { const s = r[(i + j) % 4]; [s.title, s.hint] = t[j]; steps.push(s); }); steps.at(-4).hint = 'Ans Ende vom Schlossweg.'; steps.push(...mitte); }
+  // Reihenfolge: am selben Abschnitt weiter, bis etwas von einem anderen darunter gehört
+  const box = a => { const [w, d] = foot(a), z = a.pos[2] / 3; return [a.pos[0], a.pos[1], z, a.pos[0] + w, a.pos[1] + d, z + T[a.part].h]; };
+  const unter = (s, t) => s.parts.some(a => t.parts.some(c => { const p = box(a), q = box(c); return [0, 1].every(i => Math.min(p[i + 3], q[i + 3]) > Math.max(p[i], q[i])) && q[2] < p[2]; }));
+  const q = L.map(l => [...l]); let k = mitte.length ? 0 : Math.max(0, L.findIndex(l => kante(rect(steps.at(-1).parts[0]), rect(l[0].parts[0]))));
+  const pfad = g => { const auf = steps.flatMap(t => t.parts), da = auf.filter(a => a.pos[2] === 0); if (da.some(a => kante(rect(a), rect(g)))) return []; const vor = new Set(zu); auf.forEach(a => sperr(a, zu)); const w = weg(da, [g]); zu.clear(); vor.forEach(c => zu.add(c)); return w; }; // das Ziel braucht einen Nachbarn: notfalls führen Wegsteine hin
+  while (q.some(l => l.length)) {
+    let w = null; const kann = i => { if (!q[i]?.length || q.some((l, j) => j !== i && l.some(t => unter(q[i][0], t)))) return false; const s = q[i][0]; if (s.ziel == null) return true; w = pfad(s.parts[0]); return !!w && (w.length < 5 || i > 3 || !q.slice(4).some((l, j) => l.length && !q.some((m, o) => o !== j + 4 && m.some(t => unter(l[0], t))))); };
+    if (!mitte.length) { const z = [k, ...q.keys()].find(i => q[i][0]?.ziel != null && kann(i)); if (z != null) k = z; } // erst alle Ziele, solange der Boden frei ist
+    if (!kann(k)) { k = q.findIndex((_, i) => kann(i)); if (k < 0) throw Error(q.some(l => l[0]?.ziel != null && !pfad(l[0].parts[0])) ? 'Kein Weg zum Ziel' : 'Reihenfolge hängt'); }
+    const s = q[k].shift(); if (s.ziel != null) {
+      for (const p of w) { steps.push({ area: s.area, title: name(p.r), hint: p.vor ? `Direkt daran, nach ${p.d}.` : 'Ein Wegstein, flach auf die Platte. Er zeigt, wo das Ziel hinkommt.', parts: [stein(p)] }); sperr(steps.at(-1).parts[0], zu); }
+      s.hint = s.hint.replace('Damit geht es los.', w.length ? 'An den Wegstein.' : 'Dicht an die anderen Teile.'); }
+    steps.push(s);
+  }
+  reihen(steps);
+  let n = 0; const u = { start: [], ziel: [] }; for (const s of steps) { s.parts = s.parts.map(a => ({ uid: `p${++n}`, ...a })); for (const t of ['start', 'ziel']) if (s[t] != null) { u[t][s[t]] = s.parts[0].uid; delete s[t]; } }
+  const b = { id: spec.id, name: spec.name, level: 6, set: 'set-504', tags: spec.tags, bridge: true, ...(bahnen.length > 1 && { race: true }), ...(spec.rev && { rev: spec.rev }), note: spec.note, place: spec.place, status: 'draft', ...(spec.view != null && { view: spec.view }), steps: steps.map(({ area, title, hint, parts }) => ({ area, title, hint, parts })), ...(bahnen.length < 2 ? { start: { uid: u.start[0] }, goal: { uid: u.ziel[0] } } : { routes: bahnen.map((w, i) => ({ name: w.name, end: spec.folge ? `im Ziel ${spec.folge.indexOf(i) + 1}` : 'im Ziel', start: { uid: u.start[i] }, goal: { uid: u.ziel[i] } })) }), spots: spec.spots, realTest: null };
+  if (leise) return b;
+  save(b);
+}
+// Bergrennen: ganze Bahnen, die sich eine Platte teilen und über- und untereinander laufen. bahnen: { name, weg, dreh, ort }, dreh in Vierteldrehungen, ort = hintere linke Ecke der Bahn auf der Platte
+export function rennen(spec, leise) {
+  if (!spec.dick) { let e; for (const dick of [7, 8, 9, 10, 11, 12, 99]) try { return rennen({ ...spec, dick }, leise); } catch (f) { e = f; } throw e; } // so viele Säulen verstärken, wie der Weg zu den Zielen zulässt
+  const L = spec.bahnen.map((b, k) => {
+    const rim = b.weg.split(' ').reduce((n, t) => n + ('Rt'.includes(t[0]) ? 1 : t[0] === 'F' ? 4 : t === 'p' ? 1 / 3 : 0), 1), p = plan({ id: spec.id, name: '', tags: [], dir: [E, V, W, N][b.dreh], rim, weg: b.weg + ' G', lang: 999, yEnde: true, hoch: 12 }, true);
+    const alle = p.steps.flatMap(s => s.parts), o = [0, 1].map(i => b.ort[i] - Math.min(...alle.map(a => a.pos[i])));
+    const st = p.steps.map(s => ({ area: b.name, title: s.title, hint: s.hint, parts: s.parts.map(a => ({ part: a.part, rot: a.rot, pos: [a.pos[0] + o[0], a.pos[1] + o[1], a.pos[2]] })) }));
+    if (spec.bahnen.length === 1) for (let i = st.length - 1, z = 99; i >= 0; i--) { const a = st[i].parts[0]; if (!/^(brick|plate)/.test(a.part)) z = a.pos[2] / 3; st[i].area = z < 3 ? 'Im Tal' : z < 7 ? 'Am Hang' : 'Auf dem Gipfel'; } // eine lange Bahn: nach Höhe gliedern
+    st[0].ziel = k; st.at(-1).start = k; return st;
+  });
+  return zusammen(spec, L, [], spec.bahnen, leise);
+}
+const E = [1, 0], W = [-1, 0], N = [0, -1], V = [0, 1];
+export { E, W, N, V };

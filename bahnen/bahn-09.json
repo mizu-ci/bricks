@@ -1,0 +1,391 @@
+{
+ "id": "bahn-09",
+ "name": "Doppelkreisel",
+ "level": 4,
+ "set": "set-504",
+ "tags": [
+  "Trichter",
+  "Tunnel"
+ ],
+ "status": "draft",
+ "view": 0.1,
+ "steps": [
+  {
+   "title": "Langer Stein auf die Platte",
+   "hint": "Er zeigt nach vorne. Damit geht es los.",
+   "parts": [
+    { "uid": "p1", "part": "brick-2x4", "pos": [18,13,0], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Langer Stein quer davor",
+   "hint": "Rechts bündig. Er schaut nach links heraus.",
+   "parts": [
+    { "uid": "p2", "part": "brick-2x4", "pos": [16,17,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Kleiner Stein nach vorne",
+   "hint": "Links vorne an den queren Stein.",
+   "parts": [
+    { "uid": "p3", "part": "brick-2x2", "pos": [16,19,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Noch ein kleiner Stein davor",
+   "hint": "Gerade weiter nach vorne.",
+   "parts": [
+    { "uid": "p4", "part": "brick-2x2", "pos": [16,21,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Gerade für den Tunnel",
+   "hint": "Hinten an den ersten langen Stein. Sie zeigt nach links und rechts.",
+   "parts": [
+    { "uid": "p5", "part": "track-straight", "pos": [18,11,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Gerade nach links",
+   "hint": "Links an die erste Gerade.",
+   "parts": [
+    { "uid": "p6", "part": "track-straight", "pos": [16,11,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Noch eine Gerade nach links",
+   "hint": "In einer Linie weiter.",
+   "parts": [
+    { "uid": "p7", "part": "track-straight", "pos": [14,11,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Großer Bogen",
+   "hint": "An die linke Gerade. Er biegt nach vorne ab.",
+   "parts": [
+    { "uid": "p8", "part": "track-arc", "pos": [10,11,0], "rot": 270 }
+   ]
+  },
+  {
+   "title": "Rampe an den Bogen",
+   "hint": "Die tiefe Seite kommt an den Bogen, die hohe zeigt nach vorne.",
+   "parts": [
+    { "uid": "p9", "part": "track-ramp", "pos": [10,15,0], "rot": 270 }
+   ]
+  },
+  {
+   "title": "Kleiner Stein vor die Rampe",
+   "hint": "Vorne an die hohe Seite.",
+   "parts": [
+    { "uid": "p10", "part": "brick-2x2", "pos": [10,19,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Kleiner Stein obendrauf",
+   "hint": "Direkt auf den letzten.",
+   "parts": [
+    { "uid": "p11", "part": "brick-2x2", "pos": [10,19,3], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Und noch einer",
+   "hint": "Jetzt sind es 3 Steine. Hier kann die Murmel nicht heraus.",
+   "parts": [
+    { "uid": "p12", "part": "brick-2x2", "pos": [10,19,6], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Zwei kleine Steine neben die Rampe",
+   "hint": "Einer links, einer rechts, ganz vorne an der Rampe.",
+   "parts": [
+    { "uid": "p13", "part": "brick-2x2", "pos": [8,17,0], "rot": 0 },
+    { "uid": "p14", "part": "brick-2x2", "pos": [12,17,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Zwei kleine Steine obendrauf",
+   "hint": "Je einer auf jede Seite.",
+   "parts": [
+    { "uid": "p15", "part": "brick-2x2", "pos": [8,17,3], "rot": 0 },
+    { "uid": "p16", "part": "brick-2x2", "pos": [12,17,3], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Noch zwei kleine Steine",
+   "hint": "Jetzt sind beide Seiten 3 Steine hoch.",
+   "parts": [
+    { "uid": "p17", "part": "brick-2x2", "pos": [8,17,6], "rot": 0 },
+    { "uid": "p18", "part": "brick-2x2", "pos": [12,17,6], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Der untere Trichter",
+   "hint": "Die Füße stehen links und rechts von der Rampe. Der Einlauf zeigt nach rechts zum Turm.",
+   "parts": [
+    { "uid": "p19", "part": "funnel", "pos": [8,15,9], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Großer Bogen rechts",
+   "hint": "Rechts an den Tunnel. Er biegt nach vorne ab.",
+   "parts": [
+    { "uid": "p20", "part": "track-arc", "pos": [20,11,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Gerade an den Bogen",
+   "hint": "Sie zeigt nach vorne.",
+   "parts": [
+    { "uid": "p21", "part": "track-straight", "pos": [22,15,0], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Das Ziel",
+   "hint": "Vorne an die Gerade. Offen zur Geraden.",
+   "parts": [
+    { "uid": "p22", "part": "track-end", "pos": [22,17,0], "rot": 270 }
+   ]
+  },
+  {
+   "title": "Kleiner Stein hinter den Tunnel",
+   "hint": "Direkt hinter die mittlere Gerade.",
+   "parts": [
+    { "uid": "p23", "part": "brick-2x2", "pos": [18,9,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Noch einer obendrauf",
+   "hint": "Jetzt ist die Rückseite 2 Steine hoch.",
+   "parts": [
+    { "uid": "p24", "part": "brick-2x2", "pos": [18,9,3], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Zweite Reihe: zwei Dreier-Steine",
+   "hint": "Rechts auf den Turm, vor dem Tunnel. Einer hinter dem anderen.",
+   "parts": [
+    { "uid": "p25", "part": "brick-2x3", "pos": [18,13,3], "rot": 90 },
+    { "uid": "p26", "part": "brick-2x3", "pos": [18,16,3], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Zwei Dreier-Steine daneben",
+   "hint": "Links vorne auf den Turm, hintereinander.",
+   "parts": [
+    { "uid": "p27", "part": "brick-2x3", "pos": [16,17,3], "rot": 90 },
+    { "uid": "p28", "part": "brick-2x3", "pos": [16,20,3], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Dritte Reihe: der Tunnel",
+   "hint": "Ein langer Stein über die Gerade. Er liegt auf der Rückseite, dicht am Turm.",
+   "parts": [
+    { "uid": "p29", "part": "brick-2x4", "pos": [18,9,6], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Langer Stein davor",
+   "hint": "Direkt vor den Tunnelstein.",
+   "parts": [
+    { "uid": "p30", "part": "brick-2x4", "pos": [18,13,6], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Langer Stein quer davor",
+   "hint": "Rechts bündig, wie in der ersten Reihe.",
+   "parts": [
+    { "uid": "p31", "part": "brick-2x4", "pos": [16,17,6], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Langer Stein nach vorne",
+   "hint": "Links vorne auf den Turm.",
+   "parts": [
+    { "uid": "p32", "part": "brick-2x4", "pos": [16,19,6], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Vierte Reihe: zwei Dreier-Steine",
+   "hint": "Links vorne auf den Turm, hintereinander.",
+   "parts": [
+    { "uid": "p33", "part": "brick-2x3", "pos": [16,20,9], "rot": 90 },
+    { "uid": "p34", "part": "brick-2x3", "pos": [16,17,9], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Kleiner Stein daneben",
+   "hint": "Rechts an den hinteren Dreier, vorne in die Ecke.",
+   "parts": [
+    { "uid": "p35", "part": "brick-2x2", "pos": [18,17,9], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Zwei Dreier-Steine nach hinten",
+   "hint": "Hinter den kleinen Stein, einer hinter dem anderen.",
+   "parts": [
+    { "uid": "p36", "part": "brick-2x3", "pos": [18,14,9], "rot": 90 },
+    { "uid": "p37", "part": "brick-2x3", "pos": [18,11,9], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Fünfte Reihe: langer Stein quer",
+   "hint": "Ganz vorne, links bündig. Er schaut nach rechts heraus.",
+   "parts": [
+    { "uid": "p38", "part": "brick-2x4", "pos": [16,21,12], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Langer Stein dahinter",
+   "hint": "Rechts, dicht an den queren Stein.",
+   "parts": [
+    { "uid": "p39", "part": "brick-2x4", "pos": [18,17,12], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Kleiner Stein links",
+   "hint": "Links an den langen Stein, hinten bündig. Davor bleibt eine Lücke.",
+   "parts": [
+    { "uid": "p40", "part": "brick-2x2", "pos": [16,17,12], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Zwei kleine Steine",
+   "hint": "Hinten rechts weiter, einer hinter dem anderen.",
+   "parts": [
+    { "uid": "p41", "part": "brick-2x2", "pos": [18,15,12], "rot": 0 },
+    { "uid": "p42", "part": "brick-2x2", "pos": [18,13,12], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Noch ein kleiner Stein",
+   "hint": "Dahinter, bis ans Ende vom Turm.",
+   "parts": [
+    { "uid": "p43", "part": "brick-2x2", "pos": [18,11,12], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Rampe in die Lücke",
+   "hint": "Die hohe Seite kommt an den Turm, die tiefe an den unteren Trichter.",
+   "parts": [
+    { "uid": "p44", "part": "track-ramp", "pos": [14,19,12], "rot": 180 }
+   ]
+  },
+  {
+   "title": "Sechste Reihe: langer Stein quer",
+   "hint": "Hinter die Rampe, rechts bündig.",
+   "parts": [
+    { "uid": "p45", "part": "brick-2x4", "pos": [16,17,15], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Langer Stein nach vorne",
+   "hint": "Rechts, dicht vor den queren Stein.",
+   "parts": [
+    { "uid": "p46", "part": "brick-2x4", "pos": [18,19,15], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Kleiner Stein vor die Rampe",
+   "hint": "Links an den langen Stein, ganz vorne.",
+   "parts": [
+    { "uid": "p47", "part": "brick-2x2", "pos": [16,21,15], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Zwei Dreier-Steine nach hinten",
+   "hint": "Hinter den queren Stein, einer hinter dem anderen.",
+   "parts": [
+    { "uid": "p48", "part": "brick-2x3", "pos": [18,14,15], "rot": 90 },
+    { "uid": "p49", "part": "brick-2x3", "pos": [18,11,15], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Siebte Reihe: langer Stein quer",
+   "hint": "Ganz vorne auf den Turm.",
+   "parts": [
+    { "uid": "p50", "part": "brick-2x4", "pos": [16,21,18], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Langer Stein dahinter",
+   "hint": "Rechts, dicht an den queren Stein.",
+   "parts": [
+    { "uid": "p51", "part": "brick-2x4", "pos": [18,17,18], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Kleiner Stein links",
+   "hint": "Links an den langen Stein, hinten bündig. Über der Rampe bleibt es offen.",
+   "parts": [
+    { "uid": "p52", "part": "brick-2x2", "pos": [16,17,18], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Zwei kleine Steine",
+   "hint": "Hinten rechts weiter, einer hinter dem anderen.",
+   "parts": [
+    { "uid": "p53", "part": "brick-2x2", "pos": [18,15,18], "rot": 0 },
+    { "uid": "p54", "part": "brick-2x2", "pos": [18,13,18], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Noch ein kleiner Stein",
+   "hint": "Dahinter, bis ans Ende vom Turm.",
+   "parts": [
+    { "uid": "p55", "part": "brick-2x2", "pos": [18,11,18], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Der obere Trichter",
+   "hint": "Die Füße stehen vor und hinter der Rampe. Der Einlauf zeigt nach hinten rechts zum Turm.",
+   "parts": [
+    { "uid": "p56", "part": "funnel", "pos": [14,17,21], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Achte Reihe: zwei Dreier-Steine",
+   "hint": "Hinten auf den Turm, direkt hinter den Trichter.",
+   "parts": [
+    { "uid": "p57", "part": "brick-2x3", "pos": [18,14,21], "rot": 90 },
+    { "uid": "p58", "part": "brick-2x3", "pos": [18,11,21], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Kleiner Stein ganz nach hinten",
+   "hint": "Jetzt ist der Turm 9 Steine hoch!",
+   "parts": [
+    { "uid": "p59", "part": "brick-2x2", "pos": [18,11,24], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Rampe ganz oben",
+   "hint": "Die hohe Seite kommt an den letzten Stein, die tiefe an den Trichter.",
+   "parts": [
+    { "uid": "p60", "part": "track-ramp", "pos": [18,13,24], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Der Start",
+   "hint": "Ganz oben auf den Turm. Offen zur Rampe.",
+   "parts": [
+    { "uid": "p61", "part": "track-end", "pos": [18,11,27], "rot": 90 }
+   ]
+  }
+ ],
+ "start": {
+  "uid": "p61"
+ },
+ "goal": {
+  "uid": "p22"
+ },
+ "spots": [
+  "Oberer Trichter",
+  "Zwischen den Trichtern",
+  "Unterer Trichter",
+  "Bogen hinten",
+  "Im Tunnel",
+  "Vor dem Ziel",
+  "Herausgesprungen"
+ ],
+ "realTest": null
+}

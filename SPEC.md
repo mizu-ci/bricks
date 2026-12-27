@@ -1,0 +1,1222 @@
+# Spec: Murmelbahn-App (Arbeitstitel)
+
+| | |
+|---|---|
+| **Status** | Entwurf |
+| **Owner** | Mizu |
+| **Version** | 0.58 |
+| **Referenzen** | Foto der Teileliste aus dem Anleitungsheft (504er-Set) |
+
+> Mit **[Annahme]** markierte Punkte sind Vorschläge und noch nicht bestätigt.
+
+## 1. User Story
+
+Als Kind von 3 bis 5 Jahren möchte ich eine Murmelbahn aussuchen und sie Schritt für Schritt nach Bildern und Ton nachbauen, damit ich ohne Lesen und ohne ständige Hilfe eine Bahn schaffe, durch die meine Murmel wirklich rollt.
+
+Als Elternteil möchte ich vorab sehen, welche Teile nötig sind, damit ich weiß, ob unser Set passt.
+
+## 2. Background
+
+- Vorhanden ist ein Murmelbahn-Set mit 504 Teilen, dazu Murmeln, Bauplatte und vermutlich ein Steinetrenner.
+- Das Heft zeigt große Modelle in festen Ansichten. Für 3- bis 5-Jährige sind sie vermutlich zu umfangreich, verdeckte Teile sind schwer zu erkennen.
+- Es gibt noch keinen Code und kein Design.
+
+## 3. Ziele und Nicht-Ziele
+
+**Ziele Version 1**
+- 9 geprüfte Bahnen in den Stufen 1 bis 3, dazu Stufe 4 mit mindestens 1 Bahn, baubar mit einem 504er-Set
+- 3D-Anleitung mit höchstens 2 neuen Teilen pro Schritt
+- Bedienung im Kinderbereich ohne Lesen
+- Datenmodell, auf dem ein Generator später aufsetzen kann
+
+**Erfolgskriterium [Annahme]:** Ein Kind der Zielgruppe baut eine Bahn der Stufe 1 nach dem Start ohne Hilfe bei der Bedienung fertig. Hilfe beim Zusammenstecken ist erlaubt.
+
+**Nicht-Ziele Version 1**
+- Freier Editor, Generator, Hochladen eigener Bausteine
+- Weitere Sets, weitere Sprachen
+- Offline-Betrieb, App-Store-Version
+- Konten, Werbung, Tracking, Teilen-Funktion
+- Vorgeschriebene Steinfarben
+- Physikalisch exakte Simulation der Murmel
+
+## 4. Entscheidungen
+
+| Nr. | Entscheidung | Begründung | Verworfen |
+|---|---|---|---|
+| D1 | Feste Sammlung fertiger Bahnen | Schnell fertig, verlässlich geprüft | Generator (später), freier Editor |
+| D2 | Zielgruppe 3 bis 5 Jahre, nach dem Start allein | Wunsch des Owners | Ältere Kinder, Bedienung durch Eltern |
+| D3 | Optimiert für Smartphone | Liegt beim Bauen daneben | Tablet, Desktop (funktionieren, nicht optimiert) |
+| D4 | Drehbare 3D-Darstellung | Verdeckte Teile werden sichtbar | Feste Bilder, Lagenpläne |
+| D5 | Drei Stufen, 10 bis 60 Teile (erweitert durch D23) | Bahnen wachsen mit | Nur klein, über 100 Teile |
+| D6 | 9 Bahnen, 3 pro Stufe (erweitert durch D23) | Überschaubarer Testaufwand | 6 oder 15 |
+| D7 | Claude entwirft, Familie baut nach und gibt frei | Regeln fangen Baufehler ab, nur der Realtest belegt das Rollen | Fotos eigener Bahnen, Übernahme aus dem Heft |
+| D8 | Farbe egal, nur die Form zählt | Keine Zählung nach Farben | Exakte Farben |
+| D9 | Teile werden real erfasst, in Noppen und Plattenhöhen statt mm | Höhen entscheiden, ob Bahnen passen. Zählen ist einfacher als Messen und entspricht dem Raster der App | Messen in mm, Schätzen aus der Zeichnung |
+| D10 | Extras: Murmel am Ende, Teile sammeln, Sprachansagen | Belohnung, Vorbereitung, kein Lesen | Offline |
+| D11 | Öffentlich, nach privatem Test | Wunsch des Owners | Nur Familie, nur per Link |
+| D12 | Nur das 504er-Set | Nur dieses kann getestet werden | Mehrere Sets |
+| D13 | Nur Deutsch, Texte und Ton getrennt vom Code | Schnell, erweiterbar | Deutsch und Englisch |
+| D14 | Künstliche Stimme, vorab als Audiodateien erzeugt | Klingt überall gleich | Eigene Aufnahme, Gerätestimme |
+| D15 | Teile haben ab Version 1 maschinenlesbare Anschlüsse | Prüfregeln jetzt, Generator später | Reine 3D-Modelle |
+| D16 | Ausbaustufe: Bausteine hochladen plus Generator | Neue Steine brauchen neue Bahnen | Eltern-Editor, reiner Bestandsabgleich |
+| D17 | Kein „Lego“ in Name, Logo oder Domain | Vorsicht beim Markenrecht | – |
+| D18 | Statische Web-App: TypeScript, Vite, Three.js, kein Backend | Wenig Abhängigkeiten, keine Serverdaten | UI-Framework, Backend |
+| D19 | Elternbereich ohne Sperre | Impressum bleibt leicht erreichbar, der Bereich enthält nichts Riskantes | Rechenaufgabe, langes Drücken |
+| D20 | Freigabe einer Bahn erst bei mindestens 9 von 10 erfolgreichen Läufen | Klare Messlatte für den Realtest | Freigabe nur nach Prüfregeln |
+| D21 | Fortschritt nur lokal im Browser | Keine Konten, keine Serverdaten | Konto, kein Speichern |
+| D22 | Einheitliches Rinnenprofil: Alle Rinnen passen zusammen, erfasst wird nur die Randhöhe je Öffnung | Vom Owner am echten Set bestätigt | Rinnentiefe je Teil messen |
+| D23 | Zusätzlich Stufe 4 mit 61 bis 80 Teilen **[Annahme: Obergrenze und mindestens 1 Bahn]** | Wunsch vom Owner nach einer schwereren Bahn | Bei drei Stufen bleiben |
+| D24 | Startbildschirm mit langsam drehenden 3D-Modellen, Filter in einer Zeile aus drei selbst gestalteten Auswahlfeldern mit Mehrfachauswahl | Bahnen lassen sich vor dem Bauen einschätzen, Filter nehmen wenig Platz ein | Filterknöpfe über vier Zeilen (vom Owner abgelehnt), Standbilder |
+| D25 | Zusätzlich Stufe 5 mit 81 bis 150 Teilen **[Annahme: Grenzen]** und mehreren sich kreuzenden Bahnen (vom Owner so festgelegt), Stufe 4 reicht bis 100 Teile, keine Pflicht für den Build nach AC3 | Wunsch vom Owner nach einer noch größeren Bahn | Bei vier Stufen bleiben |
+| D26 | Zusätzlich Stufe 6 mit 151 bis 450 Teilen **[Annahme: Grenzen]**. Ab Stufe 6 dürfen normale Steine über den Bestand des Sets gehen, Sonderteile nicht. Keine Pflicht für den Build nach AC3 | Wunsch vom Owner: noch mehr Steine, noch komplexer | Beim Bestand des Sets bleiben |
+| D27 | Treppen: Rinnen dürfen eine Platte tiefer anschließen (`p` im Entwurf). In der Simulation bleiben 30 % des Schwungs der Stufe **[Annahme]** | Idee vom Owner. Lange flache Bahnen rollen weiter, ohne eine ganze Rampe zu brauchen | Nur Rampen, flache Strecken mit Risiko |
+| D28 | Ab Stufe 5 Baugruppen: Kleine Einzelobjekte (Säule mit Rampe, Bogen mit zwei Säulen, Trichter mit zwei Säulen, Kreisel) werden erst einzeln gebaut und dann als Ganzes eingesetzt. Wegsteine und Turmringe sind je ein Schritt. Bei Bögen entfällt der Abstandsstein | Wunsch vom Owner: weniger Schritte, geht schneller | Ein Schritt je Säule und Teil |
+| D29 | Code im GitHub-Repo `bricks`, die App als GitHub-Seite (GitHub Pages), gebaut per GitHub Actions | Wunsch vom Owner | Anderer statischer Hoster |
+
+## 5. Struktur
+
+```
+murmelbahn/
+  SPEC.md
+  src/
+    domain/    Teile, Anschlüsse, Prüfregeln (ohne UI und Three.js)
+    viewer/    3D-Darstellung, Kamera, Murmelanimation
+    screens/   Auswahl, Vorschau, Sammeln, Bauen, Fertig, Eltern
+    audio/     Abspielen der Ansagen
+  content/
+    parts.json     Teilekatalog
+    sets.json      Bestand je Set
+    tracks/*.json  eine Datei je Bahn
+    de.json        Texte und Ansagen
+  public/audio/de/
+  tests/
+```
+
+`domain` importiert nichts aus den anderen Modulen. Der spätere Generator nutzt dieselben Prüfregeln.
+
+## 6. Daten-/Content-Modell
+
+### 6.1 Teilebestand
+
+Mengen vom Foto abgelesen. Die Namen der Bahnteile sind aus der Zeichnung gedeutet und werden mit F1 bestätigt.
+
+| ID | Teil | Menge |
+|---|---|---|
+| `brick-2x4` | Stein 2x4 | 12 |
+| `brick-2x3` | Stein 2x3 | 12 |
+| `brick-2x2` | Stein 2x2 | 78 |
+| `brick-1x3` | Stein 1x3 | 18 |
+| `brick-1x2` | Stein 1x2 | 144 |
+| `plate-2x4` | Platte 2x4 | 18 |
+| `plate-2x2` | Platte 2x2 | 96 |
+| `track-straight` | Gerade | 36 |
+| `track-curve` | Kurve | 24 |
+| `track-end` | Endstück | 6 |
+| `track-cross` | Kreuzung | 6 |
+| `track-arc` | Großer Bogen | 12 |
+| `track-ramp` | Rampe | 18 |
+| `funnel` | Trichter mit Loch | 6 |
+| `turn-a` | Wendekurve, flach | 6 |
+| `turn-b` | Wendekurve mit Gefälle, links hoch | 6 |
+| `turn-c` | Wendekurve mit Gefälle, rechts hoch (Spiegelbild von `turn-b`) | 6 |
+| **Summe** | **17 Bauteiltypen** | **504** |
+
+Nicht mitgezählt: 8 Murmeln (Durchmesser rund 1,5 Noppen, aus dem Foto geschätzt, nur für die Darstellung), 1 Teil (vermutlich Steinetrenner), Bauplatte mit 32x32 Noppen (**[Annahme]** eine Platte).
+
+**Erfassungsstand (F1), aus Fotos abgelesen**
+
+| ID | Grundfläche | Höhe | Öffnungen | Noppen oben | Noch offen |
+|---|---|---|---|---|---|
+| `track-curve` | 2x2 | Rand bündig mit 1 Stein | 2, an benachbarten Seiten (90°) | keine | nichts |
+| `track-straight` | 2x2 | Rand bündig mit 1 Stein | 2, an gegenüberliegenden Seiten | keine | nichts |
+| `track-end` | 2x2 | Rand bündig mit 1 Stein | 1, die anderen drei Seiten sind geschlossen | keine | nichts |
+| `track-cross` | 2x2 | Rand bündig mit 1 Stein | 4, eine je Seite | keine (aus der Zeichnung) | nichts |
+| `track-ramp` | 4x2 | Rand oben bündig mit 2 Steinen, unten mit 1 Stein (Gefälle: 1 Stein) | 2, an den kurzen Seiten | keine | nichts |
+| `track-arc` | 4x4, das innere 2x2-Feld bleibt frei | Rand bündig mit 1 Stein | 2, je 2 Noppen breit, an benachbarten Seiten (90°) | keine | nichts (Steckpunkte nur an den beiden Öffnungen: je 1x2 direkt an der Kante, dazwischen keine) |
+| `turn-a` | 5x6 (Sockel 2x6 an der Seite der Öffnungen, Bogen ragt 3 Noppen frei heraus) | Beide Öffnungen bündig mit 1 Stein, kein Gefälle | 2, je 2 Noppen breit, beide an derselben langen Seite (180°), dazwischen 2 Noppen Abstand | 2x2, mittig zwischen den Öffnungen | nichts (Steckpunkte 2x6 im Sockel, keine unter dem Bogen) |
+| `turn-b` | 5x6, Bogen ragt heraus wie bei `turn-a` | Hohe Öffnung 2 Steine, tiefe Öffnung 1 Stein (Gefälle: 1 Stein). Blick auf die Öffnungen: links hoch, rechts tief | 2, je 2 Noppen breit, beide an derselben langen Seite (180°), dazwischen 2 Noppen Abstand | 2x2, mittig, auf Höhe von 2 Steinen | nichts für die Maße. Steckpunkte 2x4 unter Mitte und tiefer Öffnung. Unter der hohen Öffnung keine Steckpunkte, dort runde Aussparung, vermutlich Durchfahrt für eine Rinne direkt darunter (Test optional) |
+| `turn-c` | wie `turn-b`, gespiegelt | wie `turn-b`. Blick auf die Öffnungen: rechts hoch, links tief | wie `turn-b`, gespiegelt | wie `turn-b` | nichts |
+| `funnel` | 6x6, rund | Rand und Einlauf bündig mit 2 Steinen | Einlauf 2 Noppen breit, seitlich an einer Ecke. Auslauf durch das Loch in der Mitte nach unten | keine | Direkt unter dem Loch ist zu wenig Platz: Die Murmel kommt nicht heraus, wenn die nächste Ebene auf Höhe der Füße liegt. Mit 1 Stein Abstand zwischen Rinnenrand und Füßen klappt es (F9). Unterseite erfasst: 2 Füße je 1x2, mittig, 2 Noppen Abstand. Durchgang zwischen den Füßen quer zur Einlaufrichtung |
+
+### 6.2 Teil
+
+Raster: `x` und `y` in Noppen, `z` in Höheneinheiten. Eine Höheneinheit ist eine Plattenhöhe, ein Stein ist 3 Einheiten hoch. Bei Anschlüssen ist `z` die Randhöhe.
+
+```json
+{
+  "id": "track-straight",
+  "nameKey": "part.track-straight",
+  "size": [2, 2, 3],
+  "occupied": [{ "from": [0,0,0], "to": [2,2,3] }],
+  "studs": [],
+  "sockets": [[0,0],[1,0],[0,1],[1,1]],
+  "ports": [
+    { "id": "a", "pos": [0,1,3], "dir": "W", "role": "both" },
+    { "id": "b", "pos": [2,1,3], "dir": "E", "role": "both" }
+  ],
+  "paths": [{ "from": "a", "to": "b", "curve": [[0,1,3],[2,1,3]] }]
+}
+```
+
+Alle Felder sind Pflicht, Listen dürfen leer sein. `role` ist `in`, `out` oder `both`.
+
+### 6.3 Bahn
+
+```json
+{
+  "id": "bahn-01",
+  "level": 1,
+  "set": "set-504",
+  "status": "draft",
+  "steps": [
+    { "parts": [{ "uid": "p1", "part": "brick-2x2", "pos": [4,4,0], "rot": 0 }] }
+  ],
+  "start": { "uid": "p9", "port": "a" },
+  "goal": { "uid": "p2" },
+  "realTest": null
+}
+```
+
+- `tags`: Besonderheiten für den Filter „Extras“ (Wenden, Trichter, Kreuzung, Rennen, Tunnel).
+- `crash` (optional, nur mit `race`): Beide Wege enden am selben Punkt, die Murmeln stoßen dort zusammen. Ein Lauf im Realtest zählt, wenn sie zusammenstoßen.
+- `removed` (optional): Nummern entfallener Schritte der früheren Fassung, damit ein gespeicherter Baustand passt.
+- `umzug` (optional): neue Schrittnummer je alter Schrittnummer, nachdem Schritte zu Baugruppen zusammengelegt wurden. `gruppe` je Schritt: eine Baugruppe, das kleine Bild zeigt sie als fertiges Modell.
+- `rev` (optional): Nummer des Entwurfs. Ändert sie sich, verfällt der gespeicherte Bauschritt dieser Bahn.
+- `place` (optional): Hinweis für Eltern im ersten Schritt, falls die Lage auf der Bauplatte wichtig ist. Ohne `place` steht dort ein allgemeiner Hinweis und die Bahn liegt im Bild mittig auf der Platte. Das 3D-Bild zeigt immer die ganze Platte mit 32x32 Noppen und in den Bauschritten eine weiße Kontur um alle Felder, über denen am Ende ein Teil liegt.
+- `area` (optional, je Schritt): kleine Zeile über dem Titel, zum Beispiel „Bahn 2 von 4: Trichter“.
+- `bridge` (optional): Bahn steht auf Säulen statt auf Mauern, siehe R10.
+- `view` (optional): Drehwinkel der Startansicht im Bogenmaß, falls die übliche Ansicht wichtige Teile verdeckt.
+- `name`: Anzeigename der Bahn. `note` (optional): Hinweis beim Sammeln, zum Beispiel wenn die Farbe `turn-b` von `turn-c` unterscheidet. `title` und `hint` je Schritt: kurzer Text für den Realtest. `spots`: Stellen, an denen die Murmel im Realtest hängen bleiben kann (nur Doku, wird nicht angezeigt).
+- `routes` (optional, statt `start` und `goal`): mehrere Wege, je mit `name` (Richtung für die Testanleitung), `end` (Ziel im Text), `start` und `goal`. `start.dir` ist die Richtung `[x, y]`, in die die Murmel aus einer Kreuzung gestupst wird. Im Realtest kommen die Wege abwechselnd dran, 10 Läufe insgesamt. Mit `race: true` starten alle Wege gleichzeitig, ein Lauf zählt nur, wenn alle Murmeln ankommen.
+- `pos`: Ecke der gedrehten Grundfläche mit den kleinsten Werten für `x` und `y`. `rot`: 0, 90, 180 oder 270 Grad im Uhrzeigersinn, von oben gesehen. `status`: `draft` oder `approved`.
+- `realTest` enthält nach dem Nachbauen Datum und Ergebnis (`runs`, `successes`), keine Namen.
+- Nur Bahnen mit `approved` kommen in den öffentlichen Build.
+
+### 6.4 Prüfregeln für Bahnen
+
+| Regel | Inhalt |
+|---|---|
+| R1 | Bedarf je Teiltyp höchstens so hoch wie der Bestand. Ab Stufe 6 gilt das nur für Sonderteile, nicht für normale Steine |
+| R2 | Keine Überschneidungen, alles liegt auf der Bauplatte |
+| R3 | Jedes Teil steckt beim Einbau auf der Bauplatte oder mindestens einer Noppe eines früheren Teils |
+| R4 | Jedes Teil lässt sich beim Einbau senkrecht von oben aufsetzen |
+| R5 | Durchgehender Weg vom Start zum Ziel, verbundene Anschlüsse liegen auf gleicher Höhe und zeigen zueinander. Ausnahme Treppe: Die nächste Rinne darf genau eine Platte tiefer liegen. Ausnahme Trichter: Unter dem Loch liegt eine Rinne mit Gefälle, ihr Rand dort 1 bis 2 Steine unter den Füßen. Bei mehreren Wegen gilt R5 für jeden Weg. In der Kreuzung rollt die Murmel geradeaus. Jede Seite einer Kreuzung ist an eine Rinne angeschlossen oder durch ein Teil verschlossen |
+| R6 | Der Weg führt nie bergauf |
+| R7 | 1 bis 2 Teile pro Schritt, bei 2 Teilen vom gleichen Typ. Ab Stufe 5 zusätzlich Baugruppen (`gruppe: true`): bis zu 36 Teile aus höchstens 5 Typen, die über Noppen zusammenhängen, und bis zu 4 Steine auf einer Lage. Ausnahme Säule: bis zu 8 gleiche Steine (ab Stufe 5: 12) genau übereinander sind ein Schritt. Ausnahme Reihe: bis zu 5 Geraden am Boden hintereinander sind ein Schritt |
+| R8 | Teilezahl passt zur Stufe: 1 = 10 bis 20, 2 = 21 bis 40, 3 = 36 bis 60, 4 = 61 bis 100, 5 = 81 bis 150, 6 = 151 bis 450. Stufe 5 hat mehrere Bahnen, die sich kreuzen, oder ist sehr hoch |
+| R9 | Kein Noppenzählen: Jedes Teil berührt ein Teil aus einem früheren Schritt, außer im ersten Schritt. Der erste Schritt hat genau 1 Teil. Bei einer Säule oder Reihe genügt es, wenn ein Teil davon ein früheres Teil berührt. Kommt es auf die Lage auf der Platte an (`place`), beginnt die Bahn in einer Ecke oder an einem Rand |
+| R10 | Große Steine zuerst: Ergeben zwei benachbarte Steine zusammen genau einen größeren, wird der größere verwendet, solange der Bestand reicht. Reihen wie 2er, 4er, 2er sind nur erlaubt, wenn sonst Fugen übereinanderliegen oder die langen Steine ausgehen (nur die Zweierregel prüft `bauen.mjs`, den Rest der Entwurf). Gilt nicht für Bahnen mit `bridge: true`, dort stehen Säulen einzeln |
+| R11 | Über jeder Rinne ist mindestens 1 Stein Höhe frei, auch wenn die Bahn unter sich selbst durchläuft. Gleiche blaue oder rote Wendekurven dürfen direkt übereinander stecken (Kreisel, vom Owner bestätigt), eine Runde ist 2 Steine hoch |
+| R12 | An die Murmel im Ziel kommt eine Hand heran: Über dem Ziel liegt kein Teil, und auf einer Seite sind 4x4 Noppen frei von Teilen, die mehr als 2 Steine höher reichen. Gilt nicht für Bahnen mit `crash` |
+
+Die Regeln prüfen Baubarkeit, sie beweisen nicht, dass die Murmel rollt. Das klärt der Realtest (D7).
+
+### 6.5 Lokale Daten
+
+Gespeichert werden nur im Browser: Ton an/aus, letzter Schritt je Bahn, gebaute Bahnen, gewählte Filter. Als gebaut gilt eine Bahn, wenn sie von Hand markiert ist. Freigegebene Bahnen sind im Entwurf von Anfang an markiert. Der Elternbereich hat einen Knopf zum Löschen.
+
+## 7. Funktionale Beschreibung
+
+| Screen | Inhalt | Weiter |
+|---|---|---|
+| **Auswahl** | Alle Bahnen als Karten mit drehendem 3D-Modell, Name, Stufe als 1 bis 4 Murmeln, Teile, Schritte, angefangener Schritt. Filter nach Stufe, gebaut oder offen und Extras. Knopf mit Stern zum Markieren als gebaut, Zähler „x von y gebaut“, kleiner Link „Für Eltern“ | Karte antippen |
+| **Vorschau** | Fertige Bahn groß in drehbarem 3D | Zum Sammeln |
+| **Sammeln** | Ganzer Bildschirm für die Teile, ohne 3D-Modell der Bahn. Teile als große Bilder mit Anzahl als Punkte und Ziffer, Antippen hakt ab | Pfeil, auch ohne alles abzuhaken |
+| **Bauen** | 3D-Modell, neue Teile hervorgehoben, Teilebild, Fortschritt | Vor, Zurück, Ansage wiederholen, Ansicht zurücksetzen, zur Auswahl |
+| **Fertig** | Virtuelle Murmel rollt vom Start zum Ziel, kurzer Text zum Anstupsen. Kein Zähler für Testläufe | Murmel nochmal zeigen, als gebaut markieren, zurück, zur Übersicht |
+| **Eltern** | Teilebedarf je Bahn, Set mit Bild, Hinweis Farbe egal, Murmel-Warnung, Ton, Daten löschen, Impressum, Datenschutz | Zurück |
+
+**Fehler- und Randfälle**
+- Begonnene Bahn: Das Antippen öffnet den zuletzt gezeigten Schritt.
+- Ton fehlt oder ist aus: Alles bleibt über Bilder verständlich.
+- 3D nicht verfügbar: Bildhinweis für das Kind, kurzer Text für Eltern.
+- Bahn lädt nicht: Bild mit Knopf „Nochmal“, kein technischer Fehlertext.
+- Filter: Bei Stufe und Extras sind mehrere Werte wählbar (Stufe 2 oder 3), bei „Gebaut?“ einer. Zwischen den Feldern gilt und. Das Menü bleibt bei Mehrfachauswahl offen, Antippen daneben schließt es, ohne eine Bahn zu öffnen. Gewählte Werte bleiben gewählt, auch wenn sie durch ein anderes Feld gerade 0 Treffer haben. Ergibt eine Änderung gar keine Bahn mehr, gilt die letzte Wahl und die anderen Felder werden geleert.
+- Filter: Jedes Feld zeigt nur gewählte Werte und Werte, die mit den anderen Feldern mindestens eine Bahn ergeben. Ein Feld, das nichts mehr eingrenzt, wird ausgeblendet. Passt nach dem Markieren keine Bahn mehr, werden die Filter gelöscht. Eine leere Liste gibt es dadurch nicht.
+- „Bewegung reduzieren“: Die Modelle auf dem Startbildschirm stehen still.
+- Erster Schritt: „Zurück“ führt zum Sammeln.
+
+## 8. Design & UX
+
+- Hochformat zuerst, 360 bis 430 px Breite. Querformat bleibt benutzbar.
+- Tippflächen mindestens 64 x 64 px, Abstand mindestens 12 px **[Annahme]**.
+- „Weiter“ liegt immer an derselben Stelle unten rechts.
+- Neue Teile in kräftiger Farbe mit gleichmäßiger weißer Kontur (knapp 4 px, außen eine feine dunkle Linie) um den sichtbaren Teil der Form samt Noppen, bereits gebaute abgeschwächt. Hervorhebung nie nur über Farbe.
+- Kein Text als Voraussetzung im Kinderbereich.
+- Mockups gibt es noch nicht, sie entstehen in S2 und werden vom Owner freigegeben.
+
+## 9. Interaktionen
+
+- Ein Finger dreht, zwei Finger zoomen. Das Modell lässt sich nicht aus dem Bild schieben oder von unten ansehen.
+- Beim Weiterblättern schweben neue Teile von oben ein, höchstens 1 Sekunde. Die Kamera wählt eine Ansicht, in der sie sichtbar sind.
+- Die Teilebilder beim Sammeln und im Bauschritt drehen sich langsam (6 Sekunden je Umdrehung), damit die Form von allen Seiten erkennbar ist. Das Teil im Bauplatz dreht sich nicht, damit die Ausrichtung eindeutig bleibt.
+- Die Murmel am Ende rollt nach vereinfachter Physik: Hangabtrieb, Rollreibung, Fliehkraft in Kurven, Aufprall im Ziel, sichtbare Drehung. Sie läuft in Zeitlupe und sagt nicht voraus, ob die echte Murmel ankommt.
+- Die Ansage startet mit dem Schritt. Ein neuer Schritt bricht die alte ab.
+- Ansagen sind Bausteine nach Teiltyp und Anzahl, zum Beispiel „Nimm zwei Rampen“.
+- Bei „Bewegung reduzieren“ erscheinen Teile ohne Schweben, Teilebilder stehen still und die Murmel rollt nur auf Knopfdruck.
+- Ohne JavaScript erscheint ein kurzer Hinweis. Offline ist nicht unterstützt.
+
+## 10. Nicht-funktional
+
+- **Performance [Annahme]:** Auswahl bedienbar in unter 3 s bei simuliertem 4G, Startpaket höchstens 500 KB komprimiert, mindestens 30 Bilder/s bei 60 Teilen auf dem Testgerät (F4).
+- **Security:** Nur statische Dateien über HTTPS, Content Security Policy ohne fremde Quellen, keine Geheimnisse im Code.
+- **Datenschutz:** Keine Konten, Cookies, Analysedienste oder Anfragen an Dritte. Hoster und Serverprotokolle stehen in der Datenschutzerklärung.
+- **Barrierefreiheit:** Kontrast für Bedienelemente mindestens 3:1, für Text 4,5:1. Elternbereich nach WCAG 2.1 AA.
+- **Mehrsprachigkeit:** Deutsch, alle Texte und Ansagen über Schlüssel in `de.json`.
+- **SEO/GEO:** Seitentitel, Beschreibung und Vorschaubild. Mehr ist für Version 1 nicht relevant.
+- **Hosting/Deployment:** GitHub-Seite aus dem Repo `bricks` (D29), gebaut mit `.github/workflows/seite.yml`. Testumgebung vor Livegang passwortgeschützt.
+- **Betrieb/Monitoring:** Kein Monitoring in Version 1, weil es keinen Server und kein Tracking gibt.
+- **Recht:** Impressum, Datenschutz, Namensprüfung und Rechte an der Stimme vor Livegang klären. Diese Spec ersetzt keine Rechtsberatung.
+
+## 11. Akzeptanzkriterien
+
+| Nr. | Kriterium |
+|---|---|
+| AC1 | Der Katalog enthält 17 Bauteiltypen mit zusammen 504 Teilen und allen Pflichtfeldern |
+| AC2 | Eine Bahn, die gegen eine Regel R1 bis R12 verstößt, lässt den Build fehlschlagen und nennt Bahn, Schritt und Regel |
+| AC3 | Der öffentliche Build enthält genau 9 Bahnen der Stufen 1 bis 3, 3 je Stufe, und mindestens 1 der Stufe 4, alle `approved` |
+| AC4 | Jede freigegebene Bahn wurde real nachgebaut, die Murmel erreicht in mindestens 9 von 10 Läufen das Ziel |
+| AC5 | Auswahl, Vorschau, Sammeln, Bauen und Fertig sind ohne Text verständlich und bedienbar |
+| AC6 | Jeder Schritt zeigt genau die neuen Teile hervorgehoben, Vor und Zurück ergeben den richtigen Bauzustand |
+| AC7 | Das Modell lässt sich drehen, zoomen und mit einem Tipp zurücksetzen |
+| AC8 | Die Sammelliste stimmt je Teiltyp mit der Summe aller Schritte überein |
+| AC9 | Jeder Schritt hat eine passende Ansage, sie ist wiederholbar und abschaltbar |
+| AC10 | Nach dem letzten Schritt rollt die Murmel sichtbar vom Start zum Ziel |
+| AC11 | Nach Neuladen öffnet eine begonnene Bahn am zuletzt gezeigten Schritt, Löschen entfernt alle lokalen Daten |
+| AC12 | Alle Tippflächen im Kinderbereich sind bei 360 px Breite mindestens 64 x 64 px groß |
+| AC13 | Die App sendet keine Anfragen an fremde Domains und setzt keine Cookies |
+| AC14 | Die Performance-Werte aus Abschnitt 10 werden eingehalten |
+| AC15 | Impressum, Datenschutz und Murmel-Warnung sind mit höchstens 2 Tipps ab der Auswahl erreichbar |
+| AC16 | Fehlt 3D oder scheitert das Laden, erscheint die Fehleransicht aus Abschnitt 7 |
+
+## 12. Testfälle
+
+Alle Testfälle starten rot.
+
+| ID | Prüft | Typ | Inhalt |
+|---|---|---|---|
+| TC-01 | AC1 | Unit | Schema, Anzahl Typen und Summe des Katalogs |
+| TC-02 | AC2 | Unit | Je Regel eine gültige und eine ungültige Beispielbahn |
+| TC-03 | AC2 | Integration | Build mit fehlerhafter Bahn bricht mit vollständiger Meldung ab |
+| TC-04 | AC3 | Integration | Anzahl, Stufen und Status im Build, `draft` fehlt |
+| TC-05 | AC4 | Manuell | Nachbauen und 10 Läufe je Bahn, Ergebnis in `realTest` |
+| TC-06 | AC5 | Manuell | Kind der Zielgruppe bedient eine Bahn der Stufe 1 von Auswahl bis Fertig |
+| TC-07 | AC6 | Integration | Alle Schritte vor und zurück, Teile je Zustand vergleichen |
+| TC-08 | AC7 | Manuell | Drehen, Zoomen, Zurücksetzen auf dem Testgerät |
+| TC-09 | AC8 | Unit | Sammelliste gegen Summe der Schritte für alle Bahnen |
+| TC-10 | AC9 | Integration | Audiodatei je Schritt vorhanden, Wiederholen und Stumm wirken |
+| TC-11 | AC10 | Integration | Animation startet am Start und endet am Ziel |
+| TC-12 | AC11 | Integration | Neuladen mitten in der Bahn, danach Daten löschen |
+| TC-13 | AC12 | Integration | Größe aller Tippflächen bei 360 px messen |
+| TC-14 | AC13 | Integration | Netzwerk und Cookies über einen kompletten Durchlauf prüfen |
+| TC-15 | AC14 | Manuell | Ladezeit, Paketgröße und Bildrate messen |
+| TC-16 | AC15 | Integration | Wege zu den drei Inhalten zählen |
+| TC-17 | AC16 | Integration | 3D abschalten, Bahndatei blockieren |
+
+## 13. Implementierungsplan
+
+| Slice | Ergebnis | AC | Voraussetzung |
+|---|---|---|---|
+| S1 | Real erfasster Teilekatalog und Prüfregeln, Teileübersicht als Testseite | AC1, AC2 | F1, F2 |
+| S2 | Eine Bahn der Stufe 1 komplett baubar in 3D, Mockups freigegeben | AC6, AC7, AC12, AC16 | S1, F4 |
+| S3 | Auswahl, Vorschau, Sammeln, Fortschritt | AC8, AC11 | S2 |
+| S4 | Ansagen und rollende Murmel, Test mit Kind | AC5, AC9, AC10 | S3, F3 |
+| S5 | Alle 9 Bahnen, real getestet | AC3, AC4 | S4 |
+| S6 | Elternbereich, Recht, Performance, Livegang | AC13, AC14, AC15 | S5, F5, F6, F7 |
+
+S1 bis S5 laufen nur in der Testumgebung. In S2 wird eine Bahn real nachgebaut, bevor weitere entstehen.
+
+**Ausbaustufe (eigene Spec):** Bausteine hochladen, dann Generator. Offen sind Dateiformat, Erfassung der Anschlüsse und Prüfung fremder Inhalte.
+
+## 14. Offene Fragen
+
+| Nr. | Frage | Wer | Bis |
+|---|---|---|---|
+| F1 | Beantwortet: Teile erfasst (6.1), 3 Platten = 1 Stein | – | erledigt |
+| F2 | Beantwortet: Bauplatte 32x32 Noppen | – | erledigt |
+| F3 | Welcher Anbieter für die Stimme, mit Rechten zur öffentlichen Nutzung? | Claude schlägt vor, Owner entscheidet | vor S4 |
+| F4 | Welches Smartphone ist das Testgerät? | Owner | vor S2 |
+| F5 | Hoster beantwortet: GitHub-Seite (D29). Offen: eigene Domain? | Owner | vor S6 |
+| F6 | Endgültiger Name der App? | Owner | vor S6 |
+| F7 | Angaben für Impressum und Datenschutz, rechtliche Prüfung nötig? | Owner | vor S6 |
+| F8 | Restliche Annahmen bestätigen: Erfolgskriterium (3), Tippflächen (8), Performance (10) | Owner | vor S2 |
+| F9 | Beantwortet: Die Murmel rollt aus dem Trichter, wenn die Füße 2 Steine über der Grundfläche der Rinne stehen | – | erledigt |
+
+## 15. Agenten / Rollen
+
+- **Claude:** Umsetzung, Bahnentwürfe, automatische Tests
+- **Owner:** Teile erfassen, Bahnen nachbauen, Freigabe je Slice
+- **Kinder:** Test der Bedienung (TC-06)
+- **Gate:** Kein Slice startet, bevor der vorige freigegeben ist.
+
+## 16. Changelog
+
+| Datum | Version | Änderung | Grund |
+|---|---|---|---|
+| 2026-12-27 | 0.58 | D27 Treppen aus Platten, D28 Baugruppen ab Stufe 5 (R5, R7), D29 Repo und GitHub-Seite. `bahn-20` ist jetzt die „Bergbahn“, eine lange Bahn statt zwei (`rev: 2`). `bahn-16` bis `bahn-19` mit weniger Schritten, alte Zwischenstände werden umgerechnet (`umzug`) | Wünsche vom Owner |
+| 2026-12-27 | 0.57 | Entwurf von `bahn-20` „Bergrennen“ (Stufe 6, Anhang): zwei lange Bahnen ineinander, Regelprüfung schneller | Wunsch vom Owner: noch eine Stufe 6 |
+| 2026-12-27 | 0.56 | Stufe 6 (D26, R1, R7, R8) und Entwurf von `bahn-19` „Murmelschloss“ (Anhang): vier Türme, vier Murmeln, Kreuzungsfeld oben auf einem Turm | Wunsch vom Owner |
+| 2026-12-27 | 0.55 | Übersicht: Knopf „Als gebaut markieren“ sitzt immer am unteren Rand der Karte | Wunsch vom Owner |
+| 2026-12-27 | 0.54 | Filter: Mehrfachauswahl bei Stufe und Extras, eigene Auswahlmenüs statt der Standardmenüs des Browsers, Trefferzahl je Wert (D24, Abschnitt 7) | Wunsch vom Owner |
+| 2026-12-27 | 0.53 | R11 gilt auch, wenn die Bahn unter sich selbst durchläuft. `bahn-11`, `bahn-12` und `bahn-14` neu entworfen (Anhänge ersetzt), dort lag eine Rampe direkt auf der Rinne. Feld `rev`: nach einem Neuentwurf verfällt der gespeicherte Bauschritt | Realtest von `bahn-14`: Kugel blieb im Tunnel hängen |
+| 2026-12-27 | 0.52 | Entwurf von `bahn-18` „Duell der Türme“ (Anhang), dritte Bahn der Stufe 5: zwei verschiedene Türme, eine Kreuzung, Zusammenstoß vorne. Bei `crash` gilt eine Murmel als angekommen, sobald sie den Treffpunkt erreicht, danach darf sie zurückrollen | Wunsch vom Owner: noch eine Stufe 5 |
+| 2026-12-27 | 0.51 | Alle Bahnen zeigen in den Bauschritten die ganze Platte (32x32) und eine weiße Kontur um den Platz der fertigen Bahn. `bahn-17` steht wieder in der Mitte statt in der Ecke | Wunsch vom Owner: vorher sehen, wie viel Platz die Bahn braucht |
+| 2026-12-27 | 0.50 | `bahn-17` „Hochhaus“ neu entworfen (Anhang ersetzt): 16x12 statt 22x16 Noppen, Start auf der 18. statt 15. Steinlage, zwei Kreisel und ein Trichter übereinander. Der erste Entwurf wurde nicht gebaut | Rückmeldung vom Owner: kompakter, die Bahn soll im Kreis und durch das Haus hindurch nach unten laufen |
+| 2026-12-27 | 0.49 | Entwurf von `bahn-17` „Hochhaus“ (Anhang): Start auf der 15. Steinlage, drei Trichter übereinander, Säulen mit langen Steinen verzahnt. Stufe 5 gilt auch für sehr hohe Bahnen, bei `place` beginnt die Bahn in einer Ecke oder an einem Rand | Wunsch vom Owner: so hoch wie möglich, wie ein Hochhaus |
+| 2026-12-27 | 0.48 | `bahn-16` beginnt in der Ecke der Bauplatte statt in der Mitte (R9 ergänzt), zwei lange Steine führen am Rand zum ersten Ziel. Bei `place` zeigt das 3D-Bild die echte 32x32-Platte | Rückmeldung vom Owner: Kinder finden die Mitte nicht |
+| 2026-12-27 | 0.47 | Entwurf von `bahn-16` „Vierkreuz“ (Anhang): vier verschiedene Bahnen durch vier Kreuzungen. Stufe 4 jetzt bis 100 Teile, Stufe 5 von 81 bis 150, `bahn-15` ist Stufe 4. R7 und R9 erlauben Reihen aus Geraden in einem Schritt. Felder `place` und `area`, `race` mit vier Murmeln. `bauen.mjs` prüft das Skript der Seite | Wunsch vom Owner: 4 Bahnen, die sich kreuzen, jede anders |
+| 2026-12-27 | 0.46 | Übersicht: Karten mit Rand, offene Stufenpunkte als Ringe | Rückmeldung vom Owner: hob sich zu wenig vom Hintergrund ab |
+| 2026-12-27 | 0.45 | Neue Stufe 5 mit 81 bis 120 Teilen (D25, R8) und Entwurf von `bahn-15` „Riesenbahn“ (Anhang). `strecke.mjs` baut Trichter auch auf Säulen | Wunsch vom Owner |
+| 2026-12-27 | 0.44 | Neue Regel R12 (Ziel mit der Hand erreichbar). Auslauf von `bahn-11` und `bahn-13` verlegt, `bahn-14` neu entworfen | Rückmeldung vom Owner: an die Murmel im Ziel von „Blau und Rot“ kam man schlecht heran |
+| 2026-12-27 | 0.43 | Schließen (X) rechts oben in jeder Bahn führt zur Übersicht, ersetzt das Kästchen-Symbol links | Wunsch vom Owner |
+| 2026-12-27 | 0.42 | Fünf Entwürfe `bahn-10` bis `bahn-14` (Anhang) auf Säulen und mit Kreiseln. R7, R9 und R10 für Säulen erweitert, neue Regel R11, Feld `bridge`, Entwurfshilfe `strecke.mjs`. Kamera: Bahn passt bei jeder Drehung ins Bild, Zoom zwischen den Fingern, Doppeltipp auf neue Teile. Kontur trennt neue Steine. Zurück so breit wie das Teilebild | Rückmeldungen vom Owner beim Bauen: Unterbau zu langweilig, Steine schwer zu unterscheiden, große Bahnen passen nicht aufs Handy |
+| 2026-12-27 | 0.41 | Entwurf von `bahn-09` „Doppelkreisel“ (Anhang), zweite Bahn der Stufe 4. Feld `view`, Animation bremst nach jedem Fall durch einen Trichter | Wunsch vom Owner: höher, zwei Trichter, Tunnel |
+| 2026-12-27 | 0.40 | Neue Regel R10: große Steine statt mehrerer kleiner. Unterbau von Bahn 1, 2, 3, 6, 7 und 8 vereinfacht (12 Teile, 8 Schritte weniger), Weg der Murmel unverändert. Untergrenze Stufe 3 jetzt 36 Teile. Feld `removed` | Hinweis vom Owner beim Bauen |
+| 2026-12-27 | 0.39 | Letzte Seite aufgeräumt: Zähler für 10 Läufe entfernt, Knopf „Zur Übersicht“ ergänzt. Den Realtest (D20) zählt die Familie selbst | Wunsch vom Owner |
+| 2026-12-27 | 0.38 | `bahn-06`: Geraden statt Endstücke in der Mitte, die Murmeln knallen zusammen, neues Feld `crash`. Filter zeigen nur noch Werte mit Treffern | Idee der Familie beim Bauen, Wunsch vom Owner |
+| 2026-12-27 | 0.37 | Startbildschirm mit 3D-Modellen, Filtern und Gebaut-Markierung (D24, Abschnitt 7, `tags`), Stufe 4 (D23, R8, AC3) und Entwurf von `bahn-08` „Zwillingstrichter“ (Anhang) | Wunsch vom Owner |
+| 2026-12-27 | 0.36 | Entwurf von `bahn-07` „Tunnelfahrt“ (Anhang), zweite Bahn der Stufe 3 | Wunsch vom Owner |
+| 2026-12-27 | 0.35 | Entwurf von `bahn-06` „Wettrennen“ (Anhang), erste Bahn der Stufe 3. Neues Feld `race` für gleichzeitige Murmeln, `brick-2x3` eingeführt | Wunsch vom Owner |
+| 2026-12-27 | 0.34 | Bahnen mit mehreren Wegen (`routes`), R5 um die Kreuzung ergänzt, Entwurf von `bahn-05` „Kreuz und quer“ (Anhang). Freie Bögen im 3D-Bild unten rund wie die echten Teile | Wunsch und Rückmeldung vom Owner |
+| 2026-12-27 | 0.33 | Neuer Screen „Vorschau“ vor dem Sammeln, Sammeln ohne 3D-Modell | Rückmeldung vom Owner: Platz wird mit mehr Teilen eng |
+| 2026-12-27 | 0.32 | `bahn-04`: Turm unter dem Trichter aus schmalen Steinen, `brick-1x2` und `brick-1x3` eingeführt | Wunsch vom Owner |
+| 2026-12-27 | 0.31 | F9 beantwortet, R5 um den Fall durch den Trichter ergänzt, Entwurf von `bahn-04` „Trichterturm“ (Anhang) | Trichtertest vom Owner: klappt |
+| 2026-12-27 | 0.30 | `bahn-03` „Drei Wenden“ freigegeben (`approved`) | Realtest vom Owner: 10 von 10 Läufen im Ziel |
+| 2026-12-27 | 0.29 | Entwurf von `bahn-03` „Drei Wenden“ ergänzt (Anhang), erste Bahn der Stufe 2. Die dritte Bahn der Stufe 1 folgt später | Owner: als Nächstes eine Stufe komplexer |
+| 2026-12-27 | 0.28 | `bahn-02` „Blaue Wende“ freigegeben (`approved`) | Realtest vom Owner: 10 von 10 Läufen im Ziel |
+| 2026-12-27 | 0.27 | Entwurf von `bahn-02` „Blaue Wende“ ergänzt (Anhang), Feld `note` in 6.3 | Auftrag vom Owner |
+| 2026-12-27 | 0.26 | `bahn-01` „Gelbe Wende“ freigegeben (`approved`) | Realtest vom Owner: 10 von 10 Läufen im Ziel |
+| 2026-12-27 | 0.25 | Entwurf von `bahn-01` „Gelbe Wende“ ergänzt (Anhang), Felder `name`, `spots`, `title` und `hint` in 6.3 | Auftrag vom Owner: erste richtige Bahn |
+| 2026-12-27 | 0.24 | Hervorhebung neuer Teile als weiße Kontur statt dunkler Kanten | Rückmeldung vom Owner zur Testbahn |
+| 2026-12-27 | 0.23 | Drehende Teilebilder und Murmel mit vereinfachter Physik (Abschnitt 9) | Rückmeldung vom Owner zur Testbahn |
+| 2026-12-27 | 0.22 | Regel R9 (kein Noppenzählen), Testbahn beginnt mit dem langen Stein | Rückmeldung vom Owner: Schritt 1 war zu schwer |
+| 2026-12-27 | 0.21 | F1 und F2 beantwortet, Beispielteil auf echte Werte gesetzt, F9 und Testbahn ergänzt | Angaben und Trichtertest vom Owner |
+| 2026-12-27 | 0.20 | Größe der Murmel ergänzt | Fotos vom Owner |
+| 2026-12-27 | 0.19 | `track-cross` fertig erfasst | Bestätigung vom Owner |
+| 2026-12-27 | 0.18 | `track-arc` fertig erfasst | Foto der Unterseite |
+| 2026-12-27 | 0.17 | `turn-c` fertig erfasst | Owner: wie `turn-b`, nur spiegelverkehrt |
+| 2026-12-27 | 0.16 | `track-cross`: Höhe erfasst, Rest vorläufig aus der Zeichnung | Angabe vom Owner, Foto fehlt noch |
+| 2026-12-27 | 0.15 | `track-end` fertig erfasst | Fotos vom Owner |
+| 2026-12-27 | 0.14 | `turn-b` fertig erfasst | Owner bestätigt: alle Fotos zeigen dasselbe Teil |
+| 2026-12-27 | 0.13 | `funnel` erfasst, Auslauf noch zu prüfen | Fotos vom Owner |
+| 2026-12-27 | 0.12 | `turn-a` fertig erfasst | Fotos der Unterseite |
+| 2026-12-27 | 0.11 | `turn-b`: Höhen und Unterseite erfasst | Foto des umgedrehten Teils |
+| 2026-12-27 | 0.10 | `turn-b` vorläufig erfasst, Höhen noch zu bestätigen | Fotos vom Owner |
+| 2026-12-27 | 0.9 | `turn-a` erfasst, Unterseite offen | Fotos vom Owner |
+| 2026-12-27 | 0.8 | `track-arc` erfasst, Unterseite offen | Fotos vom Owner |
+| 2026-12-27 | 0.7 | `track-ramp` fertig erfasst | Fotos vom Owner |
+| 2026-12-27 | 0.6 | `track-straight` fertig erfasst | Fotos vom Owner |
+| 2026-12-27 | 0.5 | D22 ergänzt, `track-curve` fertig erfasst, Fotoliste gekürzt | Hinweis des Owners: Rinnen passen alle zusammen |
+| 2026-12-27 | 0.4 | Erfassungsstand ergänzt, `track-curve` weitgehend erfasst, Fotoliste vereinfacht | Erste Fotos vom Owner |
+| 2026-12-27 | 0.3 | D9, F1 und Anhang: Noppen und Plattenhöhen statt mm | Einfacher zu erfassen, passt zum Raster |
+| 2026-12-26 | 0.2 | D17 bis D19 und lokale Daten bestätigt, D20 und D21 ergänzt, F8 eingegrenzt | Freigabe der Annahmen durch den Owner |
+| 2026-12-26 | 0.1 | Erster Entwurf | Ergebnis aus vier Fragerunden |
+
+## Anhang: Testbahn (10 Teile, noch nicht real getestet)
+
+Position ist die linke obere Ecke in Noppen, von oben gesehen. Ebene 0 ist die Bauplatte, jede Ebene ist einen Stein hoch.
+
+| Schritt | Teil | Position (x, y) | Ebene | Ausrichtung |
+|---|---|---|---|---|
+| 1 | Stein 2x4 | (2, 0) | 0 | längs in x |
+| 2 | 2 Steine 2x2 | (0, 0) und (6, 0) | 0 | – |
+| 3 | Stein 2x2 | (0, 0) | 1 | – |
+| 4 | Rampe | (6, 2) | 0 | hohe Seite bei y = 2 |
+| 5 | Rampe | (2, 0) | 1 | hohe Seite bei x = 2 |
+| 6 | Kurve | (6, 0) | 1 | offen nach links und unten |
+| 7 | Endstück als Start | (0, 0) | 2 | offen nach rechts |
+| 8 | Gerade | (6, 6) | 0 | längs in y |
+| 9 | Endstück als Ziel | (6, 8) | 0 | offen nach oben (y = 8) |
+
+## Anhang: Bahn 1 „Gelbe Wende“ (Stufe 1, 16 Teile, freigegeben, Realtest am 2026-12-27: 10 von 10, danach nur Unterbau vereinfacht)
+
+Startturm, Rampe, flache Wendekurve, Rampe zurück, Kurve nach vorn, Rampe, Ziel. Daten in `bahnen/bahn-01.json`, dort gilt im Zweifel der Stand. `node bahnen/bauen.mjs` prüft R1 bis R12 und erzeugt die Anleitung in `bahnen/fertig/`. Das ist ein Vorgriff auf S1 und S2 für den Realtest, noch nicht die App.
+
+| Schritt | Teil | Position (x, y, z) | Drehung |
+|---|---|---|---|
+| 1 | Stein 2x4 | (12, 10, 0) | 0° |
+| 2 | Stein 2x2 | (10, 10, 0) | 0° |
+| 3 | Stein 2x4 | (16, 10, 0) | 90° |
+| 4 | Stein 2x4 | (14, 14, 0) | 0° |
+| 5 | Stein 2x4 | (10, 14, 0) | 0° |
+| 6 | 2x Stein 2x4 | (10, 10, 3) und (14, 10, 3) | 0° |
+| 7 | Stein 2x4 | (16, 12, 3) | 90° |
+| 8 | Stein 2x2 | (10, 10, 6) | 0° |
+| 9 | Gelbe Wendekurve | (16, 10, 6) | 0° |
+| 10 | Rampe | (12, 10, 6) | 0° |
+| 11 | Rampe | (12, 14, 3) | 180° |
+| 12 | Kurve | (10, 14, 3) | 270° |
+| 13 | Rampe | (10, 16, 0) | 90° |
+| 14 | Endstück | (10, 20, 0) | 270° |
+| 15 | Endstück | (10, 10, 9) | 0° |
+
+## Anhang: Bahn 2 „Blaue Wende“ (Stufe 1, 14 Teile, freigegeben, Realtest am 2026-12-27: 10 von 10, danach nur Unterbau vereinfacht)
+
+Startturm, Rampe, Kurve nach vorn, Rampe, blaue Wendekurve mit Gefälle, Gerade, Ziel in der Mitte der Schleife. Neu gegenüber Bahn 1 sind `turn-b` und `track-straight`. Daten in `bahnen/bahn-02.json`, dort gilt im Zweifel der Stand.
+
+| Schritt | Teil | Position (x, y, z) | Drehung |
+|---|---|---|---|
+| 1 | Stein 2x4 | (13, 11, 0) | 0° |
+| 2 | 2x Stein 2x2 | (11, 11, 0) und (17, 11, 0) | 0° |
+| 3 | Stein 2x4 | (17, 13, 0) | 90° |
+| 4 | 2x Stein 2x4 | (11, 11, 3) und (15, 11, 3) | 0° |
+| 5 | Stein 2x2 | (11, 11, 6) | 0° |
+| 6 | Blaue Wendekurve | (13, 17, 0) | 90° |
+| 7 | Rampe | (17, 13, 3) | 90° |
+| 8 | Kurve | (17, 11, 6) | 0° |
+| 9 | Rampe | (13, 11, 6) | 0° |
+| 10 | Gerade | (13, 15, 0) | 90° |
+| 11 | Endstück | (13, 13, 0) | 90° |
+| 12 | Endstück | (11, 11, 9) | 0° |
+
+## Anhang: Bahn 3 „Drei Wenden“ (Stufe 2, 26 Teile, freigegeben, Realtest am 2026-12-27: 10 von 10, danach nur Unterbau vereinfacht)
+
+Serpentine: Startturm, Rampe, gelbe Wendekurve, Rampe, rote Wendekurve, 2 Geraden, blaue Wendekurve, Gerade, Ziel. Neu ist `turn-c`. Höhenunterschied insgesamt 4 Steine, bisher waren es 3. Daten in `bahnen/bahn-03.json`, dort gilt im Zweifel der Stand.
+
+| Schritt | Teil | Position (x, y, z) | Drehung |
+|---|---|---|---|
+| 1 | Stein 2x4 | (11, 9, 0) | 0° |
+| 2 | Stein 2x2 | (9, 9, 0) | 0° |
+| 3 | Stein 2x4 | (15, 9, 0) | 90° |
+| 4 | Stein 2x4 | (13, 13, 0) | 0° |
+| 5 | Stein 2x4 | (9, 13, 0) | 0° |
+| 6 | Stein 2x4 | (9, 15, 0) | 90° |
+| 7 | Stein 2x4 | (11, 17, 0) | 0° |
+| 8 | Blaue Wendekurve | (15, 17, 0) | 0° |
+| 9 | Stein 2x4 | (9, 9, 3) | 0° |
+| 10 | Stein 2x4 | (13, 9, 3) | 0° |
+| 11 | Stein 2x4 | (15, 11, 3) | 90° |
+| 12 | Stein 2x4 | (11, 13, 3) | 0° |
+| 13 | Stein 2x2 | (9, 9, 6) | 0° |
+| 14 | Stein 2x4 | (11, 9, 6) | 0° |
+| 15 | Stein 2x4 | (15, 9, 6) | 90° |
+| 16 | Stein 2x2 | (15, 13, 6) | 0° |
+| 17 | Stein 2x2 | (9, 9, 9) | 0° |
+| 18 | Gelbe Wendekurve | (15, 9, 9) | 0° |
+| 19 | Rampe | (11, 9, 9) | 0° |
+| 20 | Rampe | (11, 13, 6) | 180° |
+| 21 | Rote Wendekurve | (6, 13, 3) | 180° |
+| 22 | 2x Gerade | (11, 17, 3) und (13, 17, 3) | 0° |
+| 23 | Gerade | (13, 21, 0) | 0° |
+| 24 | Endstück | (11, 21, 0) | 0° |
+| 25 | Endstück | (9, 9, 12) | 0° |
+
+## Anhang: Bahn 4 „Trichterturm“ (Stufe 2, 27 Teile, Entwurf, noch nicht real getestet)
+
+Startturm (5 Steine), Rampe, Trichter, Fall durch das Loch auf das obere Ende der zweiten Rampe, Kurve, Gerade, Ziel. Neu sind `funnel`, `brick-1x2` und `brick-1x3`. Der Trichter steht auf einem U aus schmalen Steinen im Verband. Dessen Rückwand verhindert, dass die Murmel nach dem Fall rückwärts rollt. Daten in `bahnen/bahn-04.json`, dort gilt im Zweifel der Stand.
+
+| Schritt | Teil | Position (x, y, z) | Drehung |
+|---|---|---|---|
+| 1 | Stein 2x4 | (16, 11, 0) | 90° |
+| 2 | Stein 2x2 | (16, 9, 0) | 0° |
+| 3 | Stein 1x2 | (16, 15, 0) | 0° |
+| 4 | Stein 1x3 | (14, 16, 0) | 0° |
+| 5 | Stein 1x2 | (16, 17, 0) | 90° |
+| 6 | Stein 1x3 | (14, 19, 0) | 0° |
+| 7 | Rampe | (12, 17, 0) | 180° |
+| 8 | Stein 2x4 | (16, 9, 3) | 90° |
+| 9 | Stein 2x2 | (16, 13, 3) | 0° |
+| 10 | Stein 1x3 | (16, 15, 3) | 90° |
+| 11 | 2x Stein 1x2 | (14, 16, 3) und (14, 19, 3) | 0° |
+| 12 | Stein 1x2 | (16, 18, 3) | 90° |
+| 13 | Stein 2x2 | (16, 9, 6) | 0° |
+| 14 | Stein 2x4 | (16, 11, 6) | 90° |
+| 15 | 2x Stein 1x3 | (14, 16, 6) und (14, 19, 6) | 0° |
+| 16 | Stein 1x2 | (16, 17, 6) | 90° |
+| 17 | Stein 2x4 | (16, 9, 9) | 90° |
+| 18 | Stein 2x2 | (16, 13, 9) | 0° |
+| 19 | Stein 2x2 | (16, 9, 12) | 0° |
+| 20 | Trichter | (12, 15, 9) | 0° |
+| 21 | Rampe | (16, 11, 12) | 90° |
+| 22 | Kurve | (10, 17, 0) | 270° |
+| 23 | Gerade | (10, 19, 0) | 90° |
+| 24 | Endstück | (10, 21, 0) | 270° |
+| 25 | Endstück | (16, 9, 15) | 90° |
+
+## Anhang: Bahn 5 „Kreuz und quer“ (Stufe 2, 28 Teile, Entwurf, noch nicht real getestet)
+
+Eine Kreuzung auf dem Startturm ist der gemeinsame Start für zwei Wege: nach rechts oder nach vorne stupsen. Jeder Weg führt über Rampe, Gerade, großen Bogen, Kurve und Rampe in die Kreuzung in der Mitte und geradeaus in sein eigenes Ziel. Die Wege sind spiegelgleich. Neu sind `track-cross` und `track-arc`. Daten in `bahnen/bahn-05.json`, dort gilt im Zweifel der Stand.
+
+| Schritt | Teil | Position (x, y, z) | Drehung |
+|---|---|---|---|
+| 1 | Stein 2x4 | (8, 9, 0) | 0° |
+| 2 | Stein 2x2 | (10, 7, 0) | 0° |
+| 3 | 2x Stein 2x4 | (12, 9, 0) und (10, 11, 0) | 0° und 90° |
+| 4 | 2x Stein 2x4 | (16, 9, 0) und (10, 15, 0) | 0° und 90° |
+| 5 | 2x Stein 2x4 | (20, 9, 0) und (10, 19, 0) | 90° und 0° |
+| 6 | 2x Stein 2x2 | (20, 13, 0) und (14, 19, 0) | 0° |
+| 7 | 2x Rampe | (16, 13, 0) und (14, 15, 0) | 180° und 270° |
+| 8 | Kreuzung | (14, 13, 0) | 0° |
+| 9 | 2x Endstück | (12, 13, 0) und (14, 11, 0) | 0° und 90° |
+| 10 | Stein 2x4 | (10, 7, 3) | 90° |
+| 11 | Stein 2x2 | (8, 9, 3) | 0° |
+| 12 | Kreuzung | (10, 9, 6) | 0° |
+| 13 | 2x Stein 2x2 | (10, 7, 6) und (8, 9, 6) | 0° |
+| 14 | 2x Rampe | (12, 9, 3) und (10, 11, 3) | 0° und 90° |
+| 15 | 2x Gerade | (16, 9, 3) und (10, 15, 3) | 0° und 90° |
+| 16 | 2x Großer Bogen | (18, 9, 3) und (10, 17, 3) | 0° und 180° |
+| 17 | 2x Kurve | (20, 13, 3) und (14, 19, 3) | 90° |
+
+## Anhang: Bahn 6 „Wettrennen“ (Stufe 3, 41 Teile, Entwurf, noch nicht real getestet)
+
+Zwei spiegelgleiche Strecken für zwei Murmeln. Beide starten nebeneinander auf dem Turm (4 Steine) und stoßen vorne in der Mitte auf zwei Geraden zusammen (Idee der Familie, statt zwei Endstücken). Rechts: Rampe, blaue, rote und gelbe Wendekurve, Rampe, Gerade. Links sind Blau und Rot vertauscht. Alle Bahnteile sind aus den Bahnen 1 bis 3 real erprobt. Neu ist, dass drei Wendekurven direkt aufeinander folgen. Daten in `bahnen/bahn-06.json`, dort gilt im Zweifel der Stand.
+
+| Schritt | Teil | Position (x, y, z) | Drehung |
+|---|---|---|---|
+| 1 | Stein 2x4 | (13, 8, 0) | 0° |
+| 2 | 2x Stein 2x4 | (17, 8, 0) und (9, 8, 0) | 0° |
+| 3 | 2x Stein 2x3 | (21, 8, 0) und (7, 8, 0) | 90° |
+| 4 | 2x Stein 2x3 | (21, 11, 0) und (7, 11, 0) | 90° |
+| 5 | 2x Stein 2x2 | (19, 12, 0) und (9, 12, 0) | 0° |
+| 6 | 2x Stein 2x4 | (19, 14, 0) und (9, 14, 0) | 90° |
+| 7 | 2x Stein 2x2 | (21, 16, 0) und (7, 16, 0) | 0° |
+| 8 | 2x Stein 2x4 | (21, 18, 0) und (7, 18, 0) | 90° |
+| 9 | 2x Rampe | (17, 20, 0) und (9, 20, 0) | 180° und 0° |
+| 10 | 2x Gerade | (15, 20, 0) und (13, 20, 0) | 0° |
+| 11 | 2x Gelbe Wendekurve | (21, 16, 3) und (4, 16, 3) | 0° und 180° |
+| 12 | 2x Stein 2x3 | (21, 8, 3) und (7, 8, 3) | 90° |
+| 13 | 2x Stein 2x3 | (21, 11, 3) und (7, 11, 3) | 90° |
+| 14 | 2x Stein 2x3 | (18, 8, 3) und (9, 8, 3) | 0° |
+| 15 | 2x Stein 2x3 | (15, 8, 3) und (12, 8, 3) | 0° |
+| 16 | Rote Wendekurve | (16, 12, 3) | 180° |
+| 17 | Blaue Wendekurve | (9, 12, 3) | 0° |
+| 18 | Stein 2x4 | (13, 8, 6) | 0° |
+| 19 | 2x Stein 2x4 | (17, 8, 6) und (9, 8, 6) | 0° |
+| 20 | Blaue Wendekurve | (21, 8, 6) | 0° |
+| 21 | Rote Wendekurve | (4, 8, 6) | 180° |
+| 22 | Stein 2x4 | (13, 8, 9) | 0° |
+| 23 | 2x Rampe | (17, 8, 9) und (9, 8, 9) | 0° und 180° |
+| 24 | 2x Endstück | (15, 8, 12) und (13, 8, 12) | 0° und 180° |
+
+## Anhang: Bahn 7 „Tunnelfahrt“ (Stufe 3, 40 Teile, Entwurf, noch nicht real getestet)
+
+Startturm (5 Steine), 2 Rampen über eine Brücke, rote Wendekurve, Rampe, großer Bogen, Tunnel unter der eigenen Brücke, Rampe, zwei große Bögen, Ziel vorne links. Zwischen Rinnenrand im Tunnel und Brücke ist 1 Stein Platz. Die Brücke (ein Stein 2x4) hält durch den Stein links darauf und die Rampe, die beide Seiten verbindet. Große Bögen statt enger Kurven, weil die Murmel hier in der Simulation schneller ist (14,3) als in den Bahnen 1 bis 3 (höchstens 11,8). Daten in `bahnen/bahn-07.json`, dort gilt im Zweifel der Stand.
+
+| Schritt | Teil | Position (x, y, z) | Drehung |
+|---|---|---|---|
+| 1 | Stein 2x4 | (9, 12, 0) | 0° |
+| 2 | Stein 2x4 | (7, 10, 0) | 90° |
+| 3 | Stein 2x3 | (13, 11, 0) | 90° |
+| 4 | Stein 2x4 | (15, 12, 0) | 0° |
+| 5 | Stein 2x2 | (19, 12, 0) | 0° |
+| 6 | Stein 2x3 | (13, 8, 0) | 90° |
+| 7 | Stein 2x3 | (15, 8, 0) | 0° |
+| 8 | Stein 2x3 | (18, 8, 0) | 0° |
+| 9 | 2x Stein 2x3 | (21, 8, 0) und (21, 11, 0) | 90° |
+| 10 | Rampe | (13, 14, 0) | 90° |
+| 11 | Gerade | (13, 18, 0) | 90° |
+| 12 | Großer Bogen | (11, 20, 0) | 90° |
+| 13 | Gerade | (9, 22, 0) | 0° |
+| 14 | Großer Bogen | (5, 20, 0) | 180° |
+| 15 | Gerade | (5, 18, 0) | 90° |
+| 16 | Gerade | (5, 16, 0) | 90° |
+| 17 | Endstück | (5, 14, 0) | 90° |
+| 18 | Gerade | (13, 12, 3) | 90° |
+| 19 | Großer Bogen | (13, 8, 3) | 270° |
+| 20 | Rampe | (17, 8, 3) | 180° |
+| 21 | 2x Stein 2x3 | (21, 8, 3) und (21, 11, 3) | 90° |
+| 22 | Rote Wendekurve | (21, 8, 6) | 0° |
+| 23 | 2x Stein 2x4 | (7, 12, 3) und (17, 12, 3) | 0° |
+| 24 | 2x Stein 2x2 | (11, 12, 3) und (15, 12, 3) | 0° |
+| 25 | Stein 2x2 | (7, 10, 3) | 0° |
+| 26 | Stein 2x4 | (7, 10, 6) | 90° |
+| 27 | 2x Stein 2x4 | (9, 12, 6) und (15, 12, 6) | 0° |
+| 28 | Stein 2x2 | (19, 12, 6) | 0° |
+| 29 | Stein 2x4 | (11, 12, 9) | 0° |
+| 30 | Stein 2x2 | (15, 12, 9) | 0° |
+| 31 | Stein 2x4 | (7, 12, 9) | 0° |
+| 32 | 2x Rampe | (17, 12, 9) und (13, 12, 12) | 0° |
+| 33 | Stein 2x4 | (9, 12, 12) | 0° |
+| 34 | Endstück | (11, 12, 15) | 0° |
+
+## Anhang: Bahn 8 „Zwillingstrichter“ (Stufe 4, 67 Teile, Entwurf, noch nicht real getestet)
+
+Zwei gleiche Bahnen, um 180 Grad gedreht, an einer gemeinsamen Mauer. Zwei Starts Rücken an Rücken auf dem 6 Steine hohen Turm, je eine Rampe, ein Trichter, eine Rampe darunter, eine rote Wendekurve, zwei Geraden und ein Ziel. Beide Murmeln rollen gleichzeitig. Fast jeder Schritt setzt dasselbe Teil an beiden Enden. Daten in `bahnen/bahn-08.json`, dort gilt im Zweifel der Stand.
+
+| Schritt | Teil | Position (x, y, z) | Drehung |
+|---|---|---|---|
+| 1 | Stein 2x3 | (15, 16, 0) | 90° |
+| 2 | Stein 2x3 | (15, 13, 0) | 270° |
+| 3 | 2x Stein 2x3 | (15, 19, 0) und (15, 10, 0) | 90° und 270° |
+| 4 | 2x Stein 1x3 | (15, 22, 0) und (16, 7, 0) | 90° und 270° |
+| 5 | 2x Stein 1x2 | (13, 23, 0) und (17, 8, 0) | 0° und 180° |
+| 6 | 2x Stein 1x2 | (15, 25, 0) und (16, 5, 0) | 90° und 270° |
+| 7 | 2x Stein 1x2 | (13, 26, 0) und (17, 5, 0) | 0° und 180° |
+| 8 | 2x Stein 2x4 | (11, 24, 0) und (17, 6, 0) | 0° und 180° |
+| 9 | 2x Rote Wendekurve | (6, 24, 0) und (21, 2, 0) | 180° und 0° |
+| 10 | 2x Gerade | (11, 28, 0) und (19, 2, 0) | 0° und 180° |
+| 11 | 2x Gerade | (13, 28, 0) und (17, 2, 0) | 0° und 180° |
+| 12 | 2x Endstück | (15, 28, 0) und (15, 2, 0) | 180° und 0° |
+| 13 | 2x Rampe | (11, 24, 3) und (17, 6, 3) | 180° und 0° |
+| 14 | Stein 2x4 | (15, 14, 3) | 90° |
+| 15 | 2x Stein 2x4 | (15, 18, 3) und (15, 10, 3) | 90° und 270° |
+| 16 | 2x Stein 1x2 | (15, 22, 3) und (15, 9, 3) | 0° und 180° |
+| 17 | 2x Stein 1x3 | (13, 23, 3) und (16, 8, 3) | 0° und 180° |
+| 18 | 2x Stein 1x2 | (15, 24, 3) und (16, 6, 3) | 90° und 270° |
+| 19 | 2x Stein 1x3 | (13, 26, 3) und (16, 5, 3) | 0° und 180° |
+| 20 | 2x Stein 2x3 | (15, 16, 6) und (15, 13, 6) | 90° und 270° |
+| 21 | 2x Stein 2x3 | (15, 19, 6) und (15, 10, 6) | 90° und 270° |
+| 22 | 2x Stein 1x3 | (15, 22, 6) und (16, 7, 6) | 90° und 270° |
+| 23 | 2x Stein 1x2 | (13, 23, 6) und (17, 8, 6) | 0° und 180° |
+| 24 | 2x Stein 1x2 | (15, 25, 6) und (16, 5, 6) | 90° und 270° |
+| 25 | 2x Stein 1x2 | (13, 26, 6) und (17, 5, 6) | 0° und 180° |
+| 26 | Stein 2x4 | (15, 14, 9) | 90° |
+| 27 | 2x Stein 2x4 | (15, 18, 9) und (15, 10, 9) | 90° und 270° |
+| 28 | 2x Stein 1x3 | (13, 23, 9) und (16, 8, 9) | 0° und 180° |
+| 29 | 2x Stein 1x2 | (15, 24, 9) und (16, 6, 9) | 90° und 270° |
+| 30 | 2x Stein 1x3 | (13, 26, 9) und (16, 5, 9) | 0° und 180° |
+| 31 | 2x Stein 2x4 | (15, 16, 12) und (15, 12, 12) | 90° und 270° |
+| 32 | 2x Stein 2x2 | (15, 20, 12) und (15, 10, 12) | 0° und 180° |
+| 33 | 2x Trichter | (11, 22, 12) und (15, 4, 12) | 0° und 180° |
+| 34 | Stein 2x4 | (15, 14, 15) | 90° |
+| 35 | 2x Rampe | (15, 18, 15) und (15, 10, 15) | 90° und 270° |
+| 36 | 2x Endstück | (15, 16, 18) und (15, 14, 18) | 90° und 270° |
+
+## Anhang: Bahn 9 „Doppelkreisel“ (Stufe 4, 61 Teile, Entwurf, noch nicht real getestet)
+
+Höchste Bahn bisher: Startturm 9 Steine, der Start liegt oben darauf. Rampe, oberer Trichter (Füße auf Höhe 7), Rampe direkt in den unteren Trichter (Füße auf Höhe 3), Rampe, großer Bogen, Tunnel unter dem Startturm, großer Bogen, Gerade, Ziel vorne rechts. Im Tunnel ist über dem Rinnenrand 1 Stein Platz. Der Turm ist 2 bis 4 Noppen breit, die Fugen sind von Reihe zu Reihe versetzt. Alle 12 Steine 2x4 und alle 12 Steine 2x3 des Sets werden gebraucht. Daten in `bahnen/bahn-09.json`, dort gilt im Zweifel der Stand.
+
+| Schritt | Teil | Position (x, y, z) | Drehung |
+|---|---|---|---|
+| 1 | Stein 2x4 | (18, 13, 0) | 90° |
+| 2 | Stein 2x4 | (16, 17, 0) | 0° |
+| 3 | Stein 2x2 | (16, 19, 0) | 0° |
+| 4 | Stein 2x2 | (16, 21, 0) | 0° |
+| 5 | Gerade | (18, 11, 0) | 0° |
+| 6 | Gerade | (16, 11, 0) | 0° |
+| 7 | Gerade | (14, 11, 0) | 0° |
+| 8 | Großer Bogen | (10, 11, 0) | 270° |
+| 9 | Rampe | (10, 15, 0) | 270° |
+| 10 | Stein 2x2 | (10, 19, 0) | 0° |
+| 11 | Stein 2x2 | (10, 19, 3) | 0° |
+| 12 | Stein 2x2 | (10, 19, 6) | 0° |
+| 13 | 2x Stein 2x2 | (8, 17, 0) und (12, 17, 0) | 0° |
+| 14 | 2x Stein 2x2 | (8, 17, 3) und (12, 17, 3) | 0° |
+| 15 | 2x Stein 2x2 | (8, 17, 6) und (12, 17, 6) | 0° |
+| 16 | Trichter | (8, 15, 9) | 90° |
+| 17 | Großer Bogen | (20, 11, 0) | 0° |
+| 18 | Gerade | (22, 15, 0) | 90° |
+| 19 | Endstück | (22, 17, 0) | 270° |
+| 20 | Stein 2x2 | (18, 9, 0) | 0° |
+| 21 | Stein 2x2 | (18, 9, 3) | 0° |
+| 22 | 2x Stein 2x3 | (18, 13, 3) und (18, 16, 3) | 90° |
+| 23 | 2x Stein 2x3 | (16, 17, 3) und (16, 20, 3) | 90° |
+| 24 | Stein 2x4 | (18, 9, 6) | 90° |
+| 25 | Stein 2x4 | (18, 13, 6) | 90° |
+| 26 | Stein 2x4 | (16, 17, 6) | 0° |
+| 27 | Stein 2x4 | (16, 19, 6) | 90° |
+| 28 | 2x Stein 2x3 | (16, 20, 9) und (16, 17, 9) | 90° |
+| 29 | Stein 2x2 | (18, 17, 9) | 0° |
+| 30 | 2x Stein 2x3 | (18, 14, 9) und (18, 11, 9) | 90° |
+| 31 | Stein 2x4 | (16, 21, 12) | 0° |
+| 32 | Stein 2x4 | (18, 17, 12) | 90° |
+| 33 | Stein 2x2 | (16, 17, 12) | 0° |
+| 34 | 2x Stein 2x2 | (18, 15, 12) und (18, 13, 12) | 0° |
+| 35 | Stein 2x2 | (18, 11, 12) | 0° |
+| 36 | Rampe | (14, 19, 12) | 180° |
+| 37 | Stein 2x4 | (16, 17, 15) | 0° |
+| 38 | Stein 2x4 | (18, 19, 15) | 90° |
+| 39 | Stein 2x2 | (16, 21, 15) | 0° |
+| 40 | 2x Stein 2x3 | (18, 14, 15) und (18, 11, 15) | 90° |
+| 41 | Stein 2x4 | (16, 21, 18) | 0° |
+| 42 | Stein 2x4 | (18, 17, 18) | 90° |
+| 43 | Stein 2x2 | (16, 17, 18) | 0° |
+| 44 | 2x Stein 2x2 | (18, 15, 18) und (18, 13, 18) | 0° |
+| 45 | Stein 2x2 | (18, 11, 18) | 0° |
+| 46 | Trichter | (14, 17, 21) | 0° |
+| 47 | 2x Stein 2x3 | (18, 14, 21) und (18, 11, 21) | 90° |
+| 48 | Stein 2x2 | (18, 11, 24) | 0° |
+| 49 | Rampe | (18, 13, 24) | 90° |
+| 50 | Endstück | (18, 11, 27) | 90° |
+
+## Anhang: Bahn 10 „Kreiselturm“ (Stufe 2, 29 Teile, Entwurf, noch nicht real getestet)
+
+Start auf 6 Steinen, Rampe, gelbe Wendekurve, Kreisel aus 5 blauen Wendekurven (2,5 Runden), Auslauf unter dem Kreisel hindurch. Entworfen mit `bahnen/bahnen-bauen.mjs`. Daten in `bahnen/bahn-10.json`, dort gilt im Zweifel der Stand.
+
+| Schritt | Teil | Position (x, y, z) | Drehung |
+|---|---|---|---|
+| 1 | Endstück | (21, 11, 0) | 180° |
+| 2 | Gerade | (19, 11, 0) | 0° |
+| 3 | Gerade | (17, 11, 0) | 0° |
+| 4 | Gerade | (15, 11, 0) | 0° |
+| 5 | Blaue Wendekurve | (10, 11, 0) | 180° |
+| 6 | Stein 2x4 | (15, 13, 0) | 90° |
+| 7 | Blaue Wendekurve | (15, 11, 3) | 0° |
+| 8 | Blaue Wendekurve | (10, 11, 6) | 180° |
+| 9 | Blaue Wendekurve | (15, 11, 9) | 0° |
+| 10 | Blaue Wendekurve | (10, 11, 12) | 180° |
+| 11 | 5x Stein 2x4 übereinander | (15, 17, 0) | 90° |
+| 12 | Gelbe Wendekurve | (15, 15, 15) | 0° |
+| 13 | 5x Stein 2x2 übereinander | (13, 19, 0) | 0° |
+| 14 | Rampe | (11, 19, 15) | 0° |
+| 15 | 6x Stein 2x2 übereinander | (9, 19, 0) | 0° |
+| 16 | Endstück | (9, 19, 18) | 0° |
+
+## Anhang: Bahn 11 „Achterbahn“ (Stufe 2, 27 Teile, Entwurf 2, noch nicht real getestet)
+
+Strecke auf Säulen mit einer roten Wendekurve und vier großen Bögen, die sich einmal selbst überquert, Ziel außen rechts. Entworfen mit `bahnen/bahnen-bauen.mjs`. Daten in `bahnen/bahn-11.json`, dort gilt im Zweifel der Stand.
+
+| Schritt | Teil | Position (x, y, z) | Drehung |
+|---|---|---|---|
+| 1 | Endstück | (22, 13, 0) | 180° |
+| 2 | Großer Bogen | (18, 13, 0) | 270° |
+| 3 | Großer Bogen | (16, 17, 0) | 90° |
+| 4 | Rampe | (12, 19, 0) | 0° |
+| 5 | Stein 2x2 | (10, 19, 0) | 0° |
+| 6 | Stein 2x2 | (8, 19, 0) | 0° |
+| 7 | Stein 2x2 | (8, 17, 0) | 0° |
+| 8 | Großer Bogen | (8, 17, 3) | 180° |
+| 9 | Stein 2x2 | (8, 15, 0) | 0° |
+| 10 | Gerade | (8, 15, 3) | 90° |
+| 11 | Stein 2x2 | (8, 13, 0) | 0° |
+| 12 | Stein 2x2 | (8, 11, 0) | 0° |
+| 13 | Stein 2x4 | (10, 11, 0) | 0° |
+| 14 | Großer Bogen | (8, 11, 3) | 270° |
+| 15 | Rampe | (12, 11, 3) | 180° |
+| 16 | 2x Stein 2x4 übereinander | (16, 11, 0) | 90° |
+| 17 | Rote Wendekurve | (16, 11, 6) | 0° |
+| 18 | 3x Stein 2x2 übereinander | (14, 15, 0) | 0° |
+| 19 | Rampe | (12, 15, 9) | 0° |
+| 20 | 4x Stein 2x2 übereinander | (10, 15, 0) | 0° |
+| 21 | Endstück | (10, 15, 12) | 0° |
+
+## Anhang: Bahn 12 „Brückenschlange“ (Stufe 3, 49 Teile, Entwurf 2, noch nicht real getestet)
+
+Start auf 5 Steinen, eine rote Wendekurve, fünf große Bögen, vier Rampen, die Bahn läuft einmal unter sich selbst durch. Entworfen mit `bahnen/bahnen-bauen.mjs`. Daten in `bahnen/bahn-12.json`, dort gilt im Zweifel der Stand.
+
+| Schritt | Teil | Position (x, y, z) | Drehung |
+|---|---|---|---|
+| 1 | Endstück | (5, 24, 0) | 270° |
+| 2 | Großer Bogen | (5, 20, 0) | 270° |
+| 3 | Großer Bogen | (9, 18, 0) | 90° |
+| 4 | Rampe | (11, 14, 0) | 90° |
+| 5 | Stein 2x2 | (11, 12, 0) | 0° |
+| 6 | Rampe | (11, 10, 3) | 90° |
+| 7 | 2x Stein 2x2 übereinander | (11, 8, 0) | 0° |
+| 8 | Stein 2x2 | (11, 6, 0) | 0° |
+| 9 | 2x Stein 2x2 übereinander | (13, 6, 0) | 0° |
+| 10 | Großer Bogen | (11, 6, 6) | 270° |
+| 11 | 2x Stein 2x2 übereinander | (15, 6, 0) | 0° |
+| 12 | Gerade | (15, 6, 6) | 0° |
+| 13 | 2x Stein 2x2 übereinander | (17, 6, 0) | 0° |
+| 14 | Rampe | (17, 6, 6) | 180° |
+| 15 | 3x Stein 2x4 übereinander | (21, 6, 0) | 90° |
+| 16 | Rote Wendekurve | (21, 6, 9) | 0° |
+| 17 | 4x Stein 2x2 übereinander | (19, 10, 0) | 0° |
+| 18 | Stein 2x2 | (17, 10, 0) | 0° |
+| 19 | 4x Stein 2x2 übereinander | (17, 12, 0) | 0° |
+| 20 | Großer Bogen | (17, 10, 12) | 270° |
+| 21 | 4x Stein 2x2 übereinander | (17, 14, 0) | 0° |
+| 22 | Stein 2x2 | (17, 16, 0) | 0° |
+| 23 | 4x Stein 2x4 übereinander | (13, 16, 0) | 0° |
+| 24 | Großer Bogen | (15, 14, 12) | 90° |
+| 25 | Rampe | (11, 16, 12) | 0° |
+| 26 | 5x Stein 2x2 übereinander | (9, 16, 0) | 0° |
+| 27 | Endstück | (9, 16, 15) | 0° |
+
+## Anhang: Bahn 13 „Blau und Rot“ (Stufe 4, 64 Teile, Entwurf, noch nicht real getestet)
+
+Start auf 7 Steinen, blauer Kreisel (3 Kurven), Brücke, roter Kreisel (2 Kurven). Ein großer Bogen führt die Murmel nach vorne ins frei liegende Ziel. Entworfen mit `bahnen/bahnen-bauen.mjs`. Daten in `bahnen/bahn-13.json`, dort gilt im Zweifel der Stand.
+
+| Schritt | Teil | Position (x, y, z) | Drehung |
+|---|---|---|---|
+| 1 | Endstück | (13, 20, 0) | 270° |
+| 2 | Gerade | (13, 18, 0) | 90° |
+| 3 | Großer Bogen | (13, 14, 0) | 270° |
+| 4 | Gerade | (17, 14, 0) | 0° |
+| 5 | Gerade | (19, 14, 0) | 0° |
+| 6 | Rote Wendekurve | (21, 14, 0) | 0° |
+| 7 | Stein 2x4 | (19, 16, 0) | 90° |
+| 8 | Rote Wendekurve | (16, 14, 3) | 180° |
+| 9 | 2x Stein 2x4 übereinander | (21, 10, 0) | 90° |
+| 10 | Gelbe Wendekurve | (21, 10, 6) | 0° |
+| 11 | 2x Stein 2x2 übereinander | (19, 10, 0) | 0° |
+| 12 | Rampe | (17, 10, 6) | 0° |
+| 13 | 3x Stein 2x2 übereinander | (15, 10, 0) | 0° |
+| 14 | Gerade | (15, 10, 9) | 0° |
+| 15 | 3x Stein 2x2 übereinander | (13, 10, 0) | 0° |
+| 16 | Gerade | (13, 10, 9) | 0° |
+| 17 | 3x Stein 2x2 übereinander | (11, 10, 0) | 0° |
+| 18 | Gerade | (11, 10, 9) | 0° |
+| 19 | 3x Stein 2x4 übereinander | (9, 10, 0) | 90° |
+| 20 | Blaue Wendekurve | (6, 10, 9) | 180° |
+| 21 | 4x Stein 2x4 übereinander | (11, 12, 0) | 90° |
+| 22 | Blaue Wendekurve | (11, 10, 12) | 0° |
+| 23 | Blaue Wendekurve | (6, 10, 15) | 180° |
+| 24 | 6x Stein 2x2 übereinander | (11, 16, 0) | 0° |
+| 25 | 6x Stein 2x2 übereinander | (11, 18, 0) | 0° |
+| 26 | Gelbe Wendekurve | (11, 14, 18) | 0° |
+| 27 | 6x Stein 2x2 übereinander | (9, 18, 0) | 0° |
+| 28 | Rampe | (7, 18, 18) | 0° |
+| 29 | 7x Stein 2x2 übereinander | (5, 18, 0) | 0° |
+| 30 | Endstück | (5, 18, 21) | 0° |
+
+## Anhang: Bahn 14 „Kleine Schleife“ (Stufe 1, 18 Teile, Entwurf 2, noch nicht real getestet)
+
+Drei Rampen, eine blaue Wendekurve und ein großer Bogen, am Ende ein Tunnel unter der ersten Rampe mit 2 Steinen Platz. Der erste Entwurf ist im Realtest gescheitert, die Kugel blieb im Tunnel hängen. Entworfen mit `bahnen/bahnen-bauen.mjs`. Daten in `bahnen/bahn-14.json`, dort gilt im Zweifel der Stand.
+
+| Schritt | Teil | Position (x, y, z) | Drehung |
+|---|---|---|---|
+| 1 | Endstück | (10, 12, 0) | 90° |
+| 2 | Gerade | (10, 14, 0) | 90° |
+| 3 | Großer Bogen | (10, 16, 0) | 180° |
+| 4 | Rampe | (14, 18, 0) | 180° |
+| 5 | Stein 2x4 | (18, 16, 0) | 90° |
+| 6 | Blaue Wendekurve | (18, 14, 3) | 0° |
+| 7 | 2x Stein 2x2 übereinander | (16, 14, 0) | 0° |
+| 8 | Rampe | (14, 14, 6) | 0° |
+| 9 | 3x Stein 2x2 übereinander | (12, 14, 0) | 0° |
+| 10 | Rampe | (10, 14, 9) | 0° |
+| 11 | 4x Stein 2x2 übereinander | (8, 14, 0) | 0° |
+| 12 | Endstück | (8, 14, 12) | 0° |
+
+## Anhang: Bahn 15 „Riesenbahn“ (Stufe 4, 90 Teile, Entwurf, noch nicht real getestet)
+
+Start auf 8 Steinen, Rampe, gelbe Wendekurve, Kreisel aus 3 blauen Wendekurven, Brücke auf 4 Steinen Höhe mit zwei großen Bögen, Trichter, Rampe, Bogen nach links, Ziel vorne links. Entworfen mit `bahnen/bahnen-bauen.mjs`. Daten in `bahnen/bahn-15.json`, dort gilt im Zweifel der Stand.
+
+| Schritt | Teil | Position (x, y, z) | Drehung |
+|---|---|---|---|
+| 1 | Endstück | (7, 16, 0) | 0° |
+| 2 | Gerade | (9, 16, 0) | 0° |
+| 3 | Gerade | (11, 16, 0) | 0° |
+| 4 | Großer Bogen | (13, 14, 0) | 90° |
+| 5 | Gerade | (15, 12, 0) | 90° |
+| 6 | Rampe | (15, 8, 0) | 90° |
+| 7 | 3x Stein 2x2 übereinander | (15, 6, 0) | 0° |
+| 8 | 3x Stein 2x2 übereinander | (17, 8, 0) | 0° |
+| 9 | 3x Stein 2x2 übereinander | (13, 8, 0) | 0° |
+| 10 | Trichter | (13, 6, 9) | 90° |
+| 11 | 4x Stein 2x2 übereinander | (19, 10, 0) | 0° |
+| 12 | Gerade | (19, 10, 12) | 0° |
+| 13 | 4x Stein 2x2 übereinander | (21, 10, 0) | 0° |
+| 14 | Stein 2x2 | (23, 10, 0) | 0° |
+| 15 | 4x Stein 2x2 übereinander | (23, 12, 0) | 0° |
+| 16 | Großer Bogen | (21, 10, 12) | 0° |
+| 17 | 4x Stein 2x2 übereinander | (23, 14, 0) | 0° |
+| 18 | Stein 2x2 | (23, 16, 0) | 0° |
+| 19 | 4x Stein 2x2 übereinander | (21, 16, 0) | 0° |
+| 20 | Großer Bogen | (21, 14, 12) | 90° |
+| 21 | 4x Stein 2x2 übereinander | (19, 16, 0) | 0° |
+| 22 | Gerade | (19, 16, 12) | 0° |
+| 23 | 4x Stein 2x4 übereinander | (17, 16, 0) | 90° |
+| 24 | Blaue Wendekurve | (14, 16, 12) | 180° |
+| 25 | 5x Stein 2x4 übereinander | (19, 18, 0) | 90° |
+| 26 | Blaue Wendekurve | (19, 16, 15) | 0° |
+| 27 | Blaue Wendekurve | (14, 16, 18) | 180° |
+| 28 | 7x Stein 2x2 übereinander | (19, 22, 0) | 0° |
+| 29 | 7x Stein 2x2 übereinander | (19, 24, 0) | 0° |
+| 30 | Gelbe Wendekurve | (19, 20, 21) | 0° |
+| 31 | 7x Stein 2x2 übereinander | (17, 24, 0) | 0° |
+| 32 | Rampe | (15, 24, 21) | 0° |
+| 33 | 8x Stein 2x2 übereinander | (13, 24, 0) | 0° |
+| 34 | Endstück | (13, 24, 24) | 0° |
+
+## Anhang: Bahn 16 „Vierkreuz“ (Stufe 5, 120 Teile, Entwurf, noch nicht real getestet)
+
+Der Bau beginnt in der Ecke hinten rechts mit zwei langen Steinen am Rand, danach folgt das erste Ziel. Vier verschiedene Bahnen kreuzen sich in einem Feld aus vier Kreuzungen in der Mitte: blaue Wendekurven von links, Trichter von hinten, Schlängelbrücke von rechts, roter Kreisel von vorne. Zwei Ziele sind Endstücke, zwei sind Geraden mit Stopper, weil es nur 6 Endstücke gibt. In der Simulation kommen sich vier gleichzeitig gestartete Murmeln nie näher als 2,9 Noppen (Kugel 1,46). Entworfen mit `bahnen/bahnen-bauen.mjs`. Daten in `bahnen/bahn-16.json`, dort gilt im Zweifel der Stand.
+
+| Schritt | Bereich | Teile | Position des ersten Teils (x, y, z) | Drehung |
+|---|---|---|---|---|
+| 1 | Anfang in der Ecke | Stein 2x4 | (30, 0, 0) | 90° |
+| 2 | Anfang in der Ecke | Stein 2x4 | (30, 4, 0) | 90° |
+| 3 | Ziel 1 von 4 | Endstück | (30, 8, 0) | 90° |
+| 4 | Ziel 1 von 4 | Großer Bogen | (28, 10, 0) | 90° |
+| 5 | Ziel 1 von 4 | 4x Gerade | (26, 12, 0) | 0° |
+| 6 | Kreuzungsfeld | Kreuzung | (18, 12, 0) | 0° |
+| 7 | Kreuzungsfeld | 2x Gerade | (16, 12, 0) | 0° |
+| 8 | Kreuzungsfeld | 2x Kreuzung | (14, 12, 0) | 0° |
+| 9 | Kreuzungsfeld | 2x Gerade | (14, 14, 0) | 90° |
+| 10 | Kreuzungsfeld | Kreuzung | (14, 16, 0) | 0° |
+| 11 | Ziel 2 von 4 | 4x Gerade | (18, 18, 0) | 90° |
+| 12 | Ziel 2 von 4 | Großer Bogen | (18, 26, 0) | 180° |
+| 13 | Ziel 2 von 4 | Endstück | (22, 28, 0) | 180° |
+| 14 | Ziel 3 von 4 | 3x Gerade | (12, 16, 0) | 0° |
+| 15 | Ziel 3 von 4 | Großer Bogen | (4, 16, 0) | 270° |
+| 16 | Ziel 3 von 4 | Gerade | (4, 20, 0) | 270° |
+| 17 | Ziel 3 von 4 | 2x Stein 2x2 | (4, 22, 0) | 0° |
+| 18 | Ziel 4 von 4 | Gerade | (14, 10, 0) | 90° |
+| 19 | Ziel 4 von 4 | Großer Bogen | (14, 6, 0) | 270° |
+| 20 | Ziel 4 von 4 | 2x Gerade | (18, 6, 0) | 0° |
+| 21 | Ziel 4 von 4 | Großer Bogen | (22, 4, 0) | 90° |
+| 22 | Ziel 4 von 4 | Gerade | (24, 2, 0) | 90° |
+| 23 | Ziel 4 von 4 | 2x Stein 2x2 | (24, 0, 0) | 0° |
+| 24 | Bahn 1 von 4: Blaue Kurven | Gerade | (12, 12, 0) | 0° |
+| 25 | Bahn 1 von 4: Blaue Kurven | Großer Bogen | (8, 10, 0) | 180° |
+| 26 | Bahn 1 von 4: Blaue Kurven | Gerade | (8, 8, 0) | 90° |
+| 27 | Bahn 1 von 4: Blaue Kurven | Großer Bogen | (8, 4, 0) | 270° |
+| 28 | Bahn 1 von 4: Blaue Kurven | Blaue Wendekurve | (12, 0, 0) | 0° |
+| 29 | Bahn 1 von 4: Blaue Kurven | Stein 2x4, Blaue Wendekurve | (10, 0, 0) | 90° |
+| 30 | Bahn 1 von 4: Blaue Kurven | 2x Stein 2x4, Gelbe Wendekurve | (12, 6, 0) | 90° |
+| 31 | Bahn 1 von 4: Blaue Kurven | 2x Stein 2x2, Rampe | (10, 8, 0) | 0° |
+| 32 | Bahn 1 von 4: Blaue Kurven | 3x Stein 2x2, Endstück | (6, 8, 0) | 0° |
+| 33 | Bahn 2 von 4: Trichter | Großer Bogen | (18, 8, 0) | 270° |
+| 34 | Bahn 2 von 4: Trichter | Gerade | (22, 8, 0) | 0° |
+| 35 | Bahn 2 von 4: Trichter | Rampe | (24, 8, 0) | 180° |
+| 36 | Bahn 2 von 4: Trichter | 3x Stein 2x2 | (28, 8, 0) | 0° |
+| 37 | Bahn 2 von 4: Trichter | 6x Stein 2x2, Trichter | (26, 6, 0) | 0° |
+| 38 | Bahn 2 von 4: Trichter | 4x Stein 2x2, Rampe | (28, 4, 0) | 0° |
+| 39 | Bahn 2 von 4: Trichter | 5x Stein 2x2, Endstück | (28, 0, 0) | 0° |
+| 40 | Bahn 3 von 4: Schlängelbrücke | Gerade | (20, 16, 0) | 0° |
+| 41 | Bahn 3 von 4: Schlängelbrücke | Rampe | (22, 16, 0) | 180° |
+| 42 | Bahn 3 von 4: Schlängelbrücke | Stein 2x4, Rote Wendekurve | (26, 16, 0) | 90° |
+| 43 | Bahn 3 von 4: Schlängelbrücke | 4x Stein 2x2, Großer Bogen | (24, 20, 0) | 0° |
+| 44 | Bahn 3 von 4: Schlängelbrücke | 2x Stein 2x2, 2x Stein 2x4, Großer Bogen | (22, 24, 0) | 0° |
+| 45 | Bahn 3 von 4: Schlängelbrücke | Rampe | (26, 26, 6) | 180° |
+| 46 | Bahn 3 von 4: Schlängelbrücke | 3x Stein 2x2, Endstück | (30, 26, 0) | 0° |
+| 47 | Bahn 4 von 4: Roter Kreisel | 3x Gerade | (14, 18, 0) | 90° |
+| 48 | Bahn 4 von 4: Roter Kreisel | Rote Wendekurve | (10, 24, 0) | 90° |
+| 49 | Bahn 4 von 4: Roter Kreisel | Stein 2x4, Rote Wendekurve | (10, 22, 0) | 0° |
+| 50 | Bahn 4 von 4: Roter Kreisel | Rote Wendekurve | (10, 24, 6) | 90° |
+| 51 | Bahn 4 von 4: Roter Kreisel | 6x Stein 2x2, Gelbe Wendekurve | (8, 22, 0) | 0° |
+| 52 | Bahn 4 von 4: Roter Kreisel | 3x Stein 2x2, Rampe | (6, 24, 0) | 0° |
+| 53 | Bahn 4 von 4: Roter Kreisel | 4x Stein 2x2, Endstück | (6, 28, 0) | 0° |
+
+## Anhang: Bahn 17 „Hochhaus“ (Stufe 5, 135 Teile, Entwurf, noch nicht real getestet)
+
+Grundfläche 16x12 Noppen, mittig auf der Platte, die genaue Stelle ist egal. Der Start liegt auf der 18. Steinlage. Weg: Rampe, gelbe Wendekurve, blauer Kreisel (5 Kurven), Gerade, Rampe, großer Bogen, Trichter, Durchfahrt unter dem blauen Kreisel, gelbe Wendekurve, roter Kreisel (5 Kurven), Rampe, Gerade, Ziel vorne rechts. Beide Kreisel stehen übereinander. Lange Steine und Steine 2x3 verzahnen die Säulen, alle 78 Steine 2x2, 12 Steine 2x4 und 12 Steine 2x3 des Sets sind verbaut. Kleine Kurven (`track-curve`) scheiden aus, weil die Murmel dort in der Simulation zu schnell wird. Entworfen mit `haus` in `bahnen/strecke.mjs`. Daten in `bahnen/bahn-17.json`, dort gilt im Zweifel der Stand.
+
+| Schritt | Bereich | Teile | Position des ersten Teils (x, y, z) | Drehung |
+|---|---|---|---|---|
+| 1 | Erdgeschoss | Stein 2x2 | (22, 10, 0) | 0° |
+| 2 | Erdgeschoss | Stein 2x4 | (18, 10, 0) | 0° |
+| 3 | Erdgeschoss | Stein 2x2 | (16, 10, 0) | 0° |
+| 4 | Erdgeschoss | Stein 2x4 | (16, 12, 0) | 90° |
+| 5 | Erdgeschoss | Stein 2x2 | (14, 12, 0) | 0° |
+| 6 | Erdgeschoss | 4x Stein 2x2 | (12, 12, 0) | 0° |
+| 7 | Erdgeschoss | 2x Stein 2x2 | (16, 16, 0) | 0° |
+| 8 | Erdgeschoss | 2x Stein 2x2 | (16, 18, 0) | 0° |
+| 9 | Erdgeschoss | Rampe | (16, 20, 0) | 0° |
+| 10 | Erdgeschoss | Gerade | (20, 20, 0) | 0° |
+| 11 | Erdgeschoss | Endstück | (22, 20, 0) | 180° |
+| 12 | Erdgeschoss | 2x Rote Wendekurve | (16, 16, 6) | 0° |
+| 13 | Erdgeschoss | 2x Stein 2x2, 3x Rote Wendekurve | (14, 18, 0) | 0° |
+| 14 | Erdgeschoss | 3x Stein 2x2 | (10, 14, 0) | 0° |
+| 15 | Erdgeschoss | Stein 1x2 | (8, 15, 0) | 0° |
+| 16 | Erdgeschoss | 5x Stein 2x2 | (8, 16, 0) | 0° |
+| 17 | Erdgeschoss | 2x Stein 2x3 | (14, 12, 3) | 0° |
+| 18 | Erdgeschoss | 2x Stein 2x2 | (20, 10, 3) | 0° |
+| 19 | Erdgeschoss | 5x Stein 2x2 | (16, 14, 3) | 0° |
+| 20 | Erdgeschoss | 2x Stein 2x2 | (14, 12, 6) | 0° |
+| 21 | Erdgeschoss | 5x Stein 2x2 | (16, 10, 6) | 0° |
+| 22 | Erdgeschoss | Stein 2x4 | (20, 10, 6) | 0° |
+| 23 | Erdgeschoss | 2x Stein 2x2 | (20, 10, 9) | 0° |
+| 24 | Erdgeschoss | 2x Stein 2x2 | (22, 10, 9) | 0° |
+| 25 | Erdgeschoss | Stein 2x4 | (10, 12, 9) | 90° |
+| 26 | Erdgeschoss | 4x Stein 1x2 | (10, 11, 0) | 0° |
+| 27 | Erdgeschoss | Stein 2x3 | (10, 10, 12) | 90° |
+| 28 | Erdgeschoss | Stein 1x2 | (12, 12, 12) | 90° |
+| 29 | Erdgeschoss | Stein 2x3 | (13, 12, 12) | 0° |
+| 30 | Erdgeschoss | 2x Stein 2x2 | (10, 14, 12) | 0° |
+| 31 | Erdgeschoss | Stein 2x4 | (8, 14, 15) | 90° |
+| 32 | Erdgeschoss | 4x Stein 1x2 | (10, 11, 15) | 0° |
+| 33 | Erdgeschoss | 2x Stein 2x2 | (12, 12, 15) | 0° |
+| 34 | Erdgeschoss | Stein 2x4 | (20, 10, 15) | 0° |
+| 35 | 1. Stock | Gelbe Wendekurve | (16, 12, 18) | 0° |
+| 36 | 1. Stock | Gerade | (14, 12, 18) | 0° |
+| 37 | 1. Stock | Rampe | (10, 12, 18) | 0° |
+| 38 | 1. Stock | Stein 2x3 | (9, 14, 18) | 0° |
+| 39 | 1. Stock | 4x Stein 2x2, Großer Bogen | (8, 16, 18) | 0° |
+| 40 | 1. Stock | Stein 2x2 | (16, 18, 18) | 0° |
+| 41 | 1. Stock | Stein 2x4 | (18, 10, 18) | 0° |
+| 42 | 1. Stock | 4x Stein 2x2 | (22, 10, 18) | 0° |
+| 43 | 1. Stock | 3x Stein 2x2 | (20, 10, 21) | 0° |
+| 44 | 1. Stock | Stein 2x3 | (16, 10, 21) | 0° |
+| 45 | 1. Stock | 2x Stein 2x2 | (16, 14, 21) | 0° |
+| 46 | 1. Stock | Stein 2x3 | (16, 18, 21) | 0° |
+| 47 | 1. Stock | Stein 2x2 | (14, 18, 21) | 0° |
+| 48 | 1. Stock | 2x Stein 2x2, Trichter | (10, 14, 21) | 0° |
+| 49 | 1. Stock | 2x Stein 2x2 | (16, 10, 24) | 0° |
+| 50 | 1. Stock | 2x Stein 2x3 | (17, 18, 24) | 0° |
+| 51 | 1. Stock | Stein 2x2, Rampe | (14, 18, 27) | 0° |
+| 52 | 1. Stock | 2x Stein 2x2 | (16, 18, 27) | 0° |
+| 53 | 1. Stock | Stein 2x4 | (16, 12, 27) | 90° |
+| 54 | 1. Stock | Stein 2x2 | (16, 14, 30) | 0° |
+| 55 | 1. Stock | Stein 2x3 | (16, 10, 30) | 90° |
+| 56 | 1. Stock | Stein 2x4 | (20, 10, 30) | 0° |
+| 57 | 1. Stock | Stein 2x4 | (16, 18, 30) | 0° |
+| 58 | 2. Stock | Gerade | (16, 18, 33) | 0° |
+| 59 | 2. Stock | 3x Blaue Wendekurve | (18, 14, 33) | 0° |
+| 60 | 2. Stock | Stein 2x3, 2x Blaue Wendekurve | (16, 14, 33) | 90° |
+| 61 | 2. Stock | 2x Stein 2x2 | (16, 10, 33) | 0° |
+| 62 | 2. Stock | Stein 2x2 | (20, 10, 33) | 0° |
+| 63 | 2. Stock | 4x Stein 2x2 | (22, 10, 33) | 0° |
+| 64 | 2. Stock | Stein 2x4 | (18, 10, 36) | 0° |
+| 65 | 2. Stock | 2x Stein 2x2 | (20, 10, 39) | 0° |
+| 66 | 2. Stock | Stein 2x3 | (16, 10, 39) | 0° |
+| 67 | 2. Stock | 2x Stein 2x2 | (16, 10, 42) | 0° |
+| 68 | 2. Stock | Stein 2x4 | (20, 10, 45) | 0° |
+| 69 | Dachgeschoss | Rampe | (18, 10, 48) | 180° |
+| 70 | Dachgeschoss | Gelbe Wendekurve | (13, 10, 48) | 180° |
+| 71 | Dachgeschoss | Stein 2x2, Endstück | (22, 10, 48) | 0° |
+
+## Anhang: Bahn 18 „Duell der Türme“ (Stufe 5, 138 Teile, Entwurf, noch nicht real getestet)
+
+Beide Starts liegen auf der 9. Steinlage. Blauer Turm: Rampe, Trichter, gelbe Wendekurve, zwei blaue Wendekurven. Roter Turm: Rampe, gelbe Wendekurve, zwei rote Wendekurven, Trichter. Beide Bahnen kreuzen sich am Boden und treffen sich vorne in der Mitte frontal. In der Simulation kommen sie mit 0,1 s Abstand an, vorher sind sie nie näher als 4,6 Noppen beieinander (Kugel 1,46). Alle 78 Steine 2x2 des Sets sind verbaut. Entworfen mit `duell` in `bahnen/strecke.mjs`. Daten in `bahnen/bahn-18.json`, dort gilt im Zweifel der Stand.
+
+| Schritt | Bereich | Teile | Position des ersten Teils (x, y, z) | Drehung |
+|---|---|---|---|---|
+| 1 | Die Mitte | Gerade | (16, 30, 0) | 0° |
+| 2 | Die Mitte | Gerade | (14, 30, 0) | 0° |
+| 3 | Die Mitte | Großer Bogen | (18, 28, 0) | 90° |
+| 4 | Die Mitte | 3x Gerade | (20, 26, 0) | 90° |
+| 5 | Die Mitte | Großer Bogen | (18, 18, 0) | 0° |
+| 6 | Die Mitte | Kreuzung | (16, 18, 0) | 0° |
+| 7 | Die Mitte | Großer Bogen | (10, 28, 0) | 180° |
+| 8 | Die Mitte | Gerade | (10, 26, 0) | 90° |
+| 9 | Die Mitte | Großer Bogen | (10, 22, 0) | 270° |
+| 10 | Die Mitte | Großer Bogen | (14, 20, 0) | 90° |
+| 11 | Blauer Turm | Gerade | (14, 18, 0) | 0° |
+| 12 | Blauer Turm | Rampe | (10, 18, 0) | 0° |
+| 13 | Blauer Turm | Stein 2x2, Gerade | (8, 18, 0) | 0° |
+| 14 | Blauer Turm | Stein 2x4, Blaue Wendekurve | (6, 18, 0) | 90° |
+| 15 | Blauer Turm | 2x Stein 2x4, Blaue Wendekurve | (8, 20, 0) | 90° |
+| 16 | Blauer Turm | 3x Stein 2x4, Gelbe Wendekurve | (6, 14, 0) | 90° |
+| 17 | Blauer Turm | 3x Stein 2x2, Rampe | (8, 14, 0) | 0° |
+| 18 | Blauer Turm | 6x Stein 2x2 | (12, 14, 0) | 0° |
+| 19 | Blauer Turm | 12x Stein 1x2, Trichter | (10, 13, 0) | 0° |
+| 20 | Blauer Turm | 7x Stein 2x2, Rampe | (12, 10, 0) | 0° |
+| 21 | Blauer Turm | 8x Stein 2x2, Endstück | (12, 6, 0) | 0° |
+| 22 | Roter Turm | Rampe | (16, 14, 0) | 90° |
+| 23 | Roter Turm | 3x Stein 2x2 | (16, 12, 0) | 0° |
+| 24 | Roter Turm | 6x Stein 1x2, Trichter | (18, 14, 0) | 90° |
+| 25 | Roter Turm | 4x Stein 2x2, Rampe | (20, 16, 0) | 0° |
+| 26 | Roter Turm | 5x Stein 2x2, Gerade | (24, 16, 0) | 0° |
+| 27 | Roter Turm | 5x Stein 2x4, Rote Wendekurve | (26, 16, 0) | 90° |
+| 28 | Roter Turm | 12x Stein 2x2, Rote Wendekurve | (24, 20, 0) | 0° |
+| 29 | Roter Turm | 14x Stein 2x2, Gelbe Wendekurve | (26, 14, 0) | 0° |
+| 30 | Roter Turm | 7x Stein 2x2, Rampe | (24, 12, 0) | 0° |
+| 31 | Roter Turm | 8x Stein 2x2, Endstück | (20, 12, 0) | 0° |
+
+## Anhang: Bahn 19 „Murmelschloss“ (Stufe 6, 429 Teile, Entwurf, noch nicht real getestet)
+
+Ein Weg aus Steinen führt aus der Ecke vorne links zum Schlossturm in der Mitte (6 Steine hoch, Ringe aus langen Steinen im Verband). Oben liegen vier Kreuzungen. Vier Türme mit Start auf Lage 7, 7, 8 und 11 speisen das Feld, jede Bahn läuft gegenüber durch einen Trichter zum Boden. Der Kreiselturm hat zwei gelbe und vier rote Wendekurven. Säulen ab 7 Steinen sind doppelt so dick, wo Platz ist. Entworfen mit `schloss` in `bahnen/strecke.mjs`, Suche in `entwurf-stufe6/`. Daten in `bahnen/bahn-19.json`, dort gilt im Zweifel der Stand.
+
+| Schritt | Bereich | Teile | Position des ersten Teils (x, y, z) | Drehung |
+|---|---|---|---|---|
+| 1 | Der Schlossweg | Stein 2x4 | (0, 28, 0) | 90° |
+| 2 | Der Schlossweg | 2x Stein 2x4, Stein 2x3 | (0, 24, 0) | 90° |
+| 3 | Der Schlossweg | 2x Stein 2x4, Stein 2x3 | (2, 19, 0) | 0° |
+| 4 | Der Schlossweg | Stein 2x4, Stein 2x2 | (9, 15, 0) | 90° |
+| 5 | Der Schlossturm | 4x Stein 2x4 | (13, 15, 0) | 90° |
+| 6 | Der Schlossturm | 4x Stein 2x4 | (13, 13, 3) | 90° |
+| 7 | Der Schlossturm | 4x Stein 2x4 | (13, 13, 6) | 0° |
+| 8 | Der Schlossturm | 4x Stein 2x4 | (13, 13, 9) | 90° |
+| 9 | Der Schlossturm | 4x Stein 2x4 | (13, 13, 12) | 0° |
+| 10 | Der Schlossturm | 4x Stein 2x4 | (13, 13, 15) | 90° |
+| 11 | Der Schlossturm | 2x Kreuzung | (13, 13, 18) | 0° |
+| 12 | Der Schlossturm | 2x Kreuzung | (17, 13, 18) | 0° |
+| 13 | Der Schlossturm | 2x Gerade | (15, 13, 18) | 0° |
+| 14 | Der Schlossturm | 2x Gerade | (13, 15, 18) | 90° |
+| 15 | Kreiselturm: der Weg ins Ziel | Stein 2x2, 2x Stein 2x4 | (7, 15, 0) | 0° |
+| 16 | Kreiselturm: der Weg ins Ziel | Stein 2x2 | (5, 7, 0) | 0° |
+| 17 | Kreiselturm: der Weg ins Ziel | Endstück | (3, 7, 0) | 90° |
+| 18 | Kreiselturm: der Weg ins Ziel | Rampe | (3, 9, 0) | 270° |
+| 19 | Kreiselturm: der Weg ins Ziel | Stein 2x2, Rampe | (3, 13, 0) | 0° |
+| 20 | Kreiselturm: der Weg ins Ziel | 4x Stein 2x2 | (3, 17, 0) | 0° |
+| 21 | Kreiselturm: der Weg ins Ziel | 8x Stein 2x2, Trichter | (5, 15, 0) | 0° |
+| 22 | Kreiselturm: der Weg ins Ziel | 5x Stein 2x2, Rampe | (7, 17, 0) | 0° |
+| 23 | Kreiselturm: der Weg ins Ziel | 6x Stein 2x2, Gerade | (11, 17, 0) | 0° |
+| 24 | Brückenturm: der Weg ins Ziel | Stein 2x3 | (0, 7, 0) | 0° |
+| 25 | Brückenturm: der Weg ins Ziel | Endstück | (1, 5, 0) | 0° |
+| 26 | Brückenturm: der Weg ins Ziel | Rampe | (3, 5, 0) | 180° |
+| 27 | Brückenturm: der Weg ins Ziel | Stein 2x2, Gerade | (7, 5, 0) | 0° |
+| 28 | Brückenturm: der Weg ins Ziel | Stein 2x2, Rampe | (9, 5, 0) | 0° |
+| 29 | Brückenturm: der Weg ins Ziel | 2x Stein 2x2, Rampe | (13, 5, 0) | 0° |
+| 30 | Brückenturm: der Weg ins Ziel | 5x Stein 2x2 | (17, 5, 0) | 0° |
+| 31 | Brückenturm: der Weg ins Ziel | 5x Stein 2x2 | (15, 7, 0) | 0° |
+| 32 | Brückenturm: der Weg ins Ziel | 5x Stein 2x2 | (15, 3, 0) | 0° |
+| 33 | Rampenturm: der Weg ins Ziel | Stein 2x4 | (19, 5, 0) | 0° |
+| 34 | Rampenturm: der Weg ins Ziel | Gerade | (19, 3, 0) | 0° |
+| 35 | Rampenturm: der Weg ins Ziel | 2x Stein 2x2 | (17, 3, 0) | 0° |
+| 36 | Rampenturm: der Weg ins Ziel | Rampe | (21, 3, 0) | 180° |
+| 37 | Rampenturm: der Weg ins Ziel | Stein 2x2, Rampe | (25, 3, 0) | 0° |
+| 38 | Rampenturm: der Weg ins Ziel | 4x Stein 2x2 | (29, 3, 0) | 0° |
+| 39 | Rampenturm: der Weg ins Ziel | 8x Stein 2x2, Trichter | (27, 5, 0) | 0° |
+| 40 | Rampenturm: der Weg ins Ziel | 5x Stein 2x2, Rampe | (25, 7, 0) | 0° |
+| 41 | Rampenturm: der Weg ins Ziel | 12x Stein 2x2, Großer Bogen | (25, 11, 0) | 0° |
+| 42 | Rampenturm: der Weg ins Ziel | 6x Stein 2x2, Gerade | (21, 13, 0) | 0° |
+| 43 | Rampenturm: der Weg ins Ziel | 6x Stein 2x2, Gerade | (19, 13, 0) | 0° |
+| 44 | Brückenturm: der Weg ins Ziel | Trichter | (13, 3, 15) | 180° |
+| 45 | Brückenturm: der Weg ins Ziel | 6x Stein 2x2, Gerade | (13, 9, 0) | 0° |
+| 46 | Brückenturm: der Weg ins Ziel | 6x Stein 2x2, Gerade | (13, 11, 0) | 0° |
+| 47 | Rampenturm: der Turm | 12x Stein 2x2, Großer Bogen | (11, 13, 0) | 0° |
+| 48 | Rampenturm: der Turm | 6x Stein 2x2, Gerade | (9, 9, 0) | 0° |
+| 49 | Rampenturm: der Turm | 6x Stein 2x2, Rampe | (9, 7, 0) | 0° |
+| 50 | Rampenturm: der Turm | 14x Stein 2x4, Großer Bogen | (9, 3, 0) | 0° |
+| 51 | Rampenturm: der Turm | Rampe | (3, 1, 21) | 0° |
+| 52 | Rampenturm: der Turm | 8x Stein 2x2, Endstück | (1, 1, 0) | 0° |
+| 53 | Kurventurm: der Turm | 12x Stein 2x2, Großer Bogen | (17, 11, 0) | 0° |
+| 54 | Kurventurm: der Turm | 6x Stein 2x2, 6x Stein 2x4, Großer Bogen | (21, 9, 0) | 0° |
+| 55 | Kurventurm: der Turm | Rampe | (23, 3, 18) | 90° |
+| 56 | Kurventurm: der Turm | 7x Stein 2x2, Endstück | (23, 1, 0) | 0° |
+| 57 | Kreiselturm: der Turm | 12x Stein 2x2, Großer Bogen | (19, 17, 0) | 0° |
+| 58 | Kreiselturm: der Turm | 12x Stein 2x2, Großer Bogen | (21, 21, 0) | 0° |
+| 59 | Kreiselturm: der Turm | 6x Stein 2x4, Rote Wendekurve | (25, 23, 0) | 90° |
+| 60 | Kreiselturm: der Turm | 7x Stein 2x4, Rote Wendekurve | (23, 25, 0) | 90° |
+| 61 | Kreiselturm: der Turm | Rote Wendekurve | (25, 23, 24) | 0° |
+| 62 | Kreiselturm: der Turm | Rote Wendekurve | (20, 23, 27) | 180° |
+| 63 | Kreiselturm: der Turm | 10x Stein 2x4, Gelbe Wendekurve | (25, 19, 0) | 90° |
+| 64 | Kreiselturm: der Turm | 10x Stein 2x4, Gelbe Wendekurve | (23, 15, 0) | 90° |
+| 65 | Kreiselturm: der Turm | 10x Stein 2x4, Rampe | (25, 15, 0) | 90° |
+| 66 | Kreiselturm: der Turm | 11x Stein 2x4, Endstück | (29, 15, 0) | 90° |
+| 67 | Kurventurm: der Weg ins Ziel | Gerade | (23, 29, 0) | 180° |
+| 68 | Kurventurm: der Weg ins Ziel | 2x Stein 2x2 | (25, 29, 0) | 0° |
+| 69 | Kurventurm: der Weg ins Ziel | Gerade | (21, 29, 0) | 0° |
+| 70 | Kurventurm: der Weg ins Ziel | Rampe | (17, 29, 0) | 0° |
+| 71 | Kurventurm: der Weg ins Ziel | Stein 2x2, Gerade | (15, 29, 0) | 0° |
+| 72 | Kurventurm: der Weg ins Ziel | Stein 2x2, Gerade | (13, 29, 0) | 0° |
+| 73 | Kurventurm: der Weg ins Ziel | Stein 2x4, Rote Wendekurve | (11, 27, 0) | 90° |
+| 74 | Kurventurm: der Weg ins Ziel | 2x Stein 2x2, Rampe | (13, 25, 0) | 0° |
+| 75 | Kurventurm: der Weg ins Ziel | 5x Stein 2x2 | (17, 25, 0) | 0° |
+| 76 | Kurventurm: der Weg ins Ziel | 10x Stein 2x2, Trichter | (15, 23, 0) | 0° |
+| 77 | Kurventurm: der Weg ins Ziel | 6x Stein 2x2, Gerade | (17, 21, 0) | 0° |
+| 78 | Kurventurm: der Weg ins Ziel | 6x Stein 2x2, Gerade | (17, 19, 0) | 0° |
+| 79 | Brückenturm: der Turm | 12x Stein 2x2, Großer Bogen | (13, 19, 0) | 0° |
+| 80 | Brückenturm: der Turm | 6x Stein 2x2, Gerade | (9, 21, 0) | 0° |
+| 81 | Brückenturm: der Turm | 6x Stein 2x2, 6x Stein 2x4, Großer Bogen | (7, 21, 0) | 0° |
+| 82 | Brückenturm: der Turm | Rampe | (5, 25, 18) | 270° |
+| 83 | Brückenturm: der Turm | 7x Stein 2x4, Endstück | (3, 29, 0) | 0° |
+
+## Anhang: Bahn 20 „Bergbahn“ (Stufe 6, 320 Teile, Entwurf 2, noch nicht real getestet)
+
+Eine einzige lange Bahn, in der Simulation gut 22 s vom Start auf Lage 12 bis ins Ziel. Zwei Treppen aus Platten halten die Murmel auf flachen Stücken in Bewegung. Entworfen mit `rennen` in `bahnen/strecke.mjs`, Suche in `entwurf-stufe6/`. Daten in `bahnen/bahn-20.json`, dort gilt im Zweifel der Stand.
+
+| Schritt | Bereich | Teile | Position des ersten Teils (x, y, z) | Drehung |
+|---|---|---|---|---|
+| 1 | Der Bergweg | Stein 2x4 | (28, 30, 0) | 0° |
+| 2 | Der Bergweg | 3x Stein 2x4 | (24, 30, 0) | 0° |
+| 3 | Der Bergweg | Stein 2x4 | (12, 30, 0) | 0° |
+| 4 | Im Tal | Endstück | (10, 30, 0) | 180° |
+| 5 | Im Tal | Gerade | (8, 30, 0) | 0° |
+| 6 | Im Tal | Großer Bogen | (4, 28, 0) | 180° |
+| 7 | Im Tal | Gerade | (4, 26, 0) | 90° |
+| 8 | Im Tal | Platte 2x2, Gerade | (4, 24, 0) | 0° |
+| 9 | Im Tal | 2x Platte 2x2, Gerade | (4, 22, 0) | 0° |
+| 10 | Im Tal | Stein 2x2, Gerade | (4, 20, 0) | 0° |
+| 11 | Im Tal | Stein 2x4, Blaue Wendekurve | (2, 18, 0) | 0° |
+| 12 | Im Tal | 2x Stein 2x4, Blaue Wendekurve | (0, 20, 0) | 0° |
+| 13 | Am Hang | 3x Stein 2x4, Gelbe Wendekurve | (6, 18, 0) | 0° |
+| 14 | Am Hang | 3x Stein 2x2, Rampe | (8, 20, 0) | 0° |
+| 15 | Am Hang | 6x Stein 2x2 | (8, 24, 0) | 0° |
+| 16 | Am Hang | 12x Stein 2x2, Trichter | (10, 22, 0) | 0° |
+| 17 | Auf dem Gipfel | 7x Stein 2x2, 7x Stein 2x4, Großer Bogen | (12, 24, 0) | 0° |
+| 18 | Auf dem Gipfel | 7x Stein 2x4, Gerade | (14, 20, 0) | 0° |
+| 19 | Auf dem Gipfel | 7x Stein 2x4, Gerade | (14, 18, 0) | 0° |
+| 20 | Auf dem Gipfel | 14x Stein 2x4, Großer Bogen | (14, 16, 0) | 0° |
+| 21 | Auf dem Gipfel | 14x Stein 2x4, Gelbe Wendekurve | (10, 12, 0) | 90° |
+| 22 | Auf dem Gipfel | 7x Stein 2x2, 7x Stein 2x4, Großer Bogen | (12, 10, 0) | 0° |
+| 23 | Auf dem Gipfel | 7x Stein 2x4, Rote Wendekurve | (14, 6, 0) | 0° |
+| 24 | Auf dem Gipfel | 8x Stein 2x4, Rampe | (18, 8, 0) | 0° |
+| 25 | Auf dem Gipfel | 18x Stein 2x4, Gelbe Wendekurve | (18, 12, 0) | 0° |
+| 26 | Auf dem Gipfel | 9x Stein 2x4, Gerade | (22, 10, 0) | 0° |
+| 27 | Auf dem Gipfel | 9x Stein 2x4, Rampe | (22, 8, 0) | 0° |
+| 28 | Auf dem Gipfel | 10x Stein 2x4, Gerade | (22, 4, 0) | 0° |
+| 29 | Auf dem Gipfel | 10x Stein 2x4, 10x Stein 2x2, Großer Bogen | (22, 2, 0) | 0° |
+| 30 | Auf dem Gipfel | 10x Stein 2x2, Gerade | (18, 0, 0) | 0° |
+| 31 | Auf dem Gipfel | 10x Stein 2x2, Platte 2x2, Gerade | (16, 0, 0) | 0° |
+| 32 | Auf dem Gipfel | 10x Stein 2x2, 2x Platte 2x2, Gerade | (14, 0, 0) | 0° |
+| 33 | Auf dem Gipfel | 11x Stein 2x4, Gerade | (12, 0, 0) | 90° |
+| 34 | Auf dem Gipfel | 11x Stein 2x2, 11x Stein 2x4, Großer Bogen | (10, 0, 0) | 0° |
+| 35 | Auf dem Gipfel | 22x Stein 2x4, Großer Bogen | (8, 4, 0) | 0° |
+| 36 | Auf dem Gipfel | Rampe | (2, 6, 33) | 0° |
+| 37 | Auf dem Gipfel | 12x Stein 2x4, Endstück | (0, 6, 0) | 90° |

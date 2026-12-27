@@ -1,0 +1,211 @@
+{
+ "id": "bahn-03",
+ "name": "Drei Wenden",
+ "level": 2,
+ "set": "set-504",
+ "tags": ["Wenden"],
+ "note": "Die Farbe ist egal, nur bei den Wendekurven nicht: eine gelbe, eine rote, eine blaue.",
+ "status": "approved",
+ "removed": [6],
+ "steps": [
+  {
+   "title": "Langer Stein auf die Platte",
+   "hint": "Damit geht es los.",
+   "parts": [
+    { "uid": "p1", "part": "brick-2x4", "pos": [11,9,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Kleiner Stein daneben",
+   "hint": "Links an den langen Stein. Hier wächst der Turm.",
+   "parts": [
+    { "uid": "p2", "part": "brick-2x2", "pos": [9,9,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Langer Stein quer",
+   "hint": "Rechts an den ersten langen Stein. Er zeigt nach vorne.",
+   "parts": [
+    { "uid": "p3", "part": "brick-2x4", "pos": [15,9,0], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Langer Stein davor",
+   "hint": "Direkt vor den queren Stein. Er zeigt nach links.",
+   "parts": [
+    { "uid": "p29", "part": "brick-2x4", "pos": [13,13,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Noch ein langer Stein",
+   "hint": "Links daneben.",
+   "parts": [
+    { "uid": "p30", "part": "brick-2x4", "pos": [9,13,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Langer Stein quer davor",
+   "hint": "Links vorne an den letzten Stein. Er zeigt nach vorne.",
+   "parts": [
+    { "uid": "p7", "part": "brick-2x4", "pos": [9,15,0], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Langer Stein nach rechts",
+   "hint": "Vorne an den queren Stein. Jetzt ist es eine Schlange.",
+   "parts": [
+    { "uid": "p8", "part": "brick-2x4", "pos": [11,17,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Blaue Wendekurve auf die Platte",
+   "hint": "Die hohe Öffnung kommt an den langen Stein.",
+   "parts": [
+    { "uid": "p9", "part": "turn-b", "pos": [15,17,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Zweite Reihe: langer Stein",
+   "hint": "Hinten links, über den kleinen und den langen Stein.",
+   "parts": [
+    { "uid": "p10", "part": "brick-2x4", "pos": [9,9,3], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Noch ein langer Stein",
+   "hint": "Rechts daneben, bis in die Ecke.",
+   "parts": [
+    { "uid": "p31", "part": "brick-2x4", "pos": [13,9,3], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Langer Stein quer oben drauf",
+   "hint": "Vorne an die Ecke. Er zeigt nach vorne.",
+   "parts": [
+    { "uid": "p13", "part": "brick-2x4", "pos": [15,11,3], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Langer Stein oben drauf",
+   "hint": "In der Mitte, dicht an den queren Stein.",
+   "parts": [
+    { "uid": "p14", "part": "brick-2x4", "pos": [11,13,3], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Dritte Reihe: kleiner Stein",
+   "hint": "Hinten links auf den Turm.",
+   "parts": [
+    { "uid": "p15", "part": "brick-2x2", "pos": [9,9,6], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Langer Stein daneben",
+   "hint": "Rechts an den kleinen Stein.",
+   "parts": [
+    { "uid": "p16", "part": "brick-2x4", "pos": [11,9,6], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Langer Stein quer in die Ecke",
+   "hint": "Er zeigt nach vorne.",
+   "parts": [
+    { "uid": "p17", "part": "brick-2x4", "pos": [15,9,6], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Kleiner Stein davor",
+   "hint": "Direkt vor den queren Stein.",
+   "parts": [
+    { "uid": "p18", "part": "brick-2x2", "pos": [15,13,6], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Noch ein Stein auf den Turm",
+   "hint": "Jetzt ist der Turm 4 Steine hoch.",
+   "parts": [
+    { "uid": "p19", "part": "brick-2x2", "pos": [9,9,9], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Gelbe Wendekurve ganz nach oben",
+   "hint": "Beide Öffnungen zeigen nach links zum Turm.",
+   "parts": [
+    { "uid": "p20", "part": "turn-a", "pos": [15,9,9], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Erste Rampe",
+   "hint": "Die hohe Seite kommt an den Turm.",
+   "parts": [
+    { "uid": "p21", "part": "track-ramp", "pos": [11,9,9], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Zweite Rampe",
+   "hint": "Die hohe Seite kommt an die gelbe Wendekurve.",
+   "parts": [
+    { "uid": "p22", "part": "track-ramp", "pos": [11,13,6], "rot": 180 }
+   ]
+  },
+  {
+   "title": "Rote Wendekurve nach links",
+   "hint": "Die hohe Öffnung kommt an die Rampe.",
+   "parts": [
+    { "uid": "p23", "part": "turn-c", "pos": [6,13,3], "rot": 180 }
+   ]
+  },
+  {
+   "title": "Zwei Geraden",
+   "hint": "Von der roten bis zur blauen Wendekurve.",
+   "parts": [
+    { "uid": "p24", "part": "track-straight", "pos": [11,17,3], "rot": 0 },
+    { "uid": "p25", "part": "track-straight", "pos": [13,17,3], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Gerade an die blaue Wendekurve",
+   "hint": "Direkt an die tiefe Öffnung.",
+   "parts": [
+    { "uid": "p26", "part": "track-straight", "pos": [13,21,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Endstück an die Gerade",
+   "hint": "Das ist das Ziel. Offen zur Geraden.",
+   "parts": [
+    { "uid": "p27", "part": "track-end", "pos": [11,21,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Endstück auf den Turm",
+   "hint": "Hier startet die Murmel. Offen zur Rampe.",
+   "parts": [
+    { "uid": "p28", "part": "track-end", "pos": [9,9,12], "rot": 0 }
+   ]
+  }
+ ],
+ "start": {
+  "uid": "p28",
+  "port": "a"
+ },
+ "goal": {
+  "uid": "p27"
+ },
+ "spots": [
+  "Start",
+  "Erste Rampe",
+  "Gelbe Wende",
+  "Zweite Rampe",
+  "Rote Wende",
+  "Geraden",
+  "Blaue Wende",
+  "Vor dem Ziel",
+  "Herausgesprungen"
+ ],
+ "realTest": {
+  "date": "2026-12-27",
+  "runs": 10,
+  "successes": 10
+ }
+}

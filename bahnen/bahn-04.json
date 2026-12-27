@@ -1,0 +1,205 @@
+{
+ "id": "bahn-04",
+ "name": "Trichterturm",
+ "level": 2,
+ "set": "set-504",
+ "tags": ["Trichter"],
+ "status": "draft",
+ "steps": [
+  {
+   "title": "Langer Stein auf die Platte",
+   "hint": "Er zeigt nach vorne. Damit geht es los.",
+   "parts": [
+    { "uid": "p1", "part": "brick-2x4", "pos": [16,11,0], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Kleiner Stein dahinter",
+   "hint": "Hinten an den langen Stein. Hier wächst der Startturm.",
+   "parts": [
+    { "uid": "p2", "part": "brick-2x2", "pos": [16,9,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Schmaler Stein davor",
+   "hint": "Vorne quer an den langen Stein.",
+   "parts": [
+    { "uid": "p3", "part": "brick-1x2", "pos": [16,15,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Schmaler Dreier davor",
+   "hint": "Er schaut nach links heraus.",
+   "parts": [
+    { "uid": "p4", "part": "brick-1x3", "pos": [14,16,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Schmaler Stein nach vorne",
+   "hint": "Vorne an das rechte Ende vom Dreier.",
+   "parts": [
+    { "uid": "p5", "part": "brick-1x2", "pos": [16,17,0], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Noch ein schmaler Dreier",
+   "hint": "Vorne quer davor. Dazwischen bleibt links eine Gasse.",
+   "parts": [
+    { "uid": "p6", "part": "brick-1x3", "pos": [14,19,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Rampe in die Gasse",
+   "hint": "Die hohe Seite kommt nach rechts an den schmalen Stein.",
+   "parts": [
+    { "uid": "p7", "part": "track-ramp", "pos": [12,17,0], "rot": 180 }
+   ]
+  },
+  {
+   "title": "Zweite Reihe: langer Stein",
+   "hint": "Ganz hinten auf den Startturm.",
+   "parts": [
+    { "uid": "p8", "part": "brick-2x4", "pos": [16,9,3], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Kleiner Stein davor",
+   "hint": "Direkt vor den langen Stein.",
+   "parts": [
+    { "uid": "p9", "part": "brick-2x2", "pos": [16,13,3], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Schmaler Dreier nach vorne",
+   "hint": "Direkt vor den kleinen Stein, an der linken Kante.",
+   "parts": [
+    { "uid": "p10", "part": "brick-1x3", "pos": [16,15,3], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Zwei schmale Steine",
+   "hint": "Einer hinter die Rampe, einer davor.",
+   "parts": [
+    { "uid": "p11", "part": "brick-1x2", "pos": [14,16,3], "rot": 0 },
+    { "uid": "p12", "part": "brick-1x2", "pos": [14,19,3], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Schmaler Stein in die Lücke",
+   "hint": "Vor den Dreier, bis zur vorderen Ecke.",
+   "parts": [
+    { "uid": "p13", "part": "brick-1x2", "pos": [16,18,3], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Dritte Reihe: kleiner Stein",
+   "hint": "Ganz hinten auf den Startturm.",
+   "parts": [
+    { "uid": "p14", "part": "brick-2x2", "pos": [16,9,6], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Langer Stein davor",
+   "hint": "Direkt vor den kleinen Stein.",
+   "parts": [
+    { "uid": "p15", "part": "brick-2x4", "pos": [16,11,6], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Zwei schmale Dreier",
+   "hint": "Einer hinter die Rampe, einer davor.",
+   "parts": [
+    { "uid": "p16", "part": "brick-1x3", "pos": [14,16,6], "rot": 0 },
+    { "uid": "p17", "part": "brick-1x3", "pos": [14,19,6], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Schmaler Stein dazwischen",
+   "hint": "Er verbindet die beiden Dreier.",
+   "parts": [
+    { "uid": "p18", "part": "brick-1x2", "pos": [16,17,6], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Vierte Reihe: langer Stein",
+   "hint": "Ganz hinten auf den Startturm.",
+   "parts": [
+    { "uid": "p19", "part": "brick-2x4", "pos": [16,9,9], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Kleiner Stein davor",
+   "hint": "Direkt vor den langen Stein.",
+   "parts": [
+    { "uid": "p20", "part": "brick-2x2", "pos": [16,13,9], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Noch ein Stein nach hinten",
+   "hint": "Jetzt ist der Startturm 5 Steine hoch.",
+   "parts": [
+    { "uid": "p21", "part": "brick-2x2", "pos": [16,9,12], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Trichter über die Gasse",
+   "hint": "Der Einlauf kommt an den Startturm. Die Füße stehen hinter und vor der Rampe.",
+   "parts": [
+    { "uid": "p22", "part": "funnel", "pos": [12,15,9], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Rampe auf den Startturm",
+   "hint": "Die tiefe Seite kommt an den Trichter.",
+   "parts": [
+    { "uid": "p23", "part": "track-ramp", "pos": [16,11,12], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Kurve unten an die Rampe",
+   "hint": "Eine Öffnung zur Rampe, eine nach vorne.",
+   "parts": [
+    { "uid": "p24", "part": "track-curve", "pos": [10,17,0], "rot": 270 }
+   ]
+  },
+  {
+   "title": "Gerade an die Kurve",
+   "hint": "Sie zeigt nach vorne.",
+   "parts": [
+    { "uid": "p25", "part": "track-straight", "pos": [10,19,0], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Endstück an die Gerade",
+   "hint": "Das ist das Ziel. Offen zur Geraden.",
+   "parts": [
+    { "uid": "p26", "part": "track-end", "pos": [10,21,0], "rot": 270 }
+   ]
+  },
+  {
+   "title": "Endstück auf den Startturm",
+   "hint": "Hier startet die Murmel. Offen zur Rampe.",
+   "parts": [
+    { "uid": "p27", "part": "track-end", "pos": [16,9,15], "rot": 90 }
+   ]
+  }
+ ],
+ "start": {
+  "uid": "p27",
+  "port": "a"
+ },
+ "goal": {
+  "uid": "p26"
+ },
+ "spots": [
+  "Start",
+  "Obere Rampe",
+  "Kreist im Trichter",
+  "Unter dem Trichter",
+  "Untere Rampe",
+  "Kurve",
+  "Gerade",
+  "Herausgesprungen"
+ ],
+ "realTest": null
+}

@@ -1,0 +1,138 @@
+{
+ "id": "bahn-01",
+ "name": "Gelbe Wende",
+ "level": 1,
+ "set": "set-504",
+ "tags": ["Wenden"],
+ "status": "approved",
+ "removed": [6, 8],
+ "steps": [
+  {
+   "title": "Langer Stein auf die Platte",
+   "hint": "Damit geht es los.",
+   "parts": [
+    { "uid": "p1", "part": "brick-2x4", "pos": [12,10,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Kleiner Stein daneben",
+   "hint": "Links an den langen Stein. Hier wächst der Turm.",
+   "parts": [
+    { "uid": "p2", "part": "brick-2x2", "pos": [10,10,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Langer Stein quer",
+   "hint": "Rechts an den ersten langen Stein. Er zeigt nach vorne.",
+   "parts": [
+    { "uid": "p3", "part": "brick-2x4", "pos": [16,10,0], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Langer Stein davor",
+   "hint": "Direkt vor den queren Stein. Er zeigt nach links.",
+   "parts": [
+    { "uid": "p19", "part": "brick-2x4", "pos": [14,14,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Noch ein langer Stein",
+   "hint": "Links daneben. Jetzt ist es ein großes U.",
+   "parts": [
+    { "uid": "p20", "part": "brick-2x4", "pos": [10,14,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Zweite Reihe: zwei lange Steine",
+   "hint": "Hinten oben auf die Reihe, dicht nebeneinander.",
+   "parts": [
+    { "uid": "p21", "part": "brick-2x4", "pos": [10,10,3], "rot": 0 },
+    { "uid": "p22", "part": "brick-2x4", "pos": [14,10,3], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Langer Stein quer oben drauf",
+   "hint": "Vorne rechts an die zweite Reihe. Er zeigt nach vorne.",
+   "parts": [
+    { "uid": "p10", "part": "brick-2x4", "pos": [16,12,3], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Noch ein Stein auf den Turm",
+   "hint": "Jetzt ist der Turm 3 Steine hoch.",
+   "parts": [
+    { "uid": "p11", "part": "brick-2x2", "pos": [10,10,6], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Wendekurve oben drauf",
+   "hint": "Beide Öffnungen zeigen nach links zum Turm.",
+   "parts": [
+    { "uid": "p12", "part": "turn-a", "pos": [16,10,6], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Erste Rampe",
+   "hint": "Die hohe Seite kommt an den Turm.",
+   "parts": [
+    { "uid": "p13", "part": "track-ramp", "pos": [12,10,6], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Zweite Rampe",
+   "hint": "Die hohe Seite kommt an die Wendekurve.",
+   "parts": [
+    { "uid": "p14", "part": "track-ramp", "pos": [12,14,3], "rot": 180 }
+   ]
+  },
+  {
+   "title": "Kurve ans Ende der Rampe",
+   "hint": "Eine Öffnung zur Rampe, eine nach vorne.",
+   "parts": [
+    { "uid": "p15", "part": "track-curve", "pos": [10,14,3], "rot": 270 }
+   ]
+  },
+  {
+   "title": "Dritte Rampe",
+   "hint": "Die hohe Seite kommt an die Kurve.",
+   "parts": [
+    { "uid": "p16", "part": "track-ramp", "pos": [10,16,0], "rot": 90 }
+   ]
+  },
+  {
+   "title": "Endstück unten",
+   "hint": "Das ist das Ziel. Offen zur Rampe.",
+   "parts": [
+    { "uid": "p17", "part": "track-end", "pos": [10,20,0], "rot": 270 }
+   ]
+  },
+  {
+   "title": "Endstück auf den Turm",
+   "hint": "Hier startet die Murmel. Offen zur Rampe.",
+   "parts": [
+    { "uid": "p18", "part": "track-end", "pos": [10,10,9], "rot": 0 }
+   ]
+  }
+ ],
+ "start": {
+  "uid": "p18",
+  "port": "a"
+ },
+ "goal": {
+  "uid": "p17"
+ },
+ "spots": [
+  "Start",
+  "Erste Rampe",
+  "Wendekurve",
+  "Zweite Rampe",
+  "Kurve",
+  "Dritte Rampe",
+  "Herausgesprungen"
+ ],
+ "realTest": {
+  "date": "2026-12-27",
+  "runs": 10,
+  "successes": 10
+ }
+}

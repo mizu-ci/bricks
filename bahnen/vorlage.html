@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>%TITEL%</title>
+<meta name="claude:search" content="%SUCHE%">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#58b8f5,#123e63);--bg:light-dark(#fff,#0d2233);--ink:light-dark(#12293d,#f3f8fc);--soft:light-dark(#e4f3fe,#1b3d58);--go:#e3261b;--ok:light-dark(#0b7a3b,#5fd08f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sky);color:var(--ink);font:500 17px/1.4 "Baloo 2","Trebuchet MS",sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px}
+h1{font-size:21px;line-height:1.1;margin:0;flex:none}
+#bar{flex:1;height:12px;border-radius:6px;background:rgba(255,255,255,.45);overflow:hidden}#bar i{display:block;height:100%;border-radius:6px;background:var(--go)}
+#stage{flex:1 1 0;min-height:150px;position:relative}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#reset{position:absolute;right:14px;top:4px;min-height:44px;padding:0 14px;font-size:15px;background:var(--bg);color:var(--ink)}
+#msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px}
+main{background:var(--bg);border-radius:26px 26px 0 0;padding:16px max(16px,calc(50vw - 340px)) 16px;max-height:68%;overflow-y:auto}
+h2{font-size:25px;line-height:1.1;font-weight:800;margin:0 0 4px}p{margin:0}
+button{font:700 18px/1.1 inherit;font-family:inherit;border:0;border-radius:18px;min-height:52px;padding:8px 16px;background:var(--soft);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
+button:disabled{opacity:.4}
+nav{display:flex;gap:12px;margin-top:14px}nav button{min-height:64px;font-size:21px;flex:1}nav .go{flex:2;background:var(--go);color:#fff}.step+nav #back,.step+small+nav #back{flex:0 0 118px;padding:0}.step+nav,.step+small+nav{gap:14px}.step+nav .go,.step+small+nav .go{flex:1}
+.area{display:block;font-size:14px;font-weight:700;opacity:.8}.step{display:flex;gap:14px;align-items:center}.step canvas{width:118px;height:auto;flex:none;background:var(--soft);border-radius:18px}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.parts button{padding:4px 4px 8px;font-size:15px;display:grid;justify-items:center;border:4px solid transparent}
+.parts.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px}.four button{font-size:13px;padding:2px 0 6px;border-width:3px;align-content:start}
+.collect #stage{display:none}.collect main{flex:1;max-height:none;display:flex;flex-direction:column}
+.collect nav{position:sticky;bottom:-16px;margin:auto -4px -16px;padding:12px 4px 16px;background:var(--bg)}
+.parts canvas{width:100%;max-width:130px}.parts b{font-size:23px}
+.parts [aria-pressed=true]{border-color:var(--ok)}.parts [aria-pressed=true] b::after{content:" ✓";color:var(--ok)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.row button{flex:1 1 auto}.yes{background:var(--ok);color:var(--bg)}
+[hidden]{display:none!important}
+.home header,.home #stage,.home main{display:none}
+#toHome{width:52px;padding:0;flex:none;display:grid;place-items:center;background:var(--bg)}#toHome svg{width:26px;fill:var(--ink)}
+#home{flex:1;overflow-y:auto;padding:14px max(16px,calc(50vw - 560px)) 28px}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}#home h1{font-size:36px;font-weight:800}#count{font-weight:700}
+#filter{position:relative;z-index:5;display:flex;gap:6px;margin:8px 0 14px}
+#filter button{font:inherit;color:inherit;border:0;cursor:pointer}#filter button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#filter .pill{display:flex;align-items:center;gap:5px;min-width:0;min-height:44px;padding:0 11px;border-radius:22px;background:var(--bg);font-weight:700;font-size:clamp(14px,4.2vw,17px);white-space:nowrap}
+#filter .pill span{overflow:hidden;text-overflow:ellipsis}#filter .pill svg{width:11px;flex:none}#filter .pill[aria-expanded=true] svg{transform:rotate(180deg)}
+#filter svg{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#filter .set{background:var(--ink);color:var(--bg)}
+#filter .menu{position:absolute;top:52px;left:0;width:min(280px,100%);max-height:min(60vh,460px);overflow-y:auto;overscroll-behavior:contain;padding:8px;border-radius:22px;background:var(--bg);border:2px solid var(--ink);box-shadow:0 12px 32px #0005}
+#filter .opt{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 10px;border-radius:14px;background:none;font-weight:700;text-align:left}
+#filter .opt[aria-checked=true]{background:var(--soft)}
+#filter .opt i{display:grid;place-items:center;flex:none;width:24px;height:24px;border:2.5px solid var(--ink);border-radius:8px}#filter .opt[role=radio] i{border-radius:50%}
+#filter .opt i svg{width:14px;stroke-width:3;visibility:hidden}#filter .opt[aria-checked=true] i{background:var(--ink);color:var(--bg)}#filter .opt[aria-checked=true] i svg{visibility:visible}
+#filter .opt small{margin-left:auto;font-size:15px;line-height:1;font-weight:600;opacity:.75}#filter .opt+.opt{margin-top:2px}
+.lv{display:inline-flex;gap:4px}.lv i{width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9a8f,var(--go) 55%)}.lv .no{background:none;border:2px solid light-dark(#5d7d95,#8fb0ca)}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:18px}
+.card{position:relative;border:2px solid light-dark(#fff,#6a96ba);background:var(--bg);border-radius:26px;overflow:hidden;display:flex;flex-direction:column}
+.card .open{display:block;width:100%;padding:0;border-radius:26px;background:none;text-align:left;line-height:1.3;font-weight:500;font-size:16px}
+.card .open:focus-visible{outline-offset:-5px}
+.card canvas{display:block;width:100%;aspect-ratio:16/11;background:var(--soft)}
+.card .txt{display:block;padding:12px 16px}.card b{font-size:24px;font-weight:800;line-height:1.1;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card .new{display:block;font-size:14px}
+.mark{margin:8px 12px 12px;display:flex;align-items:center;justify-content:center;gap:8px}.mark svg,.star svg{width:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;flex:none}
+.card .mark{margin-top:auto}
+.mark[aria-pressed=true]{background:var(--ok);color:var(--bg)}.mark[aria-pressed=true] svg{fill:currentColor}
+small{font-size:14px;display:block;margin-top:8px}
+@media(max-width:360px){#home h1{font-size:30px}.step canvas{width:92px}.step+nav #back,.step+small+nav #back{flex-basis:92px;font-size:18px}h1{font-size:18px}}
+@media(orientation:landscape) and (max-height:520px){body:not(.home){display:grid;grid-template:auto 1fr/1fr 1fr}header{grid-column:1/3}.collect main{grid-column:1/3;border-radius:26px 26px 0 0}.collect .parts{grid-template-columns:repeat(6,minmax(0,1fr))}main{max-height:none;border-radius:26px 0 0 0;padding:14px 16px}}
+</style></head><body>
+<div id="home" hidden>
+<div class="top"><h1>Murmelbahn</h1><p id="count" role="status"></p></div>
+<div id="filter" role="group" aria-label="Bahnen filtern"></div>
+<div id="cards"></div>
+</div>
+<header><h1 id="name"></h1><div id="bar" aria-hidden="true"></div><button id="toHome" aria-label="Bahn schließen, zurück zur Übersicht" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></button></header>
+<div id="stage"><div id="msg" hidden>3D geht auf diesem Gerät leider nicht. Die Texte unten führen trotzdem durch alle Schritte.</div><button id="reset">Ansicht zurück</button></div>
+<main id="panel" aria-live="polite"></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+/*KERN*/
+const BAHNEN=/*BAHNEN*/[];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function field(w,d,f){
+ const n=fine?28:9,X=w*n,Y=d*n,v=[],ix=[],e=0,px=i=>Math.min(w-e,Math.max(e,i/n)),py=j=>Math.min(d-e,Math.max(e,j/n));
+ for(let j=0;j<=Y;j++)for(let i=0;i<=X;i++)v.push(px(i),f(i/n,j/n),py(j));
+ for(let j=0;j<Y;j++)for(let i=0;i<X;i++){const a=j*(X+1)+i,b=a+1,c=a+X+1;ix.push(a,c,b,b,c,c+1)}
+ const wall=(m,g)=>{for(let k=0;k<m;k++){const[a,b,c,q]=g(k),[r,s,t,u]=g(k+1),o=v.length/3;v.push(a,0,b,a,f(c,q),b,r,0,s,r,f(t,u),s);ix.push(o,o+2,o+1,o+1,o+2,o+3)}};
+ wall(X,k=>[px(k),py(Y),k/n,d]);wall(X,k=>[px(X-k),py(0),w-k/n,0]);
+ wall(Y,k=>[px(X),py(Y-k),w,d-k/n]);wall(Y,k=>[px(0),py(k),0,k/n]);
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setIndex(ix);g.computeVertexNormals();return g}
+// Freie Rinne wie ein halbes Rohr: oben Kanal mit schmalem Rand, unten rund (nach Fotos der echten Bögen).
+// at(t) liefert Mitte und Querrichtung [x,y,Randhöhe,qx,qy]
+function gutter(A,at){
+ if(!fine)A=A/4;const Q=fine?48:14,W=Q+1,N=(A+1)*W,v=[],ix=[];
+ for(const low of[0,1])for(let i=0;i<=A;i++){const[x,y,z,qx,qy]=at(i/A);for(let j=0;j<=Q;j++){const u=-Math.cos(j/Q*Math.PI);v.push(x+u*qx,z-(low?.94*Math.sqrt(Math.max(0,1-u*u)):cut(Math.abs(u))),y+u*qy)}}
+ const [,,,qx,qy]=at(0),a0=at(0),a1=at(.01),up=qy*(a1[0]-a0[0])-qx*(a1[1]-a0[1])<0; // Umlaufsinn, damit die Flächen nach außen zeigen
+ for(const low of[0,1])for(let i=0;i<A;i++)for(let j=0;j<Q;j++){const a=low*N+i*W+j,b=a+1,c=a+W,d=c+1;up===!!low?ix.push(a,b,c,b,d,c):ix.push(a,c,b,b,c,d)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setIndex(ix);g.computeVertexNormals();return g}
+// Bogen der Wendekurven um den Mittelpunkt (2,3), rim = Randhöhe über den Bogen
+const bow=rim=>gutter(96,t=>{const w=t*Math.PI,a=Math.sin(w),b=-Math.cos(w);return[2+2*a,3+2*b,rim(t),a,b]});
+// Dünne Schale über einem Raster: f(u,v) liefert [x,Höhe,y]
+function shell(U,V,f){
+ if(!fine){U=Math.round(U/3);V=Math.round(V/3)}
+ const v=[],ix=[],W=V+1,N=(U+1)*W,quad=(a,b,c,d)=>ix.push(a,b,c,b,d,c);
+ for(const u of[0,.14])for(let i=0;i<=U;i++)for(let j=0;j<=V;j++){const p=f(i/U,j/V);v.push(p[0],p[1]-u,p[2])}
+ for(let i=0;i<U;i++)for(let j=0;j<V;j++){const a=i*W+j;quad(a,a+1,a+W,a+W+1);quad(N+a,N+a+W,N+a+1,N+a+W+1)}
+ const edge=(n,at)=>{for(let i=0;i<n;i++){const o=v.length/3;for(const a of[at(i),at(i+1),at(i)+N,at(i+1)+N])v.push(v[a*3],v[a*3+1],v[a*3+2]);quad(o,o+1,o+2,o+3)}};
+ edge(V,j=>j);edge(V,j=>U*W+j);edge(U,i=>i*W);edge(U,i=>i*W+V);
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setIndex(ix);g.computeVertexNormals();return g}
+const chute=x=>2*H-cut(Math.abs(x-5));
+const funnelBowl=()=>shell(120,36,(u,q)=>{const w=u*2*Math.PI,r=FR+(3-FR)*q,x=3+r*Math.cos(w),y=3+r*Math.sin(w),b=bowl(r)+(2*H-2.35)*q;return[x,x>4&&y<3?Math.min(b,chute(x)):b,y]});
+const funnelIn=()=>shell(40,8,(u,q)=>{const x=4+2*u;return[x,chute(x),q*(3-Math.sqrt(Math.max(0,9-(x-3)**2)))]});
+// Zum Loch hin dunkler, damit die Schale als Vertiefung zu erkennen ist
+const shade=g=>{const p=g.attributes.position,c=[];for(let i=0;i<p.count;i++){const k=.42+.58*Math.min(1,Math.max(0,(Math.hypot(p.getX(i)-3,p.getZ(i)-3)-FR)/(2.9-FR)));c.push(k,k,k)}g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));return g};
+const funnelLip=()=>{const p=[],z=2*H,add=(x,y)=>p.push(new THREE.Vector3(x,z,y));for(let y=0;y<3;y+=.25)add(5.95,y);for(let a=0;a<=289;a+=4)add(3+2.95*Math.cos(a*Math.PI/180),3+2.95*Math.sin(a*Math.PI/180));add(4,.12);add(4,0);
+ return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p),fine?220:70,.1,fine?8:5)};
+// Großer Bogen: freie Schale um die Ecke (0,4), an den Öffnungen je ein Fuß
+const arcLeg=(x,y)=>H-cut(Math.abs(Math.hypot(x,4-y)-3))-.015;
+const arcBow=()=>gutter(64,t=>{const w=t*Math.PI/2,a=Math.sin(w),b=-Math.cos(w);return[3*a,4+3*b,H,a,b]});
+const store=[{},{}];let fine=1,geo=store[1];
+// 1 = fein für die Bauanleitung, 0 = grob für die vielen Modelle auf dem Startbildschirm
+const detail=f=>{fine=f;geo=store[f]};
+const stud=()=>geo.stud||(geo.stud=new THREE.CylinderGeometry(.3,.3,.2,fine?24:9));
+function part(k,fresh){
+ const t=T[k],g=new THREE.Group(),inn=new THREE.Group();
+ const col=new THREE.Color(t.c);if(!fresh)col.lerp(new THREE.Color('#dfe6ea'),.62);
+ const m=new THREE.MeshPhongMaterial({color:col,shininess:fresh?55:15,specular:0x333333});
+ let b;
+ const box=/^(brick|plate)/.test(k),slope=k==='turn-b'||k==='turn-c';
+ if(t.top){const[x0,y0,w,d]=t.top;for(let x=x0;x<x0+w;x++)for(let y=y0;y<y0+d;y++){const s=new THREE.Mesh(stud(),m);s.position.set(x+.5,(slope?2:box?t.h:1)*H+.1,y+.5);s.castShadow=true;inn.add(s)}}
+ const add=(id,make,x,y,z)=>{const e=new THREE.Mesh(geo[id]||(geo[id]=make()),m);e.position.set(x,y,z);e.castShadow=e.receiveShadow=true;inn.add(e)};
+ if(k==='turn-a')add('bow-a',()=>bow(()=>H),0,0,0);
+ if(slope){ // hohe Öffnung als Brücke, tiefe Öffnung am Boden, dazwischen der Block (b)
+  add('bow-b',()=>bow(bowRim),0,0,0);add('track-straight',()=>field(2,2,HF['track-straight']),0,H,0);add('track-straight',()=>0,0,0,4)}
+ if(k==='funnel'){m.side=THREE.DoubleSide;add('f1',()=>shade(funnelBowl()),0,0,0);add('f2',()=>shade(funnelIn()),0,0,0);inn.children.forEach(o=>{o.material=m.clone();o.material.vertexColors=true});
+  add('f4',funnelLip,0,0,0);const lip=inn.children[2];lip.material=m.clone();lip.material.emissive.set('#5a3a34');
+  for(const y of[1.5,4.5])add('f3',()=>new THREE.BoxGeometry(1.96,.94,.96).translate(0,.47,0),3,0,y);
+  g.add(inn);g.userData={inn,t};return g}
+ if(k==='track-arc'){add('a1',arcBow,0,0,0);add('a2',()=>field(1,2,arcLeg),0,0,0);add('a3',()=>field(2,1,(x,y)=>arcLeg(x+2,y+3)),2,0,3);g.add(inn);g.userData={inn,t};return g}
+ b=geo[k]||(geo[k]=slope?new THREE.BoxGeometry(2,2*H,2).translate(1,H,3):box?new THREE.BoxGeometry(t.w-.04,t.h*H-.02,t.d-.04).translate(t.w/2,t.h*H/2,t.d/2):field(k==='turn-a'?2:t.w,t.d,HF[k]));
+ const q=new THREE.Mesh(b,m);q.castShadow=q.receiveShadow=true;inn.add(q);
+ g.add(inn);g.userData={inn,t};return g}
+// Sticker-Kontur: Maske der sichtbaren neuen Teile zeichnen, dann gleich breit (in Pixeln) umranden
+function sticker(r){
+ const Target=r.capabilities.isWebGL2?THREE.WebGLMultisampleRenderTarget:THREE.WebGLRenderTarget,rt=new Target(1,1),
+  on=[0xff0000,0x00ff00].map(color=>new THREE.MeshBasicMaterial({color,side:THREE.DoubleSide})),off=new THREE.MeshBasicMaterial({color:0,side:THREE.DoubleSide}),
+  u={m:{value:rt.texture},res:{value:new THREE.Vector2(1,1)}},s=new THREE.Scene(),c=new THREE.Camera();
+ const q=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:u,transparent:true,depthTest:false,depthWrite:false,
+  vertexShader:'varying vec2 p;void main(){p=uv;gl_Position=vec4(position.xy,0.,1.);}',
+  fragmentShader:`uniform sampler2D m;uniform vec2 res;varying vec2 p;
+   vec2 ring(float d){vec2 a=vec2(0.);for(int i=0;i<24;i++){float w=float(i)*.2617994;a=max(a,texture2D(m,p+vec2(cos(w),sin(w))*d/res).rg);}return a;}
+   void main(){vec2 c=texture2D(m,p).rg,n=ring(1.7),f=ring(3.4),g=ring(4.6);float in1=min(1.,c.r+c.g),w=max(max(f.r,f.g),max(n.r,n.g)),o=max(w,max(g.r,g.g))*(1.-in1),
+    s=min(1.,n.r*c.g+n.g*c.r)*in1; // Naht zwischen zwei neuen Steinen
+    gl_FragColor=vec4(mix(vec3(.07,.16,.24),vec3(1.),max(w,s)),max(o,s));}`}));
+ q.frustumCulled=false;s.add(q);
+ return{size(w,h){const k=r.getPixelRatio();rt.setSize(Math.round(w*k),Math.round(h*k));u.res.value.set(w,h)},
+  draw(sc,cam,hot){const set=new Map(),old=[];hot.forEach((g,i)=>g.traverse(o=>set.set(o,on[i%2])));
+   sc.traverse(o=>{if(o.isMesh){old.push([o,o.material]);o.material=set.get(o)||off}});
+   const sh=r.shadowMap.autoUpdate;r.shadowMap.autoUpdate=false;r.setRenderTarget(rt);r.clear();r.render(sc,cam);r.setRenderTarget(null);
+   old.forEach(([o,m])=>{o.material=m});r.autoClear=false;r.render(s,c);r.autoClear=true;r.shadowMap.autoUpdate=sh}}}
+function place(k,x,y,z,r,fresh){const g=part(k,fresh),{inn,t}=g.userData;
+ inn.position.set(-t.w/2,0,t.mirror?t.d/2:-t.d/2);if(t.mirror)inn.scale.z=-1;g.rotation.y=-r*Math.PI/2;
+ const w=r%2?t.d:t.w,d=r%2?t.w:t.d;g.position.set(x+w/2,z*H,y+d/2);return g}
+const lights=s=>{s.add(new THREE.HemisphereLight(0xffffff,0x8899aa,.62));const l=new THREE.DirectionalLight(0xffffff,.5);l.position.set(-6,16,12);s.add(l);return l};
+
+// ---------- Startbildschirm ----------
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+// Gebaut-Markierung. Bahnen mit bestandenem Realtest gelten von Anfang an als gebaut
+let marks=load('gebaut',{});if(!marks||typeof marks!=='object')marks={};
+const built=b=>marks[b.id]??b.status==='approved',setBuilt=(id,v)=>{marks[id]=v;keep('gebaut',marks)};
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>';
+const LEVELS=[...new Set(BAHNEN.map(b=>b.level))].sort(),TAGS=[...new Set(BAHNEN.flatMap(b=>b.tags||[]))];
+// Je Feld eine Liste gewählter Werte, leer heißt alle. Innerhalb eines Felds gilt oder, zwischen den Feldern und
+const FIELDS=[['level','Stufe','Alle Stufen',LEVELS.map(n=>[n+'',`Stufe ${n}`])],['done','Gebaut?','Alle Bahnen',[['no','Offen'],['yes','Gebaut']]],['tag','Extras','Alle Extras',TAGS.map(t=>[t,t])]];
+const none=()=>({level:[],done:[],tag:[]}),old=load('filter',{});let want=none();for(const[k,,,o]of FIELDS)want[k]=o.map(x=>x[0]).filter(x=>[].concat(old?.[k]??[]).includes(x));
+const dots=n=>`<span class="lv" aria-hidden="true">${LEVELS.map(k=>`<i class="${k<=n?'':'no'}"></i>`).join('')}</span>`;
+const hits=(w=want)=>BAHNEN.filter(b=>(!w.level.length||w.level.includes(b.level+''))&&(!w.done.length||w.done.includes(built(b)?'yes':'no'))&&(!w.tag.length||w.tag.some(t=>(b.tags||[]).includes(t))));
+const only=(k,x)=>hits({...want,[k]:[x]}).length;
+// Schlaue Filter: nur Werte, die mit den anderen Feldern Treffer haben. Ein Feld, das nichts eingrenzt, fällt weg
+const useful=()=>FIELDS.map(([k,name,all,o])=>[k,name,all,o.filter(x=>want[k].includes(x[0])||only(k,x[0]))]).filter(([k,,,o])=>k===menu||want[k].length||o.some(x=>only(k,x[0])<hits().length));
+let menu=null; // offenes Auswahlfeld
+const partsOf=b=>b.steps.flatMap(s=>s.parts);
+// Gespeicherter Stand einer Bahn. umzug: Schritte wurden zu Baugruppen zusammengelegt, alte Schrittnummern umrechnen
+const stand=b=>{const o=load(b.id,null);if(!o||!b.umzug||o.g||o.rev!==b.rev||!(o.v>=2))return o;
+ const n=b.umzug.length;return{...o,g:1,i:o.i<2?o.i:o.i>n+1?b.steps.length+2:b.umzug[o.i-2]+1}};
+
+// Ganze Bahn als ein einziges Netz, damit viele Modelle flüssig drehen
+function model(b){
+ const pos=[],nor=[],col=[],ix=[],v=new THREE.Vector3(),nm=new THREE.Matrix3(),lo=[99,99],hi=[0,0];let top=0;
+ for(const a of partsOf(b)){
+  const f=foot(a),g=place(a.part,a.pos[0],a.pos[1],a.pos[2]/3,a.rot/90,true);g.updateMatrixWorld(true);
+  for(const k of[0,1]){lo[k]=Math.min(lo[k],a.pos[k]);hi[k]=Math.max(hi[k],a.pos[k]+f[k])}top=Math.max(top,(a.pos[2]/3+T[a.part].h)*H);
+  g.traverse(o=>{if(!o.isMesh)return;const q=o.geometry,P=q.attributes.position,N=q.attributes.normal,C=o.material.vertexColors&&q.attributes.color,m=o.material.color,e=o.material.emissive,at=pos.length/3,flip=o.matrixWorld.determinant()<0;nm.getNormalMatrix(o.matrixWorld);
+   for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i).applyMatrix4(o.matrixWorld);pos.push(v.x,v.y,v.z);v.fromBufferAttribute(N,i).applyMatrix3(nm).normalize();nor.push(v.x,v.y,v.z);const s=C?C.getX(i):1;col.push(m.r*s+e.r,m.g*s+e.g,m.b*s+e.b)}
+   const I=q.index;for(let i=0;i<I.count;i+=3){const a=I.getX(i)+at,b=I.getX(i+1)+at,c=I.getX(i+2)+at;flip?ix.push(a,c,b):ix.push(a,b,c)}o.material.dispose()})}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setIndex(ix);
+ const w=hi[0]-lo[0]+2,d=hi[1]-lo[1]+2,cx=(lo[0]+hi[0])/2,cy=(lo[1]+hi[1])/2,sc=new THREE.Scene(),spin=new THREE.Group(),inn=new THREE.Group();
+ inn.position.set(-cx,0,-cy);inn.add(new THREE.Mesh(g,new THREE.MeshPhongMaterial({vertexColors:true,side:THREE.DoubleSide,shininess:45,specular:0x333333})));
+ const green=new THREE.MeshPhongMaterial({color:'#86c832',shininess:10}),plate=new THREE.Mesh(new THREE.BoxGeometry(w,.3,d),green);plate.position.set(cx,-.15,cy);inn.add(plate);
+ const dot=new THREE.InstancedMesh(stud(),green,w*d),m4=new THREE.Matrix4();let n=0;for(let x=0;x<w;x++)for(let y=0;y<d;y++)dot.setMatrixAt(n++,m4.makeTranslation(lo[0]-1+x+.5,.1,lo[1]-1+y+.5));dot.frustumCulled=false;inn.add(dot);
+ spin.add(inn);sc.add(spin);lights(sc);
+ // Abstand, bei dem die Bahn in jeder Drehung ganz im Bild bleibt
+ const rad=Math.hypot(w,d)/2,B=.62,t=Math.tan(13*Math.PI/180),cam=new THREE.PerspectiveCamera(26,16/11,1,300);let far=0;
+ for(let k=0;k<24;k++)for(const y of[0,top]){const a=k/12*Math.PI,x=rad*Math.cos(a),z=rad*Math.sin(a),h=y-top/2,toward=z*Math.cos(B)+h*Math.sin(B),up=h*Math.cos(B)-z*Math.sin(B);far=Math.max(far,toward+Math.abs(x)/(t*16/11),toward+Math.abs(up)/t)}
+ far*=.97;cam.position.set(0,top/2+far*Math.sin(B),far*Math.cos(B));cam.lookAt(0,top/2,0);
+ return{sc,spin,cam}}
+
+let homeOn=false,homeGl=null,homeTop=0;const models={},seen=new Set();
+const eye=new IntersectionObserver(l=>l.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target)),{root:$('#home'),rootMargin:'60px'});
+function homeTick(t){
+ if(!homeOn)return;requestAnimationFrame(homeTick);if(t-homeTick.last<32)return;homeTick.last=t;
+ let made=false;
+ for(const cv of seen){if(!cv.isConnected){seen.delete(cv);continue}
+  if(still&&cv.dataset.done===cv.clientWidth+'')continue;
+  const id=cv.dataset.b;if(!models[id]){if(made)continue;made=true;detail(0);models[id]=model(BAHNEN.find(b=>b.id===id))} // höchstens ein neues Modell je Bild
+  const k=Math.min(2,devicePixelRatio),W=Math.round(cv.clientWidth*k),h=Math.round(W*11/16);if(!W)continue;if(cv.width!==W){cv.width=W;cv.height=h}
+  const c=homeGl.domElement;if(c.width!==W||c.height!==h)homeGl.setSize(W,h,false);
+  const m=models[id];m.spin.rotation.y=.55+(still?0:t/14000*Math.PI*2);homeGl.render(m.sc,m.cam);
+  const x=cv.getContext('2d');x.clearRect(0,0,W,h);x.drawImage(c,0,0);cv.dataset.done=cv.clientWidth}}
+homeTick.last=-99;
+
+const TICK='<svg viewBox="0 0 14 12" aria-hidden="true"><path d="M2 6.5L5.5 10 12 2"/></svg>';
+const pill=(k,name,o)=>{const w=want[k];return!w.length?name:w.length===1?o.find(x=>x[0]===w[0])[1]:k==='level'?w.length<3?`Stufe ${w.join('+')}`:`${w.length} Stufen`:`${w.length} ${name}`};
+function drawFilter(){
+ if(!hits().length)want=none(); // zum Beispiel, wenn die letzte offene Bahn gerade fertig wurde
+ keep('filter',want);
+ const at=document.activeElement?.closest?.('#filter button')?.dataset.f,top=$('#filter .menu')?.scrollTop||0;
+ $('#filter').innerHTML=useful().map(([k,name,all,o])=>{const one=k==='done',role=one?'radio':'checkbox',row=(x,t,on,n)=>`<button class="opt" role="${role}" aria-checked="${on}" data-f="${k}:${x}"><i>${TICK}</i>${t}<small aria-label="${n} ${n===1?'Bahn':'Bahnen'}">${n}</small></button>`;
+  return`<button class="pill${want[k].length?' set':''}" data-f="${k}" aria-expanded="${menu===k}" aria-label="${name}: ${want[k].length?want[k].map(w=>o.find(x=>x[0]===w)[1]).join(', '):all}"><span>${pill(k,name,o)}</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5"/></svg></button>`
+   +(menu===k?`<div class="menu" role="${one?'radiogroup':'group'}" aria-label="${name}">${row('',all,!want[k].length,hits({...want,[k]:[]}).length)}${o.map(x=>row(x[0],x[1],want[k].includes(x[0]),only(k,x[0]))).join('')}</div>`:'')}).join('');
+ // Menü unter seinem Knopf, aber nie über den Rand hinaus
+ const m=$('#filter .menu');if(m){const p=m.previousElementSibling;m.style.left=Math.max(0,Math.min(p.offsetLeft,$('#filter').clientWidth-m.offsetWidth))+'px';m.scrollTop=top}
+ if(at)[...document.querySelectorAll('#filter button')].find(b=>b.dataset.f===at)?.focus({preventScroll:true})}
+const shut=()=>{const k=menu;menu=null;drawFilter();document.querySelector(`#filter [data-f="${k}"]`)?.focus({preventScroll:true})};
+$('#filter').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.focus({preventScroll:true});const[k,x]=b.dataset.f.split(':');
+ if(x===undefined){menu=menu===k?null:k;drawFilter();return}
+ const w=want[k],o=FIELDS.find(f=>f[0]===k)[3];
+ want[k]=!x?[]:k==='done'?[x]:o.map(q=>q[0]).filter(q=>q===x?!w.includes(q):w.includes(q));
+ if(!hits().length)want={...none(),[k]:want[k]}; // die letzte Wahl gilt, die anderen Felder werden frei
+ if(k==='done')shut();else drawFilter();drawCards()};
+$('#filter').onkeydown=e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key];if(!menu||!d)return;e.preventDefault();const l=[...document.querySelectorAll('#filter .opt')],i=l.indexOf(document.activeElement);l[i<0?0:(i+d+l.length)%l.length].focus()};
+addEventListener('keydown',e=>{if(menu&&e.key==='Escape')shut()});
+// Antippen daneben schließt nur das Menü und öffnet keine Bahn
+document.addEventListener('click',e=>{if(menu&&!e.target.closest('#filter')){e.preventDefault();e.stopPropagation();menu=null;drawFilter()}},true);
+const doneText=()=>{$('#count').textContent=`${BAHNEN.filter(built).length} von ${BAHNEN.length} gebaut`};
+function drawCards(){
+ const l=hits();eye.disconnect();seen.clear();doneText();
+ $('#cards').innerHTML=l.map(b=>{const n=partsOf(b).length,o=stand(b),i=o&&o.rev===b.rev&&o.v>=2&&o.i>1&&o.i<=b.steps.length+1?o.i-1:0,on=built(b);
+  return`<article class="card"><button class="open" data-open="${b.id}"><canvas data-b="${b.id}" role="img" aria-label="3D-Modell von ${b.name}"></canvas><span class="txt"><b>${b.name}${dots(b.level)}</b>Stufe ${b.level}, ${n} Teile, ${i?`ihr seid bei Schritt ${i} von ${b.steps.length}`:`${b.steps.length} Schritte`}${b.status==='approved'?'':'<span class="new">Neu, noch nicht getestet</span>'}</span></button><button class="mark" data-mark="${b.id}" aria-pressed="${on}" aria-label="${b.name}: gebaut">${STAR}<span>${on?'Gebaut':'Als gebaut markieren'}</span></button></article>`}).join('');
+ document.querySelectorAll('#cards canvas').forEach(c=>eye.observe(c))}
+$('#home').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{open,mark}=b.dataset;
+ if(open){location.hash=open;return}
+ if(mark){const t=BAHNEN.find(x=>x.id===mark);setBuilt(mark,!built(t));const d=want.done.length;drawFilter();if(d)drawCards();else{const on=built(t);b.setAttribute('aria-pressed',on);b.lastChild.textContent=on?'Gebaut':'Als gebaut markieren';doneText()}return}
+};
+function showHome(){
+ document.body.classList.add('home');document.body.classList.remove('collect');$('#home').hidden=false;drawFilter();drawCards();$('#home').scrollTop=homeTop;
+ if(homeGl===null)try{homeGl=new THREE.WebGLRenderer({antialias:true,alpha:true});homeGl.setPixelRatio(1)}catch(e){console.error(e);homeGl=false}
+ homeOn=!!homeGl;if(homeOn)requestAnimationFrame(homeTick)}
+
+// Eine Bahn: direkt die Anleitung. Mehrere: Startbildschirm, die Bahn steht in der Adresse (#bahn-03)
+let close=null;
+function start(){
+ if(BAHNEN.length===1){openTrack(BAHNEN[0]);return}
+ $('#toHome').hidden=false;$('#toHome').onclick=()=>{location.hash='start'};
+ const route=()=>{const b=BAHNEN.find(x=>'#'+x.id===location.hash);if(close){close();close=null}
+  menu=null;if(b){if(homeOn)homeTop=$('#home').scrollTop;homeOn=false;$('#home').hidden=true;document.body.classList.remove('home');close=openTrack(b)}else showHome()};
+ addEventListener('hashchange',route);route()}
+
+// Eine Bahn bauen. Gibt eine Funktion zurück, die alles wieder aufräumt
+function openTrack(B){
+detail(1);$('#name').textContent=B.name;$('#msg').hidden=true;$('#reset').hidden=true;
+const trash=[];let dead=false;
+const S=B.steps, PARTS=S.flatMap(s=>s.parts), NEED={};PARTS.forEach(a=>NEED[a.part]=(NEED[a.part]||0)+1);
+// Seiten: 0 = fertige Bahn, 1 = Teile suchen, ab 2 die Schritte, LAST = Murmellauf. Das 3D-Bild zählt ohne die Teileseite.
+const DONE=S.length+1, LAST=DONE+1;
+let st={v:3,g:1,rev:B.rev,i:0,got:[]}, lap=0; // rev: neu entworfene Bahn, ein alter Zwischenstand passt nicht mehr
+try{const o=stand(B);if(o&&Array.isArray(o.got)&&o.i>=0&&o.rev===B.rev){if(!o.v&&o.i>0)o.i++;// Vereinfachte Bahnen: entfallene Schritte vom gespeicherten Stand abziehen
+ if(o.v!==3&&o.i>1){const n=o.i-1;if(n<=S.length+(B.removed||[]).length)o.i=Math.max(2,o.i-(B.removed||[]).filter(x=>x<=n).length);else o.i=DONE+1}o.v=3;delete o.runs;if(o.i<=LAST)st=o}}catch(e){}
+const save=()=>{try{localStorage.setItem(B.id,JSON.stringify(st))}catch(e){}};
+let view=null,spin=false;
+// Bei mehreren Wegen kommen sie abwechselnd dran, beim Wettrennen (race) rollen alle gleichzeitig
+const WAYS=ways(B),MULTI=WAYS.length>1&&!B.race,turnNo=()=>MULTI?lap%WAYS.length:0;
+
+// Teilebilder: ein kleiner Renderer dreht alle sichtbaren Vorschauen
+function spinner(){
+ const r=new THREE.WebGLRenderer({antialias:true,alpha:true}),W=260,Q=200,QG=300;r.setSize(W,QG,false);const sc={};trash.push(()=>{r.dispose();r.forceContextLoss()});
+ for(const k in NEED){const s=new THREE.Scene(),g=place(k,-T[k].w/2,-T[k].d/2,0,0,true),z=T[k].w>4?2.1:T[k].d>3?1.8:T[k].w>2?1.5:1.08,c=new THREE.PerspectiveCamera(26,W/Q,.1,99);
+  lights(s);s.add(g);c.position.set(-3.6*z,6*z,7*z);c.lookAt(0,T[k].h>1?1:.6,0);sc[k]={s,g,c}}
+ // Baugruppe: als kleines fertiges Modell, höheres Bild
+ const gruppe=i=>{for(const k in sc)if(k[0]==='g'&&k[1]===':'){sc[k].s.traverse(o=>o.material&&o.material.dispose());delete sc[k]}
+  const l=S[i].parts,s=new THREE.Scene(),g=new THREE.Group(),lo=[99,99,999],hi=[0,0,0];l.forEach(a=>{const f=foot(a);for(const k of[0,1]){lo[k]=Math.min(lo[k],a.pos[k]);hi[k]=Math.max(hi[k],a.pos[k]+f[k])}lo[2]=Math.min(lo[2],a.pos[2]);hi[2]=Math.max(hi[2],a.pos[2]+T[a.part].h*3)});
+  const h=(hi[2]-lo[2])/3*H,m=[(lo[0]+hi[0])/2,(lo[1]+hi[1])/2],q=Math.hypot(hi[0]-lo[0],hi[1]-lo[1])/2;l.forEach(a=>g.add(place(a.part,a.pos[0]-m[0],a.pos[1]-m[1],(a.pos[2]-lo[2])/3,a.rot/90,true)));
+  const c=new THREE.PerspectiveCamera(26,W/QG,.1,199),t=Math.tan(13*Math.PI/180),d=Math.max((h*.45+q*.62)/t,q/(t*W/QG))*1.04+q;lights(s);s.add(g);c.position.set(-.33*d,h/2+.5*d,.8*d);c.lookAt(0,h/2,0);return sc['g:'+i]={s,g,c}};
+ let last=-99;const tick=t=>{if(dead)return;requestAnimationFrame(tick);if(t-last<32)return;last=t;
+  document.querySelectorAll('canvas[data-p]').forEach(cv=>{if(still&&cv.dataset.done)return;cv.dataset.done=1;
+   const p=cv.dataset.p,o=sc[p]||gruppe(+p.slice(2)),x=cv.getContext('2d'),h=cv.height;o.g.rotation.y=still?0:t/6000*Math.PI*2;r.setViewport(0,0,W,h);r.render(o.s,o.c);x.clearRect(0,0,W,h);x.drawImage(r.domElement,0,QG-h,W,h,0,0,W,h)})};
+ requestAnimationFrame(tick);return true}
+
+function make3d(){
+ const box=$('#stage'),r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(2,devicePixelRatio));
+ r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;box.prepend(r.domElement);r.domElement.setAttribute('aria-label','Drehbares 3D-Modell der Bahn');
+ const sc=new THREE.Scene(),l=lights(sc);l.castShadow=true;l.shadow.mapSize.set(2048,2048);l.shadow.bias=-.002;l.shadow.normalBias=.03;
+ // Ausdehnung der Bahn, danach richten sich Plattenausschnitt, Licht und Kamera
+ const lo=[99,99,0],hi=[0,0,0];PARTS.forEach(a=>{const f=foot(a);for(const k of[0,1]){lo[k]=Math.min(lo[k],a.pos[k]);hi[k]=Math.max(hi[k],a.pos[k]+f[k])}hi[2]=Math.max(hi[2],(a.pos[2]/3+T[a.part].h)*H)});
+ const mid=lo.map((v,k)=>(v+hi[k])/2),half=Math.hypot(hi[0]-lo[0],hi[1]-lo[1])/2+3;
+ l.position.set(mid[0]-6,16,mid[1]+7);l.target.position.set(mid[0],0,mid[1]);sc.add(l.target);
+ Object.assign(l.shadow.camera,{left:-half,right:half,top:half,bottom:-half,far:50});
+ // Echte Platte mit 32x32 Noppen. Ist die Lage egal, liegt die Bahn mittig darauf
+ const mitte=k=>B.place?0:Math.round((lo[k]+hi[k])/2)-16,px=mitte(0),py=mitte(1),pw=32,pd=32;
+ const green=new THREE.MeshPhongMaterial({color:'#86c832',shininess:10}),pl=new THREE.Mesh(new THREE.BoxGeometry(pw,.3,pd),green);pl.position.set(px+pw/2,-.15,py+pd/2);pl.receiveShadow=true;sc.add(pl);
+ const st2=new THREE.InstancedMesh(stud(),green,pw*pd),m4=new THREE.Matrix4();let n=0;for(let x=0;x<pw;x++)for(let y=0;y<pd;y++)st2.setMatrixAt(n++,m4.makeTranslation(px+x+.5,.1,py+y+.5));st2.receiveShadow=true;st2.frustumCulled=false;sc.add(st2);
+ // Kontur: weiße Linie um den Platz, den die fertige Bahn braucht. Löcher innen zählen mit
+ const feld=new Set(PARTS.flatMap(q=>{const[w,d]=foot(q),o=[];for(let x=0;x<w;x++)for(let y=0;y<d;y++)o.push(q.pos[0]+x+','+(q.pos[1]+y));return o})),aus=new Set(),weg=[[lo[0]-1,lo[1]-1]];
+ while(weg.length){const[x,y]=weg.pop(),k=x+','+y;if(x<lo[0]-1||y<lo[1]-1||x>hi[0]||y>hi[1]||aus.has(k)||feld.has(k))continue;aus.add(k);weg.push([x+1,y],[x-1,y],[x,y+1],[x,y-1])}
+ const kanten=[];for(const k of aus){const[x,y]=k.split(',').map(Number);for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])if(x+a>=lo[0]&&y+b>=lo[1]&&x+a<hi[0]&&y+b<hi[1]&&!aus.has((x+a)+','+(y+b)))kanten.push([x+.5+a*.5,y+.5+b*.5,a])}
+ const kontur=new THREE.InstancedMesh(new THREE.BoxGeometry(1.3,.05,.3),new THREE.MeshBasicMaterial({color:'#ffffff'}),kanten.length),dreh=new THREE.Matrix4().makeRotationY(Math.PI/2);
+ kanten.forEach(([x,y,a],i)=>{m4.makeTranslation(x,.24,y);if(a)m4.multiply(dreh);kontur.setMatrixAt(i,m4)});kontur.frustumCulled=false;sc.add(kontur);
+ const edge=sticker(r);let hot=[];
+ const cam=new THREE.PerspectiveCamera(32,1,3,300),home={a:B.view??-.55,b:.8,z:1};let v={...home,pan:[0,0,0]},pts=[],now3=null,world=null,fresh=[],t0=0,balls=[],roll=0,dirty=true;
+ // Weg der Murmel: Mittelpunkte über der Rinne
+ const all=ways(B).map(w=>track(route(PARTS,w.start.uid,w.goal.uid,w.start.dir).pts.map(([x,y,z,k,l])=>[x,y,z-GAP,k,l])));if(B.crash)all.forEach(crash);
+ let prev=0;
+ const skin=['#e3261b','#1f5fe0','#0b8a43','#8a3fd0'].map(col=>{const c=document.createElement('canvas');c.width=256;c.height=128;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,256,128);x.fillStyle=col;for(let k=0;k<4;k++)x.fillRect(k*64,0,32,128);return new THREE.CanvasTexture(c)});
+ const axis=new THREE.Vector3(),turn=new THREE.Quaternion();
+ const put=({m:ball,way,run:q},ds)=>{const[i,f]=spot(way,q.s),a=way.p[i],b=way.p[i+1]||a,w=way.an[i],o=GAP*Math.sin(q.lean);
+  ball.position.set(a[0]+(b[0]-a[0])*f+Math.sin(w)*o,a[2]+(b[2]-a[2])*f+GAP*(1-Math.cos(q.lean)),a[1]+(b[1]-a[1])*f-Math.cos(w)*o);
+  if(ds){axis.set(Math.sin(w),0,-Math.cos(w));ball.quaternion.premultiply(turn.setFromAxisAngle(axis,ds/BR))}};
+ const show=i=>{if(world)sc.remove(world);world=new THREE.Group();fresh=[];hot=[];balls=[];
+  S.forEach((s,k)=>{if(i===0||i===DONE||k<i)s.parts.forEach(a=>{const now=k===i-1||i===0||i===DONE,g=place(a.part,a.pos[0],a.pos[1],a.pos[2]/3,a.rot/90,now&&i!==0&&i!==DONE?true:false);
+   if(i===0||i===DONE)g.traverse(o=>{if(o.isMesh)o.material.color.set(T[a.part].c)});
+   else if(now){hot.push(g);g.userData.y=g.position.y;fresh.push(g)}world.add(g)})});
+  if(i===DONE){balls=(B.race?all:[all[turnNo()]]).map((way,k)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.73,32,24),new THREE.MeshPhongMaterial({map:skin[k%4],shininess:90}));m.castShadow=true;world.add(m);const o={m,way,run:launch()};put(o,0);return o});if(!still)roll=performance.now()+500}else roll=0;
+  sc.add(world);t0=performance.now();v.z=1;v.pan=[0,0,0];
+  // Alles, was schon steht, soll ins Bild. Am Anfang mindestens 12 Noppen breit, damit ein Stein nicht riesig wirkt
+  pts=[];const a=[99,99],b=[0,0];S.forEach((s,k)=>{if(i===0||i===DONE||k<i)s.parts.forEach(q=>{const f=foot(q),z=q.pos[2]/3*H,t=z+T[q.part].h*H+.3;for(const x of[q.pos[0],q.pos[0]+f[0]])for(const y of[q.pos[1],q.pos[1]+f[1]]){pts.push([x,z,y],[x,t,y]);a[0]=Math.min(a[0],x);a[1]=Math.min(a[1],y);b[0]=Math.max(b[0],x);b[1]=Math.max(b[1],y)}})});
+  const e=[0,1].map(k=>Math.max(1,(12-b[k]+a[k])/2));for(const x of[a[0]-e[0],b[0]+e[0]])for(const y of[a[1]-e[1],b[1]+e[1]])pts.push([x,0,y]);
+  kontur.visible=i>0&&i<DONE;
+  // Am Anfang die ganze Platte zeigen, danach die Kontur, bei großen Bahnen später nur noch die gebauten Teile
+  if(i>0&&i<=2)for(const x of[px,px+32])for(const y of[py,py+32])pts.push([x,0,y]);
+  else if(i>0&&i<DONE&&(i<=4||Math.max(hi[0]-lo[0],hi[1]-lo[1])<=18))for(const x of[lo[0],hi[0]])for(const y of[lo[1],hi[1]])pts.push([x,0,y]);
+  moved();dirty=true};
+ const moved=()=>{$('#reset').hidden=v.a===home.a&&v.b===home.b&&v.z===1};
+ const loop=t=>{if(dead)return;requestAnimationFrame(loop);
+  if(fresh.length){const p=still?1:Math.min(1,(t-t0)/800),e=1-(1-p)**3;fresh.forEach(g=>g.position.y=g.userData.y+(1-e)*5);if(p>=1)fresh=[];dirty=true}
+  if(roll&&balls.length&&t>=roll){for(const o of balls){const s0=o.run.s;let left=Math.min(.1,(t-prev)/1000);
+   while(left>0&&!o.run.done){step(o.way,o.run,Math.min(left,1/480));left-=1/480}put(o,o.run.s-s0)}if(balls.every(o=>o.run.done))roll=0;dirty=true}
+  const dt=t-prev;prev=t;
+  if(!dirty||!pts.length)return;dirty=false;
+  // Ziel und Abstand so, dass bei jeder Drehung alles ins Bild passt. Sprünge werden weich
+  const g=aim(),k=still||!now3?1:1-Math.exp(-Math.min(dt,100)/90);now3=now3?now3.map((x,j)=>x+(g[j]-x)*k):g;if(now3.some((x,j)=>Math.abs(x-g[j])>.01))dirty=true;
+  const[x,y,z,d]=now3;cam.position.set(x+d*Math.cos(v.b)*Math.sin(v.a),y+d*Math.sin(v.b),z+d*Math.cos(v.b)*Math.cos(v.a));cam.lookAt(x,y,z);r.render(sc,cam);if(hot.length)edge.draw(sc,cam,hot)};
+ const axes=()=>[[Math.cos(v.b)*Math.sin(v.a),Math.sin(v.b),Math.cos(v.b)*Math.cos(v.a)],[Math.cos(v.a),0,-Math.sin(v.a)],[-Math.sin(v.b)*Math.sin(v.a),Math.cos(v.b),-Math.sin(v.b)*Math.cos(v.a)]];
+ const TAN=Math.tan(16*Math.PI/180),aim=()=>{const[f,rt,up]=axes(),dot=(p,q)=>p[0]*q[0]+p[1]*q[1]+p[2]*q[2],ty=TAN*.92,tx=TAN*.94*cam.aspect,l=pts.map(p=>[dot(p,rt),dot(p,up),dot(p,f)]);
+  let c=[0,1,2].map(k=>{const w=l.map(p=>p[k]);return(Math.min(...w)+Math.max(...w))/2}),d=0;
+  for(let n=0;n<6;n++){d=0;for(const p of l)d=Math.max(d,p[2]-c[2]+Math.abs(p[0]-c[0])/tx,p[2]-c[2]+Math.abs(p[1]-c[1])/ty);
+   for(const k of[0,1]){const w=l.map(p=>(p[k]-c[k])/(d-p[2]+c[2]));c[k]+=(Math.min(...w)+Math.max(...w))/2*d}}
+  return[0,1,2].map(k=>rt[k]*c[0]+up[k]*c[1]+f[k]*c[2]+v.pan[k]).concat(d*v.z)};
+ const size=new ResizeObserver(()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;r.setSize(w,h,false);edge.size(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();now3=null;dirty=true});size.observe(box);trash.push(()=>{size.disconnect();r.domElement.remove();r.dispose();r.forceContextLoss()});
+ // Ein Finger dreht, zwei Finger zoomen und schieben, Doppeltipp holt das neue Teil heran
+ const P=new Map(),el=r.domElement;let pinch=null,many=false,tap=0,way=0;
+ const shift=(x,y)=>{const[,rt,up]=axes(),k=2*TAN*(now3?now3[3]:40)/box.clientHeight;for(const j of[0,1,2])v.pan[j]+=(-rt[j]*x+up[j]*y)*k},
+  zoom=(q,x,y)=>{const z=Math.min(1,Math.max(.3,v.z*q)),b=box.getBoundingClientRect();q=z/v.z;shift(-(x-b.left-b.width/2)*(1-q),-(y-b.top-b.height/2)*(1-q));v.z=z;limit()},
+  limit=()=>{const m=(1-v.z)*22,n=Math.hypot(...v.pan);if(n>m)v.pan=v.pan.map(x=>x*m/n);moved();dirty=true},
+  near=()=>{if(v.z<1||!hot.length){v.z=1;v.pan=[0,0,0]}else{const c=[0,0,0];hot.forEach(g=>[g.position.x,g.position.y,g.position.z].forEach((x,k)=>c[k]+=x/hot.length));const g=aim();v.z=.5;v.pan=c.map((x,k)=>x-g[k])}limit()};
+ el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);if(!P.size){many=false;way=0}P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size>1)many=true;pinch=null};
+ el.onpointermove=e=>{const o=P.get(e.pointerId);if(!o)return;const q=[e.clientX,e.clientY];P.set(e.pointerId,q);way+=Math.hypot(q[0]-o[0],q[1]-o[1]);
+  if(P.size===1){if(many||way<6)return;v.a-=(q[0]-o[0])*.008;v.b=Math.min(1.45,Math.max(.2,v.b+(q[1]-o[1])*.006));moved();dirty=true}
+  else{const[a,b]=[...P.values()],n=[(a[0]+b[0])/2,(a[1]+b[1])/2,Math.hypot(a[0]-b[0],a[1]-b[1])];if(pinch){shift(n[0]-pinch[0],n[1]-pinch[1]);zoom(pinch[2]/Math.max(1,n[2]),n[0],n[1])}pinch=n}};
+ el.onpointerup=el.onpointercancel=e=>{P.delete(e.pointerId);pinch=null;if(e.type==='pointerup'&&!many&&way<6){if(e.timeStamp-tap<320){near();tap=0}else tap=e.timeStamp}};
+ el.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.0015),e.clientX,e.clientY)},{passive:false});
+ requestAnimationFrame(loop);
+ return{show,home:()=>{v={...home,pan:[0,0,0]};moved();dirty=true},roll:()=>{if(!balls.length)return;if(!B.race)balls[0].way=all[turnNo()];balls.forEach(o=>{o.run=launch();put(o,0)});roll=performance.now()+250;dirty=true}}}
+
+const img=k=>spin?`<canvas data-p="${k}" width="260" height="${k.startsWith('g:')?300:200}" aria-hidden="true"></canvas>`:'';
+const nav=(back,go,off)=>`<nav>${back?`<button id="back">${back}</button>`:''}${go?`<button id="next" class="go"${off?' disabled':''}>${go}</button>`:''}</nav>`;
+function panel(){
+ const i=st.i,el=$('#panel');$('#bar').innerHTML=`<i style="width:${(i+1)/(LAST+1)*100}%"></i>`;
+ document.body.classList.toggle('collect',i===1);
+ if(i===0)el.innerHTML=`<h2>Das wird eure Bahn</h2><p>${PARTS.length} Teile, ${S.length} Schritte. Dreht sie mit dem Finger und schaut sie euch von allen Seiten an.</p>${nav('','Teile suchen')}`;
+ else if(i===1)el.innerHTML=`<h2>Sucht diese ${PARTS.length} Teile</h2><p>${B.note||'Die Farbe ist egal, nur die Form zählt.'}</p><div class="parts${Object.keys(NEED).length>12?' four':''}">${Object.entries(NEED).map(([k,q])=>`<button data-k="${k}" aria-pressed="${st.got.includes(k)}">${img(k)}<b>${q}×</b>${T[k].n}</button>`).join('')}</div>${nav('Zurück','Losbauen')}`;
+ else if(i<LAST){const s=S[i-2],k=s.parts[0].part,zahl={};s.parts.forEach(a=>zahl[a.part]=(zahl[a.part]||0)+1);el.innerHTML=`<div class="step">${img(s.gruppe?'g:'+(i-2):k)}<div>${s.area?`<span class="area">${s.area}</span>`:''}<h2>${s.title}</h2><p>${Object.entries(zahl).map(([k,q])=>`${q}× ${T[k].n}`).join(', ')}. ${s.gruppe?'Erst zusammenstecken, dann hinstellen. ':''}${s.hint}</p></div></div>${i===2?`<small>Für Eltern: ${B.place||'Die weiße Linie zeigt, wie viel Platz die fertige Bahn braucht. Die genaue Stelle ist egal, sie muss nur ganz auf die Platte passen.'}</small>`:''}${nav('Zurück',i===LAST-1?'Fertig':'Weiter')}`}
+ else el.innerHTML=`<h2>Murmel los!</h2>
+  <p>${WAYS.length>2&&B.race?'Legt in jeden Start eine Murmel und stupst alle vier gleichzeitig an. In der Mitte sausen sie durcheinander!':B.crash?'Legt zwei Murmeln oben hinein und stupst sie gleichzeitig an. In der Mitte knallen sie zusammen!':B.race?'Legt zwei Murmeln oben hinein und stupst sie gleichzeitig an. Welche ist zuerst im Ziel?':MULTI?`Legt eine Murmel oben in die Kreuzung und stupst sie sanft <b>${WAYS[turnNo()].name}</b>. Sie kommt ${WAYS[turnNo()].end} an.`:'Legt eine Murmel oben hinein und stupst sie sanft an.'}</p>
+  <div class="row"><button id="roll">${WAYS.length>2&&B.race?'Murmeln':B.race?'Rennen':'Murmel'} zeigen</button><button id="built" class="mark" style="margin:0" aria-pressed="${built(B)}" aria-label="Als gebaut markieren">${STAR}${built(B)?'Gebaut':'Gebaut?'}</button></div>
+  <nav><button id="back">Zurück</button>${BAHNEN.length>1?'<button id="list" class="go">Zur Übersicht</button>':''}</nav>`;
+}
+const go=i=>{st.i=Math.min(LAST,Math.max(0,i));lap=0;save();panel();$('#panel').scrollTop=0;view&&view.show(st.i?st.i-1:0)};
+$('#panel').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.k){const k=b.dataset.k;st.got=st.got.includes(k)?st.got.filter(x=>x!==k):[...st.got,k];b.setAttribute('aria-pressed',st.got.includes(k));save();return}
+ if(b.id==='next')return go(st.i+1);else if(b.id==='back')return go(st.i-1);
+ if(b.id==='list'){location.hash='start';return}
+ if(b.id==='built'){setBuilt(B.id,!built(B));panel();$('#built').focus()}
+ else if(b.id==='roll'){lap++;if(MULTI){panel();$('#roll').focus()}view&&view.roll()}};
+$('#reset').onclick=()=>view&&view.home();
+try{spin=spinner();view=make3d()}catch(e){console.error(e);$('#msg').hidden=false;$('#reset').hidden=true}
+go(st.i);
+return()=>{dead=true;trash.forEach(f=>f());$('#panel').onclick=null;$('#panel').innerHTML=''}}
+
+start();
+}
+</script></body></html>
