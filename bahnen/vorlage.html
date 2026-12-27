@@ -45,7 +45,7 @@ nav{display:flex;gap:12px;margin-top:14px}nav button{min-height:64px;font-size:2
 .home header,.home #stage,.home main{display:none}
 #toHome{width:52px;padding:0;flex:none;display:grid;place-items:center;background:var(--bg)}#toHome svg{width:26px;fill:var(--ink)}
 #home{flex:1;overflow-y:auto;padding:14px max(16px,calc(50vw - 560px)) 28px}
-.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}#home h1{font-size:36px;font-weight:800}#count{font-weight:700}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}#home h1{font-size:clamp(24px,8.2vw,36px);font-weight:800}#count{font-weight:700}
 #filter{position:relative;z-index:5;display:flex;gap:6px;margin:8px 0 14px}
 #filter button{font:inherit;color:inherit;border:0;cursor:pointer}#filter button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 #filter .pill{display:flex;align-items:center;gap:5px;min-width:0;min-height:44px;padding:0 11px;border-radius:22px;background:var(--bg);font-weight:700;font-size:clamp(14px,4.2vw,17px);white-space:nowrap}
@@ -74,7 +74,7 @@ small{font-size:14px;display:block;margin-top:8px}
 @media(orientation:landscape) and (max-height:520px){body:not(.home){display:grid;grid-template:auto 1fr/1fr 1fr}header{grid-column:1/3}.collect main{grid-column:1/3;border-radius:26px 26px 0 0}.collect .parts{grid-template-columns:repeat(6,minmax(0,1fr))}main{max-height:none;border-radius:26px 0 0 0;padding:14px 16px}}
 </style></head><body>
 <div id="home" hidden>
-<div class="top"><h1>Murmelbahn</h1><p id="count" role="status"></p></div>
+<div class="top"><h1>Murmelbricks</h1><p id="count" role="status"></p></div>
 <div id="filter" role="group" aria-label="Bahnen filtern"></div>
 <div id="cards"></div>
 <p id="fuss"><b>Achtung:</b> Murmeln und kleine Steine können verschluckt werden. Nicht für Kinder unter 3 Jahren.<br><a href="hinweise.html">Hinweise für Eltern, Datenschutz und Lizenzen</a></p>

@@ -118,10 +118,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const sims = rs.map(r => simulate(r, b.crash)), s = sims.find(s => !(s.rest <= 1.5) || s.t >= 30) || sims[0];
     if (!(s.rest <= 1.5) || s.t >= 30) { console.error(`${b.id}: Murmel bleibt in der Animation ${s.rest.toFixed(1)} Noppen vor dem Ziel stehen`); process.exitCode = 1; continue; }
     const sicht = blicke(b, T, foot); b.blick = sicht.blick; b.abstand = sicht.abstand; gut.push(b);
-    page(b.id, `Murmelbahn: ${b.name}`, `Bauanleitung für die Murmelbahn „${b.name}“ aus ${parts.length} Klemmbausteinen, Schritt für Schritt in drehbarem 3D. Erst Teile sammeln und abhaken, dann bauen und am Ende die Murmel rollen lassen. Bunte, kindgerechte Seite fürs Handy, ähnlich einem Bauheft für Bausteine.`, [b]);
+    page(b.id, `Murmelbricks: ${b.name}`, `Bauanleitung für die Murmelbahn „${b.name}“ aus ${parts.length} Klemmbausteinen, Schritt für Schritt in drehbarem 3D. Erst Teile sammeln und abhaken, dann bauen und am Ende die Murmel rollen lassen. Bunte, kindgerechte Seite fürs Handy, ähnlich einem Bauheft für Bausteine.`, [b]);
     console.log(`${b.id} „${b.name}“ ok: ${parts.length} Teile, ${b.steps.length} Schritte, ${sims.map(s => `Lauf ${s.t.toFixed(1)} s, Tempo ${s.vmin.toFixed(1)} bis ${s.vmax.toFixed(1)}`).join(' | ')}, schlecht zu sehen ${sicht.vorher} -> ${sicht.nachher}`);
   }
   // Die App: Startbildschirm mit allen Bahnen
-  page('index', 'Murmelbahn', `App mit ${gut.length} Murmelbahnen aus Klemmbausteinen zum Nachbauen. Auf dem Startbildschirm drehen sich alle Bahnen in 3D, man filtert nach Stufe und Besonderheiten und markiert gebaute Bahnen mit einem Stern. Jede Bahn öffnet eine Anleitung Schritt für Schritt mit Teileliste, drehbarem Modell und rollender Murmel. Bunt und kindgerecht fürs Handy, wie ein Bauheft.`, gut);
+  page('index', 'Murmelbricks', `App mit ${gut.length} Murmelbahnen aus Klemmbausteinen zum Nachbauen. Auf dem Startbildschirm drehen sich alle Bahnen in 3D, man filtert nach Stufe und Besonderheiten und markiert gebaute Bahnen mit einem Stern. Jede Bahn öffnet eine Anleitung Schritt für Schritt mit Teileliste, drehbarem Modell und rollender Murmel. Bunt und kindgerecht fürs Handy, wie ein Bauheft.`, gut);
   console.log(`App mit ${gut.length} Bahnen: fertig/index.html`);
 }

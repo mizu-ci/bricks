@@ -1,10 +1,10 @@
-# Spec: Murmelbahn-App (Arbeitstitel)
+# Spec: Murmelbricks
 
 | | |
 |---|---|
 | **Status** | Entwurf |
 | **Owner** | Mizu |
-| **Version** | 0.70 |
+| **Version** | 0.71 |
 | **Referenzen** | Foto der Teileliste aus dem Anleitungsheft (504er-Set) |
 
 > Mit **[Annahme]** markierte Punkte sind Vorschläge und noch nicht bestätigt.
@@ -80,6 +80,7 @@ Als Elternteil möchte ich vorab sehen, welche Teile nötig sind, damit ich wei�
 | D35 | Stehen neue Teile am Boden nicht direkt an anderen, leuchten die freien Noppen bis zum nächsten Teil gelb, dazu ein Schild mit der Anzahl. Höchstens eine Strecke längs und eine quer, höchstens 10 Noppen, nur wenn sie in der Ansicht des Schritts sichtbar ist. Nach dem Überblick fährt die Kamera an die Einbaustelle heran. Berechnet in `blick.mjs` | Kinder zählen auf der echten Platte dieselben Noppen ab | Abstand nur als Text |
 | D36 | Schrift und 3D-Bibliothek werden mit der Seite ausgeliefert (`bahnen/fremd/`), mit Lizenztexten | Keine Anfragen an Google oder Cloudflare, Datenschutz | Einbindung über fremde Server |
 | D37 | Seite `hinweise.html` mit Murmel-Warnung, Herstellerhinweis, Datenschutz und Lizenzen, verlinkt auf dem Startbildschirm. Kein Impressum | Privates Projekt ohne Werbung, Owner trägt das Restrisiko | Impressum mit Name und Anschrift |
+| D38 | Die App heißt „Murmelbricks“. Repo und Adresse bleiben `bricks` | Wunsch vom Owner, in kurzer Websuche kein gleichnamiges Produkt gefunden, Markenregister nicht geprüft | Murmelix, Murmelbau, Rollimurmel, Murmelkurve |
 
 ## 5. Struktur
 
@@ -345,7 +346,7 @@ S1 bis S5 laufen nur in der Testumgebung. In S2 wird eine Bahn real nachgebaut, 
 | F3 | Welcher Anbieter für die Stimme, mit Rechten zur öffentlichen Nutzung? | Claude schlägt vor, Owner entscheidet | vor S4 |
 | F4 | Welches Smartphone ist das Testgerät? | Owner | vor S2 |
 | F5 | Hoster beantwortet: GitHub-Seite (D29). Offen: eigene Domain? | Owner | vor S6 |
-| F6 | Endgültiger Name der App? | Owner | vor S6 |
+| F6 | Beantwortet: Murmelbricks (D38) | – | erledigt |
 | F7 | Beantwortet: ohne Impressum, Datenschutz und Hinweise nach D37 | – | erledigt |
 | F8 | Restliche Annahmen bestätigen: Erfolgskriterium (3), Tippflächen (8), Performance (10) | Owner | vor S2 |
 | F9 | Beantwortet: Die Murmel rollt aus dem Trichter, wenn die Füße 2 Steine über der Grundfläche der Rinne stehen | – | erledigt |
@@ -361,6 +362,7 @@ S1 bis S5 laufen nur in der Testumgebung. In S2 wird eine Bahn real nachgebaut, 
 
 | Datum | Version | Änderung | Grund |
 |---|---|---|---|
+| 2026-12-27 | 0.71 | D38: Name „Murmelbricks“, F6 beantwortet | Entscheidung vom Owner |
 | 2026-12-27 | 0.70 | D36, D37: Schrift und 3D-Bibliothek liegen bei, Hinweisseite mit Murmel-Warnung, Datenschutz und Lizenzen, vorerst ohne Impressum. Repo öffentlich. AC3 und AC15 angepasst, F7 beantwortet | Entscheidung vom Owner |
 | 2026-12-27 | 0.69 | D33: Teilebox ohne Namen, dafür Bild und Anzahl größer | Hinweis vom Owner: Kinder können die Namen nicht lesen |
 | 2026-12-27 | 0.68 | D35: Abstand zu stehenden Teilen mit gelben Noppen und Zahl | Wunsch vom Owner |

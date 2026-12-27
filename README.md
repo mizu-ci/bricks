@@ -1,4 +1,4 @@
-# bricks
+# Murmelbricks
 
 Murmelbahnen aus Klemmbausteinen für Kinder zum Nachbauen, Schritt für Schritt in drehbarem 3D.
 
