@@ -3,8 +3,10 @@
 <title>Murmelbahn Testbahn</title>
 <meta name="claude:search" content="Bauanleitung für eine kleine Murmelbahn aus 10 Klemmbausteinen, Schritt für Schritt in drehbarem 3D. Erst Teile sammeln und abhaken, dann bauen, danach 10 Testläufe mit der Murmel zählen und das Ergebnis kopieren. Bunte, kindgerechte Seite fürs Handy, ähnlich einem Bauheft für Bausteine.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:'Baloo 2';font-weight:500;font-display:swap;src:url(../bahnen/fremd/baloo-2-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Baloo 2';font-weight:700;font-display:swap;src:url(../bahnen/fremd/baloo-2-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Baloo 2';font-weight:800;font-display:swap;src:url(../bahnen/fremd/baloo-2-latin-800-normal.woff2) format('woff2')}
 :root{color-scheme:light dark;--sky:light-dark(#58b8f5,#123e63);--bg:light-dark(#fff,#0d2233);--ink:light-dark(#12293d,#f3f8fc);--soft:light-dark(#e4f3fe,#1b3d58);--go:#e3261b;--ok:light-dark(#0b7a3b,#5fd08f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -37,7 +39,7 @@ small{font-size:14px;display:block;margin-top:8px}
 <header><h1>Testbahn</h1><div id="bar" aria-hidden="true"></div></header>
 <div id="stage"><div id="msg">3D wird geladen …</div><button id="reset">Ansicht zurück</button></div>
 <main id="panel" aria-live="polite"></main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../bahnen/fremd/three.min.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s), H=1.2, R=.85;

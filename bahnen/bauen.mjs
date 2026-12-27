@@ -1,7 +1,7 @@
 // Prüft alle bahn-*.json gegen R1 bis R9 (SPEC.md, 6.4) und baut daraus je eine Seite in fertig/.
 // Aufruf: node bahnen/bauen.mjs
 import { blicke } from './blick.mjs';
-import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, cpSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 const dir = fileURLToPath(new URL('.', import.meta.url)), read = f => readFileSync(dir + f, 'utf8');
 const kern = read('kern.js');
@@ -107,7 +107,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   // Skript der Vorlage muss lesbar sein, sonst bleibt die Seite leer. new Function führt nichts aus
   new Function(read('vorlage.html').match(/<script>([\s\S]*)<\/script>/)[1].replace('/*KERN*/', () => kern));
   const gut = [], js = b => JSON.stringify(b);
-  const page = (file, titel, suche, list) => writeFileSync(dir + `fertig/${file}.html`, read('vorlage.html').replace('/*KERN*/', () => kern).replace('/*BAHNEN*/[]', () => js(list)).replaceAll('%TITEL%', titel).replaceAll('%SUCHE%', suche));
+  // Schrift und 3D-Bibliothek liegen bei, die Seite lädt nichts von fremden Servern (D36)
+  const schrift = [500, 700, 800].map(w => `@font-face{font-family:"Baloo 2";font-weight:${w};font-display:swap;src:url(fremd/baloo-2-latin-${w}-normal.woff2) format("woff2")}`).join('\n');
+  cpSync(dir + 'fremd', dir + 'fertig/fremd', { recursive: true });
+  writeFileSync(dir + 'fertig/hinweise.html', read('hinweise.html').replace('/*SCHRIFT*/', schrift));
+  const page = (file, titel, suche, list) => writeFileSync(dir + `fertig/${file}.html`, read('vorlage.html').replace('/*SCHRIFT*/', schrift).replace('/*KERN*/', () => kern).replace('/*BAHNEN*/[]', () => js(list)).replaceAll('%TITEL%', titel).replaceAll('%SUCHE%', suche));
   for (const f of readdirSync(dir).filter(f => /^bahn-\d+\.json$/.test(f)).sort()) {
     const b = JSON.parse(read(f)), { err, parts, rs } = check(b);
     if (err.length) { console.error(err.join('\n')); process.exitCode = 1; continue; }

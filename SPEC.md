@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Entwurf |
 | **Owner** | Mizu |
-| **Version** | 0.69 |
+| **Version** | 0.70 |
 | **Referenzen** | Foto der Teileliste aus dem Anleitungsheft (504er-Set) |
 
 > Mit **[Annahme]** markierte Punkte sind Vorschläge und noch nicht bestätigt.
@@ -78,6 +78,8 @@ Als Elternteil möchte ich vorab sehen, welche Teile nötig sind, damit ich wei�
 | D33 | Schritte mit Fenster „Erst bauen“ zeigen unter dem Titel eine Teilebox: jedes benötigte Teil als Bild mit Anzahl (der Name nur für Vorleseprogramme), statt der Aufzählung im Text | Kinder können die Teile vor dem Bauen selbst heraussuchen, ohne zu lesen | Aufzählung nur als Text |
 | D34 | Bis 700 px Breite oder 520 px Höhe wird ein Schritt mit Objekt auf zwei Seiten gezeigt: „Erst bauen“ mit dem Objekt über das ganze Bild und der Teilebox, nach „Weiter“ dann „Jetzt einbauen“ mit der Bahn. Auf größeren Bildschirmen bleibt es bei einer Seite mit Fenster. Die Schrittzahl der Bahn ändert sich nicht | Objekt und Zahlen waren im Fenster zu klein | Fenster nur vergrößern, verdeckt die Bahn |
 | D35 | Stehen neue Teile am Boden nicht direkt an anderen, leuchten die freien Noppen bis zum nächsten Teil gelb, dazu ein Schild mit der Anzahl. Höchstens eine Strecke längs und eine quer, höchstens 10 Noppen, nur wenn sie in der Ansicht des Schritts sichtbar ist. Nach dem Überblick fährt die Kamera an die Einbaustelle heran. Berechnet in `blick.mjs` | Kinder zählen auf der echten Platte dieselben Noppen ab | Abstand nur als Text |
+| D36 | Schrift und 3D-Bibliothek werden mit der Seite ausgeliefert (`bahnen/fremd/`), mit Lizenztexten | Keine Anfragen an Google oder Cloudflare, Datenschutz | Einbindung über fremde Server |
+| D37 | Seite `hinweise.html` mit Murmel-Warnung, Herstellerhinweis, Datenschutz und Lizenzen, verlinkt auf dem Startbildschirm. Kein Impressum | Privates Projekt ohne Werbung, Owner trägt das Restrisiko | Impressum mit Name und Anschrift |
 
 ## 5. Struktur
 
@@ -196,7 +198,7 @@ Alle Felder sind Pflicht, Listen dürfen leer sein. `role` ist `in`, `out` oder 
 - `routes` (optional, statt `start` und `goal`): mehrere Wege, je mit `name` (Richtung für die Testanleitung), `end` (Ziel im Text), `start` und `goal`. `start.dir` ist die Richtung `[x, y]`, in die die Murmel aus einer Kreuzung gestupst wird. Im Realtest kommen die Wege abwechselnd dran, 10 Läufe insgesamt. Mit `race: true` starten alle Wege gleichzeitig, ein Lauf zählt nur, wenn alle Murmeln ankommen.
 - `pos`: Ecke der gedrehten Grundfläche mit den kleinsten Werten für `x` und `y`. `rot`: 0, 90, 180 oder 270 Grad im Uhrzeigersinn, von oben gesehen. `status`: `draft` oder `approved`.
 - `realTest` enthält nach dem Nachbauen Datum und Ergebnis (`runs`, `successes`), keine Namen.
-- Nur Bahnen mit `approved` kommen in den öffentlichen Build.
+- Der öffentliche Build enthält alle Bahnen. Bahnen mit `draft` tragen den Vermerk „Neu, noch nicht getestet“.
 
 ### 6.4 Prüfregeln für Bahnen
 
@@ -280,7 +282,7 @@ Gespeichert werden nur im Browser: Ton an/aus, letzter Schritt je Bahn, gebaute 
 |---|---|
 | AC1 | Der Katalog enthält 17 Bauteiltypen mit zusammen 504 Teilen und allen Pflichtfeldern |
 | AC2 | Eine Bahn, die gegen eine Regel R1 bis R12 verstößt, lässt den Build fehlschlagen und nennt Bahn, Schritt und Regel |
-| AC3 | Der öffentliche Build enthält genau 9 Bahnen der Stufen 1 bis 3, 3 je Stufe, und mindestens 1 der Stufe 4, alle `approved` |
+| AC3 | Der öffentliche Build enthält mindestens 9 Bahnen der Stufen 1 bis 3 und mindestens 1 der Stufe 4. Bahnen ohne `approved` sind als nicht getestet gekennzeichnet |
 | AC4 | Jede freigegebene Bahn wurde real nachgebaut, die Murmel erreicht in mindestens 9 von 10 Läufen das Ziel |
 | AC5 | Auswahl, Vorschau, Sammeln, Bauen und Fertig sind ohne Text verständlich und bedienbar |
 | AC6 | Jeder Schritt zeigt genau die neuen Teile hervorgehoben, Vor und Zurück ergeben den richtigen Bauzustand |
@@ -292,7 +294,7 @@ Gespeichert werden nur im Browser: Ton an/aus, letzter Schritt je Bahn, gebaute 
 | AC12 | Alle Tippflächen im Kinderbereich sind bei 360 px Breite mindestens 64 x 64 px groß |
 | AC13 | Die App sendet keine Anfragen an fremde Domains und setzt keine Cookies |
 | AC14 | Die Performance-Werte aus Abschnitt 10 werden eingehalten |
-| AC15 | Impressum, Datenschutz und Murmel-Warnung sind mit höchstens 2 Tipps ab der Auswahl erreichbar |
+| AC15 | Datenschutz und Murmel-Warnung sind mit höchstens 2 Tipps ab der Auswahl erreichbar |
 | AC16 | Fehlt 3D oder scheitert das Laden, erscheint die Fehleransicht aus Abschnitt 7 |
 
 ## 12. Testfälle
@@ -304,7 +306,7 @@ Alle Testfälle starten rot.
 | TC-01 | AC1 | Unit | Schema, Anzahl Typen und Summe des Katalogs |
 | TC-02 | AC2 | Unit | Je Regel eine gültige und eine ungültige Beispielbahn |
 | TC-03 | AC2 | Integration | Build mit fehlerhafter Bahn bricht mit vollständiger Meldung ab |
-| TC-04 | AC3 | Integration | Anzahl, Stufen und Status im Build, `draft` fehlt |
+| TC-04 | AC3 | Integration | Anzahl und Stufen im Build, `draft` trägt den Vermerk |
 | TC-05 | AC4 | Manuell | Nachbauen und 10 Läufe je Bahn, Ergebnis in `realTest` |
 | TC-06 | AC5 | Manuell | Kind der Zielgruppe bedient eine Bahn der Stufe 1 von Auswahl bis Fertig |
 | TC-07 | AC6 | Integration | Alle Schritte vor und zurück, Teile je Zustand vergleichen |
@@ -316,7 +318,7 @@ Alle Testfälle starten rot.
 | TC-13 | AC12 | Integration | Größe aller Tippflächen bei 360 px messen |
 | TC-14 | AC13 | Integration | Netzwerk und Cookies über einen kompletten Durchlauf prüfen |
 | TC-15 | AC14 | Manuell | Ladezeit, Paketgröße und Bildrate messen |
-| TC-16 | AC15 | Integration | Wege zu den drei Inhalten zählen |
+| TC-16 | AC15 | Integration | Wege zu beiden Inhalten zählen |
 | TC-17 | AC16 | Integration | 3D abschalten, Bahndatei blockieren |
 
 ## 13. Implementierungsplan
@@ -344,7 +346,7 @@ S1 bis S5 laufen nur in der Testumgebung. In S2 wird eine Bahn real nachgebaut, 
 | F4 | Welches Smartphone ist das Testgerät? | Owner | vor S2 |
 | F5 | Hoster beantwortet: GitHub-Seite (D29). Offen: eigene Domain? | Owner | vor S6 |
 | F6 | Endgültiger Name der App? | Owner | vor S6 |
-| F7 | Angaben für Impressum und Datenschutz, rechtliche Prüfung nötig? | Owner | vor S6 |
+| F7 | Beantwortet: ohne Impressum, Datenschutz und Hinweise nach D37 | – | erledigt |
 | F8 | Restliche Annahmen bestätigen: Erfolgskriterium (3), Tippflächen (8), Performance (10) | Owner | vor S2 |
 | F9 | Beantwortet: Die Murmel rollt aus dem Trichter, wenn die Füße 2 Steine über der Grundfläche der Rinne stehen | – | erledigt |
 
@@ -359,6 +361,7 @@ S1 bis S5 laufen nur in der Testumgebung. In S2 wird eine Bahn real nachgebaut, 
 
 | Datum | Version | Änderung | Grund |
 |---|---|---|---|
+| 2026-12-27 | 0.70 | D36, D37: Schrift und 3D-Bibliothek liegen bei, Hinweisseite mit Murmel-Warnung, Datenschutz und Lizenzen, vorerst ohne Impressum. Repo öffentlich. AC3 und AC15 angepasst, F7 beantwortet | Entscheidung vom Owner |
 | 2026-12-27 | 0.69 | D33: Teilebox ohne Namen, dafür Bild und Anzahl größer | Hinweis vom Owner: Kinder können die Namen nicht lesen |
 | 2026-12-27 | 0.68 | D35: Abstand zu stehenden Teilen mit gelben Noppen und Zahl | Wunsch vom Owner |
 | 2026-12-27 | 0.67 | D30, D32: Das Objekt dreht sich langsam (18 s je Runde), Rahmen überlappen nicht mehr und verschwinden im zusammengesteckten Zustand | Hinweis vom Owner |

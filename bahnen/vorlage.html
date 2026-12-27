@@ -3,8 +3,9 @@
 <title>%TITEL%</title>
 <meta name="claude:search" content="%SUCHE%">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
+/*SCHRIFT*/
+#fuss{margin:26px 0 6px;font-size:16px}#fuss b{font-weight:800}#fuss a{color:inherit;text-underline-offset:3px;display:inline-block;padding:10px 0}
 :root{color-scheme:light dark;--sky:light-dark(#58b8f5,#123e63);--bg:light-dark(#fff,#0d2233);--ink:light-dark(#12293d,#f3f8fc);--soft:light-dark(#e4f3fe,#1b3d58);--go:#e3261b;--ok:light-dark(#0b7a3b,#5fd08f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -76,11 +77,12 @@ small{font-size:14px;display:block;margin-top:8px}
 <div class="top"><h1>Murmelbahn</h1><p id="count" role="status"></p></div>
 <div id="filter" role="group" aria-label="Bahnen filtern"></div>
 <div id="cards"></div>
+<p id="fuss"><b>Achtung:</b> Murmeln und kleine Steine können verschluckt werden. Nicht für Kinder unter 3 Jahren.<br><a href="hinweise.html">Hinweise für Eltern, Datenschutz und Lizenzen</a></p>
 </div>
 <header><h1 id="name"></h1><div id="bar" aria-hidden="true"></div><button id="toHome" aria-label="Bahn schließen, zurück zur Übersicht" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></button></header>
 <div id="stage"><div id="msg" hidden>3D geht auf diesem Gerät leider nicht. Die Texte unten führen trotzdem durch alle Schritte.</div><svg id="rahmen" aria-hidden="true"></svg><div id="zahl" aria-hidden="true"></div><svg id="pfeil" aria-hidden="true" hidden><path stroke="#12293d" stroke-width="8"/><path stroke="#fff" stroke-width="4"/></svg><div id="bau" aria-hidden="true" hidden></div><button id="reset">Ansicht zurück</button></div>
 <main id="panel" aria-live="polite"></main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="fremd/three.min.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
