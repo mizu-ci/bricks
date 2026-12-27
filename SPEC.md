@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Entwurf |
 | **Owner** | Mizu |
-| **Version** | 0.59 |
+| **Version** | 0.60 |
 | **Referenzen** | Foto der Teileliste aus dem Anleitungsheft (504er-Set) |
 
 > Mit **[Annahme]** markierte Punkte sind Vorschläge und noch nicht bestätigt.
@@ -72,6 +72,7 @@ Als Elternteil möchte ich vorab sehen, welche Teile nötig sind, damit ich wei�
 | D27 | Treppen: Rinnen dürfen eine Platte tiefer anschließen (`p` im Entwurf). In der Simulation bleiben 30 % des Schwungs der Stufe **[Annahme]** | Idee vom Owner. Lange flache Bahnen rollen weiter, ohne eine ganze Rampe zu brauchen | Nur Rampen, flache Strecken mit Risiko |
 | D28 | Ab Stufe 5 Baugruppen: Kleine Einzelobjekte (Säule mit Rampe, Bogen mit zwei Säulen, Trichter mit zwei Säulen, Kreisel) werden erst einzeln gebaut und dann als Ganzes eingesetzt. Wegsteine und Turmringe sind je ein Schritt. Bei Bögen entfällt der Abstandsstein | Wunsch vom Owner: weniger Schritte, geht schneller | Ein Schritt je Säule und Teil |
 | D29 | Code im GitHub-Repo `bricks`, die App als GitHub-Seite (GitHub Pages), gebaut per GitHub Actions | Wunsch vom Owner | Anderer statischer Hoster |
+| D30 | Baugruppen bekommen oben im 3D-Bild ein Fenster „Erst bauen“: Die Teile sind auseinandergezogen und stecken sich zusammen. Ein Pfeil zeigt auf die Einbaustelle. Das Fenster steht auf der Seite, auf der das Objekt nicht steht. Die kleine Vorschau unten entfällt in diesen Schritten | Kinder sehen, was sie bauen und wohin es kommt | Nur kleine Vorschau neben dem Text |
 
 ## 5. Struktur
 
@@ -353,6 +354,7 @@ S1 bis S5 laufen nur in der Testumgebung. In S2 wird eine Bahn real nachgebaut, 
 
 | Datum | Version | Änderung | Grund |
 |---|---|---|---|
+| 2026-12-27 | 0.60 | D30: Fenster „Erst bauen“ mit Pfeil zur Einbaustelle bei Baugruppen | Wunsch vom Owner: Einzelteile und Einbaustelle im Hauptbild zeigen |
 | 2026-12-27 | 0.59 | `bahn-20`: Auslauf mit zehn weiteren Geraden bis in die Ecke statt Wegsteinen (`rev: 4`). D28 erweitert: Wege, flache Bahnstücke, Treppen, Trichter mit drei Säulen, Rampe mit Start sind ab Stufe 5 je ein Schritt (`satz`). Im Hochhaus nur am Boden, weiter oben verdecken sich die Steine | Hinweise vom Owner: Murmel rollt am Ende deutlich weiter, noch mehr Schritte sparen |
 | 2026-12-27 | 0.58 | D27 Treppen aus Platten, D28 Baugruppen ab Stufe 5 (R5, R7), D29 Repo und GitHub-Seite. `bahn-20` ist jetzt die „Bergbahn“, eine lange Bahn statt zwei (`rev: 2`). `bahn-16` bis `bahn-19` mit weniger Schritten, alte Zwischenstände werden umgerechnet (`umzug`) | Wünsche vom Owner |
 | 2026-12-27 | 0.57 | Entwurf von `bahn-20` „Bergrennen“ (Stufe 6, Anhang): zwei lange Bahnen ineinander, Regelprüfung schneller | Wunsch vom Owner: noch eine Stufe 6 |

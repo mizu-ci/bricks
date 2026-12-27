@@ -15,6 +15,10 @@ h1{font-size:21px;line-height:1.1;margin:0;flex:none}
 #bar{flex:1;height:12px;border-radius:6px;background:rgba(255,255,255,.45);overflow:hidden}#bar i{display:block;height:100%;border-radius:6px;background:var(--go)}
 #stage{flex:1 1 0;min-height:150px;position:relative}
 #stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#bau{position:absolute;left:12px;top:2px;width:clamp(112px,36%,190px);max-height:calc(100% - 10px);aspect-ratio:26/33;display:flex;flex-direction:column;background:var(--bg);border-radius:20px;box-shadow:0 4px 16px #0004;pointer-events:none;overflow:hidden}
+#bau.re{left:auto;right:12px}#bau.re~#reset{right:auto;left:14px}
+#bau b{font-size:15px;line-height:1;padding:9px 10px 0;text-align:center}#bau canvas{position:static;flex:1;min-height:0;width:100%;height:auto;object-fit:contain}
+#pfeil{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke-linecap:round;stroke-linejoin:round}#bau[hidden],#pfeil[hidden]{display:none}
 #reset{position:absolute;right:14px;top:4px;min-height:44px;padding:0 14px;font-size:15px;background:var(--bg);color:var(--ink)}
 #msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px}
 main{background:var(--bg);border-radius:26px 26px 0 0;padding:16px max(16px,calc(50vw - 340px)) 16px;max-height:68%;overflow-y:auto}
@@ -70,7 +74,7 @@ small{font-size:14px;display:block;margin-top:8px}
 <div id="cards"></div>
 </div>
 <header><h1 id="name"></h1><div id="bar" aria-hidden="true"></div><button id="toHome" aria-label="Bahn schließen, zurück zur Übersicht" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></button></header>
-<div id="stage"><div id="msg" hidden>3D geht auf diesem Gerät leider nicht. Die Texte unten führen trotzdem durch alle Schritte.</div><button id="reset">Ansicht zurück</button></div>
+<div id="stage"><div id="msg" hidden>3D geht auf diesem Gerät leider nicht. Die Texte unten führen trotzdem durch alle Schritte.</div><svg id="pfeil" aria-hidden="true" hidden><path stroke="#12293d" stroke-width="8"/><path stroke="#fff" stroke-width="4"/></svg><div id="bau" aria-hidden="true" hidden></div><button id="reset">Ansicht zurück</button></div>
 <main id="panel" aria-live="polite"></main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -267,6 +271,9 @@ function start(){
 
 // Eine Bahn bauen. Gibt eine Funktion zurück, die alles wieder aufräumt
 function openTrack(B){
+// Bauschritt mit kleinem Objekt: bekommt oben ein eigenes Fenster mit den Einzelteilen
+const objekt=s=>!!s&&(s.gruppe||s.satz&&s.parts.some(a=>/^(brick|plate)/.test(a.part))&&s.parts.some(a=>!/^(brick|plate)/.test(a.part)));
+let bauZeit=0;
 detail(1);$('#name').textContent=B.name;$('#msg').hidden=true;$('#reset').hidden=true;
 const trash=[];let dead=false;
 const S=B.steps, PARTS=S.flatMap(s=>s.parts), NEED={};PARTS.forEach(a=>NEED[a.part]=(NEED[a.part]||0)+1);
@@ -290,9 +297,19 @@ function spinner(){
   const l=S[i].parts,s=new THREE.Scene(),g=new THREE.Group(),lo=[99,99,999],hi=[0,0,0];l.forEach(a=>{const f=foot(a);for(const k of[0,1]){lo[k]=Math.min(lo[k],a.pos[k]);hi[k]=Math.max(hi[k],a.pos[k]+f[k])}lo[2]=Math.min(lo[2],a.pos[2]);hi[2]=Math.max(hi[2],a.pos[2]+T[a.part].h*3)});
   const h=(hi[2]-lo[2])/3*H,m=[(lo[0]+hi[0])/2,(lo[1]+hi[1])/2],q=Math.hypot(hi[0]-lo[0],hi[1]-lo[1])/2;l.forEach(a=>g.add(place(a.part,a.pos[0]-m[0],a.pos[1]-m[1],(a.pos[2]-lo[2])/3,a.rot/90,true)));
   const c=new THREE.PerspectiveCamera(26,W/QG,.1,199),t=Math.tan(13*Math.PI/180),d=Math.max((h*.45+q*.62)/t,q/(t*W/QG))*1.04+q;lights(s);s.add(g);c.position.set(-.33*d,h/2+.5*d,.8*d);c.lookAt(0,h/2,0);return sc['g:'+i]={s,g,c}};
+ // Bauteile auseinandergezogen, stecken sich dann zusammen. Blickrichtung wie im großen Bild
+ const fenster=i=>{for(const k in sc)if(k[0]==='x'){sc[k].s.traverse(o=>o.material&&o.material.dispose());delete sc[k]}
+  const l=[...S[i].parts].sort((a,b)=>a.pos[2]-b.pos[2]),s=new THREE.Scene(),g=new THREE.Group(),lo=[99,99,999],hi=[0,0,0],box=a=>{const f=foot(a);return[a.pos[0],a.pos[1],a.pos[0]+f[0],a.pos[1]+f[1]]};
+  l.forEach(a=>{const f=box(a);for(const k of[0,1]){lo[k]=Math.min(lo[k],f[k]);hi[k]=Math.max(hi[k],f[k+2])}lo[2]=Math.min(lo[2],a.pos[2]);hi[2]=Math.max(hi[2],a.pos[2]+T[a.part].h*3)});
+  const m=[(lo[0]+hi[0])/2,(lo[1]+hi[1])/2],luft=[],h0=(hi[2]-lo[2])/3*H,luecke=Math.max(1.5,h0*.16);
+  l.forEach((a,k)=>{const p=box(a);let u=0;for(let j=0;j<k;j++){const c=l[j],q=box(c);if(c.pos[2]+Math.round(T[c.part].h*3)===a.pos[2]&&[0,1].every(n=>Math.min(p[n+2],q[n+2])>Math.max(p[n],q[n])))u=Math.max(u,luft[j]+(c.part===a.part&&T[a.part].h<=1?.22:luecke))}luft.push(u);
+   const o=place(a.part,a.pos[0]-m[0],a.pos[1]-m[1],(a.pos[2]-lo[2])/3,a.rot/90,true);o.userData.y0=o.position.y;g.add(o)});
+  const h=Math.max(...l.map((a,k)=>(a.pos[2]-lo[2]+T[a.part].h*3)/3*H+luft[k])),q=Math.hypot(hi[0]-lo[0],hi[1]-lo[1])/2,c=new THREE.PerspectiveCamera(26,W/QG,.1,299),t=Math.tan(13*Math.PI/180),d=Math.max((h*.45+q*.55)/t,q/(t*W/QG))*1.05+q*.6;lights(s);s.add(g);
+  return sc['x:'+i]={s,g,c,vor:now=>{const w=view?view.winkel():-.55,z=still?0:((now-bauZeit)/1000)%6,e=still?1:z<1.1?1:z<2.1?1-sm((z-1.1)):z<5.5?0:sm((z-5.5)*2),mitte=(h0+(h-h0)*e)/2;
+   g.children.forEach((o,k)=>{o.position.y=o.userData.y0+luft[k]*e});c.position.set(d*.86*Math.sin(w),mitte+d*.5,d*.86*Math.cos(w));c.lookAt(0,mitte,0)}}};
  let last=-99;const tick=t=>{if(dead)return;requestAnimationFrame(tick);if(t-last<32)return;last=t;
   document.querySelectorAll('canvas[data-p]').forEach(cv=>{if(still&&cv.dataset.done)return;cv.dataset.done=1;
-   const p=cv.dataset.p,o=sc[p]||gruppe(+p.slice(2)),x=cv.getContext('2d'),h=cv.height;o.g.rotation.y=still?0:t/6000*Math.PI*2;r.setViewport(0,0,W,h);r.render(o.s,o.c);x.clearRect(0,0,W,h);x.drawImage(r.domElement,0,QG-h,W,h,0,0,W,h)})};
+   const p=cv.dataset.p,o=sc[p]||(p[0]==='x'?fenster:gruppe)(+p.slice(2)),x=cv.getContext('2d'),h=cv.height;if(o.vor)o.vor(t);else o.g.rotation.y=still?0:t/6000*Math.PI*2;r.setViewport(0,0,W,h);r.render(o.s,o.c);x.clearRect(0,0,W,h);x.drawImage(r.domElement,0,QG-h,W,h,0,0,W,h)})};
  requestAnimationFrame(tick);return true}
 
 function make3d(){
@@ -324,35 +341,44 @@ function make3d(){
  const put=({m:ball,way,run:q},ds)=>{const[i,f]=spot(way,q.s),a=way.p[i],b=way.p[i+1]||a,w=way.an[i],o=GAP*Math.sin(q.lean);
   ball.position.set(a[0]+(b[0]-a[0])*f+Math.sin(w)*o,a[2]+(b[2]-a[2])*f+GAP*(1-Math.cos(q.lean)),a[1]+(b[1]-a[1])*f-Math.cos(w)*o);
   if(ds){axis.set(Math.sin(w),0,-Math.cos(w));ball.quaternion.premultiply(turn.setFromAxisAngle(axis,ds/BR))}};
+ let ziel=null,seite=1;const bauAn=i=>i>0&&i<DONE&&objekt(S[i-1]);
  const show=i=>{if(world)sc.remove(world);world=new THREE.Group();fresh=[];hot=[];balls=[];
   S.forEach((s,k)=>{if(i===0||i===DONE||k<i)s.parts.forEach(a=>{const now=k===i-1||i===0||i===DONE,g=place(a.part,a.pos[0],a.pos[1],a.pos[2]/3,a.rot/90,now&&i!==0&&i!==DONE?true:false);
    if(i===0||i===DONE)g.traverse(o=>{if(o.isMesh)o.material.color.set(T[a.part].c)});
    else if(now){hot.push(g);g.userData.y=g.position.y;fresh.push(g)}world.add(g)})});
   if(i===DONE){balls=(B.race?all:[all[turnNo()]]).map((way,k)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.73,32,24),new THREE.MeshPhongMaterial({map:skin[k%4],shininess:90}));m.castShadow=true;world.add(m);const o={m,way,run:launch()};put(o,0);return o});if(!still)roll=performance.now()+500}else roll=0;
-  sc.add(world);t0=performance.now();v.z=1;v.pan=[0,0,0];
+  sc.add(world);t0=performance.now()+(bauAn(i)?1900:0);ziel=null;if(bauAn(i)){const l=S[i-1].parts,a=[99,99,0],b=[0,0,0];l.forEach(q=>{const f=foot(q);for(const k of[0,1]){a[k]=Math.min(a[k],q.pos[k]);b[k]=Math.max(b[k],q.pos[k]+f[k])}b[2]=Math.max(b[2],(q.pos[2]/3+T[q.part].h)*H)});ziel=new THREE.Vector3((a[0]+b[0])/2,b[2],(a[1]+b[1])/2)}v.z=1;v.pan=[0,0,0];
   // Alles, was schon steht, soll ins Bild. Am Anfang mindestens 12 Noppen breit, damit ein Stein nicht riesig wirkt
   pts=[];const a=[99,99],b=[0,0];S.forEach((s,k)=>{if(i===0||i===DONE||k<i)s.parts.forEach(q=>{const f=foot(q),z=q.pos[2]/3*H,t=z+T[q.part].h*H+.3;for(const x of[q.pos[0],q.pos[0]+f[0]])for(const y of[q.pos[1],q.pos[1]+f[1]]){pts.push([x,z,y],[x,t,y]);a[0]=Math.min(a[0],x);a[1]=Math.min(a[1],y);b[0]=Math.max(b[0],x);b[1]=Math.max(b[1],y)}})});
   const e=[0,1].map(k=>Math.max(1,(12-b[k]+a[k])/2));for(const x of[a[0]-e[0],b[0]+e[0]])for(const y of[a[1]-e[1],b[1]+e[1]])pts.push([x,0,y]);
   kontur.visible=i>0&&i<DONE;
+  // Das Fenster kommt auf die Seite, auf der das neue Objekt nicht steht
+  if(ziel){const quer=(x,z)=>x*Math.cos(v.a)-z*Math.sin(v.a),l=pts.map(p=>quer(p[0],p[2]));seite=quer(ziel.x,ziel.z)<(Math.min(...l)+Math.max(...l))/2?-1:1;$('#bau').classList.toggle('re',seite<0)}
   // Am Anfang die ganze Platte zeigen, danach die Kontur, bei großen Bahnen später nur noch die gebauten Teile
   if(i>0&&i<=2)for(const x of[px,px+32])for(const y of[py,py+32])pts.push([x,0,y]);
   else if(i>0&&i<DONE&&(i<=4||Math.max(hi[0]-lo[0],hi[1]-lo[1])<=18))for(const x of[lo[0],hi[0]])for(const y of[lo[1],hi[1]])pts.push([x,0,y]);
   moved();dirty=true};
  const moved=()=>{$('#reset').hidden=v.a===home.a&&v.b===home.b&&v.z===1};
  const loop=t=>{if(dead)return;requestAnimationFrame(loop);
-  if(fresh.length){const p=still?1:Math.min(1,(t-t0)/800),e=1-(1-p)**3;fresh.forEach(g=>g.position.y=g.userData.y+(1-e)*5);if(p>=1)fresh=[];dirty=true}
+  if(fresh.length){const p=still?1:Math.max(0,Math.min(1,(t-t0)/800)),e=1-(1-p)**3;fresh.forEach(g=>g.position.y=g.userData.y+(1-e)*5);if(p>=1)fresh=[];dirty=true}
   if(roll&&balls.length&&t>=roll){for(const o of balls){const s0=o.run.s;let left=Math.min(.1,(t-prev)/1000);
    while(left>0&&!o.run.done){step(o.way,o.run,Math.min(left,1/480));left-=1/480}put(o,o.run.s-s0)}if(balls.every(o=>o.run.done))roll=0;dirty=true}
   const dt=t-prev;prev=t;
   if(!dirty||!pts.length)return;dirty=false;
   // Ziel und Abstand so, dass bei jeder Drehung alles ins Bild passt. Sprünge werden weich
   const g=aim(),k=still||!now3?1:1-Math.exp(-Math.min(dt,100)/90);now3=now3?now3.map((x,j)=>x+(g[j]-x)*k):g;if(now3.some((x,j)=>Math.abs(x-g[j])>.01))dirty=true;
-  const[x,y,z,d]=now3;cam.position.set(x+d*Math.cos(v.b)*Math.sin(v.a),y+d*Math.sin(v.b),z+d*Math.cos(v.b)*Math.cos(v.a));cam.lookAt(x,y,z);r.render(sc,cam);if(hot.length)edge.draw(sc,cam,hot)};
+  const[x,y,z,d]=now3;cam.position.set(x+d*Math.cos(v.b)*Math.sin(v.a),y+d*Math.sin(v.b),z+d*Math.cos(v.b)*Math.cos(v.a));cam.lookAt(x,y,z);r.render(sc,cam);if(hot.length)edge.draw(sc,cam,hot);pfeil()};
+ // Pfeil vom Fenster zu der Stelle, an die das Objekt kommt
+ const pfeil=()=>{const e=$('#pfeil'),f=$('#bau');e.toggleAttribute('hidden',!ziel);if(!ziel)return;const w=box.clientWidth,h=box.clientHeight,p=ziel.clone().project(cam),x=(p.x+1)/2*w,y=(1-p.y)/2*h-6,l=f.offsetLeft,o=f.offsetTop,r=l+f.offsetWidth,u=o+f.offsetHeight;
+  const drin=x>l-8&&x<r+8&&y>o-8&&y<u+8;if(drin){e.setAttribute('hidden','');return}
+  const re=f.classList.contains('re'),unten=y>u+10&&(re?x>l+10:x<r-10),ax=unten?Math.min(r-24,Math.max(l+24,x)):re?l:r,ay=!unten?Math.min(u-24,Math.max(o+24,y-30)):u,dx=x-ax,dy=y-ay,n=Math.hypot(dx,dy)||1,ux=dx/n,uy=dy/n,k=11;
+  const s=`M${ax} ${ay}L${x} ${y}M${x-ux*k-uy*k*.7} ${y-uy*k+ux*k*.7}L${x} ${y}L${x-ux*k+uy*k*.7} ${y-uy*k-ux*k*.7}`;e.querySelectorAll('path').forEach(q=>q.setAttribute('d',s))};
  const axes=()=>[[Math.cos(v.b)*Math.sin(v.a),Math.sin(v.b),Math.cos(v.b)*Math.cos(v.a)],[Math.cos(v.a),0,-Math.sin(v.a)],[-Math.sin(v.b)*Math.sin(v.a),Math.cos(v.b),-Math.sin(v.b)*Math.cos(v.a)]];
  const TAN=Math.tan(16*Math.PI/180),aim=()=>{const[f,rt,up]=axes(),dot=(p,q)=>p[0]*q[0]+p[1]*q[1]+p[2]*q[2],ty=TAN*.92,tx=TAN*.94*cam.aspect,l=pts.map(p=>[dot(p,rt),dot(p,up),dot(p,f)]);
   let c=[0,1,2].map(k=>{const w=l.map(p=>p[k]);return(Math.min(...w)+Math.max(...w))/2}),d=0;
   for(let n=0;n<6;n++){d=0;for(const p of l)d=Math.max(d,p[2]-c[2]+Math.abs(p[0]-c[0])/tx,p[2]-c[2]+Math.abs(p[1]-c[1])/ty);
    for(const k of[0,1]){const w=l.map(p=>(p[k]-c[k])/(d-p[2]+c[2]));c[k]+=(Math.min(...w)+Math.max(...w))/2*d}}
+  if(ziel){d*=1.14;const s=d*TAN;c[0]-=seite*s*cam.aspect*.12;c[1]+=s*.1} // Platz für das Fenster oben
   return[0,1,2].map(k=>rt[k]*c[0]+up[k]*c[1]+f[k]*c[2]+v.pan[k]).concat(d*v.z)};
  const size=new ResizeObserver(()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;r.setSize(w,h,false);edge.size(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();now3=null;dirty=true});size.observe(box);trash.push(()=>{size.disconnect();r.domElement.remove();r.dispose();r.forceContextLoss()});
  // Ein Finger dreht, zwei Finger zoomen und schieben, Doppeltipp holt das neue Teil heran
@@ -368,16 +394,16 @@ function make3d(){
  el.onpointerup=el.onpointercancel=e=>{P.delete(e.pointerId);pinch=null;if(e.type==='pointerup'&&!many&&way<6){if(e.timeStamp-tap<320){near();tap=0}else tap=e.timeStamp}};
  el.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.0015),e.clientX,e.clientY)},{passive:false});
  requestAnimationFrame(loop);
- return{show,home:()=>{v={...home,pan:[0,0,0]};moved();dirty=true},roll:()=>{if(!balls.length)return;if(!B.race)balls[0].way=all[turnNo()];balls.forEach(o=>{o.run=launch();put(o,0)});roll=performance.now()+250;dirty=true}}}
+ return{show,winkel:()=>v.a,home:()=>{v={...home,pan:[0,0,0]};moved();dirty=true},roll:()=>{if(!balls.length)return;if(!B.race)balls[0].way=all[turnNo()];balls.forEach(o=>{o.run=launch();put(o,0)});roll=performance.now()+250;dirty=true}}}
 
-const img=k=>spin?`<canvas data-p="${k}" width="260" height="${k.startsWith('g:')?300:200}" aria-hidden="true"></canvas>`:'';
+const img=k=>spin?`<canvas data-p="${k}" width="260" height="${/^[gx]:/.test(k)?300:200}" aria-hidden="true"></canvas>`:'';
 const nav=(back,go,off)=>`<nav>${back?`<button id="back">${back}</button>`:''}${go?`<button id="next" class="go"${off?' disabled':''}>${go}</button>`:''}</nav>`;
 function panel(){
- const i=st.i,el=$('#panel');$('#bar').innerHTML=`<i style="width:${(i+1)/(LAST+1)*100}%"></i>`;
+ const i=st.i,el=$('#panel'),an=spin&&i>1&&i<LAST&&objekt(S[i-2]);$('#bau').hidden=!an;if(an){bauZeit=performance.now();$('#bau').innerHTML='<b>Erst bauen</b>'+img('x:'+(i-2))}$('#bar').innerHTML=`<i style="width:${(i+1)/(LAST+1)*100}%"></i>`;
  document.body.classList.toggle('collect',i===1);
  if(i===0)el.innerHTML=`<h2>Das wird eure Bahn</h2><p>${PARTS.length} Teile, ${S.length} Schritte. Dreht sie mit dem Finger und schaut sie euch von allen Seiten an.</p>${nav('','Teile suchen')}`;
  else if(i===1)el.innerHTML=`<h2>Sucht diese ${PARTS.length} Teile</h2><p>${B.note||'Die Farbe ist egal, nur die Form zählt.'}</p><div class="parts${Object.keys(NEED).length>12?' four':''}">${Object.entries(NEED).map(([k,q])=>`<button data-k="${k}" aria-pressed="${st.got.includes(k)}">${img(k)}<b>${q}×</b>${T[k].n}</button>`).join('')}</div>${nav('Zurück','Losbauen')}`;
- else if(i<LAST){const s=S[i-2],k=s.parts[0].part,zahl={};s.parts.forEach(a=>zahl[a.part]=(zahl[a.part]||0)+1);el.innerHTML=`<div class="step">${img(s.gruppe||s.satz?'g:'+(i-2):k)}<div>${s.area?`<span class="area">${s.area}</span>`:''}<h2>${s.title}</h2><p>${Object.entries(zahl).map(([k,q])=>`${q}× ${T[k].n}`).join(', ')}. ${s.gruppe?'Erst zusammenstecken, dann hinstellen. ':''}${s.hint}</p></div></div>${i===2?`<small>Für Eltern: ${B.place||'Die weiße Linie zeigt, wie viel Platz die fertige Bahn braucht. Die genaue Stelle ist egal, sie muss nur ganz auf die Platte passen.'}</small>`:''}${nav('Zurück',i===LAST-1?'Fertig':'Weiter')}`}
+ else if(i<LAST){const s=S[i-2],k=s.parts[0].part,zahl={};s.parts.forEach(a=>zahl[a.part]=(zahl[a.part]||0)+1);el.innerHTML=`<div class="step">${objekt(s)?'':img(s.gruppe||s.satz?'g:'+(i-2):k)}<div>${s.area?`<span class="area">${s.area}</span>`:''}<h2>${s.title}</h2><p>${Object.entries(zahl).map(([k,q])=>`${q}× ${T[k].n}`).join(', ')}. ${s.gruppe?'Baut es zusammen, wie oben im Fenster. ':''}${s.hint}</p></div></div>${i===2?`<small>Für Eltern: ${B.place||'Die weiße Linie zeigt, wie viel Platz die fertige Bahn braucht. Die genaue Stelle ist egal, sie muss nur ganz auf die Platte passen.'}</small>`:''}${nav('Zurück',i===LAST-1?'Fertig':'Weiter')}`}
  else el.innerHTML=`<h2>Murmel los!</h2>
   <p>${WAYS.length>2&&B.race?'Legt in jeden Start eine Murmel und stupst alle vier gleichzeitig an. In der Mitte sausen sie durcheinander!':B.crash?'Legt zwei Murmeln oben hinein und stupst sie gleichzeitig an. In der Mitte knallen sie zusammen!':B.race?'Legt zwei Murmeln oben hinein und stupst sie gleichzeitig an. Welche ist zuerst im Ziel?':MULTI?`Legt eine Murmel oben in die Kreuzung und stupst sie sanft <b>${WAYS[turnNo()].name}</b>. Sie kommt ${WAYS[turnNo()].end} an.`:'Legt eine Murmel oben hinein und stupst sie sanft an.'}</p>
   <div class="row"><button id="roll">${WAYS.length>2&&B.race?'Murmeln':B.race?'Rennen':'Murmel'} zeigen</button><button id="built" class="mark" style="margin:0" aria-pressed="${built(B)}" aria-label="Als gebaut markieren">${STAR}${built(B)?'Gebaut':'Gebaut?'}</button></div>
@@ -393,7 +419,7 @@ $('#panel').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
 $('#reset').onclick=()=>view&&view.home();
 try{spin=spinner();view=make3d()}catch(e){console.error(e);$('#msg').hidden=false;$('#reset').hidden=true}
 go(st.i);
-return()=>{dead=true;trash.forEach(f=>f());$('#panel').onclick=null;$('#panel').innerHTML=''}}
+return()=>{dead=true;trash.forEach(f=>f());$('#bau').hidden=true;$('#pfeil').setAttribute('hidden','');$('#panel').onclick=null;$('#panel').innerHTML=''}}
 
 start();
 }
