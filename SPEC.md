@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Entwurf |
 | **Owner** | Mizu |
-| **Version** | 0.66 |
+| **Version** | 0.67 |
 | **Referenzen** | Foto der Teileliste aus dem Anleitungsheft (504er-Set) |
 
 > Mit **[Annahme]** markierte Punkte sind Vorschläge und noch nicht bestätigt.
@@ -358,6 +358,7 @@ S1 bis S5 laufen nur in der Testumgebung. In S2 wird eine Bahn real nachgebaut, 
 
 | Datum | Version | Änderung | Grund |
 |---|---|---|---|
+| 2026-12-27 | 0.67 | D30, D32: Das Objekt dreht sich langsam (18 s je Runde), Rahmen überlappen nicht mehr und verschwinden im zusammengesteckten Zustand | Hinweis vom Owner |
 | 2026-12-27 | 0.66 | D30: Fenster „Erst bauen“ auf Tablet und Computer etwa doppelt so groß (44 % der Breite, höchstens 380 px), die Bahn rückt daneben | Wunsch vom Owner |
 | 2026-12-27 | 0.65 | D34: Am Handy zwei Seiten je Objekt, erst bauen, dann einbauen | Hinweis vom Owner: Fenster am Handy zu klein |
 | 2026-12-27 | 0.64 | D33: Teilebox mit Bild und Anzahl bei Baugruppen. Rahmen verdecken keine anderen Teile mehr | Wunsch vom Owner |
