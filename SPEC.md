@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Entwurf |
 | **Owner** | Mizu |
-| **Version** | 0.68 |
+| **Version** | 0.69 |
 | **Referenzen** | Foto der Teileliste aus dem Anleitungsheft (504er-Set) |
 
 > Mit **[Annahme]** markierte Punkte sind Vorschläge und noch nicht bestätigt.
@@ -75,7 +75,7 @@ Als Elternteil möchte ich vorab sehen, welche Teile nötig sind, damit ich wei�
 | D30 | Baugruppen bekommen oben im 3D-Bild ein Fenster „Erst bauen“: Die Teile sind auseinandergezogen und stecken sich zusammen. Ein Pfeil zeigt auf die Einbaustelle. Das Fenster steht auf der Seite, auf der das Objekt nicht steht. Die kleine Vorschau unten entfällt in diesen Schritten | Kinder sehen, was sie bauen und wohin es kommt | Nur kleine Vorschau neben dem Text |
 | D31 | Die Blickrichtung je Schritt wird beim Bauen der App berechnet (`blick.mjs`): gute Sicht auf die neuen Teile bei möglichst wenig Drehung. Licht, Fenster „Erst bauen“ und die Wörter links, rechts, vorne, hinten drehen mit. Bahn 1 bis 9 bleiben im selben Viertel, weil ihre Texte von Hand geschrieben sind. Von Hand drehen geht weiter, der nächste Schritt stellt die Ansicht wieder ein | Neue Teile waren bei hohen Bahnen oft verdeckt | Feste Ansicht für alle Schritte |
 | D32 | Ab 3 gleichen Teilen in einer Reihe oder einem Stapel steht die Anzahl als Schild direkt daran, zum Beispiel „11×“. Bei Baugruppen stehen die Schilder für Stapel im Fenster „Erst bauen“. Jede gezählte Gruppe hat einen farbigen Rahmen, ihr Schild dieselbe Farbe. Gezählt wird nur, was wirklich zusammenhängt, die Gesamtzahl steht im Text | Kinder müssen nicht selbst im Bild zählen | Nur Anzahl im Text |
-| D33 | Schritte mit Fenster „Erst bauen“ zeigen unter dem Titel eine Teilebox: jedes benötigte Teil als Bild mit Anzahl und Name, statt der Aufzählung im Text | Kinder können die Teile vor dem Bauen selbst heraussuchen, ohne zu lesen | Aufzählung nur als Text |
+| D33 | Schritte mit Fenster „Erst bauen“ zeigen unter dem Titel eine Teilebox: jedes benötigte Teil als Bild mit Anzahl (der Name nur für Vorleseprogramme), statt der Aufzählung im Text | Kinder können die Teile vor dem Bauen selbst heraussuchen, ohne zu lesen | Aufzählung nur als Text |
 | D34 | Bis 700 px Breite oder 520 px Höhe wird ein Schritt mit Objekt auf zwei Seiten gezeigt: „Erst bauen“ mit dem Objekt über das ganze Bild und der Teilebox, nach „Weiter“ dann „Jetzt einbauen“ mit der Bahn. Auf größeren Bildschirmen bleibt es bei einer Seite mit Fenster. Die Schrittzahl der Bahn ändert sich nicht | Objekt und Zahlen waren im Fenster zu klein | Fenster nur vergrößern, verdeckt die Bahn |
 | D35 | Stehen neue Teile am Boden nicht direkt an anderen, leuchten die freien Noppen bis zum nächsten Teil gelb, dazu ein Schild mit der Anzahl. Höchstens eine Strecke längs und eine quer, höchstens 10 Noppen, nur wenn sie in der Ansicht des Schritts sichtbar ist. Nach dem Überblick fährt die Kamera an die Einbaustelle heran. Berechnet in `blick.mjs` | Kinder zählen auf der echten Platte dieselben Noppen ab | Abstand nur als Text |
 
@@ -359,6 +359,7 @@ S1 bis S5 laufen nur in der Testumgebung. In S2 wird eine Bahn real nachgebaut, 
 
 | Datum | Version | Änderung | Grund |
 |---|---|---|---|
+| 2026-12-27 | 0.69 | D33: Teilebox ohne Namen, dafür Bild und Anzahl größer | Hinweis vom Owner: Kinder können die Namen nicht lesen |
 | 2026-12-27 | 0.68 | D35: Abstand zu stehenden Teilen mit gelben Noppen und Zahl | Wunsch vom Owner |
 | 2026-12-27 | 0.67 | D30, D32: Das Objekt dreht sich langsam (18 s je Runde), Rahmen überlappen nicht mehr und verschwinden im zusammengesteckten Zustand | Hinweis vom Owner |
 | 2026-12-27 | 0.66 | D30: Fenster „Erst bauen“ auf Tablet und Computer etwa doppelt so groß (44 % der Breite, höchstens 380 px), die Bahn rückt daneben | Wunsch vom Owner |
