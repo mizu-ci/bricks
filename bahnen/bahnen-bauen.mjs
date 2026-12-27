@@ -5,7 +5,7 @@ for (const [id, name, tags, rim, weg, spots, view] of [
   ['bahn-10', 'Kreiselturm', ['Kreisel', 'Wenden'], 7, 'R yl tr tr tr tr tr S S S G', ['In der gelben Kurve', 'Im Kreisel', 'Unter dem Kreisel', 'Herausgesprungen'], .5],
   ['bahn-11', 'Achterbahn', ['Brücke', 'Wenden'], 5, 'R tl R al S al R al ar G', ['In der Wendekurve', 'Im Bogen', 'Unter der Brücke', 'Herausgesprungen']],
   ['bahn-12', 'Brückenschlange', ['Brücke', 'Wenden'], 6, 'R al ar tl R S al R R ar al G', ['In der Wendekurve', 'Im Bogen', 'Unter der Brücke', 'Herausgesprungen']],
-  ['bahn-13', 'Blau und Rot', ['Kreisel', 'Wenden'], 8, 'R yl tr tr tr S S S R yr tl tl S S al S G', ['In der gelben Kurve', 'Im blauen Kreisel', 'Im roten Kreisel', 'Herausgesprungen']],
+  ['bahn-13', 'Kreiselbrücke', ['Kreisel', 'Wenden'], 8, 'R yl tr tr tr S S S R yr tl tl S S al S G', ['In der gelben Kurve', 'Im blauen Kreisel', 'Im roten Kreisel', 'Herausgesprungen']],
   ['bahn-14', 'Kleine Schleife', ['Brücke', 'Wenden'], 5, 'R R tr R ar S G', ['In der Wendekurve', 'Im Bogen', 'Im Tunnel', 'Herausgesprungen']],
   ['bahn-15', 'Riesenbahn', ['Kreisel', 'Brücke', 'Trichter', 'Wenden'], 9, 'R yl tr tr tr S al al S F+ S ar S S G', ['Im Kreisel', 'Auf der Brücke', 'Im Trichter', 'Herausgesprungen']],
 ]) plan({ id, name, tags, dir: E, rim, weg, spots, note, view, rev: ['bahn-11', 'bahn-12', 'bahn-14'].includes(id) ? 2 : undefined }); // rev 2: mehr Platz im Tunnel

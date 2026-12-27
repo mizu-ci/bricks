@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Entwurf |
 | **Owner** | Mizu |
-| **Version** | 0.71 |
+| **Version** | 0.72 |
 | **Referenzen** | Foto der Teileliste aus dem Anleitungsheft (504er-Set) |
 
 > Mit **[Annahme]** markierte Punkte sind Vorschläge und noch nicht bestätigt.
@@ -362,6 +362,7 @@ S1 bis S5 laufen nur in der Testumgebung. In S2 wird eine Bahn real nachgebaut, 
 
 | Datum | Version | Änderung | Grund |
 |---|---|---|---|
+| 2026-12-27 | 0.72 | `bahn-13` heißt „Kreiselbrücke“ statt „Blau und Rot“ | Rückmeldung vom Owner: Name passte nicht mehr zur Bahn |
 | 2026-12-27 | 0.71 | D38: Name „Murmelbricks“, F6 beantwortet | Entscheidung vom Owner |
 | 2026-12-27 | 0.70 | D36, D37: Schrift und 3D-Bibliothek liegen bei, Hinweisseite mit Murmel-Warnung, Datenschutz und Lizenzen, vorerst ohne Impressum. Repo öffentlich. AC3 und AC15 angepasst, F7 beantwortet | Entscheidung vom Owner |
 | 2026-12-27 | 0.69 | D33: Teilebox ohne Namen, dafür Bild und Anzahl größer | Hinweis vom Owner: Kinder können die Namen nicht lesen |
@@ -836,7 +837,7 @@ Start auf 5 Steinen, eine rote Wendekurve, fünf große Bögen, vier Rampen, die
 | 26 | 5x Stein 2x2 übereinander | (9, 16, 0) | 0° |
 | 27 | Endstück | (9, 16, 15) | 0° |
 
-## Anhang: Bahn 13 „Blau und Rot“ (Stufe 4, 64 Teile, Entwurf, noch nicht real getestet)
+## Anhang: Bahn 13 „Kreiselbrücke“ (Stufe 4, 64 Teile, Entwurf, noch nicht real getestet)
 
 Start auf 7 Steinen, blauer Kreisel (3 Kurven), Brücke, roter Kreisel (2 Kurven). Ein großer Bogen führt die Murmel nach vorne ins frei liegende Ziel. Entworfen mit `bahnen/bahnen-bauen.mjs`. Daten in `bahnen/bahn-13.json`, dort gilt im Zweifel der Stand.
 
