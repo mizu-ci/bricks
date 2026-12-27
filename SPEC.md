@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Entwurf |
 | **Owner** | Mizu |
-| **Version** | 0.62 |
+| **Version** | 0.63 |
 | **Referenzen** | Foto der Teileliste aus dem Anleitungsheft (504er-Set) |
 
 > Mit **[Annahme]** markierte Punkte sind Vorschläge und noch nicht bestätigt.
@@ -74,7 +74,7 @@ Als Elternteil möchte ich vorab sehen, welche Teile nötig sind, damit ich wei�
 | D29 | Code im GitHub-Repo `bricks`, die App als GitHub-Seite (GitHub Pages), gebaut per GitHub Actions | Wunsch vom Owner | Anderer statischer Hoster |
 | D30 | Baugruppen bekommen oben im 3D-Bild ein Fenster „Erst bauen“: Die Teile sind auseinandergezogen und stecken sich zusammen. Ein Pfeil zeigt auf die Einbaustelle. Das Fenster steht auf der Seite, auf der das Objekt nicht steht. Die kleine Vorschau unten entfällt in diesen Schritten | Kinder sehen, was sie bauen und wohin es kommt | Nur kleine Vorschau neben dem Text |
 | D31 | Die Blickrichtung je Schritt wird beim Bauen der App berechnet (`blick.mjs`): gute Sicht auf die neuen Teile bei möglichst wenig Drehung. Licht, Fenster „Erst bauen“ und die Wörter links, rechts, vorne, hinten drehen mit. Bahn 1 bis 9 bleiben im selben Viertel, weil ihre Texte von Hand geschrieben sind. Von Hand drehen geht weiter, der nächste Schritt stellt die Ansicht wieder ein | Neue Teile waren bei hohen Bahnen oft verdeckt | Feste Ansicht für alle Schritte |
-| D32 | Ab 3 gleichen Teilen in einer Reihe oder einem Stapel steht die Anzahl als Schild direkt daran, zum Beispiel „11×“. Bei Baugruppen stehen die Schilder für Stapel im Fenster „Erst bauen“. Gezählt wird nur, was wirklich zusammenhängt, die Gesamtzahl steht im Text | Kinder müssen nicht selbst im Bild zählen | Nur Anzahl im Text |
+| D32 | Ab 3 gleichen Teilen in einer Reihe oder einem Stapel steht die Anzahl als Schild direkt daran, zum Beispiel „11×“. Bei Baugruppen stehen die Schilder für Stapel im Fenster „Erst bauen“. Jede gezählte Gruppe hat einen farbigen Rahmen, ihr Schild dieselbe Farbe. Gezählt wird nur, was wirklich zusammenhängt, die Gesamtzahl steht im Text | Kinder müssen nicht selbst im Bild zählen | Nur Anzahl im Text |
 
 ## 5. Struktur
 
@@ -356,6 +356,7 @@ S1 bis S5 laufen nur in der Testumgebung. In S2 wird eine Bahn real nachgebaut, 
 
 | Datum | Version | Änderung | Grund |
 |---|---|---|---|
+| 2026-12-27 | 0.63 | D32 ergänzt: farbiger Rahmen um jede gezählte Gruppe, Schild in derselben Farbe | Wunsch vom Owner: Gruppe kennzeichnen |
 | 2026-12-27 | 0.62 | D32: Anzahl als Schild an Reihen und Stapeln | Wunsch vom Owner: leichter für Kinder |
 | 2026-12-27 | 0.61 | D31: Das Hauptbild dreht sich je Schritt dorthin, wo man die neuen Teile gut sieht | Wunsch vom Owner |
 | 2026-12-27 | 0.60 | D30: Fenster „Erst bauen“ mit Pfeil zur Einbaustelle bei Baugruppen | Wunsch vom Owner: Einzelteile und Einbaustelle im Hauptbild zeigen |
