@@ -15,11 +15,11 @@ h1{font-size:21px;line-height:1.1;margin:0;flex:none}
 #bar{flex:1;height:12px;border-radius:6px;background:rgba(255,255,255,.45);overflow:hidden}#bar i{display:block;height:100%;border-radius:6px;background:var(--go)}
 #stage{flex:1 1 0;min-height:150px;position:relative}
 #stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
-#bau{position:absolute;left:12px;top:2px;width:clamp(112px,36%,190px);max-height:calc(100% - 10px);aspect-ratio:26/33;display:flex;flex-direction:column;background:var(--bg);border-radius:20px;box-shadow:0 4px 16px #0004;pointer-events:none;overflow:hidden}
+#bau{position:absolute;left:12px;top:2px;width:min(44%,380px);max-height:calc(100% - 14px);aspect-ratio:26/33;display:flex;flex-direction:column;background:var(--bg);border-radius:20px;box-shadow:0 4px 16px #0004;pointer-events:none;overflow:hidden}
 #zahl b{position:absolute;left:0;top:0;padding:3px 9px;border-radius:14px;color:#fff;border:2.5px solid #fff;font-size:19px;line-height:1.1;font-weight:800;pointer-events:none;white-space:nowrap}
 #bau.re{left:auto;right:12px}#bau.re~#reset{right:auto;left:14px}
 #bau.gross{inset:0;width:100%;max-height:none;aspect-ratio:auto;border-radius:0;box-shadow:none;background:var(--sky)}
-#bau b{font-size:15px;line-height:1;padding:9px 10px 0;text-align:center}#bau canvas{position:static;flex:1;min-height:0;width:100%;height:auto;object-fit:contain}
+#bau b{font-size:20px;line-height:1;padding:14px 10px 0;text-align:center}#bau canvas{position:static;flex:1;min-height:0;width:100%;height:auto;object-fit:contain}
 #rahmen,#pfeil{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke-linecap:round;stroke-linejoin:round}#bau[hidden],#pfeil[hidden]{display:none}
 #reset{position:absolute;right:14px;top:4px;min-height:44px;padding:0 14px;font-size:15px;background:var(--bg);color:var(--ink)}
 #msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px}
@@ -326,7 +326,7 @@ function spinner(){
    g.children.forEach((o,k)=>{const u=o.userData;o.position.set(u.x0+u.dx*e,u.y0+luft[k]*e,u.z0+u.dz*e)});g.rotation.y=-.55-w;c.position.set(d*.86*Math.sin(-.55),mitte+d*.5,d*.86*Math.cos(-.55));c.lookAt(0,mitte-(marken.length?h*.07+.3:0),0)}}};
  let last=-99;const tick=t=>{if(dead)return;requestAnimationFrame(tick);if(t-last<32)return;last=t;
   document.querySelectorAll('canvas[data-p]').forEach(cv=>{if(still&&cv.dataset.done)return;cv.dataset.done=1;
-   const p=cv.dataset.p,gross=p[0]==='x'&&cv.parentNode.classList.contains('gross');
+   const p=cv.dataset.p,gross=p[0]==='x';
    if(gross){const q=Math.min(2,devicePixelRatio),w=Math.round(cv.clientWidth*q),h=Math.round(cv.clientHeight*q);if(!w||!h)return;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;delete sc[p]}if(w>BW||h>BH){BW=Math.max(BW,w);BH=Math.max(BH,h);r.setSize(BW,BH,false)}}
    // Gezeichnet wird in W mal h, f0 rechnet auf echte Bildpunkte um. Groß: Schrift der Schilder etwa 22 Pixel hoch
    const w0=cv.width,h0=cv.height,f0=gross?w0/cv.clientWidth*.7:1,W=w0/f0,h=h0/f0,o=sc[p]||(p[0]==='x'?fenster(+p.slice(2),w0,h0):gruppe(+p.slice(2))),x=cv.getContext('2d');if(o.vor)o.vor(t);else o.g.rotation.y=still?0:t/6000*Math.PI*2;r.setViewport(0,0,w0,h0);r.render(o.s,o.c);x.setTransform(f0,0,0,f0,0,0);x.clearRect(0,0,W,h);x.drawImage(r.domElement,0,BH-h0,w0,h0,0,0,W,h);
@@ -416,11 +416,11 @@ function make3d(){
   const re=f.classList.contains('re'),unten=y>u+10&&(re?x>l+10:x<r-10),ax=unten?Math.min(r-24,Math.max(l+24,x)):re?l:r,ay=!unten?Math.min(u-24,Math.max(o+24,y-30)):u,dx=x-ax,dy=y-ay,n=Math.hypot(dx,dy)||1,ux=dx/n,uy=dy/n,k=11;
   const s=`M${ax} ${ay}L${x} ${y}M${x-ux*k-uy*k*.7} ${y-uy*k+ux*k*.7}L${x} ${y}L${x-ux*k+uy*k*.7} ${y-uy*k-ux*k*.7}`;e.querySelectorAll('path').forEach(q=>q.setAttribute('d',s))};
  const axes=()=>[[Math.cos(v.b)*Math.sin(v.a),Math.sin(v.b),Math.cos(v.b)*Math.cos(v.a)],[Math.cos(v.a),0,-Math.sin(v.a)],[-Math.sin(v.b)*Math.sin(v.a),Math.cos(v.b),-Math.sin(v.b)*Math.cos(v.a)]];
- const TAN=Math.tan(16*Math.PI/180),aim=()=>{const[f,rt,up]=axes(),dot=(p,q)=>p[0]*q[0]+p[1]*q[1]+p[2]*q[2],ty=TAN*.92,tx=TAN*.94*cam.aspect,l=pts.map(p=>[dot(p,rt),dot(p,up),dot(p,f)]);
+ const TAN=Math.tan(16*Math.PI/180),aim=()=>{const[f,rt,up]=axes(),dot=(p,q)=>p[0]*q[0]+p[1]*q[1]+p[2]*q[2],ty=TAN*.92,fw=ziel?.7*$('#bau').offsetWidth/box.clientWidth:0,tx=TAN*.94*cam.aspect*(1-fw),l=pts.map(p=>[dot(p,rt),dot(p,up),dot(p,f)]);
   let c=[0,1,2].map(k=>{const w=l.map(p=>p[k]);return(Math.min(...w)+Math.max(...w))/2}),d=0;
   for(let n=0;n<6;n++){d=0;for(const p of l)d=Math.max(d,p[2]-c[2]+Math.abs(p[0]-c[0])/tx,p[2]-c[2]+Math.abs(p[1]-c[1])/ty);
    for(const k of[0,1]){const w=l.map(p=>(p[k]-c[k])/(d-p[2]+c[2]));c[k]+=(Math.min(...w)+Math.max(...w))/2*d}}
-  if(ziel){d*=1.14;const s=d*TAN;c[0]-=seite*s*cam.aspect*.12;c[1]+=s*.1} // Platz für das Fenster oben
+  c[0]-=seite*d*TAN*cam.aspect*fw; // Bahn rückt neben das Fenster, ein Stück darf es verdecken
   return[0,1,2].map(k=>rt[k]*c[0]+up[k]*c[1]+f[k]*c[2]+v.pan[k]).concat(d*v.z)};
  const size=new ResizeObserver(()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;r.setSize(w,h,false);edge.size(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();now3=null;dirty=true});size.observe(box);trash.push(()=>{size.disconnect();r.domElement.remove();r.dispose();r.forceContextLoss()});
  // Ein Finger dreht, zwei Finger zoomen und schieben, Doppeltipp holt das neue Teil heran
