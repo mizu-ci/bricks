@@ -16,6 +16,7 @@ h1{font-size:21px;line-height:1.1;margin:0;flex:none}
 #stage{flex:1 1 0;min-height:150px;position:relative}
 #stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 #bau{position:absolute;left:12px;top:2px;width:clamp(112px,36%,190px);max-height:calc(100% - 10px);aspect-ratio:26/33;display:flex;flex-direction:column;background:var(--bg);border-radius:20px;box-shadow:0 4px 16px #0004;pointer-events:none;overflow:hidden}
+#zahl b{position:absolute;left:0;top:0;padding:3px 9px;border-radius:14px;background:#fff;color:#12293d;border:2.5px solid #12293d;font-size:19px;line-height:1.1;font-weight:800;pointer-events:none;white-space:nowrap}
 #bau.re{left:auto;right:12px}#bau.re~#reset{right:auto;left:14px}
 #bau b{font-size:15px;line-height:1;padding:9px 10px 0;text-align:center}#bau canvas{position:static;flex:1;min-height:0;width:100%;height:auto;object-fit:contain}
 #pfeil{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke-linecap:round;stroke-linejoin:round}#bau[hidden],#pfeil[hidden]{display:none}
@@ -74,7 +75,7 @@ small{font-size:14px;display:block;margin-top:8px}
 <div id="cards"></div>
 </div>
 <header><h1 id="name"></h1><div id="bar" aria-hidden="true"></div><button id="toHome" aria-label="Bahn schließen, zurück zur Übersicht" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></button></header>
-<div id="stage"><div id="msg" hidden>3D geht auf diesem Gerät leider nicht. Die Texte unten führen trotzdem durch alle Schritte.</div><svg id="pfeil" aria-hidden="true" hidden><path stroke="#12293d" stroke-width="8"/><path stroke="#fff" stroke-width="4"/></svg><div id="bau" aria-hidden="true" hidden></div><button id="reset">Ansicht zurück</button></div>
+<div id="stage"><div id="msg" hidden>3D geht auf diesem Gerät leider nicht. Die Texte unten führen trotzdem durch alle Schritte.</div><div id="zahl" aria-hidden="true"></div><svg id="pfeil" aria-hidden="true" hidden><path stroke="#12293d" stroke-width="8"/><path stroke="#fff" stroke-width="4"/></svg><div id="bau" aria-hidden="true" hidden></div><button id="reset">Ansicht zurück</button></div>
 <main id="panel" aria-live="polite"></main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -274,6 +275,12 @@ function openTrack(B){
 // Bauschritt mit kleinem Objekt: bekommt oben ein eigenes Fenster mit den Einzelteilen
 const objekt=s=>!!s&&(s.gruppe||s.satz&&s.parts.some(a=>/^(brick|plate)/.test(a.part))&&s.parts.some(a=>!/^(brick|plate)/.test(a.part)));
 let bauZeit=0;
+ // Ab 3 gleichen Teilen in einer Reihe oder einem Stapel steht die Anzahl direkt daran
+ const zaehle=l=>{const out=[],weg=new Set(),art=(a,b)=>a.part===b.part&&foot(a).join()===foot(b).join();
+  for(const n of[2,0,1]){const next=a=>l.find(b=>!weg.has(b)&&art(a,b)&&[0,1,2].every(k=>b.pos[k]===a.pos[k]+(k!==n?0:k===2?Math.round(T[a.part].h*3):foot(a)[k])));
+   for(const a of[...l].sort((x,y)=>x.pos[n]-y.pos[n])){if(weg.has(a))continue;const g=[a];for(let b;b=next(g[g.length-1]);)g.push(b);if(g.length<3)continue;g.forEach(x=>weg.add(x));
+    const z=g[g.length-1],f=foot(z),h=T[a.part].h*3;out.push({n:g.length,fuss:[(a.pos[0]+z.pos[0]+f[0])/2,(a.pos[1]+z.pos[1]+f[1])/2,a.pos[2]],stapel:n===2,p:new THREE.Vector3((a.pos[0]+z.pos[0]+f[0])/2,(n===2?(a.pos[2]+z.pos[2]+h)/2:a.pos[2]+h)/3*H,(a.pos[1]+z.pos[1]+f[1])/2)})}}
+  return out.sort((a,b)=>b.n-a.n)};
 detail(1);$('#name').textContent=B.name;$('#msg').hidden=true;$('#reset').hidden=true;
 const trash=[];let dead=false;
 const S=B.steps, PARTS=S.flatMap(s=>s.parts), NEED={};PARTS.forEach(a=>NEED[a.part]=(NEED[a.part]||0)+1);
@@ -304,12 +311,18 @@ function spinner(){
   const m=[(lo[0]+hi[0])/2,(lo[1]+hi[1])/2],luft=[],h0=(hi[2]-lo[2])/3*H,luecke=Math.max(1.5,h0*.16);
   l.forEach((a,k)=>{const p=box(a);let u=0;for(let j=0;j<k;j++){const c=l[j],q=box(c);if(c.pos[2]+Math.round(T[c.part].h*3)===a.pos[2]&&[0,1].every(n=>Math.min(p[n+2],q[n+2])>Math.max(p[n],q[n])))u=Math.max(u,luft[j]+(c.part===a.part&&T[a.part].h<=1?.22:luecke))}luft.push(u);
    const o=place(a.part,a.pos[0]-m[0],a.pos[1]-m[1],(a.pos[2]-lo[2])/3,a.rot/90,true);o.userData.y0=o.position.y;g.add(o)});
-  const h=Math.max(...l.map((a,k)=>(a.pos[2]-lo[2]+T[a.part].h*3)/3*H+luft[k])),q=Math.hypot(hi[0]-lo[0],hi[1]-lo[1])/2,c=new THREE.PerspectiveCamera(26,W/QG,.1,299),t=Math.tan(13*Math.PI/180),d=Math.max((h*.45+q*.55)/t,q/(t*W/QG))*1.05+q*.6;lights(s);s.add(g);
-  return sc['x:'+i]={s,g,c,vor:now=>{const w=view?view.winkel():-.55,z=still?0:((now-bauZeit)/1000)%6,e=still?1:z<1.1?1:z<2.1?1-sm((z-1.1)):z<5.5?0:sm((z-5.5)*2),mitte=(h0+(h-h0)*e)/2;
-   g.children.forEach((o,k)=>{o.position.y=o.userData.y0+luft[k]*e});c.position.set(d*.86*Math.sin(w),mitte+d*.5,d*.86*Math.cos(w));c.lookAt(0,mitte,0)}}};
+  const h=Math.max(...l.map((a,k)=>(a.pos[2]-lo[2]+T[a.part].h*3)/3*H+luft[k])),q=Math.hypot(hi[0]-lo[0],hi[1]-lo[1])/2,c=new THREE.PerspectiveCamera(26,W/QG,.1,299),t=Math.tan(13*Math.PI/180),d=Math.max((h*.45+q*.55)/t,q/(t*W/QG))*1.12+q*.6;lights(s);s.add(g);
+  const marken=zaehle(l).filter(q=>q.stapel).map(q=>({t:q.n+'×',p:new THREE.Vector3(q.fuss[0]-m[0],(q.fuss[2]-lo[2])/3*H,q.fuss[1]-m[1])}));
+  return sc['x:'+i]={s,g,c,marken,vor:now=>{const w=view?view.winkel():-.55,z=still?0:((now-bauZeit)/1000)%6,e=still?1:z<1.1?1:z<2.1?1-sm((z-1.1)):z<5.5?0:sm((z-5.5)*2),mitte=(h0+(h-h0)*e)/2;
+   g.children.forEach((o,k)=>{o.position.y=o.userData.y0+luft[k]*e});g.rotation.y=-.55-w;c.position.set(d*.86*Math.sin(-.55),mitte+d*.5,d*.86*Math.cos(-.55));c.lookAt(0,mitte-(marken.length?h*.07+.3:0),0)}}};
  let last=-99;const tick=t=>{if(dead)return;requestAnimationFrame(tick);if(t-last<32)return;last=t;
   document.querySelectorAll('canvas[data-p]').forEach(cv=>{if(still&&cv.dataset.done)return;cv.dataset.done=1;
-   const p=cv.dataset.p,o=sc[p]||(p[0]==='x'?fenster:gruppe)(+p.slice(2)),x=cv.getContext('2d'),h=cv.height;if(o.vor)o.vor(t);else o.g.rotation.y=still?0:t/6000*Math.PI*2;r.setViewport(0,0,W,h);r.render(o.s,o.c);x.clearRect(0,0,W,h);x.drawImage(r.domElement,0,QG-h,W,h,0,0,W,h)})};
+   const p=cv.dataset.p,o=sc[p]||(p[0]==='x'?fenster:gruppe)(+p.slice(2)),x=cv.getContext('2d'),h=cv.height;if(o.vor)o.vor(t);else o.g.rotation.y=still?0:t/6000*Math.PI*2;r.setViewport(0,0,W,h);r.render(o.s,o.c);x.clearRect(0,0,W,h);x.drawImage(r.domElement,0,QG-h,W,h,0,0,W,h);
+   // Anzahl unter jeden Stapel, nebeneinander, damit sich nichts verdeckt
+   if(o.marken&&o.marken.length){const l=o.marken.map(q=>{const v=o.g.localToWorld(q.p.clone()).project(o.c);return{t:q.t,x:(v.x+1)/2*W,y:(1-v.y)/2*h+34}}).sort((a,b)=>a.x-b.x);x.font='800 32px "Baloo 2","Trebuchet MS",sans-serif';x.textAlign='center';x.textBaseline='middle';
+    l.forEach(q=>q.w=x.measureText(q.t).width+18);for(let k=1;k<l.length;k++)l[k].x=Math.max(l[k].x,l[k-1].x+(l[k-1].w+l[k].w)/2+4);
+    const a=l[0],b=l[l.length-1],eng=Math.min(1,(W-10)/(b.x+b.w/2-a.x+a.w/2)),v=eng<1?-(a.x-a.w/2):Math.max(4-(a.x-a.w/2),Math.min(0,W-4-(b.x+b.w/2))),y=0;x.save();x.translate(eng<1?5:0,Math.min(h-24,Math.max(...l.map(q=>q.y))));x.scale(eng,eng);
+    l.forEach(q=>{x.beginPath();const u=q.x+v-q.w/2,p=y-19,f=19;x.moveTo(u+f,p);x.arcTo(u+q.w,p,u+q.w,p+38,f);x.arcTo(u+q.w,p+38,u,p+38,f);x.arcTo(u,p+38,u,p,f);x.arcTo(u,p,u+q.w,p,f);x.closePath();x.fillStyle='#fff';x.fill();x.lineWidth=4;x.strokeStyle='#12293d';x.stroke();x.fillStyle='#12293d';x.fillText(q.t,q.x+v,y+2)});x.restore()}})};
  requestAnimationFrame(tick);return true}
 
 function make3d(){
@@ -332,7 +345,7 @@ function make3d(){
  const kontur=new THREE.InstancedMesh(new THREE.BoxGeometry(1.3,.05,.3),new THREE.MeshBasicMaterial({color:'#ffffff'}),kanten.length),dreh=new THREE.Matrix4().makeRotationY(Math.PI/2);
  kanten.forEach(([x,y,a],i)=>{m4.makeTranslation(x,.24,y);if(a)m4.multiply(dreh);kontur.setMatrixAt(i,m4)});kontur.frustumCulled=false;sc.add(kontur);
  const edge=sticker(r);let hot=[];
- const cam=new THREE.PerspectiveCamera(32,1,3,300),home={a:B.view??-.55,b:.8,z:1};let v={...home,pan:[0,0,0]},pts=[],now3=null,world=null,fresh=[],t0=0,balls=[],roll=0,dirty=true;
+ const cam=new THREE.PerspectiveCamera(32,1,3,300),home={a:B.view??-.55,b:.8,z:1};let ruhe=home,soll=null,v={...home,pan:[0,0,0]},pts=[],now3=null,world=null,fresh=[],t0=0,balls=[],roll=0,dirty=true;
  // Weg der Murmel: Mittelpunkte über der Rinne
  const all=ways(B).map(w=>track(route(PARTS,w.start.uid,w.goal.uid,w.start.dir).pts.map(([x,y,z,k,l])=>[x,y,z-GAP,k,l])));if(B.crash)all.forEach(crash);
  let prev=0;
@@ -342,32 +355,44 @@ function make3d(){
   ball.position.set(a[0]+(b[0]-a[0])*f+Math.sin(w)*o,a[2]+(b[2]-a[2])*f+GAP*(1-Math.cos(q.lean)),a[1]+(b[1]-a[1])*f-Math.cos(w)*o);
   if(ds){axis.set(Math.sin(w),0,-Math.cos(w));ball.quaternion.premultiply(turn.setFromAxisAngle(axis,ds/BR))}};
  let ziel=null,seite=1;const bauAn=i=>i>0&&i<DONE&&objekt(S[i-1]);
+ const zu=q=>{const w=2*Math.PI;v.a=q.a+((v.a-q.a+Math.PI)%w+w)%w-Math.PI;if(still||!now3){v.a=q.a;v.b=q.b;soll=null}else soll=q};
  const show=i=>{if(world)sc.remove(world);world=new THREE.Group();fresh=[];hot=[];balls=[];
   S.forEach((s,k)=>{if(i===0||i===DONE||k<i)s.parts.forEach(a=>{const now=k===i-1||i===0||i===DONE,g=place(a.part,a.pos[0],a.pos[1],a.pos[2]/3,a.rot/90,now&&i!==0&&i!==DONE?true:false);
    if(i===0||i===DONE)g.traverse(o=>{if(o.isMesh)o.material.color.set(T[a.part].c)});
    else if(now){hot.push(g);g.userData.y=g.position.y;fresh.push(g)}world.add(g)})});
   if(i===DONE){balls=(B.race?all:[all[turnNo()]]).map((way,k)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.73,32,24),new THREE.MeshPhongMaterial({map:skin[k%4],shininess:90}));m.castShadow=true;world.add(m);const o={m,way,run:launch()};put(o,0);return o});if(!still)roll=performance.now()+500}else roll=0;
   sc.add(world);t0=performance.now()+(bauAn(i)?1900:0);ziel=null;if(bauAn(i)){const l=S[i-1].parts,a=[99,99,0],b=[0,0,0];l.forEach(q=>{const f=foot(q);for(const k of[0,1]){a[k]=Math.min(a[k],q.pos[k]);b[k]=Math.max(b[k],q.pos[k]+f[k])}b[2]=Math.max(b[2],(q.pos[2]/3+T[q.part].h)*H)});ziel=new THREE.Vector3((a[0]+b[0])/2,b[2],(a[1]+b[1])/2)}v.z=1;v.pan=[0,0,0];
+  // Kamera dreht auf kurzem Weg dorthin, wo man die neuen Teile gut sieht. Erst danach kommt das Teil herunter
+  const bl=i>0&&i<DONE&&B.blick&&B.blick[i-1];ruhe=bl?{a:bl[0],b:bl[1],z:1}:home;zu(ruhe);if(soll&&Math.abs(soll.a-v.a)>.2)t0+=600;
   // Alles, was schon steht, soll ins Bild. Am Anfang mindestens 12 Noppen breit, damit ein Stein nicht riesig wirkt
   pts=[];const a=[99,99],b=[0,0];S.forEach((s,k)=>{if(i===0||i===DONE||k<i)s.parts.forEach(q=>{const f=foot(q),z=q.pos[2]/3*H,t=z+T[q.part].h*H+.3;for(const x of[q.pos[0],q.pos[0]+f[0]])for(const y of[q.pos[1],q.pos[1]+f[1]]){pts.push([x,z,y],[x,t,y]);a[0]=Math.min(a[0],x);a[1]=Math.min(a[1],y);b[0]=Math.max(b[0],x);b[1]=Math.max(b[1],y)}})});
   const e=[0,1].map(k=>Math.max(1,(12-b[k]+a[k])/2));for(const x of[a[0]-e[0],b[0]+e[0]])for(const y of[a[1]-e[1],b[1]+e[1]])pts.push([x,0,y]);
-  kontur.visible=i>0&&i<DONE;
+  kontur.visible=i>0&&i<DONE;schilder(i>0&&i<DONE?S[i-1].parts:[]);
   // Das Fenster kommt auf die Seite, auf der das neue Objekt nicht steht
-  if(ziel){const quer=(x,z)=>x*Math.cos(v.a)-z*Math.sin(v.a),l=pts.map(p=>quer(p[0],p[2]));seite=quer(ziel.x,ziel.z)<(Math.min(...l)+Math.max(...l))/2?-1:1;$('#bau').classList.toggle('re',seite<0)}
+  if(ziel){const quer=(x,z)=>x*Math.cos(ruhe.a)-z*Math.sin(ruhe.a),l=pts.map(p=>quer(p[0],p[2]));seite=quer(ziel.x,ziel.z)<(Math.min(...l)+Math.max(...l))/2?-1:1;$('#bau').classList.toggle('re',seite<0)}
   // Am Anfang die ganze Platte zeigen, danach die Kontur, bei großen Bahnen später nur noch die gebauten Teile
   if(i>0&&i<=2)for(const x of[px,px+32])for(const y of[py,py+32])pts.push([x,0,y]);
   else if(i>0&&i<DONE&&(i<=4||Math.max(hi[0]-lo[0],hi[1]-lo[1])<=18))for(const x of[lo[0],hi[0]])for(const y of[lo[1],hi[1]])pts.push([x,0,y]);
   moved();dirty=true};
- const moved=()=>{$('#reset').hidden=v.a===home.a&&v.b===home.b&&v.z===1};
+ const moved=()=>{$('#reset').hidden=(!!soll||v.a===ruhe.a&&v.b===ruhe.b)&&v.z===1};
  const loop=t=>{if(dead)return;requestAnimationFrame(loop);
   if(fresh.length){const p=still?1:Math.max(0,Math.min(1,(t-t0)/800)),e=1-(1-p)**3;fresh.forEach(g=>g.position.y=g.userData.y+(1-e)*5);if(p>=1)fresh=[];dirty=true}
   if(roll&&balls.length&&t>=roll){for(const o of balls){const s0=o.run.s;let left=Math.min(.1,(t-prev)/1000);
    while(left>0&&!o.run.done){step(o.way,o.run,Math.min(left,1/480));left-=1/480}put(o,o.run.s-s0)}if(balls.every(o=>o.run.done))roll=0;dirty=true}
   const dt=t-prev;prev=t;
+  if(soll){const k=1-Math.exp(-Math.min(dt,100)/190);v.a+=(soll.a-v.a)*k;v.b+=(soll.b-v.b)*k;if(Math.abs(soll.a-v.a)+Math.abs(soll.b-v.b)<.004){v.a=soll.a;v.b=soll.b;soll=null}dirty=true}
   if(!dirty||!pts.length)return;dirty=false;
   // Ziel und Abstand so, dass bei jeder Drehung alles ins Bild passt. Sprünge werden weich
   const g=aim(),k=still||!now3?1:1-Math.exp(-Math.min(dt,100)/90);now3=now3?now3.map((x,j)=>x+(g[j]-x)*k):g;if(now3.some((x,j)=>Math.abs(x-g[j])>.01))dirty=true;
-  const[x,y,z,d]=now3;cam.position.set(x+d*Math.cos(v.b)*Math.sin(v.a),y+d*Math.sin(v.b),z+d*Math.cos(v.b)*Math.cos(v.a));cam.lookAt(x,y,z);r.render(sc,cam);if(hot.length)edge.draw(sc,cam,hot);pfeil()};
+  const[x,y,z,d]=now3;cam.position.set(x+d*Math.cos(v.b)*Math.sin(v.a),y+d*Math.sin(v.b),z+d*Math.cos(v.b)*Math.cos(v.a));cam.lookAt(x,y,z);
+  {const q=v.a-home.a,c=Math.cos(q),s=Math.sin(q);l.position.set(mid[0]-6*c+7*s,16,mid[1]+6*s+7*c)} // Licht wandert mit, sonst liegen neue Teile von hinten im Schatten
+  r.render(sc,cam);if(hot.length)edge.draw(sc,cam,hot);pfeil();zahlen()};
+ let schild=[];
+ const schilder=l=>{schild=zaehle(l).filter(q=>!ziel||!q.stapel);$('#zahl').innerHTML=schild.map(q=>`<b>${q.n}×</b>`).join('');[...$('#zahl').children].forEach((e,k)=>{schild[k].e=e;schild[k].w=e.offsetWidth;schild[k].h=e.offsetHeight})};
+ const zahlen=()=>{const w=box.clientWidth,h=box.clientHeight,f=$('#bau'),da=f.hidden?[]:[[f.offsetLeft,f.offsetTop,f.offsetLeft+f.offsetWidth,f.offsetTop+f.offsetHeight]];
+  for(const q of schild){const p=q.p.clone().project(cam),x=Math.min(w-q.w-4,Math.max(4,(p.x+1)/2*w-q.w/2)),y0=(1-p.y)/2*h-(q.stapel?q.h/2:q.h+12);let ok=false;
+   for(const v of[0,q.h+3,-q.h-3]){const y=y0+v,k=[x,y,x+q.w,y+q.h];if(y>2&&k[3]<h-2&&!da.some(o=>o[0]<k[2]&&o[2]>k[0]&&o[1]<k[3]&&o[3]>k[1])){da.push(k);q.e.style.transform=`translate(${x}px,${y}px)`;ok=true;break}}
+   q.e.style.visibility=ok?'':'hidden'}};
  // Pfeil vom Fenster zu der Stelle, an die das Objekt kommt
  const pfeil=()=>{const e=$('#pfeil'),f=$('#bau');e.toggleAttribute('hidden',!ziel);if(!ziel)return;const w=box.clientWidth,h=box.clientHeight,p=ziel.clone().project(cam),x=(p.x+1)/2*w,y=(1-p.y)/2*h-6,l=f.offsetLeft,o=f.offsetTop,r=l+f.offsetWidth,u=o+f.offsetHeight;
   const drin=x>l-8&&x<r+8&&y>o-8&&y<u+8;if(drin){e.setAttribute('hidden','');return}
@@ -389,21 +414,24 @@ function make3d(){
   near=()=>{if(v.z<1||!hot.length){v.z=1;v.pan=[0,0,0]}else{const c=[0,0,0];hot.forEach(g=>[g.position.x,g.position.y,g.position.z].forEach((x,k)=>c[k]+=x/hot.length));const g=aim();v.z=.5;v.pan=c.map((x,k)=>x-g[k])}limit()};
  el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);if(!P.size){many=false;way=0}P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size>1)many=true;pinch=null};
  el.onpointermove=e=>{const o=P.get(e.pointerId);if(!o)return;const q=[e.clientX,e.clientY];P.set(e.pointerId,q);way+=Math.hypot(q[0]-o[0],q[1]-o[1]);
-  if(P.size===1){if(many||way<6)return;v.a-=(q[0]-o[0])*.008;v.b=Math.min(1.45,Math.max(.2,v.b+(q[1]-o[1])*.006));moved();dirty=true}
+  if(P.size===1){if(many||way<6)return;soll=null;v.a-=(q[0]-o[0])*.008;v.b=Math.min(1.45,Math.max(.2,v.b+(q[1]-o[1])*.006));moved();dirty=true}
   else{const[a,b]=[...P.values()],n=[(a[0]+b[0])/2,(a[1]+b[1])/2,Math.hypot(a[0]-b[0],a[1]-b[1])];if(pinch){shift(n[0]-pinch[0],n[1]-pinch[1]);zoom(pinch[2]/Math.max(1,n[2]),n[0],n[1])}pinch=n}};
  el.onpointerup=el.onpointercancel=e=>{P.delete(e.pointerId);pinch=null;if(e.type==='pointerup'&&!many&&way<6){if(e.timeStamp-tap<320){near();tap=0}else tap=e.timeStamp}};
  el.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.0015),e.clientX,e.clientY)},{passive:false});
  requestAnimationFrame(loop);
- return{show,winkel:()=>v.a,home:()=>{v={...home,pan:[0,0,0]};moved();dirty=true},roll:()=>{if(!balls.length)return;if(!B.race)balls[0].way=all[turnNo()];balls.forEach(o=>{o.run=launch();put(o,0)});roll=performance.now()+250;dirty=true}}}
+ return{show,winkel:()=>v.a,home:()=>{v.z=1;v.pan=[0,0,0];zu(ruhe);moved();dirty=true},roll:()=>{if(!balls.length)return;if(!B.race)balls[0].way=all[turnNo()];balls.forEach(o=>{o.run=launch();put(o,0)});roll=performance.now()+250;dirty=true}}}
 
 const img=k=>spin?`<canvas data-p="${k}" width="260" height="${/^[gx]:/.test(k)?300:200}" aria-hidden="true"></canvas>`:'';
+// Dreht sich das Bild um ein Viertel oder mehr, drehen sich links, rechts, vorne und hinten im Text mit
+const ORT=['vorne','links','hinten','rechts'],RAND=['vorderen','linken','hinteren','rechten'];
+const richtung=(t,a)=>{const q=((Math.round(a/(Math.PI/2))%4)+4)%4;return q?t.replace(/[a-zäöüß]+/gi,w=>{const k=w.toLowerCase(),l=ORT.includes(k)?ORT:RAND.includes(k)?RAND:0;if(!l)return w;const n=l[(l.indexOf(k)+q)%4];return w[0]===k[0]?n:n[0].toUpperCase()+n.slice(1)}).replace(/\b(links|rechts) (vorne|hinten)\b/g,'$2 $1'):t};
 const nav=(back,go,off)=>`<nav>${back?`<button id="back">${back}</button>`:''}${go?`<button id="next" class="go"${off?' disabled':''}>${go}</button>`:''}</nav>`;
 function panel(){
  const i=st.i,el=$('#panel'),an=spin&&i>1&&i<LAST&&objekt(S[i-2]);$('#bau').hidden=!an;if(an){bauZeit=performance.now();$('#bau').innerHTML='<b>Erst bauen</b>'+img('x:'+(i-2))}$('#bar').innerHTML=`<i style="width:${(i+1)/(LAST+1)*100}%"></i>`;
  document.body.classList.toggle('collect',i===1);
  if(i===0)el.innerHTML=`<h2>Das wird eure Bahn</h2><p>${PARTS.length} Teile, ${S.length} Schritte. Dreht sie mit dem Finger und schaut sie euch von allen Seiten an.</p>${nav('','Teile suchen')}`;
  else if(i===1)el.innerHTML=`<h2>Sucht diese ${PARTS.length} Teile</h2><p>${B.note||'Die Farbe ist egal, nur die Form zählt.'}</p><div class="parts${Object.keys(NEED).length>12?' four':''}">${Object.entries(NEED).map(([k,q])=>`<button data-k="${k}" aria-pressed="${st.got.includes(k)}">${img(k)}<b>${q}×</b>${T[k].n}</button>`).join('')}</div>${nav('Zurück','Losbauen')}`;
- else if(i<LAST){const s=S[i-2],k=s.parts[0].part,zahl={};s.parts.forEach(a=>zahl[a.part]=(zahl[a.part]||0)+1);el.innerHTML=`<div class="step">${objekt(s)?'':img(s.gruppe||s.satz?'g:'+(i-2):k)}<div>${s.area?`<span class="area">${s.area}</span>`:''}<h2>${s.title}</h2><p>${Object.entries(zahl).map(([k,q])=>`${q}× ${T[k].n}`).join(', ')}. ${s.gruppe?'Baut es zusammen, wie oben im Fenster. ':''}${s.hint}</p></div></div>${i===2?`<small>Für Eltern: ${B.place||'Die weiße Linie zeigt, wie viel Platz die fertige Bahn braucht. Die genaue Stelle ist egal, sie muss nur ganz auf die Platte passen.'}</small>`:''}${nav('Zurück',i===LAST-1?'Fertig':'Weiter')}`}
+ else if(i<LAST){const s=S[i-2],k=s.parts[0].part,zahl={};s.parts.forEach(a=>zahl[a.part]=(zahl[a.part]||0)+1);el.innerHTML=`<div class="step">${objekt(s)?'':img(s.gruppe||s.satz?'g:'+(i-2):k)}<div>${s.area?`<span class="area">${s.area}</span>`:''}<h2>${s.title}</h2><p>${Object.entries(zahl).map(([k,q])=>`${q}× ${T[k].n}`).join(', ')}. ${s.gruppe?'Baut es zusammen, wie oben im Fenster. ':''}${B.blick?richtung(s.hint,B.blick[i-2][0]):s.hint}</p></div></div>${i===2?`<small>Für Eltern: ${B.place||'Die weiße Linie zeigt, wie viel Platz die fertige Bahn braucht. Die genaue Stelle ist egal, sie muss nur ganz auf die Platte passen.'}</small>`:''}${nav('Zurück',i===LAST-1?'Fertig':'Weiter')}`}
  else el.innerHTML=`<h2>Murmel los!</h2>
   <p>${WAYS.length>2&&B.race?'Legt in jeden Start eine Murmel und stupst alle vier gleichzeitig an. In der Mitte sausen sie durcheinander!':B.crash?'Legt zwei Murmeln oben hinein und stupst sie gleichzeitig an. In der Mitte knallen sie zusammen!':B.race?'Legt zwei Murmeln oben hinein und stupst sie gleichzeitig an. Welche ist zuerst im Ziel?':MULTI?`Legt eine Murmel oben in die Kreuzung und stupst sie sanft <b>${WAYS[turnNo()].name}</b>. Sie kommt ${WAYS[turnNo()].end} an.`:'Legt eine Murmel oben hinein und stupst sie sanft an.'}</p>
   <div class="row"><button id="roll">${WAYS.length>2&&B.race?'Murmeln':B.race?'Rennen':'Murmel'} zeigen</button><button id="built" class="mark" style="margin:0" aria-pressed="${built(B)}" aria-label="Als gebaut markieren">${STAR}${built(B)?'Gebaut':'Gebaut?'}</button></div>
@@ -419,7 +447,7 @@ $('#panel').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
 $('#reset').onclick=()=>view&&view.home();
 try{spin=spinner();view=make3d()}catch(e){console.error(e);$('#msg').hidden=false;$('#reset').hidden=true}
 go(st.i);
-return()=>{dead=true;trash.forEach(f=>f());$('#bau').hidden=true;$('#pfeil').setAttribute('hidden','');$('#panel').onclick=null;$('#panel').innerHTML=''}}
+return()=>{dead=true;trash.forEach(f=>f());$('#zahl').innerHTML='';$('#bau').hidden=true;$('#pfeil').setAttribute('hidden','');$('#panel').onclick=null;$('#panel').innerHTML=''}}
 
 start();
 }
