@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Entwurf |
 | **Owner** | Mizu |
-| **Version** | 0.64 |
+| **Version** | 0.65 |
 | **Referenzen** | Foto der Teileliste aus dem Anleitungsheft (504er-Set) |
 
 > Mit **[Annahme]** markierte Punkte sind Vorschläge und noch nicht bestätigt.
@@ -76,6 +76,7 @@ Als Elternteil möchte ich vorab sehen, welche Teile nötig sind, damit ich wei�
 | D31 | Die Blickrichtung je Schritt wird beim Bauen der App berechnet (`blick.mjs`): gute Sicht auf die neuen Teile bei möglichst wenig Drehung. Licht, Fenster „Erst bauen“ und die Wörter links, rechts, vorne, hinten drehen mit. Bahn 1 bis 9 bleiben im selben Viertel, weil ihre Texte von Hand geschrieben sind. Von Hand drehen geht weiter, der nächste Schritt stellt die Ansicht wieder ein | Neue Teile waren bei hohen Bahnen oft verdeckt | Feste Ansicht für alle Schritte |
 | D32 | Ab 3 gleichen Teilen in einer Reihe oder einem Stapel steht die Anzahl als Schild direkt daran, zum Beispiel „11×“. Bei Baugruppen stehen die Schilder für Stapel im Fenster „Erst bauen“. Jede gezählte Gruppe hat einen farbigen Rahmen, ihr Schild dieselbe Farbe. Gezählt wird nur, was wirklich zusammenhängt, die Gesamtzahl steht im Text | Kinder müssen nicht selbst im Bild zählen | Nur Anzahl im Text |
 | D33 | Schritte mit Fenster „Erst bauen“ zeigen unter dem Titel eine Teilebox: jedes benötigte Teil als Bild mit Anzahl und Name, statt der Aufzählung im Text | Kinder können die Teile vor dem Bauen selbst heraussuchen, ohne zu lesen | Aufzählung nur als Text |
+| D34 | Bis 700 px Breite oder 520 px Höhe wird ein Schritt mit Objekt auf zwei Seiten gezeigt: „Erst bauen“ mit dem Objekt über das ganze Bild und der Teilebox, nach „Weiter“ dann „Jetzt einbauen“ mit der Bahn. Auf größeren Bildschirmen bleibt es bei einer Seite mit Fenster. Die Schrittzahl der Bahn ändert sich nicht | Objekt und Zahlen waren im Fenster zu klein | Fenster nur vergrößern, verdeckt die Bahn |
 
 ## 5. Struktur
 
@@ -357,6 +358,7 @@ S1 bis S5 laufen nur in der Testumgebung. In S2 wird eine Bahn real nachgebaut, 
 
 | Datum | Version | Änderung | Grund |
 |---|---|---|---|
+| 2026-12-27 | 0.65 | D34: Am Handy zwei Seiten je Objekt, erst bauen, dann einbauen | Hinweis vom Owner: Fenster am Handy zu klein |
 | 2026-12-27 | 0.64 | D33: Teilebox mit Bild und Anzahl bei Baugruppen. Rahmen verdecken keine anderen Teile mehr | Wunsch vom Owner |
 | 2026-12-27 | 0.63 | D32 ergänzt: farbiger Rahmen um jede gezählte Gruppe, Schild in derselben Farbe | Wunsch vom Owner: Gruppe kennzeichnen |
 | 2026-12-27 | 0.62 | D32: Anzahl als Schild an Reihen und Stapeln | Wunsch vom Owner: leichter für Kinder |

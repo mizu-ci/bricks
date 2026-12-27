@@ -18,6 +18,7 @@ h1{font-size:21px;line-height:1.1;margin:0;flex:none}
 #bau{position:absolute;left:12px;top:2px;width:clamp(112px,36%,190px);max-height:calc(100% - 10px);aspect-ratio:26/33;display:flex;flex-direction:column;background:var(--bg);border-radius:20px;box-shadow:0 4px 16px #0004;pointer-events:none;overflow:hidden}
 #zahl b{position:absolute;left:0;top:0;padding:3px 9px;border-radius:14px;color:#fff;border:2.5px solid #fff;font-size:19px;line-height:1.1;font-weight:800;pointer-events:none;white-space:nowrap}
 #bau.re{left:auto;right:12px}#bau.re~#reset{right:auto;left:14px}
+#bau.gross{inset:0;width:100%;max-height:none;aspect-ratio:auto;border-radius:0;box-shadow:none;background:var(--sky)}
 #bau b{font-size:15px;line-height:1;padding:9px 10px 0;text-align:center}#bau canvas{position:static;flex:1;min-height:0;width:100%;height:auto;object-fit:contain}
 #rahmen,#pfeil{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke-linecap:round;stroke-linejoin:round}#bau[hidden],#pfeil[hidden]{display:none}
 #reset{position:absolute;right:14px;top:4px;min-height:44px;padding:0 14px;font-size:15px;background:var(--bg);color:var(--ink)}
@@ -276,6 +277,9 @@ function openTrack(B){
 // Bauschritt mit kleinem Objekt: bekommt oben ein eigenes Fenster mit den Einzelteilen
 const objekt=s=>!!s&&(s.gruppe||s.satz&&s.parts.some(a=>/^(brick|plate)/.test(a.part))&&s.parts.some(a=>!/^(brick|plate)/.test(a.part)));
 let bauZeit=0;
+// Am Handy zwei Seiten je Objekt: 1 = Bauen (Objekt groß), 2 = Einbauen (Bahn). 0 = alles auf einer Seite
+const eng=matchMedia('(max-width:700px),(max-height:520px)'),seiteVon=(i=st.i)=>spin&&eng.matches&&i>1&&i<LAST&&objekt(S[i-2])?(st.t?2:1):0;
+const zeig=()=>view&&view.show(Math.max(0,st.i-(seiteVon()===1?2:1)));
 // Farbe je Gruppe, für Rahmen und Schild. Weiße Schrift ist auf allen gut lesbar
 const FARBE=['#d6006c','#00766c','#b34700','#3d4fd6'];
 // Umriss einer Punktwolke im Bild
@@ -301,7 +305,7 @@ const WAYS=ways(B),MULTI=WAYS.length>1&&!B.race,turnNo=()=>MULTI?lap%WAYS.length
 
 // Teilebilder: ein kleiner Renderer dreht alle sichtbaren Vorschauen
 function spinner(){
- const r=new THREE.WebGLRenderer({antialias:true,alpha:true}),W=260,Q=200,QG=300;r.setSize(W,QG,false);const sc={};trash.push(()=>{r.dispose();r.forceContextLoss()});
+ const r=new THREE.WebGLRenderer({antialias:true,alpha:true}),W=260,Q=200,QG=300;let BW=W,BH=QG;r.setSize(W,QG,false);const sc={};trash.push(()=>{r.dispose();r.forceContextLoss()});
  for(const k in NEED){const s=new THREE.Scene(),g=place(k,-T[k].w/2,-T[k].d/2,0,0,true),z=T[k].w>4?2.1:T[k].d>3?1.8:T[k].w>2?1.5:1.08,c=new THREE.PerspectiveCamera(26,W/Q,.1,99);
   lights(s);s.add(g);c.position.set(-3.6*z,6*z,7*z);c.lookAt(0,T[k].h>1?1:.6,0);sc[k]={s,g,c}}
  // Baugruppe: als kleines fertiges Modell, höheres Bild
@@ -310,7 +314,7 @@ function spinner(){
   const h=(hi[2]-lo[2])/3*H,m=[(lo[0]+hi[0])/2,(lo[1]+hi[1])/2],q=Math.hypot(hi[0]-lo[0],hi[1]-lo[1])/2;l.forEach(a=>g.add(place(a.part,a.pos[0]-m[0],a.pos[1]-m[1],(a.pos[2]-lo[2])/3,a.rot/90,true)));
   const c=new THREE.PerspectiveCamera(26,W/QG,.1,199),t=Math.tan(13*Math.PI/180),d=Math.max((h*.45+q*.62)/t,q/(t*W/QG))*1.04+q;lights(s);s.add(g);c.position.set(-.33*d,h/2+.5*d,.8*d);c.lookAt(0,h/2,0);return sc['g:'+i]={s,g,c}};
  // Bauteile auseinandergezogen, stecken sich dann zusammen. Blickrichtung wie im großen Bild
- const fenster=i=>{for(const k in sc)if(k[0]==='x'){sc[k].s.traverse(o=>o.material&&o.material.dispose());delete sc[k]}
+ const fenster=(i,W=260,QG=300)=>{for(const k in sc)if(k[0]==='x'){sc[k].s.traverse(o=>o.material&&o.material.dispose());delete sc[k]}
   const l=[...S[i].parts].sort((a,b)=>a.pos[2]-b.pos[2]),s=new THREE.Scene(),g=new THREE.Group(),lo=[99,99,999],hi=[0,0,0],box=a=>{const f=foot(a);return[a.pos[0],a.pos[1],a.pos[0]+f[0],a.pos[1]+f[1]]};
   l.forEach(a=>{const f=box(a);for(const k of[0,1]){lo[k]=Math.min(lo[k],f[k]);hi[k]=Math.max(hi[k],f[k+2])}lo[2]=Math.min(lo[2],a.pos[2]);hi[2]=Math.max(hi[2],a.pos[2]+T[a.part].h*3)});
   const m=[(lo[0]+hi[0])/2,(lo[1]+hi[1])/2],luft=[],h0=(hi[2]-lo[2])/3*H,luecke=Math.max(1.5,h0*.16),weit=zaehle(l).filter(q=>q.stapel).length>1?.7:0; // mehrere Stapel rücken auch seitlich auseinander
@@ -318,15 +322,18 @@ function spinner(){
    const o=place(a.part,a.pos[0]-m[0],a.pos[1]-m[1],(a.pos[2]-lo[2])/3,a.rot/90,true);{const f=foot(a);o.userData={...o.userData,y0:o.position.y,x0:o.position.x,z0:o.position.z,dx:(a.pos[0]+f[0]/2-m[0])*weit,dz:(a.pos[1]+f[1]/2-m[1])*weit}}g.add(o)});
   const h=Math.max(...l.map((a,k)=>(a.pos[2]-lo[2]+T[a.part].h*3)/3*H+luft[k])),q=Math.hypot(hi[0]-lo[0],hi[1]-lo[1])/2*(1+weit*.6),c=new THREE.PerspectiveCamera(26,W/QG,.1,299),t=Math.tan(13*Math.PI/180),d=Math.max((h*.45+q*.55)/t,q/(t*W/QG))*1.12+q*.6;lights(s);s.add(g);
   const marken=zaehle(l).filter(q=>q.stapel).map((q,k)=>({t:q.n+'×',f:FARBE[k%4],ecken:()=>{const u=l.indexOf(q.von),o=l.indexOf(q.bis),w=foot(q.bis),e=[];for(const x of[q.von.pos[0],q.bis.pos[0]+w[0]])for(const y of[q.von.pos[1],q.bis.pos[1]+w[1]])for(const[i,z]of[[u,q.von.pos[2]],[o,q.bis.pos[2]+T[q.bis.part].h*3]]){const c=g.children[i],d=c.userData;e.push(new THREE.Vector3(x-m[0]+c.position.x-d.x0,(z-lo[2])/3*H+c.position.y-d.y0,y-m[1]+c.position.z-d.z0))}return e},p:new THREE.Vector3(q.fuss[0]-m[0],(q.fuss[2]-lo[2])/3*H,q.fuss[1]-m[1])}));
-  return sc['x:'+i]={s,g,c,marken,stapel:l.map((a,k)=>k).filter(k=>zaehle(l).some(q=>q.stapel&&l[k].part===q.von.part&&[0,1].every(n=>l[k].pos[n]===q.von.pos[n])&&l[k].pos[2]>=q.von.pos[2]&&l[k].pos[2]<=q.bis.pos[2])),vor:now=>{const w=view?view.winkel():-.55,z=still?0:((now-bauZeit)/1000)%7,e=still?1:z<2.6?1:z<3.6?1-sm(z-2.6):z<6.5?0:sm((z-6.5)*2),mitte=(h0+(h-h0)*e)/2;
+  return sc['x:'+i]={s,g,c,marken,stapel:l.map((a,k)=>k).filter(k=>zaehle(l).some(q=>q.stapel&&l[k].part===q.von.part&&[0,1].every(n=>l[k].pos[n]===q.von.pos[n])&&l[k].pos[2]>=q.von.pos[2]&&l[k].pos[2]<=q.bis.pos[2])),vor:now=>{const w=!view?-.55:seiteVon()===1&&B.blick?B.blick[i][0]+view.gedreht():view.winkel(),z=still?0:((now-bauZeit)/1000)%7,e=still?1:z<2.6?1:z<3.6?1-sm(z-2.6):z<6.5?0:sm((z-6.5)*2),mitte=(h0+(h-h0)*e)/2;
    g.children.forEach((o,k)=>{const u=o.userData;o.position.set(u.x0+u.dx*e,u.y0+luft[k]*e,u.z0+u.dz*e)});g.rotation.y=-.55-w;c.position.set(d*.86*Math.sin(-.55),mitte+d*.5,d*.86*Math.cos(-.55));c.lookAt(0,mitte-(marken.length?h*.07+.3:0),0)}}};
  let last=-99;const tick=t=>{if(dead)return;requestAnimationFrame(tick);if(t-last<32)return;last=t;
   document.querySelectorAll('canvas[data-p]').forEach(cv=>{if(still&&cv.dataset.done)return;cv.dataset.done=1;
-   const p=cv.dataset.p,o=sc[p]||(p[0]==='x'?fenster:gruppe)(+p.slice(2)),x=cv.getContext('2d'),h=cv.height;if(o.vor)o.vor(t);else o.g.rotation.y=still?0:t/6000*Math.PI*2;r.setViewport(0,0,W,h);r.render(o.s,o.c);x.clearRect(0,0,W,h);x.drawImage(r.domElement,0,QG-h,W,h,0,0,W,h);
+   const p=cv.dataset.p,gross=p[0]==='x'&&cv.parentNode.classList.contains('gross');
+   if(gross){const q=Math.min(2,devicePixelRatio),w=Math.round(cv.clientWidth*q),h=Math.round(cv.clientHeight*q);if(!w||!h)return;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;delete sc[p]}if(w>BW||h>BH){BW=Math.max(BW,w);BH=Math.max(BH,h);r.setSize(BW,BH,false)}}
+   // Gezeichnet wird in W mal h, f0 rechnet auf echte Bildpunkte um. Groß: Schrift der Schilder etwa 22 Pixel hoch
+   const w0=cv.width,h0=cv.height,f0=gross?w0/cv.clientWidth*.7:1,W=w0/f0,h=h0/f0,o=sc[p]||(p[0]==='x'?fenster(+p.slice(2),w0,h0):gruppe(+p.slice(2))),x=cv.getContext('2d');if(o.vor)o.vor(t);else o.g.rotation.y=still?0:t/6000*Math.PI*2;r.setViewport(0,0,w0,h0);r.render(o.s,o.c);x.setTransform(f0,0,0,f0,0,0);x.clearRect(0,0,W,h);x.drawImage(r.domElement,0,BH-h0,w0,h0,0,0,W,h);
    // Anzahl unter jeden Stapel, nebeneinander, damit sich nichts verdeckt
    if(o.marken&&o.marken.length){x.lineJoin='round';for(const q of o.marken){const l=umriss(q.ecken().map(p=>{const v=o.g.localToWorld(p).project(o.c);return[(v.x+1)/2*W,(1-v.y)/2*h]}));x.beginPath();l.forEach((p,k)=>k?x.lineTo(...p):x.moveTo(...p));x.closePath();x.lineWidth=9;x.strokeStyle='#fff';x.stroke();x.lineWidth=5;x.strokeStyle=q.f;x.stroke()}
     // Teile ohne Rahmen nochmal darüber. Die Stapel zählen dabei nur als Hindernis, damit nichts durchscheint
-    const farbe=an=>o.stapel.forEach(k=>o.g.children[k].traverse(q=>{if(q.material)q.material.colorWrite=an}));farbe(false);r.render(o.s,o.c);farbe(true);x.drawImage(r.domElement,0,QG-h,W,h,0,0,W,h);
+    const farbe=an=>o.stapel.forEach(k=>o.g.children[k].traverse(q=>{if(q.material)q.material.colorWrite=an}));farbe(false);r.render(o.s,o.c);farbe(true);x.drawImage(r.domElement,0,BH-h0,w0,h0,0,0,W,h);
     const l=o.marken.map(q=>{const e=q.ecken().map(p=>o.g.localToWorld(p).project(o.c));return{t:q.t,f:q.f,x:(e.reduce((n,p)=>n+p.x,0)/e.length+1)/2*W,y:(1-Math.min(...e.map(p=>p.y)))/2*h+26}}).sort((a,b)=>a.x-b.x);x.font='800 32px "Baloo 2","Trebuchet MS",sans-serif';x.textAlign='center';x.textBaseline='middle';
     l.forEach(q=>q.w=x.measureText(q.t).width+18);for(let k=1;k<l.length;k++)l[k].x=Math.max(l[k].x,l[k-1].x+(l[k-1].w+l[k].w)/2+4);
     const a=l[0],b=l[l.length-1],eng=Math.min(1,(W-10)/(b.x+b.w/2-a.x+a.w/2)),v=eng<1?-(a.x-a.w/2):Math.max(4-(a.x-a.w/2),Math.min(0,W-4-(b.x+b.w/2))),y=0;x.save();x.translate(eng<1?5:0,Math.min(h-24,Math.max(...l.map(q=>q.y))));x.scale(eng,eng);
@@ -362,7 +369,7 @@ function make3d(){
  const put=({m:ball,way,run:q},ds)=>{const[i,f]=spot(way,q.s),a=way.p[i],b=way.p[i+1]||a,w=way.an[i],o=GAP*Math.sin(q.lean);
   ball.position.set(a[0]+(b[0]-a[0])*f+Math.sin(w)*o,a[2]+(b[2]-a[2])*f+GAP*(1-Math.cos(q.lean)),a[1]+(b[1]-a[1])*f-Math.cos(w)*o);
   if(ds){axis.set(Math.sin(w),0,-Math.cos(w));ball.quaternion.premultiply(turn.setFromAxisAngle(axis,ds/BR))}};
- let ziel=null,seite=1;const bauAn=i=>i>0&&i<DONE&&objekt(S[i-1]);
+ let ziel=null,seite=1;const bauAn=i=>i>0&&i<DONE&&objekt(S[i-1])&&!seiteVon();
  const zu=q=>{const w=2*Math.PI;v.a=q.a+((v.a-q.a+Math.PI)%w+w)%w-Math.PI;if(still||!now3){v.a=q.a;v.b=q.b;soll=null}else soll=q};
  const show=i=>{if(world)sc.remove(world);world=new THREE.Group();fresh=[];hot=[];balls=[];
   S.forEach((s,k)=>{if(i===0||i===DONE||k<i)s.parts.forEach(a=>{const now=k===i-1||i===0||i===DONE,g=place(a.part,a.pos[0],a.pos[1],a.pos[2]/3,a.rot/90,now&&i!==0&&i!==DONE?true:false);
@@ -375,7 +382,7 @@ function make3d(){
   // Alles, was schon steht, soll ins Bild. Am Anfang mindestens 12 Noppen breit, damit ein Stein nicht riesig wirkt
   pts=[];const a=[99,99],b=[0,0];S.forEach((s,k)=>{if(i===0||i===DONE||k<i)s.parts.forEach(q=>{const f=foot(q),z=q.pos[2]/3*H,t=z+T[q.part].h*H+.3;for(const x of[q.pos[0],q.pos[0]+f[0]])for(const y of[q.pos[1],q.pos[1]+f[1]]){pts.push([x,z,y],[x,t,y]);a[0]=Math.min(a[0],x);a[1]=Math.min(a[1],y);b[0]=Math.max(b[0],x);b[1]=Math.max(b[1],y)}})});
   const e=[0,1].map(k=>Math.max(1,(12-b[k]+a[k])/2));for(const x of[a[0]-e[0],b[0]+e[0]])for(const y of[a[1]-e[1],b[1]+e[1]])pts.push([x,0,y]);
-  kontur.visible=i>0&&i<DONE;schilder(i>0&&i<DONE?S[i-1].parts:[]);
+  kontur.visible=i>0&&i<DONE;schilder(i>0&&i<DONE?S[i-1].parts:[],i>0&&i<DONE&&objekt(S[i-1]));
   // Das Fenster kommt auf die Seite, auf der das neue Objekt nicht steht
   if(ziel){const quer=(x,z)=>x*Math.cos(ruhe.a)-z*Math.sin(ruhe.a),l=pts.map(p=>quer(p[0],p[2]));seite=quer(ziel.x,ziel.z)<(Math.min(...l)+Math.max(...l))/2?-1:1;$('#bau').classList.toggle('re',seite<0)}
   // Am Anfang die ganze Platte zeigen, danach die Kontur, bei großen Bahnen später nur noch die gebauten Teile
@@ -396,7 +403,7 @@ function make3d(){
   {const q=v.a-home.a,c=Math.cos(q),s=Math.sin(q);l.position.set(mid[0]-6*c+7*s,16,mid[1]+6*s+7*c)} // Licht wandert mit, sonst liegen neue Teile von hinten im Schatten
   r.render(sc,cam);if(hot.length)edge.draw(sc,cam,hot);pfeil();zahlen()};
  let schild=[];
- const schilder=l=>{schild=zaehle(l).filter(q=>!ziel||!q.stapel);$('#zahl').innerHTML=schild.map((q,k)=>`<b style="background:${FARBE[k%4]}">${q.n}×</b>`).join('');$('#rahmen').innerHTML=schild.map((q,k)=>`<path fill="none" stroke-linejoin="round" stroke="#fff" stroke-width="8"/><path fill="none" stroke-linejoin="round" stroke="${FARBE[k%4]}" stroke-width="4.5"/>`).join('');[...$('#zahl').children].forEach((e,k)=>{schild[k].e=e;schild[k].w=e.offsetWidth;schild[k].h=e.offsetHeight})};
+ const schilder=(l,ob)=>{schild=zaehle(l).filter(q=>!ob||!q.stapel);$('#zahl').innerHTML=schild.map((q,k)=>`<b style="background:${FARBE[k%4]}">${q.n}×</b>`).join('');$('#rahmen').innerHTML=schild.map((q,k)=>`<path fill="none" stroke-linejoin="round" stroke="#fff" stroke-width="8"/><path fill="none" stroke-linejoin="round" stroke="${FARBE[k%4]}" stroke-width="4.5"/>`).join('');[...$('#zahl').children].forEach((e,k)=>{schild[k].e=e;schild[k].w=e.offsetWidth;schild[k].h=e.offsetHeight})};
  const zahlen=()=>{const w=box.clientWidth,h=box.clientHeight,f=$('#bau'),da=f.hidden?[]:[[f.offsetLeft,f.offsetTop,f.offsetLeft+f.offsetWidth,f.offsetTop+f.offsetHeight]];
   schild.forEach((q,k)=>{const f=foot(q.bis),a=q.von.pos,b=q.bis.pos,l=[];for(const x of[a[0],b[0]+f[0]])for(const y of[a[1],b[1]+f[1]])for(const z of[a[2]/3*H,(b[2]/3+T[q.bis.part].h)*H]){const v=new THREE.Vector3(x,z,y).project(cam);l.push([(v.x+1)/2*w,(1-v.y)/2*h])}
    const d='M'+umriss(l).map(v=>v.map(n=>n.toFixed(1)).join(' ')).join('L')+'Z';[0,1].forEach(j=>$('#rahmen').children[k*2+j].setAttribute('d',d))});
@@ -429,7 +436,7 @@ function make3d(){
  el.onpointerup=el.onpointercancel=e=>{P.delete(e.pointerId);pinch=null;if(e.type==='pointerup'&&!many&&way<6){if(e.timeStamp-tap<320){near();tap=0}else tap=e.timeStamp}};
  el.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.0015),e.clientX,e.clientY)},{passive:false});
  requestAnimationFrame(loop);
- return{show,winkel:()=>v.a,home:()=>{v.z=1;v.pan=[0,0,0];zu(ruhe);moved();dirty=true},roll:()=>{if(!balls.length)return;if(!B.race)balls[0].way=all[turnNo()];balls.forEach(o=>{o.run=launch();put(o,0)});roll=performance.now()+250;dirty=true}}}
+ return{show,winkel:()=>v.a,gedreht:()=>v.a-ruhe.a,home:()=>{v.z=1;v.pan=[0,0,0];zu(ruhe);moved();dirty=true},roll:()=>{if(!balls.length)return;if(!B.race)balls[0].way=all[turnNo()];balls.forEach(o=>{o.run=launch();put(o,0)});roll=performance.now()+250;dirty=true}}}
 
 const img=k=>spin?`<canvas data-p="${k}" width="260" height="${/^[gx]:/.test(k)?300:200}" aria-hidden="true"></canvas>`:'';
 // Dreht sich das Bild um ein Viertel oder mehr, drehen sich links, rechts, vorne und hinten im Text mit
@@ -437,26 +444,27 @@ const ORT=['vorne','links','hinten','rechts'],RAND=['vorderen','linken','hintere
 const richtung=(t,a)=>{const q=((Math.round(a/(Math.PI/2))%4)+4)%4;return q?t.replace(/[a-zäöüß]+/gi,w=>{const k=w.toLowerCase(),l=ORT.includes(k)?ORT:RAND.includes(k)?RAND:0;if(!l)return w;const n=l[(l.indexOf(k)+q)%4];return w[0]===k[0]?n:n[0].toUpperCase()+n.slice(1)}).replace(/\b(links|rechts) (vorne|hinten)\b/g,'$2 $1'):t};
 const nav=(back,go,off)=>`<nav>${back?`<button id="back">${back}</button>`:''}${go?`<button id="next" class="go"${off?' disabled':''}>${go}</button>`:''}</nav>`;
 function panel(){
- const i=st.i,el=$('#panel'),an=spin&&i>1&&i<LAST&&objekt(S[i-2]);$('#bau').hidden=!an;if(an){bauZeit=performance.now();$('#bau').innerHTML='<b>Erst bauen</b>'+img('x:'+(i-2))}$('#bar').innerHTML=`<i style="width:${(i+1)/(LAST+1)*100}%"></i>`;
+ const i=st.i,el=$('#panel'),teil=seiteVon(),an=spin&&i>1&&i<LAST&&objekt(S[i-2])&&teil<2;$('#bau').classList.toggle('gross',teil===1);$('#bau').hidden=!an;if(an){bauZeit=performance.now();$('#bau').innerHTML=(teil?'':'<b>Erst bauen</b>')+img('x:'+(i-2))}$('#bar').innerHTML=`<i style="width:${(i+(teil===1?.5:1))/(LAST+1)*100}%"></i>`;
  document.body.classList.toggle('collect',i===1);
  if(i===0)el.innerHTML=`<h2>Das wird eure Bahn</h2><p>${PARTS.length} Teile, ${S.length} Schritte. Dreht sie mit dem Finger und schaut sie euch von allen Seiten an.</p>${nav('','Teile suchen')}`;
  else if(i===1)el.innerHTML=`<h2>Sucht diese ${PARTS.length} Teile</h2><p>${B.note||'Die Farbe ist egal, nur die Form zählt.'}</p><div class="parts${Object.keys(NEED).length>12?' four':''}">${Object.entries(NEED).map(([k,q])=>`<button data-k="${k}" aria-pressed="${st.got.includes(k)}">${img(k)}<b>${q}×</b>${T[k].n}</button>`).join('')}</div>${nav('Zurück','Losbauen')}`;
- else if(i<LAST){const s=S[i-2],k=s.parts[0].part,zahl={};s.parts.forEach(a=>zahl[a.part]=(zahl[a.part]||0)+1);el.innerHTML=`<div class="step">${objekt(s)?'':img(s.gruppe||s.satz?'g:'+(i-2):k)}<div>${s.area?`<span class="area">${s.area}</span>`:''}<h2>${s.title}</h2>${objekt(s)?`<ul class="box${Object.keys(zahl).length>3?' eng':''}" style="--n:${Object.keys(zahl).length>4?3:Object.keys(zahl).length}" aria-label="Diese Teile braucht ihr">${Object.entries(zahl).map(([k,q])=>`<li>${img(k)}<span><b>${q}×</b> ${T[k].n}</span></li>`).join('')}</ul>`:''}<p>${objekt(s)?'':Object.entries(zahl).map(([k,q])=>`${q}× ${T[k].n}`).join(', ')+'. '}${s.gruppe?'Baut es zusammen, wie oben im Fenster. ':''}${B.blick?richtung(s.hint,B.blick[i-2][0]):s.hint}</p></div></div>${i===2?`<small>Für Eltern: ${B.place||'Die weiße Linie zeigt, wie viel Platz die fertige Bahn braucht. Die genaue Stelle ist egal, sie muss nur ganz auf die Platte passen.'}</small>`:''}${nav('Zurück',i===LAST-1?'Fertig':'Weiter')}`}
+ else if(i<LAST){const s=S[i-2],k=s.parts[0].part,zahl={};s.parts.forEach(a=>zahl[a.part]=(zahl[a.part]||0)+1);el.innerHTML=`<div class="step">${objekt(s)&&teil<2?'':img(s.gruppe||s.satz?'g:'+(i-2):k)}<div>${teil||s.area?`<span class="area">${[s.area,['','Erst bauen','Jetzt einbauen'][teil]].filter(Boolean).join(' · ')}</span>`:''}<h2>${s.title}</h2>${objekt(s)&&teil<2?`<ul class="box${Object.keys(zahl).length>3?' eng':''}" style="--n:${Object.keys(zahl).length>4?3:Object.keys(zahl).length}" aria-label="Diese Teile braucht ihr">${Object.entries(zahl).map(([k,q])=>`<li>${img(k)}<span><b>${q}×</b> ${T[k].n}</span></li>`).join('')}</ul>`:''}<p>${objekt(s)?'':Object.entries(zahl).map(([k,q])=>`${q}× ${T[k].n}`).join(', ')+'. '}${teil===1?s.gruppe?'Baut es zusammen, wie oben im Bild.':'Baut die Teile zusammen, wie oben im Bild.':teil||!s.gruppe?'':'Baut es zusammen, wie oben im Fenster. '}${teil===1?'':(B.blick?richtung(s.hint,B.blick[i-2][0]):s.hint).replace(teil?'Baut sie einzeln und stellt sie hintereinander.':'\0','Stellt sie hintereinander.')}</p></div></div>${i===2&&teil<2?`<small>Für Eltern: ${B.place||'Die weiße Linie zeigt, wie viel Platz die fertige Bahn braucht. Die genaue Stelle ist egal, sie muss nur ganz auf die Platte passen.'}</small>`:''}${nav('Zurück',i===LAST-1&&teil!==1?'Fertig':'Weiter')}`}
  else el.innerHTML=`<h2>Murmel los!</h2>
   <p>${WAYS.length>2&&B.race?'Legt in jeden Start eine Murmel und stupst alle vier gleichzeitig an. In der Mitte sausen sie durcheinander!':B.crash?'Legt zwei Murmeln oben hinein und stupst sie gleichzeitig an. In der Mitte knallen sie zusammen!':B.race?'Legt zwei Murmeln oben hinein und stupst sie gleichzeitig an. Welche ist zuerst im Ziel?':MULTI?`Legt eine Murmel oben in die Kreuzung und stupst sie sanft <b>${WAYS[turnNo()].name}</b>. Sie kommt ${WAYS[turnNo()].end} an.`:'Legt eine Murmel oben hinein und stupst sie sanft an.'}</p>
   <div class="row"><button id="roll">${WAYS.length>2&&B.race?'Murmeln':B.race?'Rennen':'Murmel'} zeigen</button><button id="built" class="mark" style="margin:0" aria-pressed="${built(B)}" aria-label="Als gebaut markieren">${STAR}${built(B)?'Gebaut':'Gebaut?'}</button></div>
   <nav><button id="back">Zurück</button>${BAHNEN.length>1?'<button id="list" class="go">Zur Übersicht</button>':''}</nav>`;
 }
-const go=i=>{st.i=Math.min(LAST,Math.max(0,i));lap=0;save();panel();$('#panel').scrollTop=0;view&&view.show(st.i?st.i-1:0)};
+const go=(i,t=0)=>{st.i=Math.min(LAST,Math.max(0,i));st.t=t;lap=0;save();panel();$('#panel').scrollTop=0;zeig()};
+const wechsel=()=>{panel();zeig()};eng.addEventListener('change',wechsel);trash.push(()=>eng.removeEventListener('change',wechsel));
 $('#panel').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.k){const k=b.dataset.k;st.got=st.got.includes(k)?st.got.filter(x=>x!==k):[...st.got,k];b.setAttribute('aria-pressed',st.got.includes(k));save();return}
- if(b.id==='next')return go(st.i+1);else if(b.id==='back')return go(st.i-1);
+ if(b.id==='next')return seiteVon()===1?go(st.i,1):go(st.i+1);else if(b.id==='back')return seiteVon()===2?go(st.i):go(st.i-1,1);
  if(b.id==='list'){location.hash='start';return}
  if(b.id==='built'){setBuilt(B.id,!built(B));panel();$('#built').focus()}
  else if(b.id==='roll'){lap++;if(MULTI){panel();$('#roll').focus()}view&&view.roll()}};
 $('#reset').onclick=()=>view&&view.home();
 try{spin=spinner();view=make3d()}catch(e){console.error(e);$('#msg').hidden=false;$('#reset').hidden=true}
-go(st.i);
+go(st.i,st.t);
 return()=>{dead=true;trash.forEach(f=>f());$('#zahl').innerHTML=$('#rahmen').innerHTML='';$('#bau').hidden=true;$('#pfeil').setAttribute('hidden','');$('#panel').onclick=null;$('#panel').innerHTML=''}}
 
 start();
