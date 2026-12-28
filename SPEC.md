@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Entwurf |
 | **Owner** | Mizu |
-| **Version** | 0.78 |
+| **Version** | 0.79 |
 | **Referenzen** | Foto der Teileliste aus dem Anleitungsheft (504er-Set) |
 
 > Mit **[Annahme]** markierte Punkte sind Vorschläge und noch nicht bestätigt.
@@ -77,7 +77,7 @@ Als Elternteil möchte ich vorab sehen, welche Teile nötig sind, damit ich wei�
 | D32 | Ab 3 gleichen Teilen in einer Reihe oder einem Stapel steht die Anzahl als Schild direkt daran, zum Beispiel „11×“. Bei Baugruppen stehen die Schilder für Stapel im Fenster „Erst bauen“. Jede gezählte Gruppe hat einen farbigen Rahmen, ihr Schild dieselbe Farbe. Gezählt wird nur, was wirklich zusammenhängt, die Gesamtzahl steht im Text | Kinder müssen nicht selbst im Bild zählen | Nur Anzahl im Text |
 | D33 | Schritte mit Fenster „Erst bauen“ zeigen unter dem Titel eine Teilebox: jedes benötigte Teil als Bild mit Anzahl (der Name nur für Vorleseprogramme), statt der Aufzählung im Text | Kinder können die Teile vor dem Bauen selbst heraussuchen, ohne zu lesen | Aufzählung nur als Text |
 | D34 | Bis 700 px Breite oder 520 px Höhe wird ein Schritt mit Objekt auf zwei Seiten gezeigt: „Erst bauen“ mit dem Objekt über das ganze Bild und der Teilebox, nach „Weiter“ dann „Jetzt einbauen“ mit der Bahn. Auf größeren Bildschirmen bleibt es bei einer Seite mit Fenster. Die Schrittzahl der Bahn ändert sich nicht | Objekt und Zahlen waren im Fenster zu klein | Fenster nur vergrößern, verdeckt die Bahn |
-| D35 | Stehen neue Teile am Boden nicht direkt an anderen, leuchten die freien Noppen bis zum nächsten Teil gelb, dazu ein Schild mit der Anzahl. Höchstens eine Strecke längs und eine quer, höchstens 10 Noppen, nur wenn sie in der Ansicht des Schritts sichtbar ist. Nach dem Überblick fährt die Kamera an die Einbaustelle heran. Berechnet in `blick.mjs` | Kinder zählen auf der echten Platte dieselben Noppen ab | Abstand nur als Text |
+| D35 | Stehen neue Teile am Boden nicht direkt an anderen, leuchten die freien Noppen bis zum nächsten Teil gelb, dazu ein Schild mit der Anzahl. Höchstens eine Strecke längs und eine quer, möglichst beide zum selben Stein, den man dann zuerst setzt. Bei einer Mauer (R15) wird bevorzugt vom Rand der Platte gezählt. Höchstens 10 Noppen, nur wenn sie in der Ansicht des Schritts sichtbar ist. Nach dem Überblick fährt die Kamera an die Einbaustelle heran. Berechnet in `blick.mjs` | Kinder zählen auf der echten Platte dieselben Noppen ab | Abstand nur als Text |
 | D36 | Schrift und 3D-Bibliothek werden mit der Seite ausgeliefert (`bahnen/fremd/`), mit Lizenztexten | Keine Anfragen an Google oder Cloudflare, Datenschutz | Einbindung über fremde Server |
 | D37 | Seite `hinweise.html` mit Murmel-Warnung, Herstellerhinweis, Datenschutz und Lizenzen, verlinkt auf dem Startbildschirm. Kein Impressum | Privates Projekt ohne Werbung, Owner trägt das Restrisiko | Impressum mit Name und Anschrift |
 | D38 | Die App heißt „Murmelbricks“. Repo und Adresse bleiben `bricks` | Wunsch vom Owner, in kurzer Websuche kein gleichnamiges Produkt gefunden, Markenregister nicht geprüft | Murmelix, Murmelbau, Rollimurmel, Murmelkurve |
@@ -372,6 +372,7 @@ S1 bis S5 laufen nur in der Testumgebung. In S2 wird eine Bahn real nachgebaut, 
 
 | Datum | Version | Änderung | Grund |
 |---|---|---|---|
+| 2026-12-28 | 0.79 | D35: Beide Abstände führen möglichst zum selben Stein, bei der Mauer der `bahn-20` vom Rand der Platte gezählt. Auch `bahn-18` Schritt 17 | Hinweis vom Owner: Abstand von oben fehlte, der erste Stein war nicht eindeutig |
 | 2026-12-28 | 0.78 | D44 und R16: Querlagen in `bahn-16` (1 Schritt), `bahn-19` (8 Schritte) und `bahn-20` (Trichter). Weg der Murmel und Schrittzahl unverändert | Hinweis vom Owner: Säulen unter dem Trichter verbinden |
 | 2026-12-28 | 0.77 | R15: Ebenen der `bahn-20` in Abschnitte mit höchstens 10 Steinen geteilt (48 Schritte). D43: Objekte drehen sich nicht mehr von allein | Hinweise vom Owner: zu viele Steine je Schritt, drehende Objekte sind für Kinder schwer zu verstehen |
 | 2026-12-28 | 0.76 | D42, R14 und R15: Gipfel der `bahn-20` als Mauer Ebene für Ebene (351 Teile, 24 Schritte), Blick von oben, neue Steine immer mit weißer Naht getrennt. Einzelne Säulen in `bahn-10`, `bahn-12` bis `bahn-16`, `bahn-18` und `bahn-19` mit längeren Steinen. Weg der Murmel überall unverändert | Vorschlag vom Owner: Säulen zusammen bauen wie beim Hausbau |

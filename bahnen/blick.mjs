@@ -39,15 +39,18 @@ export function blicke(b, T, foot) {
     const [a, h] = out[nr], r = [Math.cos(h) * Math.sin(a), Math.cos(h) * Math.cos(a), Math.sin(h)];
     const frei = (x, y) => !boxen.some(k => { let von = 1e-6, bis = 1e9; const p = [x + .5, y + .5, .25]; for (const j of [0, 1, 2]) { const u = (k[j] - p[j]) / r[j], v = (k[j + 3] - p[j]) / r[j]; von = Math.max(von, Math.min(u, v)); bis = Math.min(bis, Math.max(u, v)); } return bis > von + 1e-6; });
     let stoesst = false;
+    const stein = new Map(); boden.forEach((t, i) => zelle(t, (x, y) => stein.set(x + ',' + y, i))); const je = boden.map(() => [null, null]); // beste Strecke je Stein, längs und quer
     for (const achse of [[1, 0], [0, 1]]) {
       let best = null, dicht = false;
       for (const c of neu) for (const v of [1, -1]) { const [x, y] = c.split(',').map(Number), l = [];
-        for (let n = 1; n <= 11; n++) { const X = x + achse[0] * v * n, Y = y + achse[1] * v * n, k = X + ',' + Y, rand = b.place && (X < 0 || Y < 0 || X > 31 || Y > 31);
+        for (let n = 1; n <= 11; n++) { const X = x + achse[0] * v * n, Y = y + achse[1] * v * n, k = X + ',' + Y, rand = !!b.place && (X < 0 || Y < 0 || X > 31 || Y > 31);
           if (neu.has(k)) break;
-          if (start.has(k) || rand) { if (n === 1) { dicht = dicht || !rand; break; } const sicht = l.filter(q => frei(...q)).length / l.length, note = l.length + (1 - sicht) * 12 + (rand ? 6 : 0); if (sicht > .7 && (!best || note < best.note)) best = { note, l }; break; }
+          if (start.has(k) || rand) { if (n === 1) { dicht = dicht || !rand; break; } const sicht = l.filter(q => frei(...q)).length / l.length, note = l.length + (1 - sicht) * 12 + (rand === !s.ebene ? 6 : 0), t = je[stein.get(c)], q = achse[1]; if (sicht > .7 && (!t[q] || note < t[q].note)) t[q] = { note, l }; if (sicht > .7 && (!best || note < best.note)) best = { note, l }; break; }
           l.push([X, Y]); } }
       stoesst ||= dicht; if (best && (!dicht || s.ebene)) wahl.push(best.l);
     }
+    // Beide Strecken führen möglichst zum selben Stein. Den setzt man zuerst, der Rest kommt daran
+    if (!stoesst) { const eck = je.filter(t => t[0] && t[1]).sort((p, q) => p[0].note + p[1].note - q[0].note - q[1].note)[0]; if (eck) return eck.map(t => t.l); }
     // Stößt etwas direkt an, hilft nur noch eine kurze Strecke, bis Stufe 4 gar keine
     return stoesst && !s.ebene ? wahl.filter(l => b.level > 4 && l.length <= 6) : wahl;
   });
