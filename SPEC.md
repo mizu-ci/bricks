@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Entwurf |
 | **Owner** | Mizu |
-| **Version** | 0.91 |
+| **Version** | 0.92 |
 | **Referenzen** | Foto der Teileliste aus dem Anleitungsheft (504er-Set) |
 
 > Mit **[Annahme]** markierte Punkte sind Vorschläge und noch nicht bestätigt.
@@ -97,6 +97,7 @@ Als Elternteil möchte ich vorab sehen, welche Teile nötig sind, damit ich wei�
 | D52 | Die Kreiselbrücke (Stufe 4) wird wie die Riesenbahn (D50) ab den Säulen Ebene für Ebene gebaut. Liegt der erste Stein bündig oder in einer Ecke an, steht kein Abstand dabei | Wunsch vom Owner | Keine |
 | D53 | Der Kreiselturm (Stufe 2) wird ab den Säulen Ebene für Ebene gebaut. Seine drei Türme sind jetzt ein verzahnter Bau: Ebene 2 und 4 liegen quer über den Fugen und überbrücken auch die Lücke zur Startsäule (`kreiselturm`) | Wunsch vom Owner. Lose Türme wackeln | Nur umsortieren: Türme bleiben lose |
 | D54 | Die Brückenschlange (Stufe 3) wird ab den Säulen Ebene für Ebene gebaut, der Unterbau ist neu verlegt (`schlange`): hohe Bögen, rote Kurve und Startturm sind ein Bau. Auf Ebene 4 führt ein langer Stein über den Tunnel zum Startturm | Wunsch vom Owner. Lose Türme wackeln | Nur umsortieren: Türme bleiben lose |
+| D55 | Bahnen mit freiem Fall und Hügeln (`huegel: true`), zuerst `bahn-21` „Fallturm“. Freier Fall 4 Steine in einem Schacht mit Gitter, danach drei Rampen bergab und zwei Hügel mit je einem Stein. Rampe runter und Rampe hoch stoßen ohne flaches Stück aneinander. Die Hügel werden zuerst gebaut, dann der Turm | Wunsch vom Owner. Der Fall bringt kaum Schwung, der kommt aus den Rampen danach. In der Rechnung kommen so auch leichte, springende Murmeln an | Ein Hügel mit zwei Steinen am Stück: je nach Sprungkraft nur etwa 70 %. Mehr Anlauf: Murmel hebt ab und verliert Schwung. Dritter Hügel: zu knapp |
 
 ## 5. Struktur
 
@@ -202,13 +203,14 @@ Alle Felder sind Pflicht, Listen dürfen leer sein. `role` ist `in`, `out` oder 
 }
 ```
 
-- `tags`: Besonderheiten für den Filter „Extras“ (Wenden, Trichter, Kreuzung, Rennen, Tunnel).
+- `tags`: Besonderheiten für den Filter „Extras“ (zum Beispiel Wenden, Trichter, Kreuzung, Rennen, Tunnel, Freier Fall, Hügel).
 - `crash` (optional, nur mit `race`): Beide Wege enden am selben Punkt, die Murmeln stoßen dort zusammen. Ein Lauf im Realtest zählt, wenn sie zusammenstoßen.
 - `removed` (optional): Nummern entfallener Schritte der früheren Fassung, damit ein gespeicherter Baustand passt.
 - `umzug` (optional): je Umbau eine Liste mit der neuen Schrittnummer je alter Schrittnummer, nachdem Schritte zu Baugruppen zusammengelegt wurden. `gruppe` je Schritt: eine Baugruppe, das kleine Bild zeigt sie als fertiges Modell.
 - `rev` (optional): Nummer des Entwurfs. Ändert sie sich, verfällt der gespeicherte Bauschritt dieser Bahn.
 - `place` (optional): Hinweis für Eltern im ersten Schritt, falls die Lage auf der Bauplatte wichtig ist. Ohne `place` steht dort ein allgemeiner Hinweis und die Bahn liegt im Bild mittig auf der Platte. Das 3D-Bild zeigt immer die ganze Platte mit 32x32 Noppen und in den Bauschritten eine weiße Kontur um alle Felder, über denen am Ende ein Teil liegt.
 - `area` (optional, je Schritt): kleine Zeile über dem Titel, zum Beispiel „Bahn 2 von 4: Trichter“.
+- `huegel` (optional): Bahn mit Hügeln, siehe R6.
 - `bridge` (optional): Bahn steht auf Säulen statt auf Mauern, siehe R10.
 - `view` (optional): Drehwinkel der Startansicht im Bogenmaß, falls die übliche Ansicht wichtige Teile verdeckt.
 - `name`: Anzeigename der Bahn. `note` (optional): Hinweis beim Sammeln, zum Beispiel wenn die Farbe `turn-b` von `turn-c` unterscheidet. `title` und `hint` je Schritt: kurzer Text für den Realtest. `spots`: Stellen, an denen die Murmel im Realtest hängen bleiben kann (nur Doku, wird nicht angezeigt).
@@ -226,7 +228,7 @@ Alle Felder sind Pflicht, Listen dürfen leer sein. `role` ist `in`, `out` oder 
 | R3 | Jedes Teil steckt beim Einbau auf der Bauplatte oder mindestens einer Noppe eines früheren Teils |
 | R4 | Jedes Teil lässt sich beim Einbau senkrecht von oben aufsetzen |
 | R5 | Durchgehender Weg vom Start zum Ziel, verbundene Anschlüsse liegen auf gleicher Höhe und zeigen zueinander. Ausnahme Treppe: Die nächste Rinne darf genau eine Platte tiefer liegen. Ausnahme Trichter: Unter dem Loch liegt eine Rinne mit Gefälle, ihr Rand dort 1 bis 2 Steine unter den Füßen. Bei mehreren Wegen gilt R5 für jeden Weg. In der Kreuzung rollt die Murmel geradeaus. Jede Seite einer Kreuzung ist an eine Rinne angeschlossen oder durch ein Teil verschlossen |
-| R6 | Der Weg führt nie bergauf |
+| R6 | Der Weg führt nie bergauf. Ausnahme Hügel (`huegel: true`): In einer Rechnung mit Abheben und Aufprall (`flug` in `bauen.mjs`, 60 Murmeln mit verschiedener Reibung, Sprungkraft und Geschwindigkeit) kommen mindestens 95 % an und springen höchstens 0,75 Noppen hoch **[Annahme: Reibung und Sprungkraft geschätzt]** |
 | R7 | 1 bis 2 Teile pro Schritt, bei 2 Teilen vom gleichen Typ. Ab Stufe 5 zusätzlich Baugruppen (`gruppe: true`): bis zu 36 Teile aus höchstens 5 Typen, die über Noppen zusammenhängen, bis zu 6 Steine auf einer Lage und Sätze (`satz: true`): mehrere Teile oder Baugruppen hintereinander, zusammen bis zu 50 Teile aus höchstens 6 Typen. Ausnahme Ebene (`ebene`): schon ab Stufe 2, bis Stufe 4 höchstens 10 Teile (D50, D53). Ausnahme Säule: bis zu 8 gleiche Steine (ab Stufe 5: 12) genau übereinander sind ein Schritt. Ausnahme Reihe: bis zu 5 Geraden (ab Stufe 5: 12) am Boden hintereinander sind ein Schritt |
 | R8 | Teilezahl passt zur Stufe: 1 = 10 bis 20, 2 = 21 bis 40, 3 = 36 bis 60, 4 = 61 bis 100, 5 = 81 bis 150, 6 = 151 bis 450. Stufe 5 hat mehrere Bahnen, die sich kreuzen, oder ist sehr hoch |
 | R9 | Kein Noppenzählen: Jedes Teil berührt ein Teil aus einem früheren Schritt, außer im ersten Schritt. Der erste Schritt hat bis Stufe 4 genau 1 Teil. Bei einer Säule oder Reihe genügt es, wenn ein Teil davon ein früheres Teil berührt. Kommt es auf die Lage auf der Platte an (`place`), beginnt die Bahn in einer Ecke oder an einem Rand |
@@ -238,6 +240,7 @@ Alle Felder sind Pflicht, Listen dürfen leer sein. `role` ist `in`, `out` oder 
 | R15 | Mauer (`ebene`, ab Stufe 6, beim Hochhaus nur die Reihenfolge, siehe D46): Alle Säulen eines Abschnitts sind eine zusammenhängende Mauer. Kleine Lücken werden gefüllt, die Fugen liegen in jeder Ebene anders. Eine Ebene wird in Abschnitte mit höchstens 10 Steinen geteilt, jeder Abschnitt ist ein Schritt, seine Steine hängen möglichst zusammen (in Ebene 1 immer). Die Kamera zeigt in allen Abschnitten die ganze Ebene (Ausnahme D45). Bei `bahn-19` werden zusätzlich niedrige Lücken gefüllt und schmale Einzelsäulen verbreitert, Wegsteine ohne Funktion fallen weg. Eine Ebene unter 3 Steinen kommt zur vorigen. In Ebene 1 darf ein Stein bis zu 2 Noppen Abstand zu früheren Teilen haben (Ausnahme zu R9), der Abstand wird gelb angezeigt. Entworfen mit `ebenen` in `strecke.mjs` |
 | R16 | Berühren sich ab Stufe 5 Säulen im selben Schritt, liegen Steine quer über die Fugen: oben, ab 6 Steinen Höhe auch in der Mitte. Reichen die langen Steine im Set nicht (Stufe 5), bleibt es bei Säulen, zurzeit in `bahn-18` Schritt 17 und 18. Regel für den Entwurf (`querlagen` in `strecke.mjs`), wird von `bauen.mjs` nicht geprüft |
 | R17 | Sind lange Steine knapp (Stufe 5, dazu `bahn-13` und `bahn-15`), werden sie so verteilt, dass sie möglichst viele Nachbarsäulen verbinden, möglichst weit oben und an zwei Stellen. Raum und Bahnteile bleiben gleich, freie lange Steine aus dem Set dürfen kleine ersetzen (`verteilen`) |
+| R18 | Freier Fall: Unter dem Trichter darf die Murmel tiefer als in R5 fallen, der Rand der schrägen Rampe liegt höchstens 4 Steine unter den Füßen. Der Schacht ist an allen Seiten zu, Lücken sind höchstens 1 Stein hoch (kleiner als die Murmel). Nur über dem Auslauf ist Platz für die Murmel. Fall über 4 Steine auf eine schräge Rampe vom Owner getestet |
 
 Die Regeln prüfen Baubarkeit, sie beweisen nicht, dass die Murmel rollt. Das klärt der Realtest (D7).
 
@@ -383,6 +386,7 @@ S1 bis S5 laufen nur in der Testumgebung. In S2 wird eine Bahn real nachgebaut, 
 
 | Datum | Version | Änderung | Grund |
 |---|---|---|---|
+| 2026-12-28 | 0.92 | D55, R18, R6 mit Ausnahme für Hügel, Feld `huegel` und Entwurf von `bahn-21` „Fallturm“ (Stufe 6, Anhang) | Wunsch vom Owner: freier Fall, danach mit Schwung über einen Hügel |
 | 2026-12-28 | 0.91 | D54: `bahn-12` Ebene für Ebene, 15 statt 27 Schritte, höchstens 9 Teile je Schritt, 55 statt 49 Teile. Bahnteile unverändert | Wunsch vom Owner |
 | 2026-12-28 | 0.90 | `bahn-20` „Bergbahn“ freigegeben (`approved`). Gebaut war die Fassung vor der Mauer mit eigenen Querstreben, der Weg der Murmel ist derselbe | Realtest vom Owner: 9 von 10 Läufen im Ziel |
 | 2026-12-28 | 0.89 | D53, R7: `bahn-10` Ebene für Ebene, 13 statt 16 Schritte, höchstens 5 Teile je Schritt, 31 statt 29 Teile, alle Säulen verbunden. Bahnteile unverändert | Wunsch vom Owner |
@@ -1140,3 +1144,36 @@ Eine einzige lange Bahn, in der Simulation gut 22 s vom Start auf Lage 12 bis in
 | 21 | Auf dem Gipfel | 11x Stein 2x2, 11x Stein 2x4, Großer Bogen | (10, 0, 0) | 0° |
 | 22 | Auf dem Gipfel | 22x Stein 2x4, Großer Bogen | (8, 4, 0) | 0° |
 | 23 | Auf dem Gipfel | Rampe, 12x Stein 2x4, Endstück | (2, 6, 33) | 0° |
+
+## Anhang: Bahn 21 „Fallturm“ (Stufe 6, 171 Teile, Entwurf, noch nicht real getestet)
+
+Start auf Lage 12, zwei gelbe Wendekurven, roter Kreisel mit drei Windungen, Trichter, freier Fall über 4 Steine, drei Rampen bergab, zwei Hügel, Ziel in der Ecke vorne rechts. Der Kreisel hat nur drei Windungen, damit die Murmel nicht zu schnell in den Trichter kommt. Entworfen mit `achterbahn` in `bahnen/strecke.mjs`. Daten in `bahnen/bahn-21.json`, dort gilt im Zweifel der Stand.
+
+| Schritt | Bereich | Titel | Teile | Position des ersten Teils (x, y, z) | Drehung |
+|---|---|---|---|---|---|
+| 1 | Achterbahn | Das Ziel und der Weg dahin | Endstück, 5x Gerade, Rampe | (30, 30, 0) | 180° |
+| 2 | Achterbahn | Hohe Kurve mit Steinen | Stein 2x2, 2x Stein 2x4, 2x Großer Bogen, Gerade | (14, 30, 0) | 0° |
+| 3 | Achterbahn | Der zweite Hügel | 2x Rampe | (18, 24, 0) | 0° |
+| 4 | Achterbahn | Hohe Kurve mit Steinen | Stein 2x2, 2x Stein 2x4, 2x Großer Bogen, Gerade | (26, 24, 0) | 0° |
+| 5 | Achterbahn | Der erste Hügel | 2x Rampe | (20, 18, 0) | 180° |
+| 6 | Fallturm | Ebene 1, 1 von 2 | 6x Stein 2x4, 2x Stein 2x2 | (14, 16, 0) | 90° |
+| 7 | Fallturm | Ebene 1, 2 von 2 | 4x Stein 2x2, 3x Stein 2x4 | (8, 20, 0) | 0° |
+| 8 | Fallturm | Ebene 2, 1 von 2 | 7x Stein 2x4, Stein 2x2 | (10, 16, 3) | 0° |
+| 9 | Fallturm | Ebene 2, 2 von 2 | 4x Stein 2x2, 2x Stein 2x4, Rampe | (18, 12, 3) | 0° |
+| 10 | Fallturm | Ebene 3, 1 von 2 | 3x Stein 2x4, 6x Stein 2x2 | (18, 14, 6) | 90° |
+| 11 | Fallturm | Ebene 3, 2 von 2 | 4x Stein 2x2, 3x Stein 2x4, Rampe | (22, 12, 6) | 0° |
+| 12 | Fallturm | Ebene 4, 1 von 2 | 5x Stein 2x4, 3x Stein 2x2 | (16, 16, 9) | 0° |
+| 13 | Fallturm | Ebene 4, 2 von 2 | 5x Stein 2x2, 2x Stein 2x4 | (6, 16, 9) | 0° |
+| 14 | Fallturm | Ebene 5, 1 von 2 | 4x Stein 2x4, 3x Stein 2x2 | (6, 20, 12) | 0° |
+| 15 | Fallturm | Ebene 5, 2 von 2 | 3x Stein 2x2, 4x Stein 2x4 | (16, 16, 12) | 0° |
+| 16 | Fallturm | Ebene 6, 1 von 2 | 6x Stein 2x4, 2x Stein 2x2 | (14, 16, 15) | 0° |
+| 17 | Fallturm | Ebene 6, 2 von 2 | 5x Stein 2x2, 2x Stein 2x4 | (18, 10, 15) | 0° |
+| 18 | Fallturm | Ebene 7, 1 von 2 | 4x Stein 2x4, 3x Stein 2x2 | (6, 20, 18) | 0° |
+| 19 | Fallturm | Ebene 7, 2 von 2 | 3x Stein 2x2, 4x Stein 2x4 | (16, 16, 18) | 0° |
+| 20 | Fallturm | Ebene 8, 1 von 2 | 2x Stein 2x4, 4x Stein 2x2 | (22, 10, 21) | 90° |
+| 21 | Fallturm | Ebene 8, 2 von 2 | 3x Stein 2x4, Stein 2x2, Trichter | (18, 14, 21) | 90° |
+| 22 | Fallturm | Ebene 9 | 4x Stein 2x4, 5x Stein 2x2, Rote Wendekurve | (16, 16, 24) | 0° |
+| 23 | Fallturm | Ebene 10 | 5x Stein 2x4, Stein 2x2, Rote Wendekurve | (18, 14, 27) | 90° |
+| 24 | Fallturm | Ebene 11 | 5x Stein 2x4, Stein 2x2, Rote Wendekurve | (16, 16, 30) | 0° |
+| 25 | Fallturm | Ebene 12 | Stein 2x2, Rampe, 2x Gelbe Wendekurve, 3x Gerade | (22, 14, 33) | 0° |
+| 26 | Fallturm | Ebene 13 | Endstück | (22, 14, 36) | 270° |

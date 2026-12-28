@@ -56,7 +56,7 @@ export function check(b) {
   const parts = b.steps.flatMap(s => s.parts), last = b.steps.length, rs = ways(b).map(w => route(parts, w.start.uid, w.goal.uid, w.start.dir));
   for (const r of rs) {
   if (!r.ok) fail('R5', last, `Weg endet nach ${r.used.map(a => a.uid).join(' > ')}`);
-  if (r.pts.some((p, i) => i && p[2] > r.pts[i - 1][2] + 1e-4)) fail('R6', last, 'Weg führt bergauf');
+  if (!b.huegel && r.pts.some((p, i) => i && p[2] > r.pts[i - 1][2] + 1e-4)) fail('R6', last, 'Weg führt bergauf');
   }
   // Beim Zusammenstoß (crash) treffen sich beide Wege am selben Punkt
   if (b.crash && rs.every(r => r.ok) && (rs.length !== 2 || rs[0].pts.at(-1).slice(0, 3).some((v, i) => Math.abs(v - rs[1].pts.at(-1)[i]) > 1e-6))) fail('R5', last, 'Die Wege treffen sich nicht in der Mitte');
@@ -93,9 +93,31 @@ export function check(b) {
     const frei = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([x, y]) => [-1, 0, 1, 2].every(k => [1, 2, 3, 4].every(n => !hit(g.x + (x > 0 ? 1 + n : x < 0 ? -n : k), g.y + (y > 0 ? 1 + n : y < 0 ? -n : k)))));
     if (oben || !frei) fail('R12', last, oben ? 'über dem Ziel ist ein Teil im Weg' : 'das Ziel ist von allen Seiten zugebaut');
   }
+  // R18: Freier Fall. Fällt die Murmel tiefer als 2 Steine unter die Füße des Trichters, ist der Schacht zu, Lücken sind höchstens 1 Stein hoch. Nur vorne ist über der Rampe Platz für die Murmel
+  for (const r of rs) for (const f of r.used.filter(a => a.part === 'funnel')) {
+    const u = r.used[r.used.indexOf(f) + 1], [x, y] = turnXY(f, 3, 3).map(Math.round), fuss = f.pos[2] / 3, rand = u ? u.pos[2] / 3 + T[u.part].h : fuss; if (fuss - rand <= 2) continue;
+    if (fuss - rand > 4) fail('R18', last, 'die Murmel fällt zu tief');
+    const zu = (a, z) => a.every(c => (uber.get(c.join()) || []).some(o => o.z <= z && o.z + o.h > z)), offen = [[-2, 0], [1, 0], [0, -2], [0, 1]].map(([i, j]) => { const c = [0, 1].map(k => i ? [x + i, y - 1 + k] : [x - 1 + k, y + j]); let n = 0, m = 0; for (let z = rand - 1; z < fuss; z++) m = Math.max(m, n = zu(c, z) ? 0 : n + 1); return m; }).sort((p, q) => q - p);
+    if (offen[0] > 2 || offen[1] > 1) fail('R18', last, 'der Schacht ist nicht dicht');
+  }
+  // R6: Hügel nur mit genug Schwung, auch für leichte Murmeln, die abheben und springen
+  if (b.huegel && rs.every(r => r.ok)) for (const r of rs) { const q = flug(r); if (q.an < .95 || q.hoch > .75) fail('R6', last, `über die Hügel kommen nur ${Math.round(q.an * 100)} % der Murmeln, Sprung ${q.hoch.toFixed(2)} Noppen`); }
   const span = [, [10, 20], [21, 40], [36, 60], [61, 100], [81, 150], [151, 450]][b.level];
   if (parts.length < span[0] || parts.length > span[1]) fail('R8', last, `${parts.length} Teile passen nicht zu Stufe ${b.level}`);
   return { err, parts, rs };
+}
+// Längsschnitt ab der letzten Landung: Rollen, Abheben an Kuppen, Aufprall. Viele Murmeln mit verschiedener Reibung, Sprungkraft und Startgeschwindigkeit
+export function flug(r) {
+  const von = r.pts.findLastIndex(p => p[4]), l = r.pts.slice(Math.max(0, von)), dx = .02, z = []; let s = 0;
+  for (let i = 1; i < l.length; i++) { const d = Math.hypot(l[i][0] - l[i - 1][0], l[i][1] - l[i - 1][1]); if (d < 1e-9) continue; while (z.length * dx <= s + d) z.push(l[i - 1][2] + (l[i][2] - l[i - 1][2]) * (z.length * dx - s) / d); s += d; }
+  const n = z.length - 1, hoehe = x => { const i = Math.min(n - 1, Math.max(0, Math.floor(x / dx))), f = x / dx - i; return z[i] * (1 - f) + z[i + 1] * f; }, sl = x => (hoehe(x + .16) - hoehe(x - .16)) / .32, kr = x => (sl(x + .06) - sl(x - .06)) / .12;
+  const lauf = (mu, e, v) => { let x = .02, y, vx, vy, luft = false, hoch = 0; const dt = .004; // Schwerkraft 1, Längen in Noppen
+    for (let t = 0; t < 300; t += dt) { if (x > n * dx - 1.5) return { an: true, hoch }; const a = sl(x), c = 1 / Math.hypot(1, a);
+      if (!luft) { const druck = c + v * v * kr(x) * c ** 3; if (druck < 0) { luft = true; vx = v * c; vy = v * a * c; y = hoehe(x); continue; } v += (-5 / 7 * a * c - 5 / 7 * mu * druck) * dt; x += v * c * dt; if (v <= 0) return { an: false, x, hoch }; }
+      else { vy -= dt; x += vx * dt; y += vy * dt; if (x < 0) return { an: false, x, hoch }; hoch = Math.max(hoch, y - hoehe(x)); if (y <= hoehe(x)) { const a = sl(x), c = 1 / Math.hypot(1, a), w = -e * (vy * c - vx * a * c), q = vx * c + vy * a * c; y = hoehe(x); if (w < .12) { luft = false; v = q; } else { vx = q * c - w * a * c; vy = q * a * c + w * c; } } } }
+    return { an: false, x, hoch }; };
+  const alle = []; for (const mu of [.02, .03, .04]) for (const e of [.3, .45, .6, .7]) for (const v of [.3, .6, .9, 1.2, 1.5]) alle.push(lauf(mu, e, v));
+  return { an: alle.filter(q => q.an).length / alle.length, hoch: Math.max(...alle.map(q => q.hoch)), alle };
 }
 export function simulate(r, knall) { // nur für die Animation, ersetzt keinen Realtest
   const k = track(r.pts.map(([x, y, z, k, l]) => [x, y, z - GAP, k, l])), q = launch(); if (knall) crash(k); let t = 0, vmin = 99, vmax = 0, da = false;
