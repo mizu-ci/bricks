@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Entwurf |
 | **Owner** | Mizu |
-| **Version** | 0.89 |
+| **Version** | 0.90 |
 | **Referenzen** | Foto der Teileliste aus dem Anleitungsheft (504er-Set) |
 
 > Mit **[Annahme]** markierte Punkte sind Vorschläge und noch nicht bestätigt.
@@ -382,6 +382,7 @@ S1 bis S5 laufen nur in der Testumgebung. In S2 wird eine Bahn real nachgebaut, 
 
 | Datum | Version | Änderung | Grund |
 |---|---|---|---|
+| 2026-12-28 | 0.90 | `bahn-20` „Bergbahn“ freigegeben (`approved`). Gebaut war die Fassung vor der Mauer mit eigenen Querstreben, der Weg der Murmel ist derselbe | Realtest vom Owner: 9 von 10 Läufen im Ziel |
 | 2026-12-28 | 0.89 | D53, R7: `bahn-10` Ebene für Ebene, 13 statt 16 Schritte, höchstens 5 Teile je Schritt, 31 statt 29 Teile, alle Säulen verbunden. Bahnteile unverändert | Wunsch vom Owner |
 | 2026-12-28 | 0.88 | D52: `bahn-13` Ebene für Ebene, 18 statt 31 Schritte, höchstens 10 Teile je Schritt, 62 statt 63 Teile. 12 statt 11 lange Steine, lose Säulenpaare 0 statt 8. Bahnteile unverändert | Wunsch vom Owner |
 | 2026-12-28 | 0.87 | D51: `bahn-16` Ebene für Ebene, 34 statt 32 Schritte, ab Schritt 13 höchstens 9 Teile je Schritt, 117 statt 119 Teile. 12 statt 10 lange Steine, lose Säulenpaare 1 statt 4. Bahnteile unverändert. Ausschnitt auch in `bahn-18` näher | Wunsch vom Owner |
@@ -1120,7 +1121,7 @@ Ein Weg aus Steinen führt aus der Ecke vorne links zum Schlossturm in der Mitte
 | 61 | Kurventurm: Vier Bahnteile | Gerade, Rote Wendekurve, Rampe, Trichter | (13, 29, 3) | 0° |
 | 62 | Kurventurm: Zwei Bahnteile | 2x Gerade | (17, 21, 18) | 90° |
 
-## Anhang: Bahn 20 „Bergbahn“ (Stufe 6, 353 Teile, Entwurf 4, noch nicht real getestet)
+## Anhang: Bahn 20 „Bergbahn“ (Stufe 6, 353 Teile, Entwurf 4, freigegeben, Realtest am 2026-12-28: 9 von 10, gebaut mit einzelnen Säulen und eigenen Querstreben, die Mauer nach R15 noch nicht)
 
 Eine einzige lange Bahn, in der Simulation gut 22 s vom Start auf Lage 12 bis ins Ziel. Das Ziel liegt in der Ecke vorne rechts, davor ein langer gerader Auslauf. Zwei Treppen aus Platten halten die Murmel auf flachen Stücken in Bewegung. Entworfen mit `rennen` in `bahnen/strecke.mjs`, Suche in `entwurf-stufe6/`. Daten in `bahnen/bahn-20.json`, dort gilt im Zweifel der Stand.
 

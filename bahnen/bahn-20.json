@@ -15,7 +15,7 @@
  "rev": 4,
  "note": "Die Farbe ist egal, nur bei den Wendekurven nicht: Blau und Rot biegen in verschiedene Richtungen ab.",
  "place": "Nehmt die große Bauplatte (32x32), die Bahn braucht fast alles davon. Ihr braucht mehr normale Steine als in einem Set, schaut vorher in die Teileliste. Nehmt für die Mauer möglichst lange Steine, sie halten alles zusammen. Die flachen Platten machen kleine Treppen, damit die Murmel nicht stehen bleibt.",
- "status": "draft",
+ "status": "approved",
  "steps": [
   {
    "area": "Im Tal",
@@ -1444,7 +1444,11 @@
   "Säule wackelt",
   "Herausgesprungen"
  ],
- "realTest": null,
+ "realTest": {
+  "date": "2026-12-28",
+  "runs": 10,
+  "successes": 9
+ },
  "umzug": [
   [
    1,
