@@ -1,6 +1,6 @@
 // Entwurfshilfe: macht aus einem Streckenverlauf (vom Start abwärts) eine Bahn auf Säulen.
 // Zeichen: R Rampe, S Gerade, cl/cr Kurve, al/ar großer Bogen, tl/tr Wendekurve abwärts (mehrere hintereinander ergeben einen Kreisel), yl/yr gelbe Wendekurve, F+/F- Trichter mit Rampe darunter (Auslauf in zwei Richtungen)
-// H Rampe bergauf (Hügel), F+3 Trichter mit freiem Fall: 3 Steine tiefer als sonst, darunter ein Schacht mit Gitter (nur bahn-21)
+// H Rampe bergauf (Hügel), F+3 Trichter mit freiem Fall: 3 Steine tiefer als sonst, darunter ein Schacht, vorne offen (nur bahn-21)
 // Aufruf: node strecke.mjs, schreibt die unten beschriebenen Bahnen. Danach prüft bauen.mjs alles.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { check } from './bauen.mjs';
@@ -38,7 +38,7 @@ export function plan(spec, leise) {
       const rot = { '0,1': 0, '-1,0': 90, '0,-1': 180, '1,0': 270 }[dir.join()], a = { part: 'funnel', rot, pos: [0, 0, Math.round((rim - 2) * 3)] }, e = turnXY(a, 5, 0); a.pos[0] = at[0] - e[0]; a.pos[1] = at[1] - e[1];
       const p = (x, y) => turnXY(a, x, y), out = w[1] === '+', hoch = p(out ? 2 : 4, 3), tief = p(out ? 6 : 0, 3), d = [Math.sign(tief[0] - hoch[0]), Math.sign(tief[1] - hoch[1])], fall = +w.slice(2) || 0;
       const r = fits('track-ramp', hoch, d, rim - 3 - fall)[0], sq = (x, y) => p(x, y).map(v => v - 1);
-      way.push({ k: 'F', a, ramp: r.a, dir, ...(fall && { fall, schacht: [[1, 1], [1, 5]].map(([x, y]) => sq(out ? x : 6 - x, y).map(Math.round)), gitter: [1, 5].map(y => [[5, 3], [5, y]].map(([x, y]) => sq(out ? x : 6 - x, y).map(Math.round))) }), stop: hoch.map((v, i) => v - d[i] - 1), feet: [sq(3, 1), sq(3, 5)], schmal: spec.schmal && [1, 4].map(y => { const q = [p(2, y), p(4, y + 1)]; return [0, 1].map(i => Math.round(Math.min(q[0][i], q[1][i]))); }), out: d, end: r.at });
+      way.push({ k: 'F', a, ramp: r.a, dir, ...(fall && { fall, schacht: [[1, 1], [1, 5], [5, 1], [5, 5]].map(([x, y]) => sq(out ? x : 6 - x, y).map(Math.round)) }), stop: hoch.map((v, i) => v - d[i] - 1), feet: [sq(3, 1), sq(3, 5)], schmal: spec.schmal && [1, 4].map(y => { const q = [p(2, y), p(4, y + 1)]; return [0, 1].map(i => Math.round(Math.min(q[0][i], q[1][i]))); }), out: d, end: r.at });
       at = r.at; dir = d; rim = r.rim; continue;
     }
     const want = 'RHSGX'.includes(w[0]) ? dir : 'ty'.includes(w[0]) ? dir.map(v => -v) : cross(dir, w[1]);
@@ -84,10 +84,7 @@ export function plan(spec, leise) {
       stapel(p.stop.map(Math.round), p.fall ? b : u + 3, 'An die hohe Seite der Rampe. So kann die Murmel nicht heraus.');
       if (p.schmal) for (const [j, f] of p.schmal.entries()) add(b > 1 ? `Schmaler Turm aus ${zahl(b).toLowerCase()} Steinen` : 'Ein schmaler Stein', `${b > 1 ? 'Steckt sie aufeinander. ' : ''}${j ? 'Auf die andere Seite der Rampe, genau gegenüber.' : 'Dicht neben die hohe Hälfte der Rampe.'}`, Array.from({ length: b }, (_, h) => ({ part: 'brick-1x2', pos: [...f, h * 3], rot: p.a.rot % 180 })));
       else for (const [j, f] of p.feet.entries()) stapel(f.map(Math.round), b, j ? 'Auf die andere Seite der Rampe, genau gegenüber.' : 'Neben die hohe Hälfte der Rampe, Ecke an Ecke mit der Säule dahinter.');
-      if (p.fall) { // Gitter: jede zweite Lage ein langer Stein quer vor den Schacht, die Lücken sind kleiner als die Murmel
-        for (const f of p.schacht.slice(0, 2)) stapel(f, b, 'Teil vom Fallturm.');
-        const l = []; for (let z = 0; z < b; z++) { const n = z - u - 3, quer = n >= 0 && n % 2 === 0 ? n / 2 % 2 : -1; [0, 1].forEach(k => { const [m, s] = p.gitter[k]; l.push(k === quer ? { part: 'brick-2x4', pos: [Math.min(m[0], s[0]), Math.min(m[1], s[1]), z * 3], rot: m[0] === s[0] ? 90 : 0 } : { part: 'brick-2x2', pos: [...s, z * 3], rot: 0 }); }); }
-        add('Gitter', 'Vorne vor den Schacht.', l); steps.at(-1).satz = true; }
+      if (p.fall) for (const f of p.schacht) stapel(f, b, 'Teil vom Fallturm.'); // hinten und an den Seiten zu, vorne offen
       add('Der Trichter', `Die Füße stehen auf den beiden Säulen neben der Rampe. Der Einlauf zeigt nach ${richt}.`, [p.a]); last = 'den Einlauf vom Trichter'; return;
     }
     const e = feld(p.end, p.out);
@@ -680,17 +677,16 @@ export function achterbahn(spec) {
   let nr = Math.max(...alle.map(a => +a.uid.slice(1))), k = 0; const stein = ([part, x, y, z = 0, rot = 0]) => ({ uid: `p${++nr}`, part: `brick-${part}`, pos: [x, y, z * 3], rot });
   for (const [title, hint, l, n] of spec.stuecke) steps.push({ area: spec.namen[0], title, hint, [l.length > 1 ? 'gruppe' : 'satz']: true, parts: [...l.map(([t, x, y, ...q]) => stein([t, gx + x, gy + y, ...q])), ...bahn.slice(k, k += n)] });
   // Turm: alle Säulen ab der ersten erhöhten Rampe, in 2x2-Felder zerlegt
-  const oben = new Set(bahn.slice(k)), ab = p.steps.findIndex(s => s.parts.some(a => oben.has(a))), von = p.steps.slice(0, ab).findLastIndex(s => s.parts.some(a => !/^brick/.test(a.part))) + 1, gitter = p.steps.find(s => s.title === 'Gitter').parts.filter(a => a.part === 'brick-2x4').map(a => ({ part: a.part, pos: a.pos, rot: a.rot }));
-  // Tunnel hinter dem Schacht: spec.tunnel = Höhe des Dachs je 2 Noppen. Dachsteine stecken abwechselnd hinten und vorne, vorne bleiben dazwischen Fenster, 1 Stein hoch
-  const [fx, fy] = bahn.find(a => a.part === 'funnel').pos, wand = []; (spec.tunnel || []).forEach((h, i) => { const x = fx + 6 + 2 * i, hinten = i % 2 === 0; gitter.push({ part: 'brick-2x4', pos: [x, fy + (hinten ? 0 : 2), h * 3], rot: 90 }); wand.push([x, fy, hinten ? h : h + 1], [x, fy + 4, hinten ? h - 1 : h]); });
-  const zu = new Set(gitter.flatMap(a => block(a).map(f => [...f, a.pos[2]].join()))), felder = new Map();
-  for (const a of p.steps.slice(von).flatMap(s => s.parts).filter(gross)) for (const f of block(a)) { const q = [...f, a.pos[2]]; if (!zu.has(q.join())) felder.set(q.join(), q); }
-  for (const [x, y, h] of spec.dazu || []) for (let z = 0; z < h; z++) felder.set([gx + x, gy + y, z * 3].join(), [gx + x, gy + y, z * 3]);
-  for (const [x, y, h] of wand) for (let z = 0; z < h; z++) if (!zu.has([x, y, z * 3].join())) felder.set([x, y, z * 3].join(), [x, y, z * 3]);
+  const oben = new Set(bahn.slice(k)), ab = p.steps.findIndex(s => s.parts.some(a => oben.has(a))), von = p.steps.slice(0, ab).findLastIndex(s => s.parts.some(a => !/^brick/.test(a.part))) + 1, felder = new Map();
+  for (const a of p.steps.slice(von).flatMap(s => s.parts).filter(gross)) for (const f of block(a)) felder.set([...f, a.pos[2]].join(), [...f, a.pos[2]]);
+  const [fx, fy] = bahn.find(a => a.part === 'funnel').pos, saeule = (x, y, h) => { for (let z = 0; z < h; z++) felder.set([x, y, z * 3].join(), [x, y, z * 3]); };
+  for (const [x, y, h] of spec.dazu || []) saeule(gx + x, gy + y, h);
+  // Hohe Wände links und rechts der Bahn hinter dem Schacht, spec.waende = Höhe je 2 Noppen. Oben offen, damit man die Murmel sieht
+  (spec.waende || []).forEach((h, i) => [0, 4].forEach(y => saeule(fx + 6 + 2 * i, fy + y, h)));
   const turm = { area: spec.namen[1], title: 'Turm', hint: '', satz: true, parts: [...felder.values()].map(([x, y, z]) => stein(['2x2', x, y, z / 3])) }, b = { ...p, level: 6, huegel: true, place: spec.place, steps: [...steps, turm] };
-  const neu = [...verteilen(b, 999, steps.length)]; nr = Math.max(...neu.map(a => +a.uid.slice(1))); neu.push(...gitter.map(a => ({ ...a, uid: `p${++nr}` })));
-  turm.parts.push(...gitter, ...oben);
-  const { umzug, ...c } = stockwerke(b, steps.length, neu, true); // neue Bahn: kein alter Baustand
+  const neu = verteilen(b, 999, steps.length);
+  turm.parts.push(...oben);
+  const { umzug, ...c } = stockwerke(b, steps.length, neu, true); if (spec.umzug) c.umzug = spec.umzug;
   let n = 0; const id = new Map(); c.steps = c.steps.map(s => ({ ...s, parts: s.parts.map(a => { id.set(a.uid, `p${++n}`); return { ...a, uid: `p${n}` }; }) }));
   c.start = { uid: id.get(p.start.uid) }; c.goal = { uid: id.get(p.goal.uid) }; save(c);
 }

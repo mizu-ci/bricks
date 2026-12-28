@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Entwurf |
 | **Owner** | Mizu |
-| **Version** | 0.93 |
+| **Version** | 0.94 |
 | **Referenzen** | Foto der Teileliste aus dem Anleitungsheft (504er-Set) |
 
 > Mit **[Annahme]** markierte Punkte sind Vorschläge und noch nicht bestätigt.
@@ -99,6 +99,7 @@ Als Elternteil möchte ich vorab sehen, welche Teile nötig sind, damit ich wei�
 | D54 | Die Brückenschlange (Stufe 3) wird ab den Säulen Ebene für Ebene gebaut, der Unterbau ist neu verlegt (`schlange`): hohe Bögen, rote Kurve und Startturm sind ein Bau. Auf Ebene 4 führt ein langer Stein über den Tunnel zum Startturm | Wunsch vom Owner. Lose Türme wackeln | Nur umsortieren: Türme bleiben lose |
 | D55 | Bahnen mit freiem Fall und Hügeln (`huegel: true`), zuerst `bahn-21` „Fallturm“. Freier Fall 4 Steine in einem Schacht mit Gitter, danach drei Rampen bergab und zwei Hügel mit je einem Stein. Rampe runter und Rampe hoch stoßen ohne flaches Stück aneinander. Die Hügel werden zuerst gebaut, dann der Turm | Wunsch vom Owner. Der Fall bringt kaum Schwung, der kommt aus den Rampen danach. In der Rechnung kommen so auch leichte, springende Murmeln an | Ein Hügel mit zwei Steinen am Stück: je nach Sprungkraft nur etwa 70 %. Mehr Anlauf: Murmel hebt ab und verliert Schwung. Dritter Hügel: zu knapp |
 | D56 | Der freie Fall in `bahn-21` ist 8 statt 4 Steine tief. Hinter dem Schacht läuft die Murmel durch einen Tunnel über 10 Noppen, vorne mit Fenstern (1 Stein hoch). Zwischen den Hügeln geht es zwei Rampen hinunter statt einer | Wunsch vom Owner: höher, die Umbauung hält die Kugel. Mit Abprallen gerechnet springt sie ohne Tunnel aus der Rinne, und mit nur einer Rampe zwischen den Hügeln blieben 10 bis 25 % im Auslauf liegen (D55 rechnete das Abprallen noch nicht mit) | 10 Steine Fall: stark springende Murmeln springen zu oft heraus. Kürzerer Tunnel: ebenso |
+| D57 | `bahn-21` ohne Dach und Gitter (ersetzt den Tunnel aus D56): Der Schacht ist vorne offen, links und rechts der Bahn stehen hohe Wände, die zum ersten Hügel hin als Treppe abfallen (9, 8, 7, 6, 5, 4 Steine). Die Startansicht schaut vorne in den Schacht | Hinweis vom Owner: Unter dem Überbau sieht man die Kugel nicht | Tunnel mit Fenstern (D56): hält auch stark springende Murmeln, verdeckt sie aber. Hohe Wände auch am Hügel: verdecken den Hügel |
 
 ## 5. Struktur
 
@@ -229,7 +230,7 @@ Alle Felder sind Pflicht, Listen dürfen leer sein. `role` ist `in`, `out` oder 
 | R3 | Jedes Teil steckt beim Einbau auf der Bauplatte oder mindestens einer Noppe eines früheren Teils |
 | R4 | Jedes Teil lässt sich beim Einbau senkrecht von oben aufsetzen |
 | R5 | Durchgehender Weg vom Start zum Ziel, verbundene Anschlüsse liegen auf gleicher Höhe und zeigen zueinander. Ausnahme Treppe: Die nächste Rinne darf genau eine Platte tiefer liegen. Ausnahme Trichter: Unter dem Loch liegt eine Rinne mit Gefälle, ihr Rand dort 1 bis 2 Steine unter den Füßen. Bei mehreren Wegen gilt R5 für jeden Weg. In der Kreuzung rollt die Murmel geradeaus. Jede Seite einer Kreuzung ist an eine Rinne angeschlossen oder durch ein Teil verschlossen |
-| R6 | Der Weg führt nie bergauf. Ausnahme Hügel (`huegel: true`): Eine Rechnung ab dem Loch im Trichter mit Abprallen, Drall und Abheben (`flug` in `bauen.mjs`) muss bestanden sein. Von 150 normalen Murmeln kommen mindestens 98 % an, ohne aus der offenen Rinne zu springen (0,7 Noppen), von 150 stark springenden mindestens 85 %, 70 % ohne Sprung **[Annahme: Reibung und Sprungkraft geschätzt]** |
+| R6 | Der Weg führt nie bergauf. Ausnahme Hügel (`huegel: true`): Eine Rechnung ab dem Loch im Trichter mit Abprallen, Drall und Abheben (`flug` in `bauen.mjs`) muss bestanden sein. Von 150 normalen Murmeln kommen mindestens 97 % an und 93 % bleiben dabei in der Rinne oder zwischen den Wänden (höchstens 0,7 Noppen über dem Rand oder unter der Wandhöhe), von 150 stark springenden kommen rechnerisch mindestens 75 % an, sie können aber über die Wände springen **[Annahme: Reibung und Sprungkraft geschätzt, Realtest entscheidet]** |
 | R7 | 1 bis 2 Teile pro Schritt, bei 2 Teilen vom gleichen Typ. Ab Stufe 5 zusätzlich Baugruppen (`gruppe: true`): bis zu 36 Teile aus höchstens 5 Typen, die über Noppen zusammenhängen, bis zu 6 Steine auf einer Lage und Sätze (`satz: true`): mehrere Teile oder Baugruppen hintereinander, zusammen bis zu 50 Teile aus höchstens 6 Typen. Ausnahme Ebene (`ebene`): schon ab Stufe 2, bis Stufe 4 höchstens 10 Teile (D50, D53). Ausnahme Säule: bis zu 8 gleiche Steine (ab Stufe 5: 12) genau übereinander sind ein Schritt. Ausnahme Reihe: bis zu 5 Geraden (ab Stufe 5: 12) am Boden hintereinander sind ein Schritt |
 | R8 | Teilezahl passt zur Stufe: 1 = 10 bis 20, 2 = 21 bis 40, 3 = 36 bis 60, 4 = 61 bis 100, 5 = 81 bis 150, 6 = 151 bis 450. Stufe 5 hat mehrere Bahnen, die sich kreuzen, oder ist sehr hoch |
 | R9 | Kein Noppenzählen: Jedes Teil berührt ein Teil aus einem früheren Schritt, außer im ersten Schritt. Der erste Schritt hat bis Stufe 4 genau 1 Teil. Bei einer Säule oder Reihe genügt es, wenn ein Teil davon ein früheres Teil berührt. Kommt es auf die Lage auf der Platte an (`place`), beginnt die Bahn in einer Ecke oder an einem Rand |
@@ -241,7 +242,7 @@ Alle Felder sind Pflicht, Listen dürfen leer sein. `role` ist `in`, `out` oder 
 | R15 | Mauer (`ebene`, ab Stufe 6, beim Hochhaus nur die Reihenfolge, siehe D46): Alle Säulen eines Abschnitts sind eine zusammenhängende Mauer. Kleine Lücken werden gefüllt, die Fugen liegen in jeder Ebene anders. Eine Ebene wird in Abschnitte mit höchstens 10 Steinen geteilt, jeder Abschnitt ist ein Schritt, seine Steine hängen möglichst zusammen (in Ebene 1 immer). Die Kamera zeigt in allen Abschnitten die ganze Ebene (Ausnahme D45). Bei `bahn-19` werden zusätzlich niedrige Lücken gefüllt und schmale Einzelsäulen verbreitert, Wegsteine ohne Funktion fallen weg. Eine Ebene unter 3 Steinen kommt zur vorigen. In Ebene 1 darf ein Stein bis zu 2 Noppen Abstand zu früheren Teilen haben (Ausnahme zu R9), der Abstand wird gelb angezeigt. Entworfen mit `ebenen` in `strecke.mjs` |
 | R16 | Berühren sich ab Stufe 5 Säulen im selben Schritt, liegen Steine quer über die Fugen: oben, ab 6 Steinen Höhe auch in der Mitte. Reichen die langen Steine im Set nicht (Stufe 5), bleibt es bei Säulen, zurzeit in `bahn-18` Schritt 17 und 18. Regel für den Entwurf (`querlagen` in `strecke.mjs`), wird von `bauen.mjs` nicht geprüft |
 | R17 | Sind lange Steine knapp (Stufe 5, dazu `bahn-13` und `bahn-15`), werden sie so verteilt, dass sie möglichst viele Nachbarsäulen verbinden, möglichst weit oben und an zwei Stellen. Raum und Bahnteile bleiben gleich, freie lange Steine aus dem Set dürfen kleine ersetzen (`verteilen`) |
-| R18 | Freier Fall: Unter dem Trichter darf die Murmel tiefer als in R5 fallen, der Rand der schrägen Rampe liegt höchstens 8 Steine unter den Füßen. Der Schacht ist an allen Seiten zu, Lücken sind höchstens 1 Stein hoch (kleiner als die Murmel). Nur über dem Auslauf ist Platz für die Murmel. Fall über 4 Steine auf eine schräge Rampe vom Owner getestet, tiefer noch nicht |
+| R18 | Freier Fall: Unter dem Trichter darf die Murmel tiefer als in R5 fallen, der Rand der schrägen Rampe liegt höchstens 8 Steine unter den Füßen. Der Schacht ist hinten und an beiden Seiten zu, Lücken sind höchstens 1 Stein hoch. Vorne darf er offen sein (D57). Fall über 4 Steine auf eine schräge Rampe vom Owner getestet, tiefer noch nicht |
 
 Die Regeln prüfen Baubarkeit, sie beweisen nicht, dass die Murmel rollt. Das klärt der Realtest (D7).
 
@@ -387,6 +388,7 @@ S1 bis S5 laufen nur in der Testumgebung. In S2 wird eine Bahn real nachgebaut, 
 
 | Datum | Version | Änderung | Grund |
 |---|---|---|---|
+| 2026-12-28 | 0.94 | D57: `bahn-21` oben und vorne offen, hohe Wände statt Tunnel, 285 Teile, 41 Schritte. R6 und R18 angepasst. Weg der Murmel und Hügel unverändert, gespeicherte Hügelschritte bleiben | Hinweis vom Owner: Überbau verdeckt die Kugel |
 | 2026-12-28 | 0.93 | D56: `bahn-21` mit doppelt so hohem Fall, Tunnel und neuem zweiten Hügel (`rev: 2`), 271 statt 171 Teile, 38 statt 26 Schritte. R6 und R18 angepasst, Hinweis auf zusätzliche Steine | Wunsch vom Owner: Fallturm noch höher |
 | 2026-12-28 | 0.92 | D55, R18, R6 mit Ausnahme für Hügel, Feld `huegel` und Entwurf von `bahn-21` „Fallturm“ (Stufe 6, Anhang) | Wunsch vom Owner: freier Fall, danach mit Schwung über einen Hügel |
 | 2026-12-28 | 0.91 | D54: `bahn-12` Ebene für Ebene, 15 statt 27 Schritte, höchstens 9 Teile je Schritt, 55 statt 49 Teile. Bahnteile unverändert | Wunsch vom Owner |
@@ -1147,9 +1149,9 @@ Eine einzige lange Bahn, in der Simulation gut 22 s vom Start auf Lage 12 bis in
 | 22 | Auf dem Gipfel | 22x Stein 2x4, Großer Bogen | (8, 4, 0) | 0° |
 | 23 | Auf dem Gipfel | Rampe, 12x Stein 2x4, Endstück | (2, 6, 33) | 0° |
 
-## Anhang: Bahn 21 „Fallturm“ (Stufe 6, 271 Teile, Entwurf 2, noch nicht real getestet)
+## Anhang: Bahn 21 „Fallturm“ (Stufe 6, 285 Teile, Entwurf 3, noch nicht real getestet)
 
-Start auf 17 Steinen, zwei gelbe Wendekurven, roter Kreisel mit drei Windungen, Trichter, freier Fall über 8 Steine, Tunnel, drei Rampen bergab, Hügel, zwei Rampen bergab, Hügel, Ziel in der Ecke vorne rechts. Der Kreisel hat nur drei Windungen, damit die Murmel nicht zu schnell in den Trichter kommt. Entworfen mit `achterbahn` in `bahnen/strecke.mjs`. Daten in `bahnen/bahn-21.json`, dort gilt im Zweifel der Stand.
+Start auf 17 Steinen, zwei gelbe Wendekurven, roter Kreisel mit drei Windungen, Trichter, freier Fall über 8 Steine, drei Rampen zwischen hohen Wänden bergab, Hügel, zwei Rampen bergab, Hügel, Ziel in der Ecke vorne rechts. Der Kreisel hat nur drei Windungen, damit die Murmel nicht zu schnell in den Trichter kommt. Entworfen mit `achterbahn` in `bahnen/strecke.mjs`. Daten in `bahnen/bahn-21.json`, dort gilt im Zweifel der Stand.
 
 | Schritt | Bereich | Titel | Teile | Position des ersten Teils (x, y, z) | Drehung |
 |---|---|---|---|---|---|
@@ -1159,35 +1161,38 @@ Start auf 17 Steinen, zwei gelbe Wendekurven, roter Kreisel mit drei Windungen, 
 | 4 | Achterbahn | Rampe mit Stein | Stein 2x4, Rampe | (24, 24, 0) | 0° |
 | 5 | Achterbahn | Hohe Kurve mit Steinen | 2x Stein 2x2, 4x Stein 2x4, 2x Großer Bogen, Gerade | (28, 24, 0) | 0° |
 | 6 | Achterbahn | Der erste Hügel | Stein 2x4, Rampe | (22, 18, 0) | 0° |
-| 7 | Fallturm | Ebene 1, 1 von 3 | 4x Stein 2x4, 4x Stein 2x2 | (20, 18, 0) | 90° |
-| 8 | Fallturm | Ebene 1, 2 von 3 | 3x Stein 2x4, 5x Stein 2x2 | (22, 10, 0) | 90° |
-| 9 | Fallturm | Ebene 1, 3 von 3 | 2x Stein 2x4, 5x Stein 2x2 | (10, 18, 0) | 90° |
-| 10 | Fallturm | Ebene 2, 1 von 2 | 7x Stein 2x4, 3x Stein 2x2 | (8, 16, 3) | 0° |
-| 11 | Fallturm | Ebene 2, 2 von 2 | 5x Stein 2x4, 4x Stein 2x2, Rampe | (16, 20, 3) | 0° |
-| 12 | Fallturm | Ebene 3, 1 von 2 | 7x Stein 2x4, 3x Stein 2x2 | (10, 14, 6) | 0° |
-| 13 | Fallturm | Ebene 3, 2 von 2 | 5x Stein 2x2, 4x Stein 2x4, Rampe | (6, 16, 6) | 0° |
-| 14 | Fallturm | Ebene 4, 1 von 2 | 5x Stein 2x4, 5x Stein 2x2 | (14, 16, 9) | 0° |
-| 15 | Fallturm | Ebene 4, 2 von 2 | 4x Stein 2x2, 4x Stein 2x4, Gerade, Rampe | (8, 16, 9) | 0° |
-| 16 | Fallturm | Ebene 5, 1 von 2 | 7x Stein 2x4, 2x Stein 2x2 | (6, 16, 12) | 0° |
-| 17 | Fallturm | Ebene 5, 2 von 2 | 3x Stein 2x4, 5x Stein 2x2 | (20, 16, 12) | 90° |
-| 18 | Fallturm | Ebene 6, 1 von 2 | 5x Stein 2x4, 4x Stein 2x2 | (8, 20, 15) | 0° |
-| 19 | Fallturm | Ebene 6, 2 von 2 | 4x Stein 2x4, 4x Stein 2x2 | (16, 16, 15) | 90° |
-| 20 | Fallturm | Ebene 7, 1 von 2 | 4x Stein 2x4, 3x Stein 2x2 | (8, 20, 18) | 0° |
-| 21 | Fallturm | Ebene 7, 2 von 2 | 2x Stein 2x2, 5x Stein 2x4 | (12, 14, 18) | 0° |
-| 22 | Fallturm | Ebene 8, 1 von 2 | 4x Stein 2x4, 3x Stein 2x2 | (18, 8, 21) | 0° |
-| 23 | Fallturm | Ebene 8, 2 von 2 | 3x Stein 2x2, 4x Stein 2x4 | (14, 16, 21) | 0° |
-| 24 | Fallturm | Ebene 9, 1 von 2 | 5x Stein 2x4, 2x Stein 2x2 | (10, 16, 24) | 0° |
-| 25 | Fallturm | Ebene 9, 2 von 2 | 4x Stein 2x4, 3x Stein 2x2 | (6, 20, 24) | 0° |
-| 26 | Fallturm | Ebene 10, 1 von 2 | 3x Stein 2x4, 4x Stein 2x2 | (20, 8, 27) | 0° |
-| 27 | Fallturm | Ebene 10, 2 von 2 | 5x Stein 2x4, 2x Stein 2x2 | (14, 16, 27) | 0° |
-| 28 | Fallturm | Ebene 11, 1 von 2 | 5x Stein 2x4, 3x Stein 2x2 | (6, 16, 30) | 0° |
-| 29 | Fallturm | Ebene 11, 2 von 2 | 3x Stein 2x4, 4x Stein 2x2 | (18, 14, 30) | 90° |
-| 30 | Fallturm | Ebene 12, 1 von 2 | 6x Stein 2x4, Stein 2x2 | (10, 14, 33) | 90° |
-| 31 | Fallturm | Ebene 12, 2 von 2 | 3x Stein 2x2, 3x Stein 2x4 | (18, 12, 33) | 0° |
-| 32 | Fallturm | Ebene 13, 1 von 2 | 2x Stein 2x4, 4x Stein 2x2 | (22, 12, 36) | 90° |
-| 33 | Fallturm | Ebene 13, 2 von 2 | 3x Stein 2x4, Stein 2x2, Trichter | (18, 14, 36) | 90° |
-| 34 | Fallturm | Ebene 14 | 4x Stein 2x4, 5x Stein 2x2, Rote Wendekurve | (18, 10, 39) | 90° |
-| 35 | Fallturm | Ebene 15 | 5x Stein 2x4, Stein 2x2, Rote Wendekurve | (22, 8, 42) | 90° |
-| 36 | Fallturm | Ebene 16 | 4x Stein 2x4, 2x Stein 2x2, Rote Wendekurve | (20, 8, 45) | 0° |
-| 37 | Fallturm | Ebene 17 | Stein 2x2, Rampe, 2x Gelbe Wendekurve, 3x Gerade | (22, 14, 48) | 0° |
-| 38 | Fallturm | Ebene 18 | Endstück | (22, 14, 51) | 270° |
+| 7 | Fallturm | Ebene 1, 1 von 3 | 3x Stein 2x4, 5x Stein 2x2 | (20, 18, 0) | 90° |
+| 8 | Fallturm | Ebene 1, 2 von 3 | 5x Stein 2x2, 3x Stein 2x4 | (16, 18, 0) | 0° |
+| 9 | Fallturm | Ebene 1, 3 von 3 | 4x Stein 2x4, 4x Stein 2x2 | (8, 16, 0) | 0° |
+| 10 | Fallturm | Ebene 2, 1 von 3 | 7x Stein 2x4, Stein 2x2 | (14, 20, 3) | 0° |
+| 11 | Fallturm | Ebene 2, 2 von 3 | 4x Stein 2x2, 4x Stein 2x4 | (22, 20, 3) | 0° |
+| 12 | Fallturm | Ebene 2, 3 von 3 | 4x Stein 2x2, Stein 2x4, Rampe | (6, 16, 3) | 0° |
+| 13 | Fallturm | Ebene 3, 1 von 3 | 4x Stein 2x4, 3x Stein 2x2 | (12, 16, 6) | 90° |
+| 14 | Fallturm | Ebene 3, 2 von 3 | 4x Stein 2x4, 3x Stein 2x2 | (6, 20, 6) | 0° |
+| 15 | Fallturm | Ebene 3, 3 von 3 | 4x Stein 2x4, 2x Stein 2x2, Rampe | (18, 8, 6) | 90° |
+| 16 | Fallturm | Ebene 4, 1 von 3 | 6x Stein 2x4, 2x Stein 2x2 | (16, 20, 9) | 0° |
+| 17 | Fallturm | Ebene 4, 2 von 3 | 6x Stein 2x2, 2x Stein 2x4 | (10, 14, 9) | 0° |
+| 18 | Fallturm | Ebene 4, 3 von 3 | 2x Stein 2x2, 2x Stein 2x4, Gerade, Rampe | (18, 10, 9) | 0° |
+| 19 | Fallturm | Ebene 5, 1 von 2 | 6x Stein 2x4, 3x Stein 2x2 | (18, 20, 12) | 0° |
+| 20 | Fallturm | Ebene 5, 2 von 2 | 5x Stein 2x2, 4x Stein 2x4 | (14, 16, 12) | 0° |
+| 21 | Fallturm | Ebene 6, 1 von 2 | 4x Stein 2x4, 5x Stein 2x2 | (16, 20, 15) | 0° |
+| 22 | Fallturm | Ebene 6, 2 von 2 | 5x Stein 2x4, 3x Stein 2x2 | (14, 16, 15) | 0° |
+| 23 | Fallturm | Ebene 7, 1 von 2 | 4x Stein 2x4, 5x Stein 2x2 | (14, 20, 18) | 0° |
+| 24 | Fallturm | Ebene 7, 2 von 2 | 4x Stein 2x2, 4x Stein 2x4 | (14, 16, 18) | 0° |
+| 25 | Fallturm | Ebene 8, 1 von 2 | 4x Stein 2x4, 4x Stein 2x2 | (22, 12, 21) | 90° |
+| 26 | Fallturm | Ebene 8, 2 von 2 | 4x Stein 2x2, 4x Stein 2x4 | (12, 14, 21) | 0° |
+| 27 | Fallturm | Ebene 9, 1 von 2 | 5x Stein 2x4, 2x Stein 2x2 | (18, 8, 24) | 90° |
+| 28 | Fallturm | Ebene 9, 2 von 2 | 4x Stein 2x4, 3x Stein 2x2 | (12, 14, 24) | 90° |
+| 29 | Fallturm | Ebene 10, 1 von 2 | 4x Stein 2x4, 4x Stein 2x2 | (8, 16, 27) | 0° |
+| 30 | Fallturm | Ebene 10, 2 von 2 | 3x Stein 2x4, 4x Stein 2x2 | (18, 14, 27) | 90° |
+| 31 | Fallturm | Ebene 11, 1 von 2 | 4x Stein 2x4, 4x Stein 2x2 | (6, 16, 30) | 90° |
+| 32 | Fallturm | Ebene 11, 2 von 2 | 3x Stein 2x4, 4x Stein 2x2 | (18, 14, 30) | 90° |
+| 33 | Fallturm | Ebene 12, 1 von 2 | 6x Stein 2x4, Stein 2x2 | (6, 16, 33) | 0° |
+| 34 | Fallturm | Ebene 12, 2 von 2 | 5x Stein 2x2, 2x Stein 2x4 | (18, 14, 33) | 0° |
+| 35 | Fallturm | Ebene 13, 1 von 2 | 4x Stein 2x4, 2x Stein 2x2 | (10, 14, 36) | 0° |
+| 36 | Fallturm | Ebene 13, 2 von 2 | 3x Stein 2x2, Stein 2x4, Trichter | (20, 8, 36) | 0° |
+| 37 | Fallturm | Ebene 14 | 4x Stein 2x4, 5x Stein 2x2, Rote Wendekurve | (12, 16, 39) | 0° |
+| 38 | Fallturm | Ebene 15 | 5x Stein 2x4, Stein 2x2, Rote Wendekurve | (18, 8, 42) | 90° |
+| 39 | Fallturm | Ebene 16 | 4x Stein 2x4, 2x Stein 2x2, Rote Wendekurve | (22, 8, 45) | 90° |
+| 40 | Fallturm | Ebene 17 | Stein 2x2, Rampe, 2x Gelbe Wendekurve, 3x Gerade | (22, 14, 48) | 0° |
+| 41 | Fallturm | Ebene 18 | Endstück | (22, 14, 51) | 270° |

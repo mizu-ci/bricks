@@ -69,7 +69,7 @@ rennen({
 });
 // Drei Rampen Anlauf, zwei Hügel mit je einem Stein, dazwischen zwei Rampen hinunter: ein Hügel mit zwei Steinen oder mehr Anlauf schaffen springende Murmeln nicht sicher (flug in bauen.mjs)
 achterbahn({
-  id: 'bahn-21', name: 'Fallturm', rev: 2, tags: ['Freier Fall', 'Hügel', 'Tunnel', 'Kreisel', 'Trichter', 'Wenden'], note, dir: N, rim: 18, namen: ['Achterbahn', 'Fallturm'],
+  id: 'bahn-21', name: 'Fallturm', rev: 2, view: 1.3, tags: ['Freier Fall', 'Hügel', 'Kreisel', 'Trichter', 'Wenden'], note, dir: N, rim: 18, namen: ['Achterbahn', 'Fallturm'],
   weg: 'R yl S S S yr tl tl tl F+6 S R R H S ar ar R R H al al R S S S S S G',
   place: 'Nehmt die große Bauplatte (32x32) und fangt genau in der Ecke an. Die weiße Linie zeigt, wie viel Platz die fertige Bahn braucht. Ihr braucht mehr normale Steine als in einem Set, schaut vorher in die Teileliste. Nehmt für den Turm möglichst lange Steine, sie halten alles zusammen. Drückt die Rampen am Hügel besonders gut fest: Schon eine kleine Kante bremst die Murmel.',
   stuecke: [
@@ -79,6 +79,7 @@ achterbahn({
     ['Rampe mit Stein', 'Die tiefe Seite kommt an die Rampe.', [['2x4', -6, -6]], 1],
     ['Hohe Kurve mit Steinen', 'An die hohe Seite der Rampe.', [['2x2', -2, -6], ['2x2', -2, -6, 1], ['2x4', 0, -10, 0, 90], ['2x4', 0, -10, 1, 90], ['2x4', -4, -12], ['2x4', -4, -12, 1]], 3],
     ['Der erste Hügel', 'An die Gerade. Ihr könnt schon testen: Eine Murmel von ganz oben rollen lassen.', [['2x4', -8, -12]], 1]],
-  dazu: [[-8, -18, 15]], tunnel: [5, 5, 5, 4, 4],
-  spots: ['Im roten Kreisel', 'Im Trichter', 'Im freien Fall', 'Im Tunnel', 'Am ersten Hügel', 'Am zweiten Hügel', 'In der Kurve', 'Turm wackelt', 'Herausgesprungen'],
+  dazu: [[-8, -18, 15]], waende: [9, 8, 7, 6, 5, 4],
+  umzug: [[1, 2, 3, 4, 5, 6, ...Array(32).fill(7)]], // Fassung mit Tunnel: die Hügel sind gleich, der Turm beginnt neu
+  spots: ['Im roten Kreisel', 'Im Trichter', 'Im freien Fall', 'Hinter dem Fall', 'Am ersten Hügel', 'Am zweiten Hügel', 'In der Kurve', 'Turm wackelt', 'Herausgesprungen'],
 });
