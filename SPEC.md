@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Entwurf |
 | **Owner** | Mizu |
-| **Version** | 0.90 |
+| **Version** | 0.91 |
 | **Referenzen** | Foto der Teileliste aus dem Anleitungsheft (504er-Set) |
 
 > Mit **[Annahme]** markierte Punkte sind Vorschläge und noch nicht bestätigt.
@@ -96,6 +96,7 @@ Als Elternteil möchte ich vorab sehen, welche Teile nötig sind, damit ich wei�
 | D51 | Im Vierkreuz wächst jede der vier Bahnen für sich Ebene für Ebene, eine nach der anderen. Kreuzungsfeld und Ziele bleiben wie bisher. In Ebenen zeigt die Kamera nur den Bau, an dem gerade gebaut wird, mindestens 15 Noppen breit | Wunsch vom Owner. Die vier Bauten stehen in den vier Ecken | Alle vier zusammen Ebene für Ebene: ständiges Springen um die Platte |
 | D52 | Die Kreiselbrücke (Stufe 4) wird wie die Riesenbahn (D50) ab den Säulen Ebene für Ebene gebaut. Liegt der erste Stein bündig oder in einer Ecke an, steht kein Abstand dabei | Wunsch vom Owner | Keine |
 | D53 | Der Kreiselturm (Stufe 2) wird ab den Säulen Ebene für Ebene gebaut. Seine drei Türme sind jetzt ein verzahnter Bau: Ebene 2 und 4 liegen quer über den Fugen und überbrücken auch die Lücke zur Startsäule (`kreiselturm`) | Wunsch vom Owner. Lose Türme wackeln | Nur umsortieren: Türme bleiben lose |
+| D54 | Die Brückenschlange (Stufe 3) wird ab den Säulen Ebene für Ebene gebaut, der Unterbau ist neu verlegt (`schlange`): hohe Bögen, rote Kurve und Startturm sind ein Bau. Auf Ebene 4 führt ein langer Stein über den Tunnel zum Startturm | Wunsch vom Owner. Lose Türme wackeln | Nur umsortieren: Türme bleiben lose |
 
 ## 5. Struktur
 
@@ -382,6 +383,7 @@ S1 bis S5 laufen nur in der Testumgebung. In S2 wird eine Bahn real nachgebaut, 
 
 | Datum | Version | Änderung | Grund |
 |---|---|---|---|
+| 2026-12-28 | 0.91 | D54: `bahn-12` Ebene für Ebene, 15 statt 27 Schritte, höchstens 9 Teile je Schritt, 55 statt 49 Teile. Bahnteile unverändert | Wunsch vom Owner |
 | 2026-12-28 | 0.90 | `bahn-20` „Bergbahn“ freigegeben (`approved`). Gebaut war die Fassung vor der Mauer mit eigenen Querstreben, der Weg der Murmel ist derselbe | Realtest vom Owner: 9 von 10 Läufen im Ziel |
 | 2026-12-28 | 0.89 | D53, R7: `bahn-10` Ebene für Ebene, 13 statt 16 Schritte, höchstens 5 Teile je Schritt, 31 statt 29 Teile, alle Säulen verbunden. Bahnteile unverändert | Wunsch vom Owner |
 | 2026-12-28 | 0.88 | D52: `bahn-13` Ebene für Ebene, 18 statt 31 Schritte, höchstens 10 Teile je Schritt, 62 statt 63 Teile. 12 statt 11 lange Steine, lose Säulenpaare 0 statt 8. Bahnteile unverändert | Wunsch vom Owner |
@@ -838,39 +840,27 @@ Strecke auf Säulen mit einer roten Wendekurve und vier großen Bögen, die sich
 | 20 | 4x Stein 2x2 übereinander | (10, 15, 0) | 0° |
 | 21 | Endstück | (10, 15, 12) | 0° |
 
-## Anhang: Bahn 12 „Brückenschlange“ (Stufe 3, 49 Teile, Entwurf 2, noch nicht real getestet)
+## Anhang: Bahn 12 „Brückenschlange“ (Stufe 3, 55 Teile, Entwurf 2, noch nicht real getestet)
 
 Start auf 5 Steinen, eine rote Wendekurve, fünf große Bögen, vier Rampen, die Bahn läuft einmal unter sich selbst durch. Entworfen mit `bahnen/bahnen-bauen.mjs`. Daten in `bahnen/bahn-12.json`, dort gilt im Zweifel der Stand.
 
-| Schritt | Teil | Position (x, y, z) | Drehung |
-|---|---|---|---|
-| 1 | Endstück | (5, 24, 0) | 270° |
-| 2 | Großer Bogen | (5, 20, 0) | 270° |
-| 3 | Großer Bogen | (9, 18, 0) | 90° |
-| 4 | Rampe | (11, 14, 0) | 90° |
-| 5 | Stein 2x2 | (11, 12, 0) | 0° |
-| 6 | Rampe | (11, 10, 3) | 90° |
-| 7 | 2x Stein 2x2 übereinander | (11, 8, 0) | 0° |
-| 8 | Stein 2x2 | (11, 6, 0) | 0° |
-| 9 | 2x Stein 2x2 übereinander | (13, 6, 0) | 0° |
-| 10 | Großer Bogen | (11, 6, 6) | 270° |
-| 11 | 2x Stein 2x2 übereinander | (15, 6, 0) | 0° |
-| 12 | Gerade | (15, 6, 6) | 0° |
-| 13 | 2x Stein 2x2 übereinander | (17, 6, 0) | 0° |
-| 14 | Rampe | (17, 6, 6) | 180° |
-| 15 | 3x Stein 2x4 übereinander | (21, 6, 0) | 90° |
-| 16 | Rote Wendekurve | (21, 6, 9) | 0° |
-| 17 | 4x Stein 2x2 übereinander | (19, 10, 0) | 0° |
-| 18 | Stein 2x2 | (17, 10, 0) | 0° |
-| 19 | 4x Stein 2x2 übereinander | (17, 12, 0) | 0° |
-| 20 | Großer Bogen | (17, 10, 12) | 270° |
-| 21 | 4x Stein 2x2 übereinander | (17, 14, 0) | 0° |
-| 22 | Stein 2x2 | (17, 16, 0) | 0° |
-| 23 | 4x Stein 2x4 übereinander | (13, 16, 0) | 0° |
-| 24 | Großer Bogen | (15, 14, 12) | 90° |
-| 25 | Rampe | (11, 16, 12) | 0° |
-| 26 | 5x Stein 2x2 übereinander | (9, 16, 0) | 0° |
-| 27 | Endstück | (9, 16, 15) | 0° |
+| Schritt | Titel | Teile | Position des ersten Teils (x, y, z) | Drehung |
+|---|---|---|---|---|
+| 1 | Das Ziel | Endstück | (5, 24, 0) | 270° |
+| 2 | Großer Bogen | Großer Bogen | (5, 20, 0) | 270° |
+| 3 | Großer Bogen | Großer Bogen | (9, 18, 0) | 90° |
+| 4 | Rampe | Rampe | (11, 14, 0) | 90° |
+| 5 | Ebene 1, 1 von 4 | 3x Stein 2x3, 2x Stein 2x4, Stein 2x2 | (13, 16, 0) | 0° |
+| 6 | Ebene 1, 2 von 4 | Stein 2x3, Stein 1x2 | (8, 16, 0) | 0° |
+| 7 | Ebene 1, 3 von 4 | Stein 2x2 | (11, 12, 0) | 0° |
+| 8 | Ebene 1, 4 von 4 | 2x Stein 2x4, Stein 2x2 | (15, 6, 0) | 0° |
+| 9 | Ebene 2, 1 von 2 | 2x Stein 2x3, 2x Stein 2x4, Stein 1x2, 2x Stein 2x2 | (19, 10, 3) | 0° |
+| 10 | Ebene 2, 2 von 2 | Stein 2x2, 2x Stein 2x4, Stein 1x2, Stein 2x3, Rampe | (17, 6, 3) | 0° |
+| 11 | Ebene 3, 1 von 2 | 2x Stein 2x4, Stein 1x2, 3x Stein 2x3 | (17, 10, 6) | 0° |
+| 12 | Ebene 3, 2 von 2 | Stein 2x3, Stein 1x2, Rampe, Gerade, Großer Bogen | (8, 16, 6) | 0° |
+| 13 | Ebene 4 | 4x Stein 2x2, Stein 1x2, 2x Stein 2x4, Stein 2x3, Rote Wendekurve | (19, 10, 9) | 0° |
+| 14 | Ebene 5 | 2x Stein 2x2, Rampe, 2x Großer Bogen | (7, 16, 12) | 0° |
+| 15 | Ebene 6 | Endstück | (9, 16, 15) | 0° |
 
 ## Anhang: Bahn 13 „Kreiselbrücke“ (Stufe 4, 62 Teile, Entwurf, noch nicht real getestet)
 

@@ -369,6 +369,18 @@ function kreiselturm(b) {
   neu.push(q('2x4', 7, 19, 5));
   return { ...b, steps: b.steps.map((s, i) => ({ ...s, parts: [...(i === erster ? neu : []), ...s.parts.filter(a => !stein(a))] })) };
 }
+// Brückenschlange: Unterbau neu verlegt. Bau unter den hohen Bögen, Startturm (auf Ebene 4 über den Tunnel hinweg verbunden), Säule der roten Kurve (unten und auf Ebene 2 angebunden), flache Reihe hinten
+function schlange(b) {
+  const stein = a => /^brick/.test(a.part), alt = b.steps.flatMap(s => s.parts), erster = b.steps.findIndex(s => s.parts.some(stein)); let nr = Math.max(...alt.map(a => +a.uid.slice(1)));
+  const neu = [
+    [0, '2x4 17 10', '2x4 17 12 90', '2x3 13 16', '2x3 16 16', '1x2 7 16 90', '2x3 8 16', '2x3 21 6 90', '2x2 21 9', '2x4 11 6', '2x4 15 6', '2x2 11 8', '2x2 11 12'],
+    [1, '2x3 19 10', '2x4 17 10 90', '2x4 17 14 90', '2x2 13 16', '2x2 15 16', '2x3 7 16', '1x2 10 16 90', '1x2 21 6', '2x3 21 7 90', '2x4 11 6 90', '2x4 13 6', '2x2 17 6'],
+    [2, '2x4 17 10', '2x4 17 12 90', '2x3 13 16', '2x3 16 16', '1x2 7 16 90', '2x3 8 16', '2x3 21 6 90', '1x2 21 9'],
+    [3, '2x2 19 10', '2x2 17 10', '2x2 17 12', '2x2 17 14', '1x2 18 16 90', '2x4 14 16', '2x4 10 16', '2x3 7 16'],
+    [4, '2x2 7 16', '2x2 9 16'],
+  ].flatMap(([z, ...l]) => l.map(t => { const [p, x, y, rot = 0] = t.split(' '); return { uid: `p${++nr}`, part: `brick-${p}`, pos: [+x, +y, z * 3], rot: +rot }; }));
+  return { ...b, steps: b.steps.map((s, i) => ({ ...s, parts: [...(i === erster ? neu : []), ...s.parts.filter(a => !stein(a))] })) };
+}
 // Hochhaus (R15): dieselben Teile, aber Lage für Lage. Bahnteile kommen in der Lage dazu, auf der sie stehen. Große Lagen werden geteilt
 // ab: Schritte davor, die bleiben. Dann hat jede Lage je Turm einen eigenen Schritt. neu: neu verlegte Steine statt der alten
 // einzeln: ein Turm nach dem anderen statt alle zusammen
@@ -461,7 +473,7 @@ function querlagen(b) {
 // Ergebnisse der Familie. Gelten, solange der Weg der Murmel gleich bleibt
 const GETESTET = { 'bahn-20': { date: '2026-12-28', runs: 10, successes: 9 } };
 function save(b) {
-  b = b.level > 4 ? fertig(b) : quer(b); if (b.id === 'bahn-20') b = ebenen(b, 'Auf dem Gipfel'); if (b.id === 'bahn-19') b = ebenen(b, 'Das Schloss', 2); if (b.id === 'bahn-17') b = stockwerke(b); b = querlagen(stark(b)); if (b.id === 'bahn-18') b = stockwerke(b, 4, verteilen(b)); if (b.id === 'bahn-16') b = stockwerke(b, 12, verteilen(b, T['brick-2x4'].q - 2, 12), true); if (b.id === 'bahn-10') b = stockwerke(kreiselturm(b), 5); if (b.id === 'bahn-15' || b.id === 'bahn-13') b = stockwerke(b, 6, verteilen(b, T['brick-2x4'].q));
+  b = b.level > 4 ? fertig(b) : quer(b); if (b.id === 'bahn-20') b = ebenen(b, 'Auf dem Gipfel'); if (b.id === 'bahn-19') b = ebenen(b, 'Das Schloss', 2); if (b.id === 'bahn-17') b = stockwerke(b); b = querlagen(stark(b)); if (b.id === 'bahn-18') b = stockwerke(b, 4, verteilen(b)); if (b.id === 'bahn-16') b = stockwerke(b, 12, verteilen(b, T['brick-2x4'].q - 2, 12), true); if (b.id === 'bahn-10') b = stockwerke(kreiselturm(b), 5); if (b.id === 'bahn-12') b = stockwerke(schlange(b), 4); if (b.id === 'bahn-15' || b.id === 'bahn-13') b = stockwerke(b, 6, verteilen(b, T['brick-2x4'].q));
   if (GETESTET[b.id]) b = { ...b, status: 'approved', realTest: GETESTET[b.id] };
   const t = JSON.stringify(b, null, 1).replace(/\{\s+"uid": ("p\d+"),\s+"part": ("[^"]+"),\s+"pos": \[\s+(\d+),\s+(\d+),\s+(\d+)\s+\],\s+"rot": (\d+)\s+\}/g, '{ "uid": $1, "part": $2, "pos": [$3,$4,$5], "rot": $6 }');
   writeFileSync(new URL(`${b.id}.json`, import.meta.url), t + '\n');
