@@ -26,7 +26,7 @@ export function check(b) {
     let near = false;
     // Baugruppe (ab Stufe 5): wird für sich zusammengesteckt, alle Teile hängen über Noppen zusammen
     if (s.satz) { // mehrere Einzelteile oder Baugruppen hintereinander
-      if (b.level < 5 || s.parts.length > 50 || new Set(s.parts.map(a => a.part)).size > 6) fail('R7', nr, 'zu viel für einen Schritt');
+      if (b.level < (s.ebene ? 4 : 5) || s.parts.length > (s.ebene && b.level < 5 ? 10 : 50) || new Set(s.parts.map(a => a.part)).size > 6) fail('R7', nr, 'zu viel für einen Schritt');
     } else if (s.gruppe) {
       const f = s.parts.map(a => { const t = T[a.part]; return { z: a.pos[2], o: a.pos[2] + Math.round(t.h * 3), top: t.top ? cells(a, t.top) : [], sock: new Set([t.sock || [0, 0, t.w, t.d], t.sock2 || [0, 0, 0, 0]].flatMap(q => cells(a, q))) }; }), da = new Set([0]);
       for (let k = 0; k < f.length; k++) f.forEach((p, x) => { if (!da.has(x) && [...da].some(y => { const q = f[y]; return p.z === q.o && q.top.some(c => p.sock.has(c)) || q.z === p.o && p.top.some(c => q.sock.has(c)); })) da.add(x); });

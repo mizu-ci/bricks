@@ -38,18 +38,18 @@ export function blicke(b, T, foot) {
     if (!nr || !boden.length) return wahl;
     // Alle freien Strecken von einem neuen Stein bis zum nächsten Teil oder Plattenrand
     const egal = !!s.ebene && /Stelle ist egal/.test(b.place); // steht das Haus irgendwo, hilft Zählen bis zum Plattenrand nicht
-    const strecken = [], fest = new Set(); let stoesst = false; // fest: Richtungen, in denen schon etwas direkt anstößt
+    const strecken = [], fest = new Set(), an = boden.map(() => new Set()); let stoesst = false; // fest: Richtungen, in denen schon etwas direkt anstößt
     boden.forEach((t, i) => zelle(t, (x, y) => { for (const quer of [0, 1]) for (const v of [1, -1]) { const l = [];
       for (let n = 1; n <= 15; n++) { const X = quer ? x : x + v * n, Y = quer ? y + v * n : y, k = X + ',' + Y, rand = !!b.place && (X < 0 || Y < 0 || X > 31 || Y > 31);
         if (neu.has(k)) break;
-        if (start.has(k) || rand) { if (n > 1 && !(rand && egal)) strecken.push({ i, quer, l, rand }); else if (n < 2 && !rand) { stoesst = true; fest.add(quer); } break; }
+        if (start.has(k) || rand) { if (n > 1 && !(rand && egal)) strecken.push({ i, quer, l, rand }); else if (n < 2 && !rand) { stoesst = true; fest.add(quer); an[i].add(quer); } break; }
         l.push([X, Y]); } } }));
     // Beste Strecken bei einem Blickwinkel. paar: längs und quer am selben Stein, den setzt man zuerst, der Rest kommt daran
-    const suche = ([a, h], max, klar, nur) => {
+    const suche = ([a, h], max, klar, nur, amStein) => {
       const r = [Math.cos(h) * Math.sin(a), Math.cos(h) * Math.cos(a), Math.sin(h)], je = boden.map(() => []);
       const frei = (x, y) => !boxen.some(k => { let von = 1e-6, bis = 1e9; const p = [x + .5, y + .5, .25]; for (const j of [0, 1, 2]) { if (Math.abs(r[j]) < 1e-9) { if (p[j] <= k[j] || p[j] >= k[j + 3]) return false; continue; } const u = (k[j] - p[j]) / r[j], v = (k[j + 3] - p[j]) / r[j]; von = Math.max(von, Math.min(u, v)); bis = Math.min(bis, Math.max(u, v)); } return bis > von + 1e-6; });
       for (const { i, quer, l, rand } of strecken) if (l.length <= max) { const sicht = l.filter(q => frei(...q)).length / l.length, note = l.length + (1 - sicht) * 12 + (rand === !s.ebene ? 6 : 0); if (sicht > klar) { const t = je[i][quer]; if (!t || note < t.note - 1e-9) je[i][quer] = { note, l, gleich: [l] }; else if (note < t.note + 1e-9) t.gleich.push(l); } }
-      const paar = je.filter(t => t[0] && t[1]).sort((p, q) => p[0].note + p[1].note - q[0].note - q[1].note)[0], eine = je.flatMap(t => [0, 1].filter(q => t[q] && (!nur || !nur.has(q))).map(q => t[q])).sort((p, q) => p.note - q.note)[0];
+      const paar = je.filter(t => t[0] && t[1]).sort((p, q) => p[0].note + p[1].note - q[0].note - q[1].note)[0], eine = je.flatMap((t, i) => [0, 1].filter(q => t[q] && (!nur || !nur.has(q)) && (!amStein || an[i].size === 1 && !an[i].has(q))).map(q => t[q])).sort((p, q) => p.note - q.note)[0];
       // Gleich gute Strecken: die beiden, die sich an einer Ecke des Steins treffen
       const ecke = paar && paar[0].gleich.flatMap(p => paar[1].gleich.map(q => [p, q])).sort((p, q) => { const d = ([m, n]) => Math.abs(m[0][0] - n[0][0]) + Math.abs(m[0][1] - n[0][1]); return d(p) - d(q); })[0];
       return { paar: ecke, eine: eine && [eine.l] };
@@ -59,7 +59,8 @@ export function blicke(b, T, foot) {
     const erst = suche(out[nr], 10, .7); if (erst.paar) return erst.paar;
     // Frei stehendes Teil: längere Strecke oder Blick steiler von oben, wenn nur so beide Richtungen zu sehen sind
     for (const [max, blick] of [[15, out[nr]], [10, [out[nr][0], 1.25]], [15, [out[nr][0], 1.25]], [15, [out[nr][0], 1.45]]]) { const { paar } = suche(blick, max, .7); if (paar) { out[nr] = blick; return paar; } }
-    return erst.eine || [];
+    // Liegt in Stufe 4 ein Stein schon an, zählt an ihm nur die andere Richtung
+    return (stoesst && b.level < 5 && suche(out[nr], 15, .7, null, true).eine) || erst.eine || [];
   });
   return { abstand, blick: out, vorher: verlust.reduce((n, l) => n + (l[start] > .3), 0), nachher: verlust.reduce((n, l, k) => n + (l[kand.findIndex(q => +q[0].toFixed(2) === out[k][0] && q[1] === out[k][1])] > .3), 0) };
 }

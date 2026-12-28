@@ -56,258 +56,210 @@
    ]
   },
   {
-   "title": "Säule aus drei kleinen Steinen",
-   "hint": "Steckt sie aufeinander. An die hohe Seite der Rampe. So kann die Murmel nicht heraus.",
+   "title": "Ebene 1, 1 von 4",
+   "ebene": 1,
+   "hint": "Daneben auf die Platte, wie im Bild.",
+   "satz": true,
    "parts": [
-    { "uid": "p7", "part": "brick-2x2", "pos": [15,6,0], "rot": 0 },
-    { "uid": "p8", "part": "brick-2x2", "pos": [15,6,3], "rot": 0 },
-    { "uid": "p9", "part": "brick-2x2", "pos": [15,6,6], "rot": 0 }
+    { "uid": "p103", "part": "brick-2x2", "pos": [15,6,0], "rot": 0 },
+    { "uid": "p106", "part": "brick-2x2", "pos": [17,8,0], "rot": 0 },
+    { "uid": "p109", "part": "brick-2x2", "pos": [13,8,0], "rot": 0 }
    ]
   },
   {
-   "title": "Säule aus drei kleinen Steinen",
-   "hint": "Steckt sie aufeinander. Neben die hohe Hälfte der Rampe, Ecke an Ecke mit der Säule dahinter.",
+   "title": "Ebene 1, 2 von 4",
+   "ebene": 1,
+   "hint": "Daneben auf die Platte, wie im Bild.",
+   "satz": true,
    "parts": [
-    { "uid": "p10", "part": "brick-2x2", "pos": [17,8,0], "rot": 0 },
-    { "uid": "p11", "part": "brick-2x2", "pos": [17,8,3], "rot": 0 },
-    { "uid": "p12", "part": "brick-2x2", "pos": [17,8,6], "rot": 0 }
+    { "uid": "p124", "part": "brick-2x2", "pos": [17,16,0], "rot": 0 },
+    { "uid": "p123", "part": "brick-2x2", "pos": [19,16,0], "rot": 0 },
+    { "uid": "p93", "part": "brick-2x4", "pos": [21,16,0], "rot": 0 },
+    { "uid": "p118", "part": "brick-2x2", "pos": [23,14,0], "rot": 0 },
+    { "uid": "p115", "part": "brick-2x2", "pos": [23,12,0], "rot": 0 },
+    { "uid": "p91", "part": "brick-2x4", "pos": [21,10,0], "rot": 0 },
+    { "uid": "p17", "part": "brick-2x3", "pos": [19,10,0], "rot": 90 }
    ]
   },
   {
-   "title": "Säule aus drei kleinen Steinen",
-   "hint": "Steckt sie aufeinander. Auf die andere Seite der Rampe, genau gegenüber.",
+   "title": "Ebene 1, 3 von 4",
+   "ebene": 1,
+   "hint": "Daneben auf die Platte, wie im Bild.",
+   "satz": true,
    "parts": [
-    { "uid": "p13", "part": "brick-2x2", "pos": [13,8,0], "rot": 0 },
-    { "uid": "p14", "part": "brick-2x2", "pos": [13,8,3], "rot": 0 },
-    { "uid": "p15", "part": "brick-2x2", "pos": [13,8,6], "rot": 0 }
+    { "uid": "p128", "part": "brick-2x2", "pos": [19,18,0], "rot": 0 },
+    { "uid": "p125", "part": "brick-2x2", "pos": [17,18,0], "rot": 0 },
+    { "uid": "p129", "part": "brick-2x2", "pos": [19,20,0], "rot": 0 },
+    { "uid": "p133", "part": "brick-2x2", "pos": [19,22,0], "rot": 0 },
+    { "uid": "p138", "part": "brick-2x2", "pos": [19,24,0], "rot": 0 },
+    { "uid": "p143", "part": "brick-2x2", "pos": [17,24,0], "rot": 0 }
    ]
   },
   {
-   "title": "Der Trichter",
-   "hint": "Die Füße stehen auf den beiden Säulen neben der Rampe. Der Einlauf zeigt nach rechts.",
+   "title": "Ebene 1, 4 von 4",
+   "ebene": 1,
+   "hint": "Daneben auf die Platte, wie im Bild.",
+   "satz": true,
    "parts": [
+    { "uid": "p82", "part": "brick-2x3", "pos": [12,24,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Ebene 2, 1 von 2",
+   "ebene": 2,
+   "hint": "Auf die Ebene darunter, wie im Bild von oben.",
+   "satz": true,
+   "parts": [
+    { "uid": "p18", "part": "brick-2x3", "pos": [19,10,3], "rot": 90 },
+    { "uid": "p107", "part": "brick-2x2", "pos": [17,8,3], "rot": 0 },
+    { "uid": "p112", "part": "brick-2x2", "pos": [21,10,3], "rot": 0 },
+    { "uid": "p104", "part": "brick-2x2", "pos": [15,6,3], "rot": 0 },
+    { "uid": "p116", "part": "brick-2x2", "pos": [23,12,3], "rot": 0 },
+    { "uid": "p110", "part": "brick-2x2", "pos": [13,8,3], "rot": 0 },
+    { "uid": "p119", "part": "brick-2x2", "pos": [23,14,3], "rot": 0 },
+    { "uid": "p121", "part": "brick-2x2", "pos": [21,16,3], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Ebene 2, 2 von 2",
+   "ebene": 2,
+   "hint": "Auf die Ebene darunter, wie im Bild von oben.",
+   "satz": true,
+   "parts": [
+    { "uid": "p95", "part": "brick-2x4", "pos": [19,16,3], "rot": 90 },
+    { "uid": "p126", "part": "brick-2x2", "pos": [17,16,3], "rot": 0 },
+    { "uid": "p127", "part": "brick-2x2", "pos": [17,18,3], "rot": 0 },
+    { "uid": "p130", "part": "brick-2x2", "pos": [19,20,3], "rot": 0 },
+    { "uid": "p134", "part": "brick-2x2", "pos": [19,22,3], "rot": 0 },
+    { "uid": "p139", "part": "brick-2x2", "pos": [19,24,3], "rot": 0 },
+    { "uid": "p144", "part": "brick-2x2", "pos": [17,24,3], "rot": 0 },
+    { "uid": "p83", "part": "brick-2x3", "pos": [12,24,3], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Ebene 3, 1 von 2",
+   "ebene": 3,
+   "hint": "Auf die Ebene darunter, wie im Bild von oben.",
+   "satz": true,
+   "parts": [
+    { "uid": "p19", "part": "brick-2x3", "pos": [19,10,6], "rot": 90 },
+    { "uid": "p108", "part": "brick-2x2", "pos": [17,8,6], "rot": 0 },
+    { "uid": "p113", "part": "brick-2x2", "pos": [21,10,6], "rot": 0 },
+    { "uid": "p105", "part": "brick-2x2", "pos": [15,6,6], "rot": 0 },
+    { "uid": "p117", "part": "brick-2x2", "pos": [23,12,6], "rot": 0 },
+    { "uid": "p111", "part": "brick-2x2", "pos": [13,8,6], "rot": 0 },
+    { "uid": "p120", "part": "brick-2x2", "pos": [23,14,6], "rot": 0 },
+    { "uid": "p96", "part": "brick-2x4", "pos": [19,16,6], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Ebene 3, 2 von 2",
+   "ebene": 3,
+   "hint": "Auf die Ebene darunter, wie im Bild von oben.",
+   "satz": true,
+   "parts": [
+    { "uid": "p102", "part": "brick-2x4", "pos": [17,16,6], "rot": 90 },
+    { "uid": "p131", "part": "brick-2x2", "pos": [19,18,6], "rot": 0 },
+    { "uid": "p132", "part": "brick-2x2", "pos": [19,20,6], "rot": 0 },
+    { "uid": "p135", "part": "brick-2x2", "pos": [19,22,6], "rot": 0 },
+    { "uid": "p140", "part": "brick-2x2", "pos": [19,24,6], "rot": 0 },
+    { "uid": "p145", "part": "brick-2x2", "pos": [17,24,6], "rot": 0 },
+    { "uid": "p84", "part": "brick-2x3", "pos": [12,24,6], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Ebene 4, 1 von 2",
+   "ebene": 4,
+   "hint": "Auf die Ebene darunter, wie im Bild von oben.",
+   "satz": true,
+   "parts": [
+    { "uid": "p20", "part": "brick-2x3", "pos": [19,10,9], "rot": 90 },
+    { "uid": "p114", "part": "brick-2x2", "pos": [21,10,9], "rot": 0 },
+    { "uid": "p101", "part": "brick-2x4", "pos": [23,12,9], "rot": 90 },
+    { "uid": "p122", "part": "brick-2x2", "pos": [21,16,9], "rot": 0 },
+    { "uid": "p98", "part": "brick-2x4", "pos": [17,16,9], "rot": 0 },
+    { "uid": "p99", "part": "brick-2x4", "pos": [17,18,9], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Ebene 4, 2 von 2",
+   "ebene": 4,
+   "hint": "Auf die Ebene darunter, wie im Bild von oben. Erst die Steine, dann die Bahnteile.",
+   "satz": true,
+   "parts": [
+    { "uid": "p94", "part": "brick-2x4", "pos": [19,20,9], "rot": 90 },
+    { "uid": "p141", "part": "brick-2x2", "pos": [19,24,9], "rot": 0 },
+    { "uid": "p146", "part": "brick-2x2", "pos": [17,24,9], "rot": 0 },
+    { "uid": "p85", "part": "brick-2x3", "pos": [12,24,9], "rot": 0 },
     { "uid": "p16", "part": "funnel", "pos": [13,6,9], "rot": 90 }
    ]
   },
   {
-   "title": "Säule aus vier mittleren Steinen",
-   "hint": "Steckt sie aufeinander. Dicht an den Einlauf vom Trichter.",
+   "title": "Ebene 5, 1 von 2",
+   "ebene": 5,
+   "hint": "Auf die Ebene darunter, wie im Bild von oben.",
+   "satz": true,
    "parts": [
-    { "uid": "p17", "part": "brick-2x3", "pos": [19,10,0], "rot": 90 },
-    { "uid": "p18", "part": "brick-2x3", "pos": [19,10,3], "rot": 90 },
-    { "uid": "p19", "part": "brick-2x3", "pos": [19,10,6], "rot": 90 },
-    { "uid": "p20", "part": "brick-2x3", "pos": [19,10,9], "rot": 90 }
+    { "uid": "p86", "part": "brick-2x3", "pos": [12,24,12], "rot": 0 },
+    { "uid": "p147", "part": "brick-2x2", "pos": [17,24,12], "rot": 0 },
+    { "uid": "p136", "part": "brick-2x2", "pos": [19,22,12], "rot": 0 },
+    { "uid": "p142", "part": "brick-2x2", "pos": [19,24,12], "rot": 0 },
+    { "uid": "p100", "part": "brick-2x4", "pos": [19,18,12], "rot": 90 }
    ]
   },
   {
-   "title": "Gerade",
-   "hint": "An den Einlauf vom Trichter.",
+   "title": "Ebene 5, 2 von 2",
+   "ebene": 5,
+   "hint": "Auf die Ebene darunter, wie im Bild von oben.",
+   "satz": true,
    "parts": [
+    { "uid": "p51", "part": "turn-b", "pos": [14,16,12], "rot": 180 },
+    { "uid": "p46", "part": "track-straight", "pos": [19,16,12], "rot": 0 },
+    { "uid": "p41", "part": "track-arc", "pos": [21,14,12], "rot": 90 },
+    { "uid": "p31", "part": "track-arc", "pos": [21,10,12], "rot": 0 },
     { "uid": "p21", "part": "track-straight", "pos": [19,10,12], "rot": 0 }
    ]
   },
   {
-   "title": "Säule aus vier kleinen Steinen",
-   "hint": "Steckt sie aufeinander. Dicht an die Gerade.",
+   "title": "Ebene 6",
+   "ebene": 6,
+   "hint": "Auf die Ebene darunter, wie im Bild von oben. Erst die Steine, dann die Bahnteile.",
+   "satz": true,
    "parts": [
-    { "uid": "p22", "part": "brick-2x2", "pos": [21,10,0], "rot": 0 },
-    { "uid": "p23", "part": "brick-2x2", "pos": [21,10,3], "rot": 0 },
-    { "uid": "p24", "part": "brick-2x2", "pos": [21,10,6], "rot": 0 },
-    { "uid": "p25", "part": "brick-2x2", "pos": [21,10,9], "rot": 0 }
-   ]
-  },
-  {
-   "title": "Abstandsstein",
-   "hint": "Ein kleiner Stein unten an die Säule. Er zeigt, wo die nächste Säule hinkommt.",
-   "parts": [
-    { "uid": "p26", "part": "brick-2x2", "pos": [23,10,0], "rot": 0 }
-   ]
-  },
-  {
-   "title": "Säule aus vier kleinen Steinen",
-   "hint": "Steckt sie aufeinander. An den Abstandsstein, nach vorne.",
-   "parts": [
-    { "uid": "p27", "part": "brick-2x2", "pos": [23,12,0], "rot": 0 },
-    { "uid": "p28", "part": "brick-2x2", "pos": [23,12,3], "rot": 0 },
-    { "uid": "p29", "part": "brick-2x2", "pos": [23,12,6], "rot": 0 },
-    { "uid": "p30", "part": "brick-2x2", "pos": [23,12,9], "rot": 0 }
-   ]
-  },
-  {
-   "title": "Großer Bogen",
-   "hint": "Auf die beiden Säulen. Eine Öffnung an die Gerade, die andere zeigt nach vorne.",
-   "parts": [
-    { "uid": "p31", "part": "track-arc", "pos": [21,10,12], "rot": 0 }
-   ]
-  },
-  {
-   "title": "Säule aus vier kleinen Steinen",
-   "hint": "Steckt sie aufeinander. Dicht an den Bogen.",
-   "parts": [
-    { "uid": "p32", "part": "brick-2x2", "pos": [23,14,0], "rot": 0 },
-    { "uid": "p33", "part": "brick-2x2", "pos": [23,14,3], "rot": 0 },
-    { "uid": "p34", "part": "brick-2x2", "pos": [23,14,6], "rot": 0 },
-    { "uid": "p35", "part": "brick-2x2", "pos": [23,14,9], "rot": 0 }
-   ]
-  },
-  {
-   "title": "Abstandsstein",
-   "hint": "Ein kleiner Stein unten an die Säule. Er zeigt, wo die nächste Säule hinkommt.",
-   "parts": [
-    { "uid": "p36", "part": "brick-2x2", "pos": [23,16,0], "rot": 0 }
-   ]
-  },
-  {
-   "title": "Säule aus vier kleinen Steinen",
-   "hint": "Steckt sie aufeinander. An den Abstandsstein, nach links.",
-   "parts": [
-    { "uid": "p37", "part": "brick-2x2", "pos": [21,16,0], "rot": 0 },
-    { "uid": "p38", "part": "brick-2x2", "pos": [21,16,3], "rot": 0 },
-    { "uid": "p39", "part": "brick-2x2", "pos": [21,16,6], "rot": 0 },
-    { "uid": "p40", "part": "brick-2x2", "pos": [21,16,9], "rot": 0 }
-   ]
-  },
-  {
-   "title": "Großer Bogen",
-   "hint": "Auf die beiden Säulen. Eine Öffnung an den Bogen, die andere zeigt nach links.",
-   "parts": [
-    { "uid": "p41", "part": "track-arc", "pos": [21,14,12], "rot": 90 }
-   ]
-  },
-  {
-   "title": "Säule aus vier kleinen Steinen",
-   "hint": "Steckt sie aufeinander. Dicht an den Bogen.",
-   "parts": [
-    { "uid": "p42", "part": "brick-2x2", "pos": [19,16,0], "rot": 0 },
-    { "uid": "p43", "part": "brick-2x2", "pos": [19,16,3], "rot": 0 },
-    { "uid": "p44", "part": "brick-2x2", "pos": [19,16,6], "rot": 0 },
-    { "uid": "p45", "part": "brick-2x2", "pos": [19,16,9], "rot": 0 }
-   ]
-  },
-  {
-   "title": "Gerade",
-   "hint": "An den Bogen.",
-   "parts": [
-    { "uid": "p46", "part": "track-straight", "pos": [19,16,12], "rot": 0 }
-   ]
-  },
-  {
-   "title": "Säule aus vier langen Steinen",
-   "hint": "Steckt sie aufeinander. Dicht an die Gerade.",
-   "parts": [
-    { "uid": "p47", "part": "brick-2x4", "pos": [17,16,0], "rot": 90 },
-    { "uid": "p48", "part": "brick-2x4", "pos": [17,16,3], "rot": 90 },
-    { "uid": "p49", "part": "brick-2x4", "pos": [17,16,6], "rot": 90 },
-    { "uid": "p50", "part": "brick-2x4", "pos": [17,16,9], "rot": 90 }
-   ]
-  },
-  {
-   "title": "Blaue Wendekurve",
-   "hint": "Auf die Säule. Die tiefe Seite kommt an die Gerade.",
-   "parts": [
-    { "uid": "p51", "part": "turn-b", "pos": [14,16,12], "rot": 180 }
-   ]
-  },
-  {
-   "title": "Säule aus fünf langen Steinen",
-   "hint": "Steckt sie aufeinander. Dicht an die hohe Seite der Wendekurve.",
-   "parts": [
-    { "uid": "p52", "part": "brick-2x4", "pos": [19,18,0], "rot": 90 },
-    { "uid": "p53", "part": "brick-2x4", "pos": [19,18,3], "rot": 90 },
-    { "uid": "p54", "part": "brick-2x4", "pos": [19,18,6], "rot": 90 },
-    { "uid": "p55", "part": "brick-2x4", "pos": [19,18,9], "rot": 90 },
-    { "uid": "p56", "part": "brick-2x4", "pos": [19,18,12], "rot": 90 }
-   ]
-  },
-  {
-   "title": "Blaue Wendekurve",
-   "hint": "Auf die Säule. Die tiefe Seite kommt an die hohe Seite der Wendekurve.",
-   "parts": [
+    { "uid": "p87", "part": "brick-2x3", "pos": [12,24,15], "rot": 0 },
+    { "uid": "p92", "part": "brick-2x4", "pos": [17,24,15], "rot": 0 },
+    { "uid": "p137", "part": "brick-2x2", "pos": [19,22,15], "rot": 0 },
     { "uid": "p57", "part": "turn-b", "pos": [19,16,15], "rot": 0 }
    ]
   },
   {
-   "title": "Noch eine blaue Kurve",
-   "hint": "Genau auf die blaue Kurve darunter. So wächst der Kreisel.",
+   "title": "Ebene 7",
+   "ebene": 7,
+   "hint": "Auf die Ebene darunter, wie im Bild von oben. Erst die Steine, dann die Bahnteile.",
+   "satz": true,
    "parts": [
+    { "uid": "p88", "part": "brick-2x3", "pos": [12,24,18], "rot": 0 },
+    { "uid": "p148", "part": "brick-2x2", "pos": [17,24,18], "rot": 0 },
+    { "uid": "p97", "part": "brick-2x4", "pos": [19,22,18], "rot": 90 },
     { "uid": "p58", "part": "turn-b", "pos": [14,16,18], "rot": 180 }
    ]
   },
   {
-   "title": "Säule aus sechs kleinen Steinen",
-   "hint": "Steckt sie aufeinander. Neben die hohe Seite der Wendekurve.",
+   "title": "Ebene 8",
+   "ebene": 8,
+   "hint": "Auf die Ebene darunter, wie im Bild von oben. Erst die Steine, dann die Bahnteile.",
+   "satz": true,
    "parts": [
-    { "uid": "p59", "part": "brick-2x2", "pos": [19,22,0], "rot": 0 },
-    { "uid": "p60", "part": "brick-2x2", "pos": [19,22,3], "rot": 0 },
-    { "uid": "p61", "part": "brick-2x2", "pos": [19,22,6], "rot": 0 },
-    { "uid": "p62", "part": "brick-2x2", "pos": [19,22,9], "rot": 0 },
-    { "uid": "p63", "part": "brick-2x2", "pos": [19,22,12], "rot": 0 },
-    { "uid": "p64", "part": "brick-2x2", "pos": [19,22,15], "rot": 0 }
-   ]
-  },
-  {
-   "title": "Säule aus sechs kleinen Steinen",
-   "hint": "Steckt sie aufeinander. Direkt daneben, genauso hoch.",
-   "parts": [
-    { "uid": "p66", "part": "brick-2x2", "pos": [19,24,0], "rot": 0 },
-    { "uid": "p67", "part": "brick-2x2", "pos": [19,24,3], "rot": 0 },
-    { "uid": "p68", "part": "brick-2x2", "pos": [19,24,6], "rot": 0 },
-    { "uid": "p69", "part": "brick-2x2", "pos": [19,24,9], "rot": 0 },
-    { "uid": "p70", "part": "brick-2x2", "pos": [19,24,12], "rot": 0 },
-    { "uid": "p71", "part": "brick-2x2", "pos": [19,24,15], "rot": 0 }
-   ]
-  },
-  {
-   "title": "Ein langer Stein",
-   "hint": "Quer über beide Säulen. Er hält sie zusammen.",
-   "parts": [
-    { "uid": "p65", "part": "brick-2x4", "pos": [19,22,18], "rot": 90 }
-   ]
-  },
-  {
-   "title": "Gelbe Wendekurve",
-   "hint": "Auf die Säule. Eine Öffnung kommt an die hohe Seite der Wendekurve.",
-   "parts": [
+    { "uid": "p89", "part": "brick-2x3", "pos": [12,24,21], "rot": 0 },
+    { "uid": "p81", "part": "track-ramp", "pos": [15,24,21], "rot": 0 },
     { "uid": "p73", "part": "turn-a", "pos": [19,20,21], "rot": 0 }
    ]
   },
   {
-   "title": "Säule aus sieben kleinen Steinen",
-   "hint": "Steckt sie aufeinander. Dicht an die gelbe Kurve.",
-   "parts": [
-    { "uid": "p74", "part": "brick-2x2", "pos": [17,24,0], "rot": 0 },
-    { "uid": "p75", "part": "brick-2x2", "pos": [17,24,3], "rot": 0 },
-    { "uid": "p76", "part": "brick-2x2", "pos": [17,24,6], "rot": 0 },
-    { "uid": "p77", "part": "brick-2x2", "pos": [17,24,9], "rot": 0 },
-    { "uid": "p78", "part": "brick-2x2", "pos": [17,24,12], "rot": 0 },
-    { "uid": "p79", "part": "brick-2x2", "pos": [17,24,15], "rot": 0 },
-    { "uid": "p80", "part": "brick-2x2", "pos": [17,24,18], "rot": 0 }
-   ]
-  },
-  {
-   "title": "Rampe",
-   "hint": "Die tiefe Seite kommt an die gelbe Kurve. Sie steht auf der Säule.",
-   "parts": [
-    { "uid": "p81", "part": "track-ramp", "pos": [15,24,21], "rot": 0 }
-   ]
-  },
-  {
-   "title": "Säule aus acht mittleren Steinen",
-   "hint": "Steckt sie aufeinander. Dicht an die hohe Seite der Rampe.",
-   "parts": [
-    { "uid": "p82", "part": "brick-2x3", "pos": [12,24,0], "rot": 0 },
-    { "uid": "p83", "part": "brick-2x3", "pos": [12,24,3], "rot": 0 },
-    { "uid": "p84", "part": "brick-2x3", "pos": [12,24,6], "rot": 0 },
-    { "uid": "p85", "part": "brick-2x3", "pos": [12,24,9], "rot": 0 },
-    { "uid": "p86", "part": "brick-2x3", "pos": [12,24,12], "rot": 0 },
-    { "uid": "p87", "part": "brick-2x3", "pos": [12,24,15], "rot": 0 },
-    { "uid": "p88", "part": "brick-2x3", "pos": [12,24,18], "rot": 0 },
-    { "uid": "p89", "part": "brick-2x3", "pos": [12,24,21], "rot": 0 }
-   ]
-  },
-  {
-   "title": "Der Start",
-   "hint": "Ganz oben drauf. Offen zur Bahn.",
+   "title": "Ebene 9",
+   "ebene": 9,
+   "hint": "Auf die Ebene darunter, wie im Bild von oben.",
+   "satz": true,
    "parts": [
     { "uid": "p90", "part": "track-end", "pos": [13,24,24], "rot": 0 }
    ]
@@ -362,6 +314,43 @@
    33,
    34,
    35
+  ],
+  [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7
   ]
  ]
 }
