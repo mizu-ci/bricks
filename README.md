@@ -23,6 +23,10 @@ Danach `bahnen/fertig/index.html` öffnen. Bei jedem Push auf `main` prüft GitH
 
 Murmeln und kleine Bausteine können verschluckt werden. Nicht für Kinder unter 3 Jahren.
 
+## Lizenz
+
+MIT, siehe `LICENSE`. Verwenden, ändern und forken ist ausdrücklich erlaubt.
+
 ## Rechtliches
 
 Privates Projekt ohne Verbindung zu einem Hersteller von Klemmbausteinen oder Murmelbahnen. Datenschutz und Hinweise stehen in `bahnen/hinweise.html`.

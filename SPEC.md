@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Entwurf |
 | **Owner** | Mizu |
-| **Version** | 0.82 |
+| **Version** | 0.83 |
 | **Referenzen** | Foto der Teileliste aus dem Anleitungsheft (504er-Set) |
 
 > Mit **[Annahme]** markierte Punkte sind Vorschläge und noch nicht bestätigt.
@@ -89,6 +89,7 @@ Als Elternteil möchte ich vorab sehen, welche Teile nötig sind, damit ich wei�
 | D44 | Säulen, die sich in einem Objekt berühren, bekommen Querlagen (R16). Im Bild „Erst bauen“ haben die Steine dann weiße Kanten und mehr Abstand zwischen den Lagen | Hinweis vom Owner am Trichter der Bergbahn: nicht nur drei Säulen nebeneinander | Jede Lage im Wechsel: noch fester, aber keine gleichen Lagen mehr zum Nachbauen |
 | D45 | Das ganze Murmelschloss wird wie ein Haus gebaut (R15): erst der Weg aus der Ecke, dann alle Säulen als Mauer Ebene für Ebene, zum Schluss die Bahnteile Turm für Turm. Spannt eine Ebene über mehr als 28 Noppen, fährt die Kamera nach dem Überblick an den Abschnitt heran | Wunsch vom Owner, die Mauer der Bergbahn hat sich bewährt | Jeden Turm für sich als Mauer: Türme bleiben untereinander lose |
 | D46 | Das Hochhaus wird Ebene für Ebene gebaut, mit denselben Teilen wie bisher. Bahnteile kommen in der Ebene dazu, auf der sie stehen. Höchstens 10 Teile aus 5 Sorten je Schritt, Blick von oben, keine Seite „Erst bauen“ | Wunsch vom Owner. Das Set ist mit allen 2x2, 2x3 und 2x4 schon ausgereizt, die Säulen sind schon verzahnt | Neuer Verband wie bei Stufe 6: dafür fehlen lange Steine |
+| D47 | Eigener Code, Bahnen und Spec stehen unter der MIT-Lizenz (`LICENSE`), fremde Werke behalten ihre Lizenzen | Wunsch vom Owner: Jeder darf die App verwenden und forken | Keine Lizenz: Dann darf niemand den Code weiterverwenden |
 
 ## 5. Struktur
 
@@ -234,7 +235,7 @@ Die Regeln prüfen Baubarkeit, sie beweisen nicht, dass die Murmel rollt. Das kl
 
 ### 6.5 Lokale Daten
 
-Gespeichert werden nur im Browser: Ton an/aus, letzter Schritt je Bahn, gebaute Bahnen, gewählte Filter. Als gebaut gilt eine Bahn, wenn sie von Hand markiert ist. Freigegebene Bahnen sind im Entwurf von Anfang an markiert. Der Elternbereich hat einen Knopf zum Löschen.
+Gespeichert werden nur im Browser: Ton an/aus, letzter Schritt je Bahn, gebaute Bahnen, gewählte Filter. Als gebaut gilt eine Bahn, wenn sie von Hand markiert ist. Am Anfang ist keine Bahn markiert, auch keine freigegebene. Der Elternbereich hat einen Knopf zum Löschen.
 
 ## 7. Funktionale Beschreibung
 
@@ -374,6 +375,7 @@ S1 bis S5 laufen nur in der Testumgebung. In S2 wird eine Bahn real nachgebaut, 
 
 | Datum | Version | Änderung | Grund |
 |---|---|---|---|
+| 2026-12-28 | 0.83 | D47: Eigener Code unter MIT-Lizenz. Abschnitt 6: Am Anfang ist keine Bahn als gebaut markiert | Wunsch vom Owner vor der Veröffentlichung |
 | 2026-12-28 | 0.82 | D46: `bahn-17` Ebene für Ebene, 21 statt 62 Schritte, alle Teile und Plätze unverändert. Ist die Stelle auf der Platte egal, wird in Ebenen nicht bis zum Rand gezählt | Wunsch vom Owner |
 | 2026-12-28 | 0.81 | D45: `bahn-19` als Mauer Ebene für Ebene, 420 Teile (vorher 434), 62 Schritte (vorher 57), höchstens 10 Steine je Schritt. Alte Zwischenstände ab Schritt 3 beginnen bei Ebene 1. Weg der Murmeln unverändert | Wunsch vom Owner |
 | 2026-12-28 | 0.80 | D35: Zwei Abstände gehören in allen Bahnen immer zum selben Stein, Schilder liegen neben den neuen Steinen | Hinweis vom Owner zu Ebene 1 der `bahn-20`: sitzt ein Stein richtig, kann man den Rest anbauen |

@@ -180,9 +180,9 @@ const lights=s=>{s.add(new THREE.HemisphereLight(0xffffff,0x8899aa,.62));const l
 
 // ---------- Startbildschirm ----------
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-// Gebaut-Markierung. Bahnen mit bestandenem Realtest gelten von Anfang an als gebaut
+// Gebaut-Markierung, nur von Hand gesetzt. Am Anfang ist keine Bahn markiert
 let marks=load('gebaut',{});if(!marks||typeof marks!=='object')marks={};
-const built=b=>marks[b.id]??b.status==='approved',setBuilt=(id,v)=>{marks[id]=v;keep('gebaut',marks)};
+const built=b=>!!marks[b.id],setBuilt=(id,v)=>{marks[id]=v;keep('gebaut',marks)};
 const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>';
 const LEVELS=[...new Set(BAHNEN.map(b=>b.level))].sort(),TAGS=[...new Set(BAHNEN.flatMap(b=>b.tags||[]))];
 // Je Feld eine Liste gewählter Werte, leer heißt alle. Innerhalb eines Felds gilt oder, zwischen den Feldern und
