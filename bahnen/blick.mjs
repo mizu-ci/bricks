@@ -37,11 +37,12 @@ export function blicke(b, T, foot) {
     boden.forEach(a => zelle(a, (x, y) => neu.add(x + ',' + y))); boxen.push(...s.parts.map(kiste)); boden.forEach(a => zelle(a, (x, y) => alt.add(x + ',' + y)));
     if (!nr || !boden.length) return wahl;
     // Alle freien Strecken von einem neuen Stein bis zum nächsten Teil oder Plattenrand
+    const egal = !!s.ebene && /Stelle ist egal/.test(b.place); // steht das Haus irgendwo, hilft Zählen bis zum Plattenrand nicht
     const strecken = [], fest = new Set(); let stoesst = false; // fest: Richtungen, in denen schon etwas direkt anstößt
     boden.forEach((t, i) => zelle(t, (x, y) => { for (const quer of [0, 1]) for (const v of [1, -1]) { const l = [];
       for (let n = 1; n <= 15; n++) { const X = quer ? x : x + v * n, Y = quer ? y + v * n : y, k = X + ',' + Y, rand = !!b.place && (X < 0 || Y < 0 || X > 31 || Y > 31);
         if (neu.has(k)) break;
-        if (start.has(k) || rand) { if (n > 1) strecken.push({ i, quer, l, rand }); else if (!rand) { stoesst = true; fest.add(quer); } break; }
+        if (start.has(k) || rand) { if (n > 1 && !(rand && egal)) strecken.push({ i, quer, l, rand }); else if (n < 2 && !rand) { stoesst = true; fest.add(quer); } break; }
         l.push([X, Y]); } } }));
     // Beste Strecken bei einem Blickwinkel. paar: längs und quer am selben Stein, den setzt man zuerst, der Rest kommt daran
     const suche = ([a, h], max, klar, nur) => {
@@ -54,7 +55,7 @@ export function blicke(b, T, foot) {
       return { paar: ecke, eine: eine && [eine.l] };
     };
     // Stößt etwas direkt an, liegt eine Richtung schon fest: dann genügt eine Strecke in der anderen, bis Stufe 4 gar keine
-    if (stoesst && !s.ebene) { if (b.level < 5) return []; const { paar, eine } = suche(out[nr], 6, .7, fest); return paar || eine || (fest.size < 2 && suche(out[nr], 10, .7, fest).eine) || []; }
+    if (stoesst && (!s.ebene || egal)) { if (b.level < 5) return []; const { paar, eine } = suche(out[nr], 6, .7, fest); return paar || eine || (fest.size < 2 && suche(out[nr], 10, .7, fest).eine) || []; }
     const erst = suche(out[nr], 10, .7); if (erst.paar) return erst.paar;
     // Frei stehendes Teil: längere Strecke oder Blick steiler von oben, wenn nur so beide Richtungen zu sehen sind
     for (const [max, blick] of [[15, out[nr]], [10, [out[nr][0], 1.25]], [15, [out[nr][0], 1.25]], [15, [out[nr][0], 1.45]]]) { const { paar } = suche(blick, max, .7); if (paar) { out[nr] = blick; return paar; } }

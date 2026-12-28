@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Entwurf |
 | **Owner** | Mizu |
-| **Version** | 0.81 |
+| **Version** | 0.82 |
 | **Referenzen** | Foto der Teileliste aus dem Anleitungsheft (504er-Set) |
 
 > Mit **[Annahme]** markierte Punkte sind Vorschläge und noch nicht bestätigt.
@@ -88,6 +88,7 @@ Als Elternteil möchte ich vorab sehen, welche Teile nötig sind, damit ich wei�
 | D43 | Objekte (Baugruppen) drehen sich nicht von allein, weder im Fenster „Erst bauen“ noch im kleinen Bild bei „Jetzt einbauen“. Sie stehen wie im großen Bild und drehen sich nur mit dem Finger. Auseinanderziehen und Zusammenstecken bleibt | Hinweis vom Owner: Kinder verstehen ein drehendes Objekt beim Nachbauen schwer | Langsame Drehung (18 s je Runde, 0.67) |
 | D44 | Säulen, die sich in einem Objekt berühren, bekommen Querlagen (R16). Im Bild „Erst bauen“ haben die Steine dann weiße Kanten und mehr Abstand zwischen den Lagen | Hinweis vom Owner am Trichter der Bergbahn: nicht nur drei Säulen nebeneinander | Jede Lage im Wechsel: noch fester, aber keine gleichen Lagen mehr zum Nachbauen |
 | D45 | Das ganze Murmelschloss wird wie ein Haus gebaut (R15): erst der Weg aus der Ecke, dann alle Säulen als Mauer Ebene für Ebene, zum Schluss die Bahnteile Turm für Turm. Spannt eine Ebene über mehr als 28 Noppen, fährt die Kamera nach dem Überblick an den Abschnitt heran | Wunsch vom Owner, die Mauer der Bergbahn hat sich bewährt | Jeden Turm für sich als Mauer: Türme bleiben untereinander lose |
+| D46 | Das Hochhaus wird Ebene für Ebene gebaut, mit denselben Teilen wie bisher. Bahnteile kommen in der Ebene dazu, auf der sie stehen. Höchstens 10 Teile aus 5 Sorten je Schritt, Blick von oben, keine Seite „Erst bauen“ | Wunsch vom Owner. Das Set ist mit allen 2x2, 2x3 und 2x4 schon ausgereizt, die Säulen sind schon verzahnt | Neuer Verband wie bei Stufe 6: dafür fehlen lange Steine |
 
 ## 5. Struktur
 
@@ -226,7 +227,7 @@ Alle Felder sind Pflicht, Listen dürfen leer sein. `role` ist `in`, `out` oder 
 | R12 | An die Murmel im Ziel kommt eine Hand heran: Über dem Ziel liegt kein Teil, und auf einer Seite sind 4x4 Noppen frei von Teilen, die mehr als 2 Steine höher reichen. Gilt nicht für Bahnen mit `crash` |
 | R13 | Säulen ab 4 Steinen, die sich berühren, werden möglichst verzahnt: Oben liegt eine Lage langer Steine quer über beide, ab 9 Steinen auch eine in der Mitte (nicht bei Schritten ab 40 Teilen, sonst wird das Bild zu voll). Ab Stufe 5 kommen solche Säulen dafür in denselben Schritt (höchstens zwei Bahnteile, drei bei weniger als 29 Teilen, Treppen bis vier). Bis Stufe 4 gilt das für zwei gleich hohe Säulen unter einer Kurve. Ausnahme: Säulen aus verschiedenen Schritten bleiben lose. Regel für den Entwurf (`strecke.mjs`), wird von `bauen.mjs` nicht geprüft |
 | R14 | Säulen, die allein stehen, bekommen möglichst lange Steine statt 2x2 (2x4, sonst 2x3), wo Platz ist und bis Stufe 5 der Bestand reicht. Regel für den Entwurf (`stark` in `strecke.mjs`), wird von `bauen.mjs` nicht geprüft |
-| R15 | Mauer (`ebene`, ab Stufe 6): Alle Säulen eines Abschnitts sind eine zusammenhängende Mauer. Kleine Lücken werden gefüllt, die Fugen liegen in jeder Ebene anders. Eine Ebene wird in Abschnitte mit höchstens 10 Steinen geteilt, jeder Abschnitt ist ein Schritt, seine Steine hängen möglichst zusammen (in Ebene 1 immer). Die Kamera zeigt in allen Abschnitten die ganze Ebene (Ausnahme D45). Bei `bahn-19` werden zusätzlich niedrige Lücken gefüllt und schmale Einzelsäulen verbreitert, Wegsteine ohne Funktion fallen weg. Eine Ebene unter 3 Steinen kommt zur vorigen. In Ebene 1 darf ein Stein bis zu 2 Noppen Abstand zu früheren Teilen haben (Ausnahme zu R9), der Abstand wird gelb angezeigt. Entworfen mit `ebenen` in `strecke.mjs` |
+| R15 | Mauer (`ebene`, ab Stufe 6, beim Hochhaus nur die Reihenfolge, siehe D46): Alle Säulen eines Abschnitts sind eine zusammenhängende Mauer. Kleine Lücken werden gefüllt, die Fugen liegen in jeder Ebene anders. Eine Ebene wird in Abschnitte mit höchstens 10 Steinen geteilt, jeder Abschnitt ist ein Schritt, seine Steine hängen möglichst zusammen (in Ebene 1 immer). Die Kamera zeigt in allen Abschnitten die ganze Ebene (Ausnahme D45). Bei `bahn-19` werden zusätzlich niedrige Lücken gefüllt und schmale Einzelsäulen verbreitert, Wegsteine ohne Funktion fallen weg. Eine Ebene unter 3 Steinen kommt zur vorigen. In Ebene 1 darf ein Stein bis zu 2 Noppen Abstand zu früheren Teilen haben (Ausnahme zu R9), der Abstand wird gelb angezeigt. Entworfen mit `ebenen` in `strecke.mjs` |
 | R16 | Berühren sich ab Stufe 5 Säulen im selben Schritt, liegen Steine quer über die Fugen: oben, ab 6 Steinen Höhe auch in der Mitte. Reichen die langen Steine im Set nicht (Stufe 5), bleibt es bei Säulen, zurzeit in `bahn-18` Schritt 17 und 18. Regel für den Entwurf (`querlagen` in `strecke.mjs`), wird von `bauen.mjs` nicht geprüft |
 
 Die Regeln prüfen Baubarkeit, sie beweisen nicht, dass die Murmel rollt. Das klärt der Realtest (D7).
@@ -373,6 +374,7 @@ S1 bis S5 laufen nur in der Testumgebung. In S2 wird eine Bahn real nachgebaut, 
 
 | Datum | Version | Änderung | Grund |
 |---|---|---|---|
+| 2026-12-28 | 0.82 | D46: `bahn-17` Ebene für Ebene, 21 statt 62 Schritte, alle Teile und Plätze unverändert. Ist die Stelle auf der Platte egal, wird in Ebenen nicht bis zum Rand gezählt | Wunsch vom Owner |
 | 2026-12-28 | 0.81 | D45: `bahn-19` als Mauer Ebene für Ebene, 420 Teile (vorher 434), 62 Schritte (vorher 57), höchstens 10 Steine je Schritt. Alte Zwischenstände ab Schritt 3 beginnen bei Ebene 1. Weg der Murmeln unverändert | Wunsch vom Owner |
 | 2026-12-28 | 0.80 | D35: Zwei Abstände gehören in allen Bahnen immer zum selben Stein, Schilder liegen neben den neuen Steinen | Hinweis vom Owner zu Ebene 1 der `bahn-20`: sitzt ein Stein richtig, kann man den Rest anbauen |
 | 2026-12-28 | 0.79 | D35: Beide Abstände führen möglichst zum selben Stein, bei der Mauer der `bahn-20` vom Rand der Platte gezählt. Auch `bahn-18` Schritt 17 | Hinweis vom Owner: Abstand von oben fehlte, der erste Stein war nicht eindeutig |
@@ -999,68 +1001,27 @@ Grundfläche 16x12 Noppen, mittig auf der Platte, die genaue Stelle ist egal. De
 
 | Schritt | Bereich | Teile | Position des ersten Teils (x, y, z) | Drehung |
 |---|---|---|---|---|
-| 1 | Erdgeschoss | 2x Stein 2x2, Stein 2x4 | (22, 10, 0) | 0° |
-| 2 | Erdgeschoss | Stein 2x4, 5x Stein 2x2 | (16, 12, 0) | 90° |
-| 3 | Erdgeschoss | 4x Stein 2x2 | (16, 16, 0) | 0° |
-| 4 | Erdgeschoss | Rampe, Gerade, Endstück | (16, 20, 0) | 0° |
-| 5 | Erdgeschoss | 2x Rote Wendekurve | (16, 16, 6) | 0° |
-| 6 | Erdgeschoss | 2x Stein 2x2, 3x Rote Wendekurve | (14, 18, 0) | 0° |
-| 7 | Erdgeschoss | 8x Stein 2x2, Stein 1x2 | (10, 14, 0) | 0° |
-| 8 | Erdgeschoss | 2x Stein 2x3 | (14, 12, 3) | 0° |
-| 9 | Erdgeschoss | 2x Stein 2x2 | (20, 10, 3) | 0° |
-| 10 | Erdgeschoss | 5x Stein 2x2 | (16, 14, 3) | 0° |
-| 11 | Erdgeschoss | 2x Stein 2x2 | (14, 12, 6) | 0° |
-| 12 | Erdgeschoss | 5x Stein 2x2 | (16, 10, 6) | 0° |
-| 13 | Erdgeschoss | Stein 2x4 | (20, 10, 6) | 0° |
-| 14 | Erdgeschoss | 2x Stein 2x2 | (20, 10, 9) | 0° |
-| 15 | Erdgeschoss | 2x Stein 2x2 | (22, 10, 9) | 0° |
-| 16 | Erdgeschoss | Stein 2x4 | (10, 12, 9) | 90° |
-| 17 | Erdgeschoss | 4x Stein 1x2 | (10, 11, 0) | 0° |
-| 18 | Erdgeschoss | Stein 2x3 | (10, 10, 12) | 90° |
-| 19 | Erdgeschoss | Stein 1x2 | (12, 12, 12) | 90° |
-| 20 | Erdgeschoss | Stein 2x3 | (13, 12, 12) | 0° |
-| 21 | Erdgeschoss | 2x Stein 2x2 | (10, 14, 12) | 0° |
-| 22 | Erdgeschoss | Stein 2x4 | (8, 14, 15) | 90° |
-| 23 | Erdgeschoss | 4x Stein 1x2 | (10, 11, 15) | 0° |
-| 24 | Erdgeschoss | 2x Stein 2x2 | (12, 12, 15) | 0° |
-| 25 | Erdgeschoss | Stein 2x4 | (20, 10, 15) | 0° |
-| 26 | 1. Stock | Gelbe Wendekurve | (16, 12, 18) | 0° |
-| 27 | 1. Stock | Gerade | (14, 12, 18) | 0° |
-| 28 | 1. Stock | Rampe | (10, 12, 18) | 0° |
-| 29 | 1. Stock | Stein 2x3 | (9, 14, 18) | 0° |
-| 30 | 1. Stock | 4x Stein 2x2, Großer Bogen | (8, 16, 18) | 0° |
-| 31 | 1. Stock | Stein 2x2 | (16, 18, 18) | 0° |
-| 32 | 1. Stock | Stein 2x4 | (18, 10, 18) | 0° |
-| 33 | 1. Stock | 4x Stein 2x2 | (22, 10, 18) | 0° |
-| 34 | 1. Stock | 3x Stein 2x2 | (20, 10, 21) | 0° |
-| 35 | 1. Stock | Stein 2x3 | (16, 10, 21) | 0° |
-| 36 | 1. Stock | 2x Stein 2x2 | (16, 14, 21) | 0° |
-| 37 | 1. Stock | Stein 2x3 | (16, 18, 21) | 0° |
-| 38 | 1. Stock | Stein 2x2 | (14, 18, 21) | 0° |
-| 39 | 1. Stock | 2x Stein 2x2, Trichter | (10, 14, 21) | 0° |
-| 40 | 1. Stock | 2x Stein 2x2 | (16, 10, 24) | 0° |
-| 41 | 1. Stock | 2x Stein 2x3 | (17, 18, 24) | 0° |
-| 42 | 1. Stock | Stein 2x2, Rampe | (14, 18, 27) | 0° |
-| 43 | 1. Stock | 2x Stein 2x2 | (16, 18, 27) | 0° |
-| 44 | 1. Stock | Stein 2x4 | (16, 12, 27) | 90° |
-| 45 | 1. Stock | Stein 2x2 | (16, 14, 30) | 0° |
-| 46 | 1. Stock | Stein 2x3 | (16, 10, 30) | 90° |
-| 47 | 1. Stock | Stein 2x4 | (20, 10, 30) | 0° |
-| 48 | 1. Stock | Stein 2x4 | (16, 18, 30) | 0° |
-| 49 | 2. Stock | Gerade | (16, 18, 33) | 0° |
-| 50 | 2. Stock | 3x Blaue Wendekurve | (18, 14, 33) | 0° |
-| 51 | 2. Stock | Stein 2x3, 2x Blaue Wendekurve | (16, 14, 33) | 90° |
-| 52 | 2. Stock | 2x Stein 2x2 | (16, 10, 33) | 0° |
-| 53 | 2. Stock | Stein 2x2 | (20, 10, 33) | 0° |
-| 54 | 2. Stock | 4x Stein 2x2 | (22, 10, 33) | 0° |
-| 55 | 2. Stock | Stein 2x4 | (18, 10, 36) | 0° |
-| 56 | 2. Stock | 2x Stein 2x2 | (20, 10, 39) | 0° |
-| 57 | 2. Stock | Stein 2x3 | (16, 10, 39) | 0° |
-| 58 | 2. Stock | 2x Stein 2x2 | (16, 10, 42) | 0° |
-| 59 | 2. Stock | Stein 2x4 | (20, 10, 45) | 0° |
-| 60 | Dachgeschoss | Rampe | (18, 10, 48) | 180° |
-| 61 | Dachgeschoss | Gelbe Wendekurve | (13, 10, 48) | 180° |
-| 62 | Dachgeschoss | Stein 2x2, Endstück | (22, 10, 48) | 0° |
+| 1 | Erdgeschoss: Ebene 1, 1 von 2 | 7x Stein 2x2, 2x Stein 2x4 | (22, 10, 0) | 0° |
+| 2 | Erdgeschoss: Ebene 1, 2 von 2 | 2x Stein 1x2, 3x Stein 2x2, Rampe, Gerade, Endstück | (10, 11, 0) | 0° |
+| 3 | Erdgeschoss: Ebene 2, 1 von 2 | 3x Stein 2x2, 2x Stein 2x3, Stein 1x2 | (12, 12, 3) | 0° |
+| 4 | Erdgeschoss: Ebene 2, 2 von 2 | 5x Stein 2x2, Rote Wendekurve | (16, 14, 3) | 0° |
+| 5 | Erdgeschoss: Ebene 3 | 6x Stein 2x2, Stein 1x2, Stein 2x4, Rote Wendekurve | (12, 12, 6) | 0° |
+| 6 | Erdgeschoss: Ebene 4 | 7x Stein 2x2, Stein 2x4, Stein 1x2, Rote Wendekurve | (12, 12, 9) | 0° |
+| 7 | Erdgeschoss: Ebene 5 | 6x Stein 2x2, Stein 1x2, 2x Stein 2x3, Rote Wendekurve | (8, 16, 12) | 0° |
+| 8 | Erdgeschoss: Ebene 6 | 5x Stein 2x2, Stein 1x2, 2x Stein 2x4, Rote Wendekurve | (16, 14, 15) | 0° |
+| 9 | 1. Stock: Ebene 7, 1 von 2 | 2x Stein 2x2, Stein 2x4, Stein 1x2, Stein 2x3 | (16, 10, 18) | 0° |
+| 10 | 1. Stock: Ebene 7, 2 von 2 | 2x Stein 2x2, Gelbe Wendekurve, Gerade, Rampe | (8, 16, 18) | 0° |
+| 11 | 1. Stock: Ebene 8 | Stein 1x2, 6x Stein 2x2, 2x Stein 2x3 | (10, 11, 21) | 0° |
+| 12 | 1. Stock: Ebene 9 | Stein 1x2, 6x Stein 2x2, 2x Stein 2x3 | (10, 11, 24) | 0° |
+| 13 | 1. Stock: Ebene 10 | 7x Stein 2x2, Stein 2x4, Trichter | (8, 16, 27) | 0° |
+| 14 | 1. Stock: Ebene 11 | Stein 2x2, Stein 2x3, 2x Stein 2x4, Rampe, Großer Bogen | (16, 14, 30) | 0° |
+| 15 | 2. Stock: Ebene 12 | Stein 2x3, 3x Stein 2x2, Blaue Wendekurve, Gerade | (16, 14, 33) | 90° |
+| 16 | 2. Stock: Ebene 13 | 2x Stein 2x2, Stein 2x4, Blaue Wendekurve | (16, 10, 36) | 0° |
+| 17 | 2. Stock: Ebene 14 | 2x Stein 2x2, Stein 2x3, Blaue Wendekurve | (22, 10, 39) | 0° |
+| 18 | 2. Stock: Ebene 15 | 3x Stein 2x2, Blaue Wendekurve | (22, 10, 42) | 0° |
+| 19 | 2. Stock: Ebene 16 | Stein 2x2, Stein 2x4, Blaue Wendekurve | (16, 10, 45) | 0° |
+| 20 | Dachgeschoss: Ebene 17 | Stein 2x2, Rampe, Gelbe Wendekurve | (22, 10, 48) | 0° |
+| 21 | Dachgeschoss: Ebene 18 | Endstück | (22, 10, 51) | 180° |
 
 ## Anhang: Bahn 18 „Duell der Türme“ (Stufe 5, 138 Teile, Entwurf, noch nicht real getestet)
 

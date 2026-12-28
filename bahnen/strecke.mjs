@@ -341,6 +341,25 @@ function ebenen(b, area, ab, sortieren = !!ab) {
   // Alter Stand: wer schon an den Säulen baute, beginnt bei Ebene 1. Danach wurden die Ebenen geteilt
   return { ...c, steps: neu, umzug: [...(b.umzug || []), b.steps.map((_, i) => Math.min(i, von) + 1), start] };
 }
+// Hochhaus (R15): dieselben Teile, aber Lage für Lage. Bahnteile kommen in der Lage dazu, auf der sie stehen. Große Lagen werden geteilt
+function stockwerke(b) {
+  const alt = b.steps, stock = z => alt.filter(s => Math.min(...alt.filter(q => q.area === s.area).flatMap(q => q.parts.map(a => a.pos[2]))) <= z).at(-1).area, alle = alt.flatMap(s => s.parts), stein = a => /^brick/.test(a.part), steps = [];
+  const abstand = (p, q) => { const f = foot(p), g = foot(q); return [0, 1].reduce((n, k) => n + Math.max(p.pos[k] - q.pos[k] - g[k], q.pos[k] - p.pos[k] - f[k], 0), 0); };
+  let da = [];
+  for (const z of [...new Set(alle.map(a => a.pos[2]))].sort((a, c) => a - c)) {
+    const lage = alle.filter(a => a.pos[2] === z), e = z / 3 + 1, l = [], offen = [...lage]; // Reihenfolge: immer das nächste Teil daneben, Bahnteile zuletzt
+    while (offen.length) { const an = l.length ? l : z ? [] : da; offen.sort((p, q) => stein(q) - stein(p) || (an.length ? Math.min(...an.map(a => abstand(a, p))) - Math.min(...an.map(a => abstand(a, q))) : 0)); l.push(offen.shift()); }
+    let n = Math.ceil(l.length / 10), g; const sorten = q => new Set(q.map(a => a.part)).size; // höchstens 10 Teile aus 5 Sorten
+    for (;; n++) { g = Math.ceil(l.length / n); if ([...Array(n)].every((_, k) => sorten(l.slice(k * g, k * g + g)) < 6)) break; }
+    for (let k = 0; k < n; k++) { const parts = l.slice(k * g, k * g + g), nur = parts.every(a => !stein(a));
+      steps.push({ area: stock(z), title: `Ebene ${e}${n > 1 ? `, ${k + 1} von ${n}` : ''}`, ebene: e, hint: z ? `Auf die Ebene darunter, wie im Bild von oben.${nur || parts.every(stein) ? '' : ' Erst die Steine, dann die Bahnteile.'}` : k ? 'Daneben auf die Platte, wie im Bild.' : b.steps[0].hint, satz: true, parts }); }
+    da = l;
+  }
+  const fertigBis = alt.map((_, i) => { const hat = new Set(alt.slice(0, i).flatMap(s => s.parts)), k = steps.findIndex(s => s.parts.some(a => !hat.has(a))); return k + 1; });
+  const c = { ...b, steps, umzug: [...(b.umzug || []), fertigBis] }; console.log(`${b.id}: Lagen ${steps.map(s => s.parts.length)}`);
+  const err = check(c).err; if (err.length) throw Error(`${b.id}: ${err.slice(0, 8).join(' | ')}`);
+  return c;
+}
 // Einzeln stehende Säulen (R14): breitere Steine, sehr hohe bekommen einen Fuß. Jede Änderung muss die Prüfregeln bestehen
 function stark(b) {
   if (b.id === 'bahn-17') return b; // das Hochhaus ist schon verzahnt
@@ -401,7 +420,7 @@ function querlagen(b) {
   return b;
 }
 function save(b) {
-  b = b.level > 4 ? fertig(b) : quer(b); if (b.id === 'bahn-20') b = ebenen(b, 'Auf dem Gipfel'); if (b.id === 'bahn-19') b = ebenen(b, 'Das Schloss', 2); b = querlagen(stark(b));
+  b = b.level > 4 ? fertig(b) : quer(b); if (b.id === 'bahn-20') b = ebenen(b, 'Auf dem Gipfel'); if (b.id === 'bahn-19') b = ebenen(b, 'Das Schloss', 2); if (b.id === 'bahn-17') b = stockwerke(b); b = querlagen(stark(b));
   const t = JSON.stringify(b, null, 1).replace(/\{\s+"uid": ("p\d+"),\s+"part": ("[^"]+"),\s+"pos": \[\s+(\d+),\s+(\d+),\s+(\d+)\s+\],\s+"rot": (\d+)\s+\}/g, '{ "uid": $1, "part": $2, "pos": [$3,$4,$5], "rot": $6 }');
   writeFileSync(new URL(`${b.id}.json`, import.meta.url), t + '\n');
 }

@@ -284,7 +284,7 @@ function start(){
 // Eine Bahn bauen. Gibt eine Funktion zurück, die alles wieder aufräumt
 function openTrack(B){
 // Bauschritt mit kleinem Objekt: bekommt oben ein eigenes Fenster mit den Einzelteilen
-const objekt=s=>!!s&&(s.gruppe||s.satz&&s.parts.some(a=>/^(brick|plate)/.test(a.part))&&s.parts.some(a=>!/^(brick|plate)/.test(a.part)));
+const objekt=s=>!!s&&!s.ebene&&((s.gruppe||s.satz&&s.parts.some(a=>/^(brick|plate)/.test(a.part))&&s.parts.some(a=>!/^(brick|plate)/.test(a.part))));
 let bauZeit=0;
 // Am Handy zwei Seiten je Objekt: 1 = Bauen (Objekt groß), 2 = Einbauen (Bahn). 0 = alles auf einer Seite
 const eng=matchMedia('(max-width:700px),(max-height:520px)'),seiteVon=(i=st.i)=>spin&&eng.matches&&i>1&&i<LAST&&objekt(S[i-2])?(st.t?2:1):0;
@@ -409,7 +409,7 @@ function make3d(){
    // Mauer: ganze Ebene zeigen. Ist sie fast so breit wie die Platte, nach dem Überblick nah an den Abschnitt
    const eb=S[i-1].ebene?S.filter(s=>s.ebene===S[i-1].ebene).flatMap(s=>s.parts):S[i-1].parts,xs=eb.flatMap(q=>[q.pos[0],q.pos[0]+foot(q)[0]]),riesig=S[i-1].ebene&&Math.max(...xs)-Math.min(...xs)>28;
    (riesig?S[i-1].parts:eb).forEach(q=>{const f=foot(q),z=q.pos[2]/3*H,t=z+T[q.part].h*H+.3;for(const x of[0,f[0]])for(const y of[0,f[1]])c(q.pos[0]+x,q.pos[1]+y,z,t)});mitteNeu.set((u[0]+o[0])/2,0,(u[1]+o[1])/2);
-   (B.abstand&&B.abstand[i-1]||[]).forEach(g=>g.forEach(([x,y])=>{c(x,y,0,.3);c(x+1,y+1,0,.3)}));const r0=riesig?4:S[i-1].ebene?.5:3;for(const x of[u[0]-r0,o[0]+r0])for(const y of[u[1]-r0,o[1]+r0])l.push([x,0,y]);nah={l,t:t0+1500}}
+   (B.abstand&&B.abstand[i-1]||[]).forEach(g=>g.forEach(([x,y])=>{c(x,y,0,.3);c(x+1,y+1,0,.3)}));const r0=riesig?4:S[i-1].ebene?(o[0]-u[0]>17?.5:2.5):3;for(const x of[u[0]-r0,o[0]+r0])for(const y of[u[1]-r0,o[1]+r0])l.push([x,0,y]);nah={l,t:t0+1500}}
   moved();dirty=true};
  let nah=null,traeg=90;const moved=()=>{$('#reset').hidden=(!!soll||v.a===ruhe.a&&v.b===ruhe.b)&&v.z===1};
  const loop=t=>{if(dead)return;requestAnimationFrame(loop);
