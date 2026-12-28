@@ -47,6 +47,7 @@ export function check(b) {
       }
       if (z > 0 && !(pile && a !== s.parts[0]) && !(s.gruppe || s.satz ? done : before).some(o => Math.abs(o.z + o.h - z) < 1e-9 && o.top.some(c => sock.includes(c)))) fail('R3', nr, `${a.uid} steckt auf nichts`);
       const touch = o => { const g = [Math.min(n.x + w, o.x + o.w) - Math.max(n.x, o.x), Math.min(n.y + d, o.y + o.d) - Math.max(n.y, o.y), Math.min(z + n.h, o.z + o.h) - Math.max(z, o.z)].sort((p, q) => p - q); return Math.abs(g[0]) < 1e-9 && g[1] > 0; };
+      if (s.ebene === 1 && before.some(o => o.z === 0 && Math.max(n.x - o.x - o.w, o.x - n.x - w, 0) + Math.max(n.y - o.y - o.d, o.y - n.y - d, 0) <= 2)) near = true; // Grundriss einer Mauer: höchstens 2 Noppen Abstand, gelb angezeigt
       if (before.some(touch)) near = true;
       if (i && !(pile || row || s.gruppe || s.satz ? near || a !== s.parts.at(-1) : (flach ? done : before).some(touch))) fail('R9', nr, `${a.uid} berührt kein früheres Teil`);
       done.push(n);

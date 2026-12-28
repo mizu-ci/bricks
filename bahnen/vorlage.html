@@ -150,21 +150,26 @@ function part(k,fresh){
  b=geo[k]||(geo[k]=slope?new THREE.BoxGeometry(2,2*H,2).translate(1,H,3):box?new THREE.BoxGeometry(t.w-.04,t.h*H-.02,t.d-.04).translate(t.w/2,t.h*H/2,t.d/2):field(k==='turn-a'?2:t.w,t.d,HF[k]));
  const q=new THREE.Mesh(b,m);q.castShadow=q.receiveShadow=true;inn.add(q);
  g.add(inn);g.userData={inn,t};return g}
+// Drei Kennfarben so verteilen, dass sich berührende neue Teile verschieden sind. Nur so entsteht dazwischen eine weiße Naht
+const naht=l=>{const k=l.map(a=>{const f=foot(a);return[a.pos[0],a.pos[1],a.pos[2],a.pos[0]+f[0],a.pos[1]+f[1],a.pos[2]+T[a.part].h*3]}),nb=k.map((p,i)=>k.map((q,j)=>j).filter(j=>{if(i===j)return false;const g=[0,1,2].map(n=>Math.min(p[n+3],k[j][n+3])-Math.max(p[n],k[j][n])).sort((a,b)=>a-b);return g[0]>-.01&&g[1]>.01})),c=l.map(()=>-1);let n=0;
+ const frei=i=>[0,1,2].filter(f=>!nb[i].some(j=>c[j]===f)),weiter=()=>{let b=-1,m=9;c.forEach((x,i)=>{if(x<0){const q=frei(i).length-nb[i].length*.01;if(q<m){m=q;b=i}}});if(b<0)return true;for(const f of frei(b)){if(++n>4000)return false;c[b]=f;if(weiter())return true;c[b]=-1}return false};
+ if(weiter())return c;c.fill(-1);[...c.keys()].sort((a,b)=>nb[b].length-nb[a].length).forEach(i=>{const z=[0,1,2].map(f=>nb[i].filter(j=>c[j]===f).length);c[i]=z.indexOf(Math.min(...z))});return c};
 // Sticker-Kontur: Maske der sichtbaren neuen Teile zeichnen, dann gleich breit (in Pixeln) umranden
 function sticker(r){
  const Target=r.capabilities.isWebGL2?THREE.WebGLMultisampleRenderTarget:THREE.WebGLRenderTarget,rt=new Target(1,1),
-  on=[0xff0000,0x00ff00].map(color=>new THREE.MeshBasicMaterial({color,side:THREE.DoubleSide})),off=new THREE.MeshBasicMaterial({color:0,side:THREE.DoubleSide}),
+  on=[0xff0000,0x00ff00,0x0000ff].map(color=>new THREE.MeshBasicMaterial({color,side:THREE.DoubleSide})),off=new THREE.MeshBasicMaterial({color:0,side:THREE.DoubleSide}),
   u={m:{value:rt.texture},res:{value:new THREE.Vector2(1,1)}},s=new THREE.Scene(),c=new THREE.Camera();
  const q=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:u,transparent:true,depthTest:false,depthWrite:false,
   vertexShader:'varying vec2 p;void main(){p=uv;gl_Position=vec4(position.xy,0.,1.);}',
   fragmentShader:`uniform sampler2D m;uniform vec2 res;varying vec2 p;
-   vec2 ring(float d){vec2 a=vec2(0.);for(int i=0;i<24;i++){float w=float(i)*.2617994;a=max(a,texture2D(m,p+vec2(cos(w),sin(w))*d/res).rg);}return a;}
-   void main(){vec2 c=texture2D(m,p).rg,n=ring(1.7),f=ring(3.4),g=ring(4.6);float in1=min(1.,c.r+c.g),w=max(max(f.r,f.g),max(n.r,n.g)),o=max(w,max(g.r,g.g))*(1.-in1),
-    s=min(1.,n.r*c.g+n.g*c.r)*in1; // Naht zwischen zwei neuen Steinen
+   vec3 ring(float d){vec3 a=vec3(0.);for(int i=0;i<24;i++){float w=float(i)*.2617994;a=max(a,texture2D(m,p+vec2(cos(w),sin(w))*d/res).rgb);}return a;}
+   float mx(vec3 a){return max(a.r,max(a.g,a.b));}
+   void main(){vec3 c=texture2D(m,p).rgb,n=ring(1.7),f=ring(3.4),g=ring(4.6);float in1=min(1.,c.r+c.g+c.b),w=max(mx(f),mx(n)),o=max(w,mx(g))*(1.-in1),
+    s=min(1.,n.r*(c.g+c.b)+n.g*(c.r+c.b)+n.b*(c.r+c.g))*in1; // Naht zwischen zwei neuen Steinen
     gl_FragColor=vec4(mix(vec3(.07,.16,.24),vec3(1.),max(w,s)),max(o,s));}`}));
  q.frustumCulled=false;s.add(q);
  return{size(w,h){const k=r.getPixelRatio();rt.setSize(Math.round(w*k),Math.round(h*k));u.res.value.set(w,h)},
-  draw(sc,cam,hot){const set=new Map(),old=[];hot.forEach((g,i)=>g.traverse(o=>set.set(o,on[i%2])));
+  draw(sc,cam,hot){const set=new Map(),old=[];hot.forEach((g,i)=>g.traverse(o=>set.set(o,on[g.userData.naht??i%2])));
    sc.traverse(o=>{if(o.isMesh){old.push([o,o.material]);o.material=set.get(o)||off}});
    const sh=r.shadowMap.autoUpdate;r.shadowMap.autoUpdate=false;r.setRenderTarget(rt);r.clear();r.render(sc,cam);r.setRenderTarget(null);
    old.forEach(([o,m])=>{o.material=m});r.autoClear=false;r.render(s,c);r.autoClear=true;r.shadowMap.autoUpdate=sh}}}
@@ -379,9 +384,9 @@ function make3d(){
  let ziel=null,seite=1;const bauAn=i=>i>0&&i<DONE&&objekt(S[i-1])&&!seiteVon();
  const zu=q=>{const w=2*Math.PI;v.a=q.a+((v.a-q.a+Math.PI)%w+w)%w-Math.PI;if(still||!now3){v.a=q.a;v.b=q.b;soll=null}else soll=q};
  const show=i=>{if(world)sc.remove(world);world=new THREE.Group();fresh=[];hot=[];balls=[];
-  S.forEach((s,k)=>{if(i===0||i===DONE||k<i)s.parts.forEach(a=>{const now=k===i-1||i===0||i===DONE,g=place(a.part,a.pos[0],a.pos[1],a.pos[2]/3,a.rot/90,now&&i!==0&&i!==DONE?true:false);
+  S.forEach((s,k)=>{const nf=k===i-1&&i<DONE?naht(s.parts):[];if(i===0||i===DONE||k<i)s.parts.forEach((a,j)=>{const now=k===i-1||i===0||i===DONE,g=place(a.part,a.pos[0],a.pos[1],a.pos[2]/3,a.rot/90,now&&i!==0&&i!==DONE?true:false);
    if(i===0||i===DONE)g.traverse(o=>{if(o.isMesh)o.material.color.set(T[a.part].c)});
-   else if(now){hot.push(g);g.userData.y=g.position.y;fresh.push(g)}world.add(g)})});
+   else if(now){hot.push(g);g.userData.naht=nf[j];g.userData.y=g.position.y;fresh.push(g)}world.add(g)})});
   if(i===DONE){balls=(B.race?all:[all[turnNo()]]).map((way,k)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.73,32,24),new THREE.MeshPhongMaterial({map:skin[k%4],shininess:90}));m.castShadow=true;world.add(m);const o={m,way,run:launch()};put(o,0);return o});if(!still)roll=performance.now()+500}else roll=0;
   sc.add(world);t0=performance.now()+(bauAn(i)?4700:0);ziel=null;if(bauAn(i)){const l=S[i-1].parts,a=[99,99,0],b=[0,0,0];l.forEach(q=>{const f=foot(q);for(const k of[0,1]){a[k]=Math.min(a[k],q.pos[k]);b[k]=Math.max(b[k],q.pos[k]+f[k])}b[2]=Math.max(b[2],(q.pos[2]/3+T[q.part].h)*H)});ziel=new THREE.Vector3((a[0]+b[0])/2,b[2],(a[1]+b[1])/2)}v.z=1;v.pan=[0,0,0];
   // Kamera dreht auf kurzem Weg dorthin, wo man die neuen Teile gut sieht. Erst danach kommt das Teil herunter
@@ -396,9 +401,9 @@ function make3d(){
   if(i>0&&i<=2)for(const x of[px,px+32])for(const y of[py,py+32])pts.push([x,0,y]);
   else if(i>0&&i<DONE&&(i<=4||Math.max(hi[0]-lo[0],hi[1]-lo[1])<=18))for(const x of[lo[0],hi[0]])for(const y of[lo[1],hi[1]])pts.push([x,0,y]);
   // Objekt einbauen: erst Überblick, dann näher an die Einbaustelle, damit man die Noppen zählen kann
-  nah=null;traeg=90;if(i>0&&i<DONE&&(objekt(S[i-1])||B.abstand&&B.abstand[i-1].length)){const l=[],u=[99,99],o=[0,0],c=(x,y,z,t)=>{l.push([x,z,y],[x,t,y]);u[0]=Math.min(u[0],x);u[1]=Math.min(u[1],y);o[0]=Math.max(o[0],x);o[1]=Math.max(o[1],y)};
+  nah=null;traeg=90;if(i>0&&i<DONE&&(objekt(S[i-1])||S[i-1].ebene||B.abstand&&B.abstand[i-1].length)){const l=[],u=[99,99],o=[0,0],c=(x,y,z,t)=>{l.push([x,z,y],[x,t,y]);u[0]=Math.min(u[0],x);u[1]=Math.min(u[1],y);o[0]=Math.max(o[0],x);o[1]=Math.max(o[1],y)};
    S[i-1].parts.forEach(q=>{const f=foot(q),z=q.pos[2]/3*H,t=z+T[q.part].h*H+.3;for(const x of[0,f[0]])for(const y of[0,f[1]])c(q.pos[0]+x,q.pos[1]+y,z,t)});mitteNeu.set((u[0]+o[0])/2,0,(u[1]+o[1])/2);
-   (B.abstand&&B.abstand[i-1]||[]).forEach(g=>g.forEach(([x,y])=>{c(x,y,0,.3);c(x+1,y+1,0,.3)}));for(const x of[u[0]-3,o[0]+3])for(const y of[u[1]-3,o[1]+3])l.push([x,0,y]);nah={l,t:t0+1500}}
+   (B.abstand&&B.abstand[i-1]||[]).forEach(g=>g.forEach(([x,y])=>{c(x,y,0,.3);c(x+1,y+1,0,.3)}));const r0=S[i-1].ebene?.5:3;for(const x of[u[0]-r0,o[0]+r0])for(const y of[u[1]-r0,o[1]+r0])l.push([x,0,y]);nah={l,t:t0+1500}}
   moved();dirty=true};
  let nah=null,traeg=90;const moved=()=>{$('#reset').hidden=(!!soll||v.a===ruhe.a&&v.b===ruhe.b)&&v.z===1};
  const loop=t=>{if(dead)return;requestAnimationFrame(loop);
@@ -417,7 +422,7 @@ function make3d(){
  let schild=[],mitteNeu=new THREE.Vector3();
  // Abstand: die freien Noppen zwischen neuem Objekt und stehenden Teilen leuchten gelb
  const gelb=new THREE.InstancedMesh(new THREE.CylinderGeometry(.4,.4,.3,20),new THREE.MeshBasicMaterial({color:'#ffd60a'}),24);gelb.frustumCulled=false;gelb.count=0;sc.add(gelb);
- const schilder=(l,ob,i)=>{schild=zaehle(l).filter(q=>!ob||!q.stapel);const ab=l.length&&B.abstand&&B.abstand[i-1]||[];let n=0;ab.forEach(g=>{g.forEach(([x,y])=>gelb.setMatrixAt(n++,m4.makeTranslation(x+.5,.15,y+.5)));const a=g[0],b=g[g.length-1];schild.push({mass:true,n:g.length,enden:[a,b].map(c=>new THREE.Vector3(c[0]+.5,.2,c[1]+.5)),p:new THREE.Vector3((a[0]+b[0])/2+.5,.2,(a[1]+b[1])/2+.5)})});gelb.count=n;gelb.instanceMatrix.needsUpdate=true;$('#zahl').innerHTML=schild.map((q,k)=>q.mass?`<b class="mass">${q.n}</b>`:`<b style="background:${FARBE[k%4]}">${q.n}×</b>`).join('');$('#rahmen').innerHTML=schild.map((q,k)=>`<path fill="none" stroke-linejoin="round" stroke="#fff" stroke-width="8"/><path fill="none" stroke-linejoin="round" stroke="${FARBE[k%4]}" stroke-width="4.5"/>`).join('');[...$('#zahl').children].forEach((e,k)=>{schild[k].e=e;schild[k].w=e.offsetWidth;schild[k].h=e.offsetHeight})};
+ const schilder=(l,ob,i)=>{schild=i>0&&S[i-1]&&S[i-1].ebene?[]:zaehle(l).filter(q=>!ob||!q.stapel);const ab=l.length&&B.abstand&&B.abstand[i-1]||[];let n=0;ab.forEach(g=>{g.forEach(([x,y])=>gelb.setMatrixAt(n++,m4.makeTranslation(x+.5,.15,y+.5)));const a=g[0],b=g[g.length-1];schild.push({mass:true,n:g.length,enden:[a,b].map(c=>new THREE.Vector3(c[0]+.5,.2,c[1]+.5)),p:new THREE.Vector3((a[0]+b[0])/2+.5,.2,(a[1]+b[1])/2+.5)})});gelb.count=n;gelb.instanceMatrix.needsUpdate=true;$('#zahl').innerHTML=schild.map((q,k)=>q.mass?`<b class="mass">${q.n}</b>`:`<b style="background:${FARBE[k%4]}">${q.n}×</b>`).join('');$('#rahmen').innerHTML=schild.map((q,k)=>`<path fill="none" stroke-linejoin="round" stroke="#fff" stroke-width="8"/><path fill="none" stroke-linejoin="round" stroke="${FARBE[k%4]}" stroke-width="4.5"/>`).join('');[...$('#zahl').children].forEach((e,k)=>{schild[k].e=e;schild[k].w=e.offsetWidth;schild[k].h=e.offsetHeight})};
  const zahlen=()=>{const w=box.clientWidth,h=box.clientHeight,f=$('#bau'),da=f.hidden?[]:[[f.offsetLeft,f.offsetTop,f.offsetLeft+f.offsetWidth,f.offsetTop+f.offsetHeight]];
   schild.forEach((q,k)=>{if(q.mass)return;const f=foot(q.bis),a=q.von.pos,b=q.bis.pos,l=[];for(const x of[a[0],b[0]+f[0]])for(const y of[a[1],b[1]+f[1]])for(const z of[a[2]/3*H,(b[2]/3+T[q.bis.part].h)*H]){const v=new THREE.Vector3(x,z,y).project(cam);l.push([(v.x+1)/2*w,(1-v.y)/2*h])}
    const d='M'+umriss(l).map(v=>v.map(n=>n.toFixed(1)).join(' ')).join('L')+'Z';[0,1].forEach(j=>$('#rahmen').children[k*2+j].setAttribute('d',d))});

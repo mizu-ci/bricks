@@ -101,14 +101,14 @@
    ]
   },
   {
-   "title": "Säule aus fünf kleinen Steinen",
+   "title": "Säule aus fünf mittleren Steinen",
    "hint": "Steckt sie aufeinander. Dicht an die gelbe Kurve.",
    "parts": [
-    { "uid": "p17", "part": "brick-2x2", "pos": [13,19,0], "rot": 0 },
-    { "uid": "p18", "part": "brick-2x2", "pos": [13,19,3], "rot": 0 },
-    { "uid": "p19", "part": "brick-2x2", "pos": [13,19,6], "rot": 0 },
-    { "uid": "p20", "part": "brick-2x2", "pos": [13,19,9], "rot": 0 },
-    { "uid": "p21", "part": "brick-2x2", "pos": [13,19,12], "rot": 0 }
+    { "uid": "p17", "part": "brick-2x3", "pos": [12,19,0], "rot": 0 },
+    { "uid": "p18", "part": "brick-2x3", "pos": [12,19,3], "rot": 0 },
+    { "uid": "p19", "part": "brick-2x3", "pos": [12,19,6], "rot": 0 },
+    { "uid": "p20", "part": "brick-2x3", "pos": [12,19,9], "rot": 0 },
+    { "uid": "p21", "part": "brick-2x3", "pos": [12,19,12], "rot": 0 }
    ]
   },
   {
@@ -119,15 +119,15 @@
    ]
   },
   {
-   "title": "Säule aus sechs kleinen Steinen",
+   "title": "Säule aus sechs langen Steinen",
    "hint": "Steckt sie aufeinander. Dicht an die hohe Seite der Rampe.",
    "parts": [
-    { "uid": "p23", "part": "brick-2x2", "pos": [9,19,0], "rot": 0 },
-    { "uid": "p24", "part": "brick-2x2", "pos": [9,19,3], "rot": 0 },
-    { "uid": "p25", "part": "brick-2x2", "pos": [9,19,6], "rot": 0 },
-    { "uid": "p26", "part": "brick-2x2", "pos": [9,19,9], "rot": 0 },
-    { "uid": "p27", "part": "brick-2x2", "pos": [9,19,12], "rot": 0 },
-    { "uid": "p28", "part": "brick-2x2", "pos": [9,19,15], "rot": 0 }
+    { "uid": "p23", "part": "brick-2x4", "pos": [7,19,0], "rot": 0 },
+    { "uid": "p24", "part": "brick-2x4", "pos": [7,19,3], "rot": 0 },
+    { "uid": "p25", "part": "brick-2x4", "pos": [7,19,6], "rot": 0 },
+    { "uid": "p26", "part": "brick-2x4", "pos": [7,19,9], "rot": 0 },
+    { "uid": "p27", "part": "brick-2x4", "pos": [7,19,12], "rot": 0 },
+    { "uid": "p28", "part": "brick-2x4", "pos": [7,19,15], "rot": 0 }
    ]
   },
   {

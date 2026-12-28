@@ -131,13 +131,13 @@
    ]
   },
   {
-   "title": "Säule aus vier kleinen Steinen",
+   "title": "Säule aus vier mittleren Steinen",
    "hint": "Steckt sie aufeinander. Dicht an die hohe Seite der Wendekurve.",
    "parts": [
-    { "uid": "p23", "part": "brick-2x2", "pos": [19,10,0], "rot": 0 },
-    { "uid": "p24", "part": "brick-2x2", "pos": [19,10,3], "rot": 0 },
-    { "uid": "p25", "part": "brick-2x2", "pos": [19,10,6], "rot": 0 },
-    { "uid": "p26", "part": "brick-2x2", "pos": [19,10,9], "rot": 0 }
+    { "uid": "p23", "part": "brick-2x3", "pos": [19,10,0], "rot": 90 },
+    { "uid": "p24", "part": "brick-2x3", "pos": [19,10,3], "rot": 90 },
+    { "uid": "p25", "part": "brick-2x3", "pos": [19,10,6], "rot": 90 },
+    { "uid": "p26", "part": "brick-2x3", "pos": [19,10,9], "rot": 90 }
    ]
   },
   {
@@ -148,13 +148,13 @@
    ]
   },
   {
-   "title": "Säule aus vier kleinen Steinen",
+   "title": "Säule aus vier mittleren Steinen",
    "hint": "Steckt sie aufeinander. An den Abstandsstein, nach vorne.",
    "parts": [
-    { "uid": "p28", "part": "brick-2x2", "pos": [17,12,0], "rot": 0 },
-    { "uid": "p29", "part": "brick-2x2", "pos": [17,12,3], "rot": 0 },
-    { "uid": "p30", "part": "brick-2x2", "pos": [17,12,6], "rot": 0 },
-    { "uid": "p31", "part": "brick-2x2", "pos": [17,12,9], "rot": 0 }
+    { "uid": "p28", "part": "brick-2x3", "pos": [16,12,0], "rot": 0 },
+    { "uid": "p29", "part": "brick-2x3", "pos": [16,12,3], "rot": 0 },
+    { "uid": "p30", "part": "brick-2x3", "pos": [16,12,6], "rot": 0 },
+    { "uid": "p31", "part": "brick-2x3", "pos": [16,12,9], "rot": 0 }
    ]
   },
   {
@@ -165,13 +165,13 @@
    ]
   },
   {
-   "title": "Säule aus vier kleinen Steinen",
+   "title": "Säule aus vier mittleren Steinen",
    "hint": "Steckt sie aufeinander. Dicht an den Bogen.",
    "parts": [
-    { "uid": "p33", "part": "brick-2x2", "pos": [17,14,0], "rot": 0 },
-    { "uid": "p34", "part": "brick-2x2", "pos": [17,14,3], "rot": 0 },
-    { "uid": "p35", "part": "brick-2x2", "pos": [17,14,6], "rot": 0 },
-    { "uid": "p36", "part": "brick-2x2", "pos": [17,14,9], "rot": 0 }
+    { "uid": "p33", "part": "brick-2x3", "pos": [17,14,0], "rot": 0 },
+    { "uid": "p34", "part": "brick-2x3", "pos": [17,14,3], "rot": 0 },
+    { "uid": "p35", "part": "brick-2x3", "pos": [17,14,6], "rot": 0 },
+    { "uid": "p36", "part": "brick-2x3", "pos": [17,14,9], "rot": 0 }
    ]
   },
   {
@@ -206,14 +206,14 @@
    ]
   },
   {
-   "title": "Säule aus fünf kleinen Steinen",
+   "title": "Säule aus fünf langen Steinen",
    "hint": "Steckt sie aufeinander. Dicht an die hohe Seite der Rampe.",
    "parts": [
-    { "uid": "p44", "part": "brick-2x2", "pos": [9,16,0], "rot": 0 },
-    { "uid": "p45", "part": "brick-2x2", "pos": [9,16,3], "rot": 0 },
-    { "uid": "p46", "part": "brick-2x2", "pos": [9,16,6], "rot": 0 },
-    { "uid": "p47", "part": "brick-2x2", "pos": [9,16,9], "rot": 0 },
-    { "uid": "p48", "part": "brick-2x2", "pos": [9,16,12], "rot": 0 }
+    { "uid": "p44", "part": "brick-2x4", "pos": [7,16,0], "rot": 0 },
+    { "uid": "p45", "part": "brick-2x4", "pos": [7,16,3], "rot": 0 },
+    { "uid": "p46", "part": "brick-2x4", "pos": [7,16,6], "rot": 0 },
+    { "uid": "p47", "part": "brick-2x4", "pos": [7,16,9], "rot": 0 },
+    { "uid": "p48", "part": "brick-2x4", "pos": [7,16,12], "rot": 0 }
    ]
   },
   {

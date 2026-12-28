@@ -86,13 +86,13 @@
    ]
   },
   {
-   "title": "Säule aus vier kleinen Steinen",
+   "title": "Säule aus vier langen Steinen",
    "hint": "Steckt sie aufeinander. Dicht an die hohe Seite der Rampe.",
    "parts": [
-    { "uid": "p14", "part": "brick-2x2", "pos": [8,14,0], "rot": 0 },
-    { "uid": "p15", "part": "brick-2x2", "pos": [8,14,3], "rot": 0 },
-    { "uid": "p16", "part": "brick-2x2", "pos": [8,14,6], "rot": 0 },
-    { "uid": "p17", "part": "brick-2x2", "pos": [8,14,9], "rot": 0 }
+    { "uid": "p14", "part": "brick-2x4", "pos": [6,14,0], "rot": 0 },
+    { "uid": "p15", "part": "brick-2x4", "pos": [6,14,3], "rot": 0 },
+    { "uid": "p16", "part": "brick-2x4", "pos": [6,14,6], "rot": 0 },
+    { "uid": "p17", "part": "brick-2x4", "pos": [6,14,9], "rot": 0 }
    ]
   },
   {

@@ -174,14 +174,14 @@
    "hint": "Dicht an die hohe Seite der Rampe. Offen zur Bahn.",
    "gruppe": true,
    "parts": [
-    { "uid": "p57", "part": "brick-2x2", "pos": [12,6,0], "rot": 0 },
-    { "uid": "p58", "part": "brick-2x2", "pos": [12,6,3], "rot": 0 },
-    { "uid": "p59", "part": "brick-2x2", "pos": [12,6,6], "rot": 0 },
-    { "uid": "p60", "part": "brick-2x2", "pos": [12,6,9], "rot": 0 },
-    { "uid": "p61", "part": "brick-2x2", "pos": [12,6,12], "rot": 0 },
-    { "uid": "p62", "part": "brick-2x2", "pos": [12,6,15], "rot": 0 },
-    { "uid": "p63", "part": "brick-2x2", "pos": [12,6,18], "rot": 0 },
-    { "uid": "p64", "part": "brick-2x2", "pos": [12,6,21], "rot": 0 },
+    { "uid": "p57", "part": "brick-2x3", "pos": [12,6,0], "rot": 0 },
+    { "uid": "p58", "part": "brick-2x3", "pos": [12,6,3], "rot": 0 },
+    { "uid": "p59", "part": "brick-2x3", "pos": [12,6,6], "rot": 0 },
+    { "uid": "p60", "part": "brick-2x3", "pos": [12,6,9], "rot": 0 },
+    { "uid": "p61", "part": "brick-2x3", "pos": [12,6,12], "rot": 0 },
+    { "uid": "p62", "part": "brick-2x3", "pos": [12,6,15], "rot": 0 },
+    { "uid": "p63", "part": "brick-2x3", "pos": [12,6,18], "rot": 0 },
+    { "uid": "p64", "part": "brick-2x3", "pos": [12,6,21], "rot": 0 },
     { "uid": "p65", "part": "track-end", "pos": [12,6,24], "rot": 90 }
    ]
   },
@@ -217,10 +217,10 @@
    "hint": "Die tiefe Seite kommt an den Einlauf vom Trichter.",
    "gruppe": true,
    "parts": [
-    { "uid": "p77", "part": "brick-2x2", "pos": [20,16,0], "rot": 0 },
-    { "uid": "p78", "part": "brick-2x2", "pos": [20,16,3], "rot": 0 },
-    { "uid": "p79", "part": "brick-2x2", "pos": [20,16,6], "rot": 0 },
-    { "uid": "p80", "part": "brick-2x2", "pos": [20,16,9], "rot": 0 },
+    { "uid": "p77", "part": "brick-2x3", "pos": [20,16,0], "rot": 0 },
+    { "uid": "p78", "part": "brick-2x3", "pos": [20,16,3], "rot": 0 },
+    { "uid": "p79", "part": "brick-2x3", "pos": [20,16,6], "rot": 0 },
+    { "uid": "p80", "part": "brick-2x3", "pos": [20,16,9], "rot": 0 },
     { "uid": "p81", "part": "track-ramp", "pos": [20,16,12], "rot": 180 }
    ]
   },

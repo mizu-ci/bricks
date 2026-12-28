@@ -90,13 +90,13 @@
    ]
   },
   {
-   "title": "Säule aus vier kleinen Steinen",
+   "title": "Säule aus vier mittleren Steinen",
    "hint": "Steckt sie aufeinander. Dicht an den Einlauf vom Trichter.",
    "parts": [
-    { "uid": "p17", "part": "brick-2x2", "pos": [19,10,0], "rot": 0 },
-    { "uid": "p18", "part": "brick-2x2", "pos": [19,10,3], "rot": 0 },
-    { "uid": "p19", "part": "brick-2x2", "pos": [19,10,6], "rot": 0 },
-    { "uid": "p20", "part": "brick-2x2", "pos": [19,10,9], "rot": 0 }
+    { "uid": "p17", "part": "brick-2x3", "pos": [19,10,0], "rot": 90 },
+    { "uid": "p18", "part": "brick-2x3", "pos": [19,10,3], "rot": 90 },
+    { "uid": "p19", "part": "brick-2x3", "pos": [19,10,6], "rot": 90 },
+    { "uid": "p20", "part": "brick-2x3", "pos": [19,10,9], "rot": 90 }
    ]
   },
   {
@@ -292,17 +292,17 @@
    ]
   },
   {
-   "title": "Säule aus acht kleinen Steinen",
+   "title": "Säule aus acht mittleren Steinen",
    "hint": "Steckt sie aufeinander. Dicht an die hohe Seite der Rampe.",
    "parts": [
-    { "uid": "p82", "part": "brick-2x2", "pos": [13,24,0], "rot": 0 },
-    { "uid": "p83", "part": "brick-2x2", "pos": [13,24,3], "rot": 0 },
-    { "uid": "p84", "part": "brick-2x2", "pos": [13,24,6], "rot": 0 },
-    { "uid": "p85", "part": "brick-2x2", "pos": [13,24,9], "rot": 0 },
-    { "uid": "p86", "part": "brick-2x2", "pos": [13,24,12], "rot": 0 },
-    { "uid": "p87", "part": "brick-2x2", "pos": [13,24,15], "rot": 0 },
-    { "uid": "p88", "part": "brick-2x2", "pos": [13,24,18], "rot": 0 },
-    { "uid": "p89", "part": "brick-2x2", "pos": [13,24,21], "rot": 0 }
+    { "uid": "p82", "part": "brick-2x3", "pos": [12,24,0], "rot": 0 },
+    { "uid": "p83", "part": "brick-2x3", "pos": [12,24,3], "rot": 0 },
+    { "uid": "p84", "part": "brick-2x3", "pos": [12,24,6], "rot": 0 },
+    { "uid": "p85", "part": "brick-2x3", "pos": [12,24,9], "rot": 0 },
+    { "uid": "p86", "part": "brick-2x3", "pos": [12,24,12], "rot": 0 },
+    { "uid": "p87", "part": "brick-2x3", "pos": [12,24,15], "rot": 0 },
+    { "uid": "p88", "part": "brick-2x3", "pos": [12,24,18], "rot": 0 },
+    { "uid": "p89", "part": "brick-2x3", "pos": [12,24,21], "rot": 0 }
    ]
   },
   {

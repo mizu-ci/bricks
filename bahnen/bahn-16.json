@@ -234,10 +234,10 @@
    "hint": "Die tiefe Seite kommt an den Einlauf vom Trichter.",
    "gruppe": true,
    "parts": [
-    { "uid": "p68", "part": "brick-2x2", "pos": [28,4,0], "rot": 0 },
-    { "uid": "p69", "part": "brick-2x2", "pos": [28,4,3], "rot": 0 },
-    { "uid": "p70", "part": "brick-2x2", "pos": [28,4,6], "rot": 0 },
-    { "uid": "p71", "part": "brick-2x2", "pos": [28,4,9], "rot": 0 },
+    { "uid": "p68", "part": "brick-2x3", "pos": [27,4,0], "rot": 0 },
+    { "uid": "p69", "part": "brick-2x3", "pos": [27,4,3], "rot": 0 },
+    { "uid": "p70", "part": "brick-2x3", "pos": [27,4,6], "rot": 0 },
+    { "uid": "p71", "part": "brick-2x3", "pos": [27,4,9], "rot": 0 },
     { "uid": "p72", "part": "track-ramp", "pos": [28,2,12], "rot": 90 }
    ]
   },
@@ -247,11 +247,11 @@
    "hint": "Dicht an die hohe Seite der Rampe. Offen zur Bahn.",
    "gruppe": true,
    "parts": [
-    { "uid": "p73", "part": "brick-2x2", "pos": [28,0,0], "rot": 0 },
-    { "uid": "p74", "part": "brick-2x2", "pos": [28,0,3], "rot": 0 },
-    { "uid": "p75", "part": "brick-2x2", "pos": [28,0,6], "rot": 0 },
-    { "uid": "p76", "part": "brick-2x2", "pos": [28,0,9], "rot": 0 },
-    { "uid": "p77", "part": "brick-2x2", "pos": [28,0,12], "rot": 0 },
+    { "uid": "p73", "part": "brick-2x3", "pos": [27,0,0], "rot": 0 },
+    { "uid": "p74", "part": "brick-2x3", "pos": [27,0,3], "rot": 0 },
+    { "uid": "p75", "part": "brick-2x3", "pos": [27,0,6], "rot": 0 },
+    { "uid": "p76", "part": "brick-2x3", "pos": [27,0,9], "rot": 0 },
+    { "uid": "p77", "part": "brick-2x3", "pos": [27,0,12], "rot": 0 },
     { "uid": "p78", "part": "track-end", "pos": [28,0,15], "rot": 90 }
    ]
   },
