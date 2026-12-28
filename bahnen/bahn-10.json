@@ -48,91 +48,91 @@
    ]
   },
   {
-   "title": "Ein langer Stein",
-   "hint": "Dicht an die hohe Seite der Wendekurve.",
+   "title": "Ebene 1, 1 von 2",
+   "ebene": 1,
+   "hint": "Daneben auf die Platte, wie im Bild.",
+   "satz": true,
    "parts": [
-    { "uid": "p6", "part": "brick-2x4", "pos": [15,13,0], "rot": 90 }
+    { "uid": "p30", "part": "brick-2x4", "pos": [15,13,0], "rot": 90 },
+    { "uid": "p31", "part": "brick-2x4", "pos": [15,17,0], "rot": 90 },
+    { "uid": "p32", "part": "brick-2x3", "pos": [12,19,0], "rot": 0 }
    ]
   },
   {
-   "title": "Blaue Wendekurve",
-   "hint": "Auf die Säule. Die tiefe Seite kommt an die hohe Seite der Wendekurve.",
+   "title": "Ebene 1, 2 von 2",
+   "ebene": 1,
+   "hint": "Daneben auf die Platte, wie im Bild.",
+   "satz": true,
    "parts": [
+    { "uid": "p33", "part": "brick-2x4", "pos": [7,19,0], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Ebene 2",
+   "ebene": 2,
+   "hint": "Auf die Ebene darunter, wie im Bild von oben. Erst die Steine, dann die Bahnteile.",
+   "satz": true,
+   "parts": [
+    { "uid": "p34", "part": "brick-2x2", "pos": [15,17,3], "rot": 0 },
+    { "uid": "p35", "part": "brick-2x4", "pos": [13,19,3], "rot": 0 },
+    { "uid": "p36", "part": "brick-2x4", "pos": [9,19,3], "rot": 0 },
+    { "uid": "p37", "part": "brick-2x2", "pos": [7,19,3], "rot": 0 },
     { "uid": "p7", "part": "turn-b", "pos": [15,11,3], "rot": 0 }
    ]
   },
   {
-   "title": "Noch eine blaue Kurve",
-   "hint": "Genau auf die blaue Kurve darunter. So wächst der Kreisel.",
+   "title": "Ebene 3",
+   "ebene": 3,
+   "hint": "Auf die Ebene darunter, wie im Bild von oben. Erst die Steine, dann die Bahnteile.",
+   "satz": true,
    "parts": [
+    { "uid": "p38", "part": "brick-2x4", "pos": [15,17,6], "rot": 90 },
+    { "uid": "p39", "part": "brick-2x3", "pos": [12,19,6], "rot": 0 },
+    { "uid": "p40", "part": "brick-2x4", "pos": [7,19,6], "rot": 0 },
     { "uid": "p8", "part": "turn-b", "pos": [10,11,6], "rot": 180 }
    ]
   },
   {
-   "title": "Noch eine blaue Kurve",
-   "hint": "Genau auf die blaue Kurve darunter. So wächst der Kreisel.",
+   "title": "Ebene 4",
+   "ebene": 4,
+   "hint": "Auf die Ebene darunter, wie im Bild von oben. Erst die Steine, dann die Bahnteile.",
+   "satz": true,
    "parts": [
+    { "uid": "p41", "part": "brick-2x2", "pos": [15,17,9], "rot": 0 },
+    { "uid": "p42", "part": "brick-2x4", "pos": [13,19,9], "rot": 0 },
+    { "uid": "p43", "part": "brick-2x4", "pos": [9,19,9], "rot": 0 },
+    { "uid": "p44", "part": "brick-2x2", "pos": [7,19,9], "rot": 0 },
     { "uid": "p9", "part": "turn-b", "pos": [15,11,9], "rot": 0 }
    ]
   },
   {
-   "title": "Noch eine blaue Kurve",
-   "hint": "Genau auf die blaue Kurve darunter. So wächst der Kreisel.",
+   "title": "Ebene 5",
+   "ebene": 5,
+   "hint": "Auf die Ebene darunter, wie im Bild von oben. Erst die Steine, dann die Bahnteile.",
+   "satz": true,
    "parts": [
+    { "uid": "p45", "part": "brick-2x4", "pos": [15,17,12], "rot": 90 },
+    { "uid": "p46", "part": "brick-2x3", "pos": [12,19,12], "rot": 0 },
+    { "uid": "p47", "part": "brick-2x4", "pos": [7,19,12], "rot": 0 },
     { "uid": "p10", "part": "turn-b", "pos": [10,11,12], "rot": 180 }
    ]
   },
   {
-   "title": "Säule aus fünf langen Steinen",
-   "hint": "Steckt sie aufeinander. Neben die hohe Seite der Wendekurve.",
+   "title": "Ebene 6",
+   "ebene": 6,
+   "hint": "Auf die Ebene darunter, wie im Bild von oben. Erst die Steine, dann die Bahnteile.",
+   "satz": true,
    "parts": [
-    { "uid": "p11", "part": "brick-2x4", "pos": [15,17,0], "rot": 90 },
-    { "uid": "p12", "part": "brick-2x4", "pos": [15,17,3], "rot": 90 },
-    { "uid": "p13", "part": "brick-2x4", "pos": [15,17,6], "rot": 90 },
-    { "uid": "p14", "part": "brick-2x4", "pos": [15,17,9], "rot": 90 },
-    { "uid": "p15", "part": "brick-2x4", "pos": [15,17,12], "rot": 90 }
-   ]
-  },
-  {
-   "title": "Gelbe Wendekurve",
-   "hint": "Auf die Säule. Eine Öffnung kommt an die hohe Seite der Wendekurve.",
-   "parts": [
+    { "uid": "p48", "part": "brick-2x4", "pos": [7,19,15], "rot": 0 },
+    { "uid": "p22", "part": "track-ramp", "pos": [11,19,15], "rot": 0 },
     { "uid": "p16", "part": "turn-a", "pos": [15,15,15], "rot": 0 }
    ]
   },
   {
-   "title": "Säule aus fünf mittleren Steinen",
-   "hint": "Steckt sie aufeinander. Dicht an die gelbe Kurve.",
-   "parts": [
-    { "uid": "p17", "part": "brick-2x3", "pos": [12,19,0], "rot": 0 },
-    { "uid": "p18", "part": "brick-2x3", "pos": [12,19,3], "rot": 0 },
-    { "uid": "p19", "part": "brick-2x3", "pos": [12,19,6], "rot": 0 },
-    { "uid": "p20", "part": "brick-2x3", "pos": [12,19,9], "rot": 0 },
-    { "uid": "p21", "part": "brick-2x3", "pos": [12,19,12], "rot": 0 }
-   ]
-  },
-  {
-   "title": "Rampe",
-   "hint": "Die tiefe Seite kommt an die gelbe Kurve. Sie steht auf der Säule.",
-   "parts": [
-    { "uid": "p22", "part": "track-ramp", "pos": [11,19,15], "rot": 0 }
-   ]
-  },
-  {
-   "title": "Säule aus sechs langen Steinen",
-   "hint": "Steckt sie aufeinander. Dicht an die hohe Seite der Rampe.",
-   "parts": [
-    { "uid": "p23", "part": "brick-2x4", "pos": [7,19,0], "rot": 0 },
-    { "uid": "p24", "part": "brick-2x4", "pos": [7,19,3], "rot": 0 },
-    { "uid": "p25", "part": "brick-2x4", "pos": [7,19,6], "rot": 0 },
-    { "uid": "p26", "part": "brick-2x4", "pos": [7,19,9], "rot": 0 },
-    { "uid": "p27", "part": "brick-2x4", "pos": [7,19,12], "rot": 0 },
-    { "uid": "p28", "part": "brick-2x4", "pos": [7,19,15], "rot": 0 }
-   ]
-  },
-  {
-   "title": "Der Start",
-   "hint": "Ganz oben drauf. Offen zur Bahn.",
+   "title": "Ebene 7",
+   "ebene": 7,
+   "hint": "Auf die Ebene darunter, wie im Bild von oben.",
+   "satz": true,
    "parts": [
     { "uid": "p29", "part": "track-end", "pos": [9,19,18], "rot": 0 }
    ]
@@ -150,5 +150,25 @@
   "Unter dem Kreisel",
   "Herausgesprungen"
  ],
- "realTest": null
+ "realTest": null,
+ "umzug": [
+  [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6
+  ]
+ ]
 }

@@ -359,6 +359,16 @@ function verteilen(b, lang, ab = 0) { // ab: Steine aus den Schritten davor blei
   console.log(`${b.id}: ${best.l.length} lange Steine verteilt, lose Paare ${losePaare(alt).size} -> ${losePaare(neu).size}`);
   return neu;
 }
+// Kreiselturm: die drei Türme an der Rückseite des Kreisels als ein Bau. Ebene 2 und 4 liegen quer über den Fugen und verbinden auch die Startsäule
+function kreiselturm(b) {
+  const stein = a => /^brick/.test(a.part), alt = b.steps.flatMap(s => s.parts), erster = b.steps.findIndex(s => s.parts.some(stein));
+  if (alt.filter(stein).map(a => a.pos.join()).sort().join(' ') !== '12,19,0 12,19,12 12,19,3 12,19,6 12,19,9 15,13,0 15,17,0 15,17,12 15,17,3 15,17,6 15,17,9 7,19,0 7,19,12 7,19,15 7,19,3 7,19,6 7,19,9') throw Error('bahn-10: Türme stehen anders als erwartet');
+  let nr = Math.max(...alt.map(a => +a.uid.slice(1))); const q = (part, x, y, z, rot = 0) => ({ uid: `p${++nr}`, part: `brick-${part}`, pos: [x, y, z * 3], rot });
+  const neu = [q('2x4', 15, 13, 0, 90)];
+  for (let z = 0; z < 5; z++) neu.push(...(z % 2 ? [q('2x2', 15, 17, z), q('2x4', 13, 19, z), q('2x4', 9, 19, z), q('2x2', 7, 19, z)] : [q('2x4', 15, 17, z, 90), q('2x3', 12, 19, z), q('2x4', 7, 19, z)]));
+  neu.push(q('2x4', 7, 19, 5));
+  return { ...b, steps: b.steps.map((s, i) => ({ ...s, parts: [...(i === erster ? neu : []), ...s.parts.filter(a => !stein(a))] })) };
+}
 // Hochhaus (R15): dieselben Teile, aber Lage für Lage. Bahnteile kommen in der Lage dazu, auf der sie stehen. Große Lagen werden geteilt
 // ab: Schritte davor, die bleiben. Dann hat jede Lage je Turm einen eigenen Schritt. neu: neu verlegte Steine statt der alten
 // einzeln: ein Turm nach dem anderen statt alle zusammen
@@ -449,7 +459,7 @@ function querlagen(b) {
   return b;
 }
 function save(b) {
-  b = b.level > 4 ? fertig(b) : quer(b); if (b.id === 'bahn-20') b = ebenen(b, 'Auf dem Gipfel'); if (b.id === 'bahn-19') b = ebenen(b, 'Das Schloss', 2); if (b.id === 'bahn-17') b = stockwerke(b); b = querlagen(stark(b)); if (b.id === 'bahn-18') b = stockwerke(b, 4, verteilen(b)); if (b.id === 'bahn-16') b = stockwerke(b, 12, verteilen(b, T['brick-2x4'].q - 2, 12), true); if (b.id === 'bahn-15' || b.id === 'bahn-13') b = stockwerke(b, 6, verteilen(b, T['brick-2x4'].q));
+  b = b.level > 4 ? fertig(b) : quer(b); if (b.id === 'bahn-20') b = ebenen(b, 'Auf dem Gipfel'); if (b.id === 'bahn-19') b = ebenen(b, 'Das Schloss', 2); if (b.id === 'bahn-17') b = stockwerke(b); b = querlagen(stark(b)); if (b.id === 'bahn-18') b = stockwerke(b, 4, verteilen(b)); if (b.id === 'bahn-16') b = stockwerke(b, 12, verteilen(b, T['brick-2x4'].q - 2, 12), true); if (b.id === 'bahn-10') b = stockwerke(kreiselturm(b), 5); if (b.id === 'bahn-15' || b.id === 'bahn-13') b = stockwerke(b, 6, verteilen(b, T['brick-2x4'].q));
   const t = JSON.stringify(b, null, 1).replace(/\{\s+"uid": ("p\d+"),\s+"part": ("[^"]+"),\s+"pos": \[\s+(\d+),\s+(\d+),\s+(\d+)\s+\],\s+"rot": (\d+)\s+\}/g, '{ "uid": $1, "part": $2, "pos": [$3,$4,$5], "rot": $6 }');
   writeFileSync(new URL(`${b.id}.json`, import.meta.url), t + '\n');
 }

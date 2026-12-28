@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Entwurf |
 | **Owner** | Mizu |
-| **Version** | 0.88 |
+| **Version** | 0.89 |
 | **Referenzen** | Foto der Teileliste aus dem Anleitungsheft (504er-Set) |
 
 > Mit **[Annahme]** markierte Punkte sind Vorschläge und noch nicht bestätigt.
@@ -95,6 +95,7 @@ Als Elternteil möchte ich vorab sehen, welche Teile nötig sind, damit ich wei�
 | D50 | Die Riesenbahn (Stufe 4) wird ab den Säulen Ebene für Ebene gebaut, der Weg am Boden bleibt in Einzelschritten. Freistehende Gruppen am Boden sind eigene Schritte und beginnen an dem Stein, der schon anliegt | Wunsch vom Owner | Alle Bahnen der Stufe 4 umstellen: nur auf Wunsch |
 | D51 | Im Vierkreuz wächst jede der vier Bahnen für sich Ebene für Ebene, eine nach der anderen. Kreuzungsfeld und Ziele bleiben wie bisher. In Ebenen zeigt die Kamera nur den Bau, an dem gerade gebaut wird, mindestens 15 Noppen breit | Wunsch vom Owner. Die vier Bauten stehen in den vier Ecken | Alle vier zusammen Ebene für Ebene: ständiges Springen um die Platte |
 | D52 | Die Kreiselbrücke (Stufe 4) wird wie die Riesenbahn (D50) ab den Säulen Ebene für Ebene gebaut. Liegt der erste Stein bündig oder in einer Ecke an, steht kein Abstand dabei | Wunsch vom Owner | Keine |
+| D53 | Der Kreiselturm (Stufe 2) wird ab den Säulen Ebene für Ebene gebaut. Seine drei Türme sind jetzt ein verzahnter Bau: Ebene 2 und 4 liegen quer über den Fugen und überbrücken auch die Lücke zur Startsäule (`kreiselturm`) | Wunsch vom Owner. Lose Türme wackeln | Nur umsortieren: Türme bleiben lose |
 
 ## 5. Struktur
 
@@ -225,7 +226,7 @@ Alle Felder sind Pflicht, Listen dürfen leer sein. `role` ist `in`, `out` oder 
 | R4 | Jedes Teil lässt sich beim Einbau senkrecht von oben aufsetzen |
 | R5 | Durchgehender Weg vom Start zum Ziel, verbundene Anschlüsse liegen auf gleicher Höhe und zeigen zueinander. Ausnahme Treppe: Die nächste Rinne darf genau eine Platte tiefer liegen. Ausnahme Trichter: Unter dem Loch liegt eine Rinne mit Gefälle, ihr Rand dort 1 bis 2 Steine unter den Füßen. Bei mehreren Wegen gilt R5 für jeden Weg. In der Kreuzung rollt die Murmel geradeaus. Jede Seite einer Kreuzung ist an eine Rinne angeschlossen oder durch ein Teil verschlossen |
 | R6 | Der Weg führt nie bergauf |
-| R7 | 1 bis 2 Teile pro Schritt, bei 2 Teilen vom gleichen Typ. Ab Stufe 5 zusätzlich Baugruppen (`gruppe: true`): bis zu 36 Teile aus höchstens 5 Typen, die über Noppen zusammenhängen, bis zu 6 Steine auf einer Lage und Sätze (`satz: true`): mehrere Teile oder Baugruppen hintereinander, zusammen bis zu 50 Teile aus höchstens 6 Typen. Ausnahme Ebene (`ebene`): schon ab Stufe 4, dort höchstens 10 Teile (D50). Ausnahme Säule: bis zu 8 gleiche Steine (ab Stufe 5: 12) genau übereinander sind ein Schritt. Ausnahme Reihe: bis zu 5 Geraden (ab Stufe 5: 12) am Boden hintereinander sind ein Schritt |
+| R7 | 1 bis 2 Teile pro Schritt, bei 2 Teilen vom gleichen Typ. Ab Stufe 5 zusätzlich Baugruppen (`gruppe: true`): bis zu 36 Teile aus höchstens 5 Typen, die über Noppen zusammenhängen, bis zu 6 Steine auf einer Lage und Sätze (`satz: true`): mehrere Teile oder Baugruppen hintereinander, zusammen bis zu 50 Teile aus höchstens 6 Typen. Ausnahme Ebene (`ebene`): schon ab Stufe 2, bis Stufe 4 höchstens 10 Teile (D50, D53). Ausnahme Säule: bis zu 8 gleiche Steine (ab Stufe 5: 12) genau übereinander sind ein Schritt. Ausnahme Reihe: bis zu 5 Geraden (ab Stufe 5: 12) am Boden hintereinander sind ein Schritt |
 | R8 | Teilezahl passt zur Stufe: 1 = 10 bis 20, 2 = 21 bis 40, 3 = 36 bis 60, 4 = 61 bis 100, 5 = 81 bis 150, 6 = 151 bis 450. Stufe 5 hat mehrere Bahnen, die sich kreuzen, oder ist sehr hoch |
 | R9 | Kein Noppenzählen: Jedes Teil berührt ein Teil aus einem früheren Schritt, außer im ersten Schritt. Der erste Schritt hat bis Stufe 4 genau 1 Teil. Bei einer Säule oder Reihe genügt es, wenn ein Teil davon ein früheres Teil berührt. Kommt es auf die Lage auf der Platte an (`place`), beginnt die Bahn in einer Ecke oder an einem Rand |
 | R10 | Große Steine zuerst: Ergeben zwei benachbarte Steine zusammen genau einen größeren, wird der größere verwendet, solange der Bestand reicht. Reihen wie 2er, 4er, 2er sind nur erlaubt, wenn sonst Fugen übereinanderliegen oder die langen Steine ausgehen (nur die Zweierregel prüft `bauen.mjs`, den Rest der Entwurf). Gilt nicht für Bahnen mit `bridge: true`, dort stehen Säulen einzeln |
@@ -381,6 +382,7 @@ S1 bis S5 laufen nur in der Testumgebung. In S2 wird eine Bahn real nachgebaut, 
 
 | Datum | Version | Änderung | Grund |
 |---|---|---|---|
+| 2026-12-28 | 0.89 | D53, R7: `bahn-10` Ebene für Ebene, 13 statt 16 Schritte, höchstens 5 Teile je Schritt, 31 statt 29 Teile, alle Säulen verbunden. Bahnteile unverändert | Wunsch vom Owner |
 | 2026-12-28 | 0.88 | D52: `bahn-13` Ebene für Ebene, 18 statt 31 Schritte, höchstens 10 Teile je Schritt, 62 statt 63 Teile. 12 statt 11 lange Steine, lose Säulenpaare 0 statt 8. Bahnteile unverändert | Wunsch vom Owner |
 | 2026-12-28 | 0.87 | D51: `bahn-16` Ebene für Ebene, 34 statt 32 Schritte, ab Schritt 13 höchstens 9 Teile je Schritt, 117 statt 119 Teile. 12 statt 10 lange Steine, lose Säulenpaare 1 statt 4. Bahnteile unverändert. Ausschnitt auch in `bahn-18` näher | Wunsch vom Owner |
 | 2026-12-28 | 0.86 | D50, R7, R17: `bahn-15` Ebene für Ebene, 22 statt 35 Schritte, höchstens 8 Teile je Schritt, 87 statt 89 Teile. 12 statt 10 lange Steine, lose Säulenpaare 2 statt 11. Bahnteile unverändert | Wunsch vom Owner |
@@ -787,28 +789,25 @@ Höchste Bahn bisher: Startturm 9 Steine, der Start liegt oben darauf. Rampe, ob
 | 49 | Rampe | (18, 13, 24) | 90° |
 | 50 | Endstück | (18, 11, 27) | 90° |
 
-## Anhang: Bahn 10 „Kreiselturm“ (Stufe 2, 29 Teile, Entwurf, noch nicht real getestet)
+## Anhang: Bahn 10 „Kreiselturm“ (Stufe 2, 31 Teile, Entwurf, noch nicht real getestet)
 
 Start auf 6 Steinen, Rampe, gelbe Wendekurve, Kreisel aus 5 blauen Wendekurven (2,5 Runden), Auslauf unter dem Kreisel hindurch. Entworfen mit `bahnen/bahnen-bauen.mjs`. Daten in `bahnen/bahn-10.json`, dort gilt im Zweifel der Stand.
 
-| Schritt | Teil | Position (x, y, z) | Drehung |
-|---|---|---|---|
-| 1 | Endstück | (21, 11, 0) | 180° |
-| 2 | Gerade | (19, 11, 0) | 0° |
-| 3 | Gerade | (17, 11, 0) | 0° |
-| 4 | Gerade | (15, 11, 0) | 0° |
-| 5 | Blaue Wendekurve | (10, 11, 0) | 180° |
-| 6 | Stein 2x4 | (15, 13, 0) | 90° |
-| 7 | Blaue Wendekurve | (15, 11, 3) | 0° |
-| 8 | Blaue Wendekurve | (10, 11, 6) | 180° |
-| 9 | Blaue Wendekurve | (15, 11, 9) | 0° |
-| 10 | Blaue Wendekurve | (10, 11, 12) | 180° |
-| 11 | 5x Stein 2x4 übereinander | (15, 17, 0) | 90° |
-| 12 | Gelbe Wendekurve | (15, 15, 15) | 0° |
-| 13 | 5x Stein 2x2 übereinander | (13, 19, 0) | 0° |
-| 14 | Rampe | (11, 19, 15) | 0° |
-| 15 | 6x Stein 2x2 übereinander | (9, 19, 0) | 0° |
-| 16 | Endstück | (9, 19, 18) | 0° |
+| Schritt | Titel | Teile | Position des ersten Teils (x, y, z) | Drehung |
+|---|---|---|---|---|
+| 1 | Das Ziel | Endstück | (21, 11, 0) | 180° |
+| 2 | Gerade | Gerade | (19, 11, 0) | 0° |
+| 3 | Gerade | Gerade | (17, 11, 0) | 0° |
+| 4 | Gerade | Gerade | (15, 11, 0) | 0° |
+| 5 | Blaue Wendekurve | Blaue Wendekurve | (10, 11, 0) | 180° |
+| 6 | Ebene 1, 1 von 2 | 2x Stein 2x4, Stein 2x3 | (15, 13, 0) | 90° |
+| 7 | Ebene 1, 2 von 2 | Stein 2x4 | (7, 19, 0) | 0° |
+| 8 | Ebene 2 | 2x Stein 2x2, 2x Stein 2x4, Blaue Wendekurve | (15, 17, 3) | 0° |
+| 9 | Ebene 3 | 2x Stein 2x4, Stein 2x3, Blaue Wendekurve | (15, 17, 6) | 90° |
+| 10 | Ebene 4 | 2x Stein 2x2, 2x Stein 2x4, Blaue Wendekurve | (15, 17, 9) | 0° |
+| 11 | Ebene 5 | 2x Stein 2x4, Stein 2x3, Blaue Wendekurve | (15, 17, 12) | 90° |
+| 12 | Ebene 6 | Stein 2x4, Rampe, Gelbe Wendekurve | (7, 19, 15) | 0° |
+| 13 | Ebene 7 | Endstück | (9, 19, 18) | 0° |
 
 ## Anhang: Bahn 11 „Achterbahn“ (Stufe 2, 27 Teile, Entwurf 2, noch nicht real getestet)
 
