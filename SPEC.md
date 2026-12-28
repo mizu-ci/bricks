@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Entwurf |
 | **Owner** | Mizu |
-| **Version** | 0.84 |
+| **Version** | 0.85 |
 | **Referenzen** | Foto der Teileliste aus dem Anleitungsheft (504er-Set) |
 
 > Mit **[Annahme]** markierte Punkte sind Vorschläge und noch nicht bestätigt.
@@ -91,6 +91,7 @@ Als Elternteil möchte ich vorab sehen, welche Teile nötig sind, damit ich wei�
 | D46 | Das Hochhaus wird Ebene für Ebene gebaut, mit denselben Teilen wie bisher. Bahnteile kommen in der Ebene dazu, auf der sie stehen. Höchstens 10 Teile aus 5 Sorten je Schritt, Blick von oben, keine Seite „Erst bauen“ | Wunsch vom Owner. Das Set ist mit allen 2x2, 2x3 und 2x4 schon ausgereizt, die Säulen sind schon verzahnt | Neuer Verband wie bei Stufe 6: dafür fehlen lange Steine |
 | D47 | Eigener Code, Bahnen und Spec stehen unter der MIT-Lizenz (`LICENSE`), fremde Werke behalten ihre Lizenzen | Wunsch vom Owner: Jeder darf die App verwenden und forken | Keine Lizenz: Dann darf niemand den Code weiterverwenden |
 | D48 | Das Duell der Türme wird Ebene für Ebene gebaut: erst die Mitte, dann je Ebene ein Schritt für den blauen und einer für den roten Turm. Am Boden ist jeder freistehende Turmfuß ein eigener Schritt | Wunsch vom Owner. So hat jeder Turmfuß zwei Abstände am selben Stein (D45) | Beide Türme in einem Schritt: zu viele Teile, zu weit auseinander |
+| D49 | Die Karten zeigen nicht, ob eine Bahn real getestet ist. Ein allgemeiner Satz steht auf der Hinweisseite | Wunsch vom Owner: Die Info braucht es in der App nicht | Vermerk auf jeder Karte |
 
 ## 5. Struktur
 
@@ -209,7 +210,7 @@ Alle Felder sind Pflicht, Listen dürfen leer sein. `role` ist `in`, `out` oder 
 - `routes` (optional, statt `start` und `goal`): mehrere Wege, je mit `name` (Richtung für die Testanleitung), `end` (Ziel im Text), `start` und `goal`. `start.dir` ist die Richtung `[x, y]`, in die die Murmel aus einer Kreuzung gestupst wird. Im Realtest kommen die Wege abwechselnd dran, 10 Läufe insgesamt. Mit `race: true` starten alle Wege gleichzeitig, ein Lauf zählt nur, wenn alle Murmeln ankommen.
 - `pos`: Ecke der gedrehten Grundfläche mit den kleinsten Werten für `x` und `y`. `rot`: 0, 90, 180 oder 270 Grad im Uhrzeigersinn, von oben gesehen. `status`: `draft` oder `approved`.
 - `realTest` enthält nach dem Nachbauen Datum und Ergebnis (`runs`, `successes`), keine Namen.
-- Der öffentliche Build enthält alle Bahnen. Bahnen mit `draft` tragen den Vermerk „Neu, noch nicht getestet“.
+- Der öffentliche Build enthält alle Bahnen. Der Status `draft` ist in der App nicht sichtbar (D49).
 
 ### 6.4 Prüfregeln für Bahnen
 
@@ -298,7 +299,7 @@ Gespeichert werden nur im Browser: Ton an/aus, letzter Schritt je Bahn, gebaute 
 |---|---|
 | AC1 | Der Katalog enthält 17 Bauteiltypen mit zusammen 504 Teilen und allen Pflichtfeldern |
 | AC2 | Eine Bahn, die gegen eine Regel R1 bis R12 verstößt, lässt den Build fehlschlagen und nennt Bahn, Schritt und Regel |
-| AC3 | Der öffentliche Build enthält mindestens 9 Bahnen der Stufen 1 bis 3 und mindestens 1 der Stufe 4. Bahnen ohne `approved` sind als nicht getestet gekennzeichnet |
+| AC3 | Der öffentliche Build enthält mindestens 9 Bahnen der Stufen 1 bis 3 und mindestens 1 der Stufe 4. Die Hinweisseite sagt, dass nicht alle Bahnen real erprobt sind |
 | AC4 | Jede freigegebene Bahn wurde real nachgebaut, die Murmel erreicht in mindestens 9 von 10 Läufen das Ziel |
 | AC5 | Auswahl, Vorschau, Sammeln, Bauen und Fertig sind ohne Text verständlich und bedienbar |
 | AC6 | Jeder Schritt zeigt genau die neuen Teile hervorgehoben, Vor und Zurück ergeben den richtigen Bauzustand |
@@ -377,6 +378,7 @@ S1 bis S5 laufen nur in der Testumgebung. In S2 wird eine Bahn real nachgebaut, 
 
 | Datum | Version | Änderung | Grund |
 |---|---|---|---|
+| 2026-12-28 | 0.85 | D49, AC3: Vermerk „Neu, noch nicht getestet“ auf den Karten entfällt | Wunsch vom Owner |
 | 2026-12-28 | 0.84 | D48, R17: `bahn-18` Ebene für Ebene, 31 statt 19 Schritte, höchstens 9 statt 21 Teile je Schritt. Lange Steine neu verteilt, lose Säulenpaare 2 statt 9. Bahnteile unverändert | Wunsch vom Owner |
 | 2026-12-28 | 0.83 | D47: Eigener Code unter MIT-Lizenz. Abschnitt 6: Am Anfang ist keine Bahn als gebaut markiert | Wunsch vom Owner vor der Veröffentlichung |
 | 2026-12-28 | 0.82 | D46: `bahn-17` Ebene für Ebene, 21 statt 62 Schritte, alle Teile und Plätze unverändert. Ist die Stelle auf der Platte egal, wird in Ebenen nicht bis zum Rand gezählt | Wunsch vom Owner |
