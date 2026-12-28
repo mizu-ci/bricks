@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Entwurf |
 | **Owner** | Mizu |
-| **Version** | 0.83 |
+| **Version** | 0.84 |
 | **Referenzen** | Foto der Teileliste aus dem Anleitungsheft (504er-Set) |
 
 > Mit **[Annahme]** markierte Punkte sind Vorschläge und noch nicht bestätigt.
@@ -90,6 +90,7 @@ Als Elternteil möchte ich vorab sehen, welche Teile nötig sind, damit ich wei�
 | D45 | Das ganze Murmelschloss wird wie ein Haus gebaut (R15): erst der Weg aus der Ecke, dann alle Säulen als Mauer Ebene für Ebene, zum Schluss die Bahnteile Turm für Turm. Spannt eine Ebene über mehr als 28 Noppen, fährt die Kamera nach dem Überblick an den Abschnitt heran | Wunsch vom Owner, die Mauer der Bergbahn hat sich bewährt | Jeden Turm für sich als Mauer: Türme bleiben untereinander lose |
 | D46 | Das Hochhaus wird Ebene für Ebene gebaut, mit denselben Teilen wie bisher. Bahnteile kommen in der Ebene dazu, auf der sie stehen. Höchstens 10 Teile aus 5 Sorten je Schritt, Blick von oben, keine Seite „Erst bauen“ | Wunsch vom Owner. Das Set ist mit allen 2x2, 2x3 und 2x4 schon ausgereizt, die Säulen sind schon verzahnt | Neuer Verband wie bei Stufe 6: dafür fehlen lange Steine |
 | D47 | Eigener Code, Bahnen und Spec stehen unter der MIT-Lizenz (`LICENSE`), fremde Werke behalten ihre Lizenzen | Wunsch vom Owner: Jeder darf die App verwenden und forken | Keine Lizenz: Dann darf niemand den Code weiterverwenden |
+| D48 | Das Duell der Türme wird Ebene für Ebene gebaut: erst die Mitte, dann je Ebene ein Schritt für den blauen und einer für den roten Turm. Am Boden ist jeder freistehende Turmfuß ein eigener Schritt | Wunsch vom Owner. So hat jeder Turmfuß zwei Abstände am selben Stein (D45) | Beide Türme in einem Schritt: zu viele Teile, zu weit auseinander |
 
 ## 5. Struktur
 
@@ -230,6 +231,7 @@ Alle Felder sind Pflicht, Listen dürfen leer sein. `role` ist `in`, `out` oder 
 | R14 | Säulen, die allein stehen, bekommen möglichst lange Steine statt 2x2 (2x4, sonst 2x3), wo Platz ist und bis Stufe 5 der Bestand reicht. Regel für den Entwurf (`stark` in `strecke.mjs`), wird von `bauen.mjs` nicht geprüft |
 | R15 | Mauer (`ebene`, ab Stufe 6, beim Hochhaus nur die Reihenfolge, siehe D46): Alle Säulen eines Abschnitts sind eine zusammenhängende Mauer. Kleine Lücken werden gefüllt, die Fugen liegen in jeder Ebene anders. Eine Ebene wird in Abschnitte mit höchstens 10 Steinen geteilt, jeder Abschnitt ist ein Schritt, seine Steine hängen möglichst zusammen (in Ebene 1 immer). Die Kamera zeigt in allen Abschnitten die ganze Ebene (Ausnahme D45). Bei `bahn-19` werden zusätzlich niedrige Lücken gefüllt und schmale Einzelsäulen verbreitert, Wegsteine ohne Funktion fallen weg. Eine Ebene unter 3 Steinen kommt zur vorigen. In Ebene 1 darf ein Stein bis zu 2 Noppen Abstand zu früheren Teilen haben (Ausnahme zu R9), der Abstand wird gelb angezeigt. Entworfen mit `ebenen` in `strecke.mjs` |
 | R16 | Berühren sich ab Stufe 5 Säulen im selben Schritt, liegen Steine quer über die Fugen: oben, ab 6 Steinen Höhe auch in der Mitte. Reichen die langen Steine im Set nicht (Stufe 5), bleibt es bei Säulen, zurzeit in `bahn-18` Schritt 17 und 18. Regel für den Entwurf (`querlagen` in `strecke.mjs`), wird von `bauen.mjs` nicht geprüft |
+| R17 | Sind lange Steine knapp (Stufe 5), werden sie so verteilt, dass sie möglichst viele Nachbarsäulen verbinden, möglichst weit oben und an zwei Stellen. Raum, Zahl der Steine und Bahnteile bleiben gleich (`verteilen`) |
 
 Die Regeln prüfen Baubarkeit, sie beweisen nicht, dass die Murmel rollt. Das klärt der Realtest (D7).
 
@@ -375,6 +377,7 @@ S1 bis S5 laufen nur in der Testumgebung. In S2 wird eine Bahn real nachgebaut, 
 
 | Datum | Version | Änderung | Grund |
 |---|---|---|---|
+| 2026-12-28 | 0.84 | D48, R17: `bahn-18` Ebene für Ebene, 31 statt 19 Schritte, höchstens 9 statt 21 Teile je Schritt. Lange Steine neu verteilt, lose Säulenpaare 2 statt 9. Bahnteile unverändert | Wunsch vom Owner |
 | 2026-12-28 | 0.83 | D47: Eigener Code unter MIT-Lizenz. Abschnitt 6: Am Anfang ist keine Bahn als gebaut markiert | Wunsch vom Owner vor der Veröffentlichung |
 | 2026-12-28 | 0.82 | D46: `bahn-17` Ebene für Ebene, 21 statt 62 Schritte, alle Teile und Plätze unverändert. Ist die Stelle auf der Platte egal, wird in Ebenen nicht bis zum Rand gezählt | Wunsch vom Owner |
 | 2026-12-28 | 0.81 | D45: `bahn-19` als Mauer Ebene für Ebene, 420 Teile (vorher 434), 62 Schritte (vorher 57), höchstens 10 Steine je Schritt. Alte Zwischenstände ab Schritt 3 beginnen bei Ebene 1. Weg der Murmeln unverändert | Wunsch vom Owner |
@@ -1025,34 +1028,43 @@ Grundfläche 16x12 Noppen, mittig auf der Platte, die genaue Stelle ist egal. De
 | 20 | Dachgeschoss: Ebene 17 | Stein 2x2, Rampe, Gelbe Wendekurve | (22, 10, 48) | 0° |
 | 21 | Dachgeschoss: Ebene 18 | Endstück | (22, 10, 51) | 180° |
 
-## Anhang: Bahn 18 „Duell der Türme“ (Stufe 5, 138 Teile, Entwurf, noch nicht real getestet)
+## Anhang: Bahn 18 „Duell der Türme“ (Stufe 5, 137 Teile, Entwurf, noch nicht real getestet)
 
-Beide Starts liegen auf der 9. Steinlage. Blauer Turm: Rampe, Trichter, gelbe Wendekurve, zwei blaue Wendekurven. Roter Turm: Rampe, gelbe Wendekurve, zwei rote Wendekurven, Trichter. Beide Bahnen kreuzen sich am Boden und treffen sich vorne in der Mitte frontal. In der Simulation kommen sie mit 0,1 s Abstand an, vorher sind sie nie näher als 4,6 Noppen beieinander (Kugel 1,46). Alle 78 Steine 2x2 des Sets sind verbaut. Entworfen mit `duell` in `bahnen/strecke.mjs`. Daten in `bahnen/bahn-18.json`, dort gilt im Zweifel der Stand.
+Beide Starts liegen auf der 9. Steinlage. Blauer Turm: Rampe, Trichter, gelbe Wendekurve, zwei blaue Wendekurven. Roter Turm: Rampe, gelbe Wendekurve, zwei rote Wendekurven, Trichter. Beide Bahnen kreuzen sich am Boden und treffen sich vorne in der Mitte frontal. In der Simulation kommen sie mit 0,1 s Abstand an, vorher sind sie nie näher als 4,6 Noppen beieinander (Kugel 1,46). 64 Steine 2x2 und alle 12 Steine 2x4 und 2x3 des Sets sind verbaut. Entworfen mit `duell` in `bahnen/strecke.mjs`. Daten in `bahnen/bahn-18.json`, dort gilt im Zweifel der Stand.
 
 | Schritt | Bereich | Teile | Position des ersten Teils (x, y, z) | Drehung |
 |---|---|---|---|---|
-| 1 | Die Mitte | Gerade | (16, 30, 0) | 0° |
-| 2 | Die Mitte | 4x Gerade, 2x Großer Bogen | (14, 30, 0) | 0° |
-| 3 | Die Mitte | Kreuzung | (16, 18, 0) | 0° |
-| 4 | Die Mitte | 3x Großer Bogen, Gerade | (10, 28, 0) | 180° |
-| 5 | Blauer Turm | Gerade, Rampe | (14, 18, 0) | 0° |
-| 6 | Blauer Turm | Stein 2x2, Gerade | (8, 18, 0) | 0° |
-| 7 | Blauer Turm | Stein 2x4, Blaue Wendekurve | (6, 18, 0) | 90° |
-| 8 | Blauer Turm | 2x Stein 2x4, Blaue Wendekurve | (8, 20, 0) | 90° |
-| 9 | Blauer Turm | 3x Stein 2x4, Gelbe Wendekurve | (6, 14, 0) | 90° |
-| 10 | Blauer Turm | 3x Stein 2x2, Rampe | (8, 14, 0) | 0° |
-| 11 | Blauer Turm | 6x Stein 2x2, 12x Stein 1x2, Trichter | (12, 14, 0) | 0° |
-| 12 | Blauer Turm | 7x Stein 2x2, Rampe | (12, 10, 0) | 0° |
-| 13 | Blauer Turm | 8x Stein 2x2, Endstück | (12, 6, 0) | 0° |
-| 14 | Roter Turm | Rampe | (16, 14, 0) | 90° |
-| 15 | Roter Turm | 3x Stein 2x2, 6x Stein 1x2, Trichter | (16, 12, 0) | 0° |
-| 16 | Roter Turm | 4x Stein 2x2, Rampe | (20, 16, 0) | 0° |
-| 17 | Roter Turm | 5x Stein 2x2, Gerade | (24, 16, 0) | 0° |
-| 18 | Roter Turm | 5x Stein 2x4, Rote Wendekurve | (26, 16, 0) | 90° |
-| 19 | Roter Turm | 12x Stein 2x2, Rote Wendekurve | (24, 20, 0) | 0° |
-| 20 | Roter Turm | 14x Stein 2x2, Gelbe Wendekurve | (26, 14, 0) | 0° |
-| 21 | Roter Turm | 7x Stein 2x2, Rampe | (24, 12, 0) | 0° |
-| 22 | Roter Turm | 8x Stein 2x2, Endstück | (20, 12, 0) | 0° |
+| 1 | Die Mitte: Eine Gerade | Gerade | (16, 30, 0) | 0° |
+| 2 | Die Mitte: Ein Stück Bahn | 4x Gerade, 2x Großer Bogen | (14, 30, 0) | 0° |
+| 3 | Die Mitte: Die Kreuzung | Kreuzung | (16, 18, 0) | 0° |
+| 4 | Die Mitte: Ein Stück Bahn | 3x Großer Bogen, Gerade | (10, 28, 0) | 180° |
+| 5 | Blauer Turm: Ebene 1, 1 von 4 | 2x Stein 2x4, 4x Stein 2x2 | (8, 18, 0) | 90° |
+| 6 | Blauer Turm: Ebene 1, 2 von 4 | 2x Stein 1x2, Stein 2x2, Rampe, Gerade | (10, 16, 0) | 0° |
+| 7 | Blauer Turm: Ebene 1, 3 von 4 | Stein 2x2 | (12, 10, 0) | 0° |
+| 8 | Blauer Turm: Ebene 1, 4 von 4 | Stein 2x3 | (12, 6, 0) | 0° |
+| 9 | Roter Turm: Ebene 1, 1 von 4 | Stein 2x3 | (20, 16, 0) | 0° |
+| 10 | Roter Turm: Ebene 1, 2 von 4 | 2x Stein 1x2, Stein 2x2, Rampe | (18, 14, 0) | 90° |
+| 11 | Roter Turm: Ebene 1, 3 von 4 | 8x Stein 2x2 | (24, 16, 0) | 0° |
+| 12 | Roter Turm: Ebene 1, 4 von 4 | Stein 2x2 | (20, 12, 0) | 0° |
+| 13 | Blauer Turm: Ebene 2, 1 von 2 | 2x Stein 1x2, Stein 2x4, 2x Stein 2x2 | (10, 13, 3) | 0° |
+| 14 | Blauer Turm: Ebene 2, 2 von 2 | Stein 2x2, Stein 2x4, Stein 2x3, Gerade, Blaue Wendekurve | (12, 10, 3) | 0° |
+| 15 | Roter Turm: Ebene 2, 1 von 2 | 2x Stein 1x2, 4x Stein 2x2, Stein 2x3 | (18, 14, 3) | 90° |
+| 16 | Roter Turm: Ebene 2, 2 von 2 | 6x Stein 2x2 | (26, 16, 3) | 0° |
+| 17 | Blauer Turm: Ebene 3 | 2x Stein 1x2, 3x Stein 2x2, Stein 2x4, Stein 2x3, Blaue Wendekurve | (10, 13, 6) | 0° |
+| 18 | Roter Turm: Ebene 3, 1 von 2 | 2x Stein 1x2, 4x Stein 2x2, Stein 2x3 | (18, 14, 6) | 90° |
+| 19 | Roter Turm: Ebene 3, 2 von 2 | 6x Stein 2x2 | (26, 16, 6) | 0° |
+| 20 | Blauer Turm: Ebene 4 | 2x Stein 1x2, 2x Stein 2x2, Stein 2x3, Rampe, Gelbe Wendekurve | (10, 13, 9) | 0° |
+| 21 | Roter Turm: Ebene 4 | Stein 2x3, 2x Stein 2x4, 5x Stein 2x2, Trichter | (20, 16, 9) | 0° |
+| 22 | Blauer Turm: Ebene 5 | 2x Stein 1x2, 2x Stein 2x2, Stein 2x3 | (10, 13, 12) | 0° |
+| 23 | Roter Turm: Ebene 5 | 2x Stein 2x4, 5x Stein 2x2, Rampe | (24, 16, 12) | 90° |
+| 24 | Blauer Turm: Ebene 6 | 2x Stein 1x2, 2x Stein 2x2, Stein 2x3 | (10, 13, 15) | 0° |
+| 25 | Roter Turm: Ebene 6 | 2x Stein 2x4, 2x Stein 2x2, Gerade, Rote Wendekurve | (24, 18, 15) | 90° |
+| 26 | Blauer Turm: Ebene 7 | Stein 2x3, Stein 2x2, Trichter | (12, 6, 18) | 0° |
+| 27 | Roter Turm: Ebene 7 | Stein 2x4, 2x Stein 2x2, Rote Wendekurve | (24, 12, 18) | 0° |
+| 28 | Blauer Turm: Ebene 8 | Stein 2x3, Rampe | (12, 6, 21) | 0° |
+| 29 | Roter Turm: Ebene 8 | Stein 2x2, Rampe, Gelbe Wendekurve | (20, 12, 21) | 0° |
+| 30 | Blauer Turm: Ebene 9 | Endstück | (12, 6, 24) | 90° |
+| 31 | Roter Turm: Ebene 9 | Endstück | (20, 12, 24) | 0° |
 
 ## Anhang: Bahn 19 „Murmelschloss“ (Stufe 6, 420 Teile, Entwurf 2, noch nicht real getestet)
 

@@ -341,21 +341,45 @@ function ebenen(b, area, ab, sortieren = !!ab) {
   // Alter Stand: wer schon an den Säulen baute, beginnt bei Ebene 1. Danach wurden die Ebenen geteilt
   return { ...c, steps: neu, umzug: [...(b.umzug || []), b.steps.map((_, i) => Math.min(i, von) + 1), start] };
 }
+// Wenige lange Steine so verteilen, dass sie möglichst viele Säulen verbinden (R17). Raum, Zahl der langen Steine und alles andere bleiben gleich
+function verteilen(b) {
+  const alle = b.steps.flatMap(s => s.parts), alt = alle.filter(gross), zahlLang = alt.filter(a => a.part === 'brick-2x4').length, felder = new Map(), key = (f, z) => `${f[0]},${f[1]},${z}`;
+  for (const a of alt) for (const f of block(a)) felder.set(key(f, a.pos[2] / 3), [f, a.pos[2] / 3]);
+  const hoch = new Map(); for (const [f, z] of felder.values()) hoch.set(ort(f), Math.max(hoch.get(ort(f)) || 0, z + 1));
+  const paare = [...felder.values()].flatMap(([f, z]) => [[2, 0], [0, 2]].map(([x, y]) => [f, [f[0] + x, f[1] + y], z]).filter(p => felder.has(key(p[1], z)))), fuge = p => ort(p[0]) + '|' + ort(p[1]), alleFugen = new Map(paare.map(p => [fuge(p), Math.min(hoch.get(ort(p[0])), hoch.get(ort(p[1])))]));
+  let zufall = 5; const w = () => (zufall = zufall * 16807 % 2147483647) / 2147483647;
+  const note = l => { const an = new Map([...hoch.keys()].map(k => [k, k])), wurzel = k => { while (an.get(k) !== k) k = an.get(k); return k; }, je = new Map(); let n = 0;
+    for (const p of l) { an.set(wurzel(ort(p[0])), wurzel(ort(p[1]))); const f = fuge(p); je.has(f) ? je.get(f).push(p[2]) : je.set(f, [p[2]]); }
+    const grund = new Set(); for (const k of hoch.keys()) { const q = wurzel(k); if (!grund.has(q)) grund.add(q); } n += grund.size * 100;
+    for (const [f, h] of alleFugen) { const z = je.get(f) || []; n += h > 2 ? (z.length ? (h - 1 - Math.max(...z)) * 2 : 12 + h) : 0; if (h > 4) n += z.length > 1 && Math.max(...z) - Math.min(...z) > 1 ? 0 : 8; } return n; };
+  let ist = [], n = note(ist), best = { l: ist, n }; const frei = (l, p) => !l.some(q => q[2] === p[2] && [q[0], q[1]].some(f => ort(f) === ort(p[0]) || ort(f) === ort(p[1])));
+  for (let t = 0; t < 60000; t++) { const p = paare[Math.floor(w() * paare.length)]; let l = ist.filter(q => frei([q], p)); while (l.length >= zahlLang) l = l.filter((_, i, a) => i !== Math.floor(w() * a.length) ); l = [...l, p]; const m = note(l), warm = 12 * (1 - t / 60000) + .05; if (m < n || w() < Math.exp((n - m) / warm)) { ist = l; n = m; if (n < best.n) best = { l, n }; } }
+  let nr = Math.max(...alle.map(a => +a.uid.slice(1))); const weg = new Set(best.l.flatMap(p => [key(p[0], p[2]), key(p[1], p[2])]));
+  const neu = [...best.l.map(([p, q, z]) => ({ uid: `p${++nr}`, part: 'brick-2x4', pos: [...p, z * 3], rot: p[1] === q[1] ? 0 : 90 })), ...[...felder].filter(([k]) => !weg.has(k)).map(([, [f, z]]) => ({ uid: `p${++nr}`, part: 'brick-2x2', pos: [...f, z * 3], rot: 0 }))];
+  console.log(`${b.id}: ${best.l.length} lange Steine verteilt, lose Paare ${losePaare(alt).size} -> ${losePaare(neu).size}`);
+  return neu;
+}
 // Hochhaus (R15): dieselben Teile, aber Lage für Lage. Bahnteile kommen in der Lage dazu, auf der sie stehen. Große Lagen werden geteilt
-function stockwerke(b) {
-  const alt = b.steps, stock = z => alt.filter(s => Math.min(...alt.filter(q => q.area === s.area).flatMap(q => q.parts.map(a => a.pos[2]))) <= z).at(-1).area, alle = alt.flatMap(s => s.parts), stein = a => /^brick/.test(a.part), steps = [];
+// ab: Schritte davor, die bleiben. Dann hat jede Lage je Turm einen eigenen Schritt. neu: neu verlegte Steine statt der alten
+function stockwerke(b, ab = 0, neu) {
+  const alt = b.steps, davor = alt.slice(0, ab), turm = new Map(), stock = z => alt.filter(s => Math.min(...alt.filter(q => q.area === s.area).flatMap(q => q.parts.map(a => a.pos[2]))) <= z).at(-1).area, vorher = new Set(davor.flatMap(s => s.parts)), alle = [...alt.flatMap(s => s.parts).filter(a => !vorher.has(a) && !(neu && gross(a))), ...(neu || [])], stein = a => /^brick/.test(a.part), steps = [...davor];
+  if (ab) for (const s of alt) for (const a of s.parts) { turm.set(a, s.area); if (gross(a)) for (const f of block(a)) turm.set(ort(f), s.area); }
+  const zu = a => !ab ? '' : turm.get(a) || turm.get(ort(block(a)[0]));
   const abstand = (p, q) => { const f = foot(p), g = foot(q); return [0, 1].reduce((n, k) => n + Math.max(p.pos[k] - q.pos[k] - g[k], q.pos[k] - p.pos[k] - f[k], 0), 0); };
-  let da = [];
-  for (const z of [...new Set(alle.map(a => a.pos[2]))].sort((a, c) => a - c)) {
-    const lage = alle.filter(a => a.pos[2] === z), e = z / 3 + 1, l = [], offen = [...lage]; // Reihenfolge: immer das nächste Teil daneben, Bahnteile zuletzt
+  let da = [...vorher];
+  for (const z of [...new Set(alle.map(a => a.pos[2]))].sort((a, c) => a - c)) for (const wer of [...new Set(alle.map(zu))].sort()) {
+    const lage = alle.filter(a => a.pos[2] === z && zu(a) === wer); if (!lage.length) continue; const e = z / 3 + 1, l = [], offen = [...lage]; // Reihenfolge: immer das nächste Teil daneben, Bahnteile zuletzt
     while (offen.length) { const an = l.length ? l : z ? [] : da; offen.sort((p, q) => stein(q) - stein(p) || (an.length ? Math.min(...an.map(a => abstand(a, p))) - Math.min(...an.map(a => abstand(a, q))) : 0)); l.push(offen.shift()); }
-    let n = Math.ceil(l.length / 10), g; const sorten = q => new Set(q.map(a => a.part)).size; // höchstens 10 Teile aus 5 Sorten
+    // Am Boden ist jeder freistehende Turmfuß ein eigener Schritt, damit seine Abstände im Bild stehen
+    const teile = []; if (ab && !z) { const rest = [...l]; while (rest.length) { const t = [rest.shift()]; for (let m; (m = rest.findIndex(a => t.some(q => !abstand(q, a)))) >= 0;) t.push(rest.splice(m, 1)[0]); teile.push(t); } } else teile.push(l);
+    const stuecke = teile.flatMap(l => { let n = Math.ceil(l.length / 10), g; const sorten = q => new Set(q.map(a => a.part)).size; // höchstens 10 Teile aus 5 Sorten
     for (;; n++) { g = Math.ceil(l.length / n); if ([...Array(n)].every((_, k) => sorten(l.slice(k * g, k * g + g)) < 6)) break; }
-    for (let k = 0; k < n; k++) { const parts = l.slice(k * g, k * g + g), nur = parts.every(a => !stein(a));
-      steps.push({ area: stock(z), title: `Ebene ${e}${n > 1 ? `, ${k + 1} von ${n}` : ''}`, ebene: e, hint: z ? `Auf die Ebene darunter, wie im Bild von oben.${nur || parts.every(stein) ? '' : ' Erst die Steine, dann die Bahnteile.'}` : k ? 'Daneben auf die Platte, wie im Bild.' : b.steps[0].hint, satz: true, parts }); }
-    da = l;
+      return [...Array(n)].map((_, k) => l.slice(k * g, k * g + g)); }), n = stuecke.length;
+    for (let k = 0; k < n; k++) { const parts = stuecke[k], nur = parts.every(a => !stein(a));
+      steps.push({ area: ab ? wer : stock(z), title: `Ebene ${e}${n > 1 ? `, ${k + 1} von ${n}` : ''}`, ebene: e, hint: z ? `Auf die Ebene darunter, wie im Bild von oben.${nur || parts.every(stein) ? '' : ' Erst die Steine, dann die Bahnteile.'}` : k || ab ? 'Daneben auf die Platte, wie im Bild.' : b.steps[0].hint, satz: true, parts }); }
+    da = ab ? [...da, ...l] : l;
   }
-  const fertigBis = alt.map((_, i) => { const hat = new Set(alt.slice(0, i).flatMap(s => s.parts)), k = steps.findIndex(s => s.parts.some(a => !hat.has(a))); return k + 1; });
+  const fertigBis = alt.map((_, i) => { const hat = new Set(alt.slice(0, i).flatMap(s => s.parts)), k = steps.findIndex(s => s.parts.some(a => !hat.has(a))); return ab ? Math.min(i, ab) + 1 : k + 1; });
   const c = { ...b, steps, umzug: [...(b.umzug || []), fertigBis] }; console.log(`${b.id}: Lagen ${steps.map(s => s.parts.length)}`);
   const err = check(c).err; if (err.length) throw Error(`${b.id}: ${err.slice(0, 8).join(' | ')}`);
   return c;
@@ -420,7 +444,7 @@ function querlagen(b) {
   return b;
 }
 function save(b) {
-  b = b.level > 4 ? fertig(b) : quer(b); if (b.id === 'bahn-20') b = ebenen(b, 'Auf dem Gipfel'); if (b.id === 'bahn-19') b = ebenen(b, 'Das Schloss', 2); if (b.id === 'bahn-17') b = stockwerke(b); b = querlagen(stark(b));
+  b = b.level > 4 ? fertig(b) : quer(b); if (b.id === 'bahn-20') b = ebenen(b, 'Auf dem Gipfel'); if (b.id === 'bahn-19') b = ebenen(b, 'Das Schloss', 2); if (b.id === 'bahn-17') b = stockwerke(b); b = querlagen(stark(b)); if (b.id === 'bahn-18') b = stockwerke(b, 4, verteilen(b));
   const t = JSON.stringify(b, null, 1).replace(/\{\s+"uid": ("p\d+"),\s+"part": ("[^"]+"),\s+"pos": \[\s+(\d+),\s+(\d+),\s+(\d+)\s+\],\s+"rot": (\d+)\s+\}/g, '{ "uid": $1, "part": $2, "pos": [$3,$4,$5], "rot": $6 }');
   writeFileSync(new URL(`${b.id}.json`, import.meta.url), t + '\n');
 }
