@@ -433,8 +433,11 @@ function make3d(){
   // Zahl neben die gelbe Strecke, möglichst auf die Seite, auf der das neue Objekt nicht steht
   const bild=v=>{const p=v.clone().project(cam);return[(p.x+1)/2*w,(1-p.y)/2*h]};
   const linien=schild.filter(q=>q.mass).map(q=>q.enden.map(bild));linien.forEach(([a,b])=>{for(let k=0;k<=8;k++){const x=a[0]+(b[0]-a[0])*k/8,y=a[1]+(b[1]-a[1])*k/8;da.push([x-4,y-4,x+4,y+4])}});
+  // Neue Steine möglichst nicht verdecken
+  const steine=!schild.some(q=>q.mass)?[]:S[st.i-2].parts.map(a=>{const f=foot(a),l=[];for(const x of[0,f[0]])for(const y of[0,f[1]])for(const z of[0,T[a.part].h])l.push(bild(new THREE.Vector3(a.pos[0]+x,(a.pos[2]/3+z)*H,a.pos[1]+y)));return[Math.min(...l.map(p=>p[0])),Math.min(...l.map(p=>p[1])),Math.max(...l.map(p=>p[0])),Math.max(...l.map(p=>p[1]))]});
   for(const q of schild.filter(q=>q.mass)){const[a,b]=q.enden.map(bild),o=bild(mitteNeu),n=Math.hypot(b[0]-a[0],b[1]-a[1]),t=n<4?[1,0]:[-(b[1]-a[1])/n,(b[0]-a[0])/n],m=[(a[0]+b[0])/2,(a[1]+b[1])/2],s=(m[0]-o[0])*t[0]+(m[1]-o[1])*t[1]<0?-1:1;let ok=false;
-   for(const[v,g]of[[s*27,0],[-s*27,0],[s*27,.35],[s*27,-.35],[s*40,0],[-s*40,0]]){const x=m[0]+t[0]*v+(b[0]-a[0])*g-q.w/2,y=m[1]+t[1]*v+(b[1]-a[1])*g-q.h/2,k=[x,y,x+q.w,y+q.h];if(x>2&&k[2]<w-2&&y>2&&k[3]<h-2&&!da.some(o=>o[0]<k[2]&&o[2]>k[0]&&o[1]<k[3]&&o[3]>k[1])){da.push(k);q.e.style.transform=`translate(${x}px,${y}px)`;ok=true;break}}
+   const u=(n/2+27)/Math.max(n,1),orte=[[s*27,0],[-s*27,0],[s*27,.35],[s*27,-.35],[-s*27,.35],[s*40,0],[-s*40,0],...(n<4?[]:[[0,u],[s*20,u]])];
+   suche:for(const meiden of[steine,[]])for(const[v,g]of orte){const x=m[0]+t[0]*v+(b[0]-a[0])*g-q.w/2,y=m[1]+t[1]*v+(b[1]-a[1])*g-q.h/2,k=[x,y,x+q.w,y+q.h];if(x>2&&k[2]<w-2&&y>2&&k[3]<h-2&&!da.concat(meiden).some(o=>o[0]<k[2]&&o[2]>k[0]&&o[1]<k[3]&&o[3]>k[1])){da.push(k);q.e.style.transform=`translate(${x}px,${y}px)`;ok=true;break suche}}
    q.e.style.visibility=ok?'':'hidden'}
   for(const q of schild){if(q.mass)continue;const p=q.p.clone().project(cam),x=Math.min(w-q.w-4,Math.max(4,(p.x+1)/2*w-q.w/2)),y0=(1-p.y)/2*h-(q.stapel?q.h/2:q.h+12);let ok=false;
    for(const v of[0,q.h+3,-q.h-3]){const y=y0+v,k=[x,y,x+q.w,y+q.h];if(y>2&&k[3]<h-2&&!da.some(o=>o[0]<k[2]&&o[2]>k[0]&&o[1]<k[3]&&o[3]>k[1])){da.push(k);q.e.style.transform=`translate(${x}px,${y}px)`;ok=true;break}}

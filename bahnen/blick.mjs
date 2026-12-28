@@ -36,23 +36,29 @@ export function blicke(b, T, foot) {
     const boden = s.parts.filter(a => a.pos[2] === 0), neu = new Set(), start = new Set(alt), wahl = [];
     boden.forEach(a => zelle(a, (x, y) => neu.add(x + ',' + y))); boxen.push(...s.parts.map(kiste)); boden.forEach(a => zelle(a, (x, y) => alt.add(x + ',' + y)));
     if (!nr || !boden.length) return wahl;
-    const [a, h] = out[nr], r = [Math.cos(h) * Math.sin(a), Math.cos(h) * Math.cos(a), Math.sin(h)];
-    const frei = (x, y) => !boxen.some(k => { let von = 1e-6, bis = 1e9; const p = [x + .5, y + .5, .25]; for (const j of [0, 1, 2]) { const u = (k[j] - p[j]) / r[j], v = (k[j + 3] - p[j]) / r[j]; von = Math.max(von, Math.min(u, v)); bis = Math.min(bis, Math.max(u, v)); } return bis > von + 1e-6; });
-    let stoesst = false;
-    const stein = new Map(); boden.forEach((t, i) => zelle(t, (x, y) => stein.set(x + ',' + y, i))); const je = boden.map(() => [null, null]); // beste Strecke je Stein, längs und quer
-    for (const achse of [[1, 0], [0, 1]]) {
-      let best = null, dicht = false;
-      for (const c of neu) for (const v of [1, -1]) { const [x, y] = c.split(',').map(Number), l = [];
-        for (let n = 1; n <= 11; n++) { const X = x + achse[0] * v * n, Y = y + achse[1] * v * n, k = X + ',' + Y, rand = !!b.place && (X < 0 || Y < 0 || X > 31 || Y > 31);
-          if (neu.has(k)) break;
-          if (start.has(k) || rand) { if (n === 1) { dicht = dicht || !rand; break; } const sicht = l.filter(q => frei(...q)).length / l.length, note = l.length + (1 - sicht) * 12 + (rand === !s.ebene ? 6 : 0), t = je[stein.get(c)], q = achse[1]; if (sicht > .7 && (!t[q] || note < t[q].note)) t[q] = { note, l }; if (sicht > .7 && (!best || note < best.note)) best = { note, l }; break; }
-          l.push([X, Y]); } }
-      stoesst ||= dicht; if (best && (!dicht || s.ebene)) wahl.push(best.l);
-    }
-    // Beide Strecken führen möglichst zum selben Stein. Den setzt man zuerst, der Rest kommt daran
-    if (!stoesst) { const eck = je.filter(t => t[0] && t[1]).sort((p, q) => p[0].note + p[1].note - q[0].note - q[1].note)[0]; if (eck) return eck.map(t => t.l); }
-    // Stößt etwas direkt an, hilft nur noch eine kurze Strecke, bis Stufe 4 gar keine
-    return stoesst && !s.ebene ? wahl.filter(l => b.level > 4 && l.length <= 6) : wahl;
+    // Alle freien Strecken von einem neuen Stein bis zum nächsten Teil oder Plattenrand
+    const strecken = [], fest = new Set(); let stoesst = false; // fest: Richtungen, in denen schon etwas direkt anstößt
+    boden.forEach((t, i) => zelle(t, (x, y) => { for (const quer of [0, 1]) for (const v of [1, -1]) { const l = [];
+      for (let n = 1; n <= 15; n++) { const X = quer ? x : x + v * n, Y = quer ? y + v * n : y, k = X + ',' + Y, rand = !!b.place && (X < 0 || Y < 0 || X > 31 || Y > 31);
+        if (neu.has(k)) break;
+        if (start.has(k) || rand) { if (n > 1) strecken.push({ i, quer, l, rand }); else if (!rand) { stoesst = true; fest.add(quer); } break; }
+        l.push([X, Y]); } } }));
+    // Beste Strecken bei einem Blickwinkel. paar: längs und quer am selben Stein, den setzt man zuerst, der Rest kommt daran
+    const suche = ([a, h], max, klar, nur) => {
+      const r = [Math.cos(h) * Math.sin(a), Math.cos(h) * Math.cos(a), Math.sin(h)], je = boden.map(() => []);
+      const frei = (x, y) => !boxen.some(k => { let von = 1e-6, bis = 1e9; const p = [x + .5, y + .5, .25]; for (const j of [0, 1, 2]) { if (Math.abs(r[j]) < 1e-9) { if (p[j] <= k[j] || p[j] >= k[j + 3]) return false; continue; } const u = (k[j] - p[j]) / r[j], v = (k[j + 3] - p[j]) / r[j]; von = Math.max(von, Math.min(u, v)); bis = Math.min(bis, Math.max(u, v)); } return bis > von + 1e-6; });
+      for (const { i, quer, l, rand } of strecken) if (l.length <= max) { const sicht = l.filter(q => frei(...q)).length / l.length, note = l.length + (1 - sicht) * 12 + (rand === !s.ebene ? 6 : 0); if (sicht > klar) { const t = je[i][quer]; if (!t || note < t.note - 1e-9) je[i][quer] = { note, l, gleich: [l] }; else if (note < t.note + 1e-9) t.gleich.push(l); } }
+      const paar = je.filter(t => t[0] && t[1]).sort((p, q) => p[0].note + p[1].note - q[0].note - q[1].note)[0], eine = je.flatMap(t => [0, 1].filter(q => t[q] && (!nur || !nur.has(q))).map(q => t[q])).sort((p, q) => p.note - q.note)[0];
+      // Gleich gute Strecken: die beiden, die sich an einer Ecke des Steins treffen
+      const ecke = paar && paar[0].gleich.flatMap(p => paar[1].gleich.map(q => [p, q])).sort((p, q) => { const d = ([m, n]) => Math.abs(m[0][0] - n[0][0]) + Math.abs(m[0][1] - n[0][1]); return d(p) - d(q); })[0];
+      return { paar: ecke, eine: eine && [eine.l] };
+    };
+    // Stößt etwas direkt an, liegt eine Richtung schon fest: dann genügt eine Strecke in der anderen, bis Stufe 4 gar keine
+    if (stoesst && !s.ebene) { if (b.level < 5) return []; const { paar, eine } = suche(out[nr], 6, .7, fest); return paar || eine || (fest.size < 2 && suche(out[nr], 10, .7, fest).eine) || []; }
+    const erst = suche(out[nr], 10, .7); if (erst.paar) return erst.paar;
+    // Frei stehendes Teil: längere Strecke oder Blick steiler von oben, wenn nur so beide Richtungen zu sehen sind
+    for (const [max, blick] of [[15, out[nr]], [10, [out[nr][0], 1.25]], [15, [out[nr][0], 1.25]], [15, [out[nr][0], 1.45]]]) { const { paar } = suche(blick, max, .7); if (paar) { out[nr] = blick; return paar; } }
+    return erst.eine || [];
   });
   return { abstand, blick: out, vorher: verlust.reduce((n, l) => n + (l[start] > .3), 0), nachher: verlust.reduce((n, l, k) => n + (l[kand.findIndex(q => +q[0].toFixed(2) === out[k][0] && q[1] === out[k][1])] > .3), 0) };
 }
