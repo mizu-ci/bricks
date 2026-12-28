@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Entwurf |
 | **Owner** | Mizu |
-| **Version** | 0.77 |
+| **Version** | 0.78 |
 | **Referenzen** | Foto der Teileliste aus dem Anleitungsheft (504er-Set) |
 
 > Mit **[Annahme]** markierte Punkte sind Vorschläge und noch nicht bestätigt.
@@ -86,6 +86,7 @@ Als Elternteil möchte ich vorab sehen, welche Teile nötig sind, damit ich wei�
 | D41 | Nebeneinander stehende Säulen werden verzahnt (R13) | Realtest vom Owner an der Bergbahn: Türme ohne Verbindung wackeln | Jede Lage im Wechsel verlegen: stabiler, aber zu unübersichtlich für Kinder |
 | D42 | Die Säulen am Gipfel der Bergbahn werden zusammen Ebene für Ebene gebaut, wie eine Hausmauer (R15). Eine Ebene besteht aus Schritten mit höchstens 10 Steinen, die Kamera schaut dabei von oben wie auf einen Bauplan. Die Bahnteile kommen danach oben drauf | Vorschlag vom Owner beim Bauen: Die Säulen stehen ohnehin nebeneinander. Alles hängt zusammen, nichts wackelt | Säule für Säule mit Querlagen (R13): einzelne Säulen bleiben lose |
 | D43 | Objekte (Baugruppen) drehen sich nicht von allein, weder im Fenster „Erst bauen“ noch im kleinen Bild bei „Jetzt einbauen“. Sie stehen wie im großen Bild und drehen sich nur mit dem Finger. Auseinanderziehen und Zusammenstecken bleibt | Hinweis vom Owner: Kinder verstehen ein drehendes Objekt beim Nachbauen schwer | Langsame Drehung (18 s je Runde, 0.67) |
+| D44 | Säulen, die sich in einem Objekt berühren, bekommen Querlagen (R16). Im Bild „Erst bauen“ haben die Steine dann weiße Kanten und mehr Abstand zwischen den Lagen | Hinweis vom Owner am Trichter der Bergbahn: nicht nur drei Säulen nebeneinander | Jede Lage im Wechsel: noch fester, aber keine gleichen Lagen mehr zum Nachbauen |
 
 ## 5. Struktur
 
@@ -225,6 +226,7 @@ Alle Felder sind Pflicht, Listen dürfen leer sein. `role` ist `in`, `out` oder 
 | R13 | Säulen ab 4 Steinen, die sich berühren, werden möglichst verzahnt: Oben liegt eine Lage langer Steine quer über beide, ab 9 Steinen auch eine in der Mitte (nicht bei Schritten ab 40 Teilen, sonst wird das Bild zu voll). Ab Stufe 5 kommen solche Säulen dafür in denselben Schritt (höchstens zwei Bahnteile, drei bei weniger als 29 Teilen, Treppen bis vier). Bis Stufe 4 gilt das für zwei gleich hohe Säulen unter einer Kurve. Ausnahme: Säulen aus verschiedenen Schritten bleiben lose. Regel für den Entwurf (`strecke.mjs`), wird von `bauen.mjs` nicht geprüft |
 | R14 | Säulen, die allein stehen, bekommen möglichst lange Steine statt 2x2 (2x4, sonst 2x3), wo Platz ist und bis Stufe 5 der Bestand reicht. Regel für den Entwurf (`stark` in `strecke.mjs`), wird von `bauen.mjs` nicht geprüft |
 | R15 | Mauer (`ebene`, ab Stufe 6): Alle Säulen eines Abschnitts sind eine zusammenhängende Mauer. Kleine Lücken werden gefüllt, die Fugen liegen in jeder Ebene anders. Eine Ebene wird in Abschnitte mit höchstens 10 Steinen geteilt, jeder Abschnitt ist ein Schritt, seine Steine hängen möglichst zusammen (in Ebene 1 immer). Die Kamera zeigt in allen Abschnitten die ganze Ebene. Eine Ebene unter 3 Steinen kommt zur vorigen. In Ebene 1 darf ein Stein bis zu 2 Noppen Abstand zu früheren Teilen haben (Ausnahme zu R9), der Abstand wird gelb angezeigt. Entworfen mit `ebenen` in `strecke.mjs` |
+| R16 | Berühren sich ab Stufe 5 Säulen im selben Schritt, liegen Steine quer über die Fugen: oben, ab 6 Steinen Höhe auch in der Mitte. Reichen die langen Steine im Set nicht (Stufe 5), bleibt es bei Säulen, zurzeit in `bahn-18` Schritt 17 und 18. Regel für den Entwurf (`querlagen` in `strecke.mjs`), wird von `bauen.mjs` nicht geprüft |
 
 Die Regeln prüfen Baubarkeit, sie beweisen nicht, dass die Murmel rollt. Das klärt der Realtest (D7).
 
@@ -370,6 +372,7 @@ S1 bis S5 laufen nur in der Testumgebung. In S2 wird eine Bahn real nachgebaut, 
 
 | Datum | Version | Änderung | Grund |
 |---|---|---|---|
+| 2026-12-28 | 0.78 | D44 und R16: Querlagen in `bahn-16` (1 Schritt), `bahn-19` (8 Schritte) und `bahn-20` (Trichter). Weg der Murmel und Schrittzahl unverändert | Hinweis vom Owner: Säulen unter dem Trichter verbinden |
 | 2026-12-28 | 0.77 | R15: Ebenen der `bahn-20` in Abschnitte mit höchstens 10 Steinen geteilt (48 Schritte). D43: Objekte drehen sich nicht mehr von allein | Hinweise vom Owner: zu viele Steine je Schritt, drehende Objekte sind für Kinder schwer zu verstehen |
 | 2026-12-28 | 0.76 | D42, R14 und R15: Gipfel der `bahn-20` als Mauer Ebene für Ebene (351 Teile, 24 Schritte), Blick von oben, neue Steine immer mit weißer Naht getrennt. Einzelne Säulen in `bahn-10`, `bahn-12` bis `bahn-16`, `bahn-18` und `bahn-19` mit längeren Steinen. Weg der Murmel überall unverändert | Vorschlag vom Owner: Säulen zusammen bauen wie beim Hausbau |
 | 2026-12-28 | 0.75 | R13 und D41: Säulen verzahnt in `bahn-13`, `bahn-15`, `bahn-18`, `bahn-19` und `bahn-20`, Schritte dafür neu aufgeteilt, Weg der Murmel unverändert | Realtest vom Owner: Türme ohne Verbindung wackeln |
@@ -947,7 +950,7 @@ Start auf 8 Steinen, Rampe, gelbe Wendekurve, Kreisel aus 3 blauen Wendekurven, 
 | 33 | 8x Stein 2x2 übereinander | (13, 24, 0) | 0° |
 | 34 | Endstück | (13, 24, 24) | 0° |
 
-## Anhang: Bahn 16 „Vierkreuz“ (Stufe 5, 120 Teile, Entwurf, noch nicht real getestet)
+## Anhang: Bahn 16 „Vierkreuz“ (Stufe 5, 119 Teile, Entwurf, noch nicht real getestet)
 
 Der Bau beginnt in der Ecke hinten rechts mit zwei langen Steinen am Rand, danach folgt das erste Ziel. Vier verschiedene Bahnen kreuzen sich in einem Feld aus vier Kreuzungen in der Mitte: blaue Wendekurven von links, Trichter von hinten, Schlängelbrücke von rechts, roter Kreisel von vorne. Zwei Ziele sind Endstücke, zwei sind Geraden mit Stopper, weil es nur 6 Endstücke gibt. In der Simulation kommen sich vier gleichzeitig gestartete Murmeln nie näher als 2,9 Noppen (Kugel 1,46). Entworfen mit `bahnen/bahnen-bauen.mjs`. Daten in `bahnen/bahn-16.json`, dort gilt im Zweifel der Stand.
 
@@ -1084,7 +1087,7 @@ Beide Starts liegen auf der 9. Steinlage. Blauer Turm: Rampe, Trichter, gelbe We
 | 21 | Roter Turm | 7x Stein 2x2, Rampe | (24, 12, 0) | 0° |
 | 22 | Roter Turm | 8x Stein 2x2, Endstück | (20, 12, 0) | 0° |
 
-## Anhang: Bahn 19 „Murmelschloss“ (Stufe 6, 429 Teile, Entwurf, noch nicht real getestet)
+## Anhang: Bahn 19 „Murmelschloss“ (Stufe 6, 434 Teile, Entwurf, noch nicht real getestet)
 
 Ein Weg aus Steinen führt aus der Ecke vorne links zum Schlossturm in der Mitte (6 Steine hoch, Ringe aus langen Steinen im Verband). Oben liegen vier Kreuzungen. Vier Türme mit Start auf Lage 7, 7, 8 und 11 speisen das Feld, jede Bahn läuft gegenüber durch einen Trichter zum Boden. Der Kreiselturm hat zwei gelbe und vier rote Wendekurven. Säulen ab 7 Steinen sind doppelt so dick, wo Platz ist. Entworfen mit `schloss` in `bahnen/strecke.mjs`, Suche in `entwurf-stufe6/`. Daten in `bahnen/bahn-19.json`, dort gilt im Zweifel der Stand.
 
@@ -1156,7 +1159,7 @@ Ein Weg aus Steinen führt aus der Ecke vorne links zum Schlossturm in der Mitte
 | 64 | Brückenturm: der Turm | 6x Stein 2x2, 6x Stein 2x4, Großer Bogen | (7, 21, 0) | 0° |
 | 65 | Brückenturm: der Turm | Rampe, 7x Stein 2x4, Endstück | (5, 25, 18) | 270° |
 
-## Anhang: Bahn 20 „Bergbahn“ (Stufe 6, 351 Teile, Entwurf 4, noch nicht real getestet)
+## Anhang: Bahn 20 „Bergbahn“ (Stufe 6, 353 Teile, Entwurf 4, noch nicht real getestet)
 
 Eine einzige lange Bahn, in der Simulation gut 22 s vom Start auf Lage 12 bis ins Ziel. Das Ziel liegt in der Ecke vorne rechts, davor ein langer gerader Auslauf. Zwei Treppen aus Platten halten die Murmel auf flachen Stücken in Bewegung. Entworfen mit `rennen` in `bahnen/strecke.mjs`, Suche in `entwurf-stufe6/`. Daten in `bahnen/bahn-20.json`, dort gilt im Zweifel der Stand.
 

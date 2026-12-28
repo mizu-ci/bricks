@@ -347,15 +347,14 @@
   {
    "area": "Bahn 4 von 4: Roter Kreisel",
    "title": "Gelbe Kurve mit zwei Säulen",
-   "hint": "Eine Öffnung kommt an die hohe Seite der Wendekurve.",
+   "hint": "Eine Öffnung kommt an die hohe Seite der Wendekurve. Einige Steine liegen quer über zwei Säulen, damit nichts wackelt.",
    "gruppe": true,
    "parts": [
     { "uid": "p107", "part": "brick-2x2", "pos": [8,22,0], "rot": 0 },
-    { "uid": "p108", "part": "brick-2x2", "pos": [8,22,3], "rot": 0 },
-    { "uid": "p109", "part": "brick-2x2", "pos": [8,22,6], "rot": 0 },
     { "uid": "p110", "part": "brick-2x2", "pos": [6,22,0], "rot": 0 },
+    { "uid": "p108", "part": "brick-2x2", "pos": [8,22,3], "rot": 0 },
     { "uid": "p111", "part": "brick-2x2", "pos": [6,22,3], "rot": 0 },
-    { "uid": "p112", "part": "brick-2x2", "pos": [6,22,6], "rot": 0 },
+    { "uid": "p123", "part": "brick-2x4", "pos": [6,22,6], "rot": 0 },
     { "uid": "p113", "part": "turn-a", "pos": [6,19,9], "rot": 270 }
    ]
   },

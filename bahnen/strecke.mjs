@@ -348,8 +348,39 @@ function stark(b) {
   const rest = einzeln(); if (rest.length) console.log(`${b.id}: ohne Verstärkung ${rest.map(S => `${S.l[0].part.slice(6)} Höhe ${S.h} bei ${S.l[0].pos.slice(0, 2)}`).join(' | ')}`);
   return b;
 }
+// Berühren sich Säulen in einem Schritt, liegen Steine quer über die Fugen (R16): oben, ab 6 Steinen Höhe auch in der Mitte. Jede Änderung muss die Prüfregeln bestehen
+function teileInseln(l) { // Nummer der zusammenhängenden Gruppe je Stein, nur über Noppen verbunden
+  const an = new Map(l.flatMap(a => block(a).map(f => [[...f, a.pos[2]].join(), a]))), nr = new Map(); let n = 0;
+  for (const s of l) if (!nr.has(s)) { const w = [s]; nr.set(s, n); while (w.length) { const a = w.pop(); for (const f of block(a)) for (const z of [-3, 3]) { const q = an.get([...f, a.pos[2] + z].join()); if (q && !nr.has(q)) { nr.set(q, n); w.push(q); } } } n++; }
+  return { nr, n, an };
+}
+function losePaare(l) { // Höhe, bis zu der sich zwei lose Gruppen berühren
+  const { nr, an } = teileInseln(l), p = new Map();
+  for (const a of l) for (const [x, y] of block(a)) for (const [u, v] of [[2, 0], [0, 2]]) { const q = an.get([x + u, y + v, a.pos[2]].join()); if (q && nr.get(q) !== nr.get(a)) { const k = [nr.get(a), nr.get(q)].sort().join(); p.set(k, Math.max(p.get(k) || 0, a.pos[2] / 3)); } }
+  return p;
+}
+function querlagen(b) {
+  let zufall = 11; const w = () => (zufall = zufall * 16807 % 2147483647) / 2147483647; let nr = Math.max(...b.steps.flatMap(s => s.parts).map(a => +a.uid.slice(1)));
+  const lang = l => l.filter(a => a.part === 'brick-2x4').length, vorrat = () => b.level > 5 ? 999 : T['brick-2x4'].q - lang(b.steps.flatMap(s => s.parts)), offen = [], gut = [];
+  const legen = (l, z, bis) => { // Lage z neu verlegen, so dass unterhalb von bis möglichst alles zusammenhängt
+    const lage = l.filter(a => a.pos[2] === z * 3), fest = l.filter(a => a.pos[2] !== z * 3), feld = lage.flatMap(block), da = new Set(feld.map(ort)), frei = vorrat() + lang(lage);
+    const paare = feld.flatMap(f => [[2, 0], [0, 2]].map(([x, y]) => [f, [f[0] + x, f[1] + y]])).filter(p => da.has(ort(p[1])));
+    const note = v => teileInseln([...fest, ...v].filter(a => a.pos[2] < bis * 3)).n * 100 + v.length; let best = { v: lage, n: note(lage) };
+    for (let t = 0; t < 600; t++) { const weg = new Set(), v = []; for (const [p, q] of paare.map(p => [w(), p]).sort((a, c) => a[0] - c[0]).map(a => a[1])) if (v.length < frei && !weg.has(ort(p)) && !weg.has(ort(q))) { weg.add(ort(p)); weg.add(ort(q)); v.push({ part: 'brick-2x4', pos: [...p, z * 3], rot: p[1] === q[1] ? 0 : 90 }); }
+      for (const f of feld) if (!weg.has(ort(f))) v.push({ part: 'brick-2x2', pos: [...f, z * 3], rot: 0 }); const n = note(v); if (n < best.n) best = { v, n }; }
+    return best.v === lage ? l : [...fest, ...best.v.map(a => ({ uid: lage.find(c => c.part === a.part && c.pos.join() === a.pos.join() && c.rot === a.rot)?.uid || `p${++nr}`, ...a }))];
+  };
+  b.steps.forEach((s, i) => {
+    if (s.ebene) return; let l = s.parts.filter(gross); const vor = losePaare(l); if (![...vor.values()].some(h => h > 1)) return;
+    for (const oben of [...new Set(vor.values())].filter(h => h > 1).sort((a, c) => c - a)) { l = legen(l, oben, 99); if (losePaare(l).size && oben > 2) l = legen(l, oben - 1, 99); if (oben > 4) l = legen(l, (oben + 1 >> 1) - 1, oben - 1); }
+    const parts = [...l, ...s.parts.filter(a => !gross(a))].sort((a, c) => a.pos[2] - c.pos[2]), neu = { ...b, steps: b.steps.map((q, k) => k === i ? { ...q, parts, hint: /quer/.test(q.hint) ? q.hint : `${q.hint} Einige Steine liegen quer über zwei Säulen, damit nichts wackelt.` } : q) }, err = check(neu).err, rest = losePaare(l).size;
+    if (err.length || rest >= vor.size) offen.push(`${i + 1} (${err[0] || 'kein langer Stein frei'})`); else { b = neu; gut.push(`${i + 1}${rest ? ` noch ${rest} lose` : ''}`); }
+  });
+  if (gut.length || offen.length) console.log(`${b.id}: Querlagen in Schritt ${gut.join(', ') || 'keinem'}${offen.length ? `, nicht möglich in ${offen.join(', ')}` : ''}`);
+  return b;
+}
 function save(b) {
-  b = b.level > 4 ? fertig(b) : quer(b); if (b.id === 'bahn-20') b = ebenen(b, 'Auf dem Gipfel'); b = stark(b);
+  b = b.level > 4 ? fertig(b) : quer(b); if (b.id === 'bahn-20') b = ebenen(b, 'Auf dem Gipfel'); b = querlagen(stark(b));
   const t = JSON.stringify(b, null, 1).replace(/\{\s+"uid": ("p\d+"),\s+"part": ("[^"]+"),\s+"pos": \[\s+(\d+),\s+(\d+),\s+(\d+)\s+\],\s+"rot": (\d+)\s+\}/g, '{ "uid": $1, "part": $2, "pos": [$3,$4,$5], "rot": $6 }');
   writeFileSync(new URL(`${b.id}.json`, import.meta.url), t + '\n');
 }
