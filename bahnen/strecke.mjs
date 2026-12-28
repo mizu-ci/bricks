@@ -678,12 +678,15 @@ export function achterbahn(spec) {
   for (const s of p.steps) for (const a of s.parts) a.pos = [a.pos[0] + weg[0], a.pos[1] + weg[1], a.pos[2]];
   const alle = p.steps.flatMap(s => s.parts), bahn = alle.filter(a => !/^brick/.test(a.part)), steps = [], [gx, gy] = bahn[0].pos;
   let nr = Math.max(...alle.map(a => +a.uid.slice(1))), k = 0; const stein = ([part, x, y, z = 0, rot = 0]) => ({ uid: `p${++nr}`, part: `brick-${part}`, pos: [x, y, z * 3], rot });
-  for (const [title, hint, l, n] of spec.stuecke) steps.push({ area: spec.namen[0], title, hint, [l.length ? 'gruppe' : 'satz']: true, parts: [...l.map(([t, x, y, ...q]) => stein([t, gx + x, gy + y, ...q])), ...bahn.slice(k, k += n)] });
+  for (const [title, hint, l, n] of spec.stuecke) steps.push({ area: spec.namen[0], title, hint, [l.length > 1 ? 'gruppe' : 'satz']: true, parts: [...l.map(([t, x, y, ...q]) => stein([t, gx + x, gy + y, ...q])), ...bahn.slice(k, k += n)] });
   // Turm: alle Säulen ab der ersten erhöhten Rampe, in 2x2-Felder zerlegt
-  const oben = new Set(bahn.slice(k)), ab = p.steps.findIndex(s => s.parts.some(a => oben.has(a))), von = p.steps.slice(0, ab).findLastIndex(s => s.parts.some(a => !/^brick/.test(a.part))) + 1, gitter = p.steps.find(s => s.title === 'Gitter').parts.filter(a => a.part === 'brick-2x4');
+  const oben = new Set(bahn.slice(k)), ab = p.steps.findIndex(s => s.parts.some(a => oben.has(a))), von = p.steps.slice(0, ab).findLastIndex(s => s.parts.some(a => !/^brick/.test(a.part))) + 1, gitter = p.steps.find(s => s.title === 'Gitter').parts.filter(a => a.part === 'brick-2x4').map(a => ({ part: a.part, pos: a.pos, rot: a.rot }));
+  // Tunnel hinter dem Schacht: spec.tunnel = Höhe des Dachs je 2 Noppen. Dachsteine stecken abwechselnd hinten und vorne, vorne bleiben dazwischen Fenster, 1 Stein hoch
+  const [fx, fy] = bahn.find(a => a.part === 'funnel').pos, wand = []; (spec.tunnel || []).forEach((h, i) => { const x = fx + 6 + 2 * i, hinten = i % 2 === 0; gitter.push({ part: 'brick-2x4', pos: [x, fy + (hinten ? 0 : 2), h * 3], rot: 90 }); wand.push([x, fy, hinten ? h : h + 1], [x, fy + 4, hinten ? h - 1 : h]); });
   const zu = new Set(gitter.flatMap(a => block(a).map(f => [...f, a.pos[2]].join()))), felder = new Map();
   for (const a of p.steps.slice(von).flatMap(s => s.parts).filter(gross)) for (const f of block(a)) { const q = [...f, a.pos[2]]; if (!zu.has(q.join())) felder.set(q.join(), q); }
   for (const [x, y, h] of spec.dazu || []) for (let z = 0; z < h; z++) felder.set([gx + x, gy + y, z * 3].join(), [gx + x, gy + y, z * 3]);
+  for (const [x, y, h] of wand) for (let z = 0; z < h; z++) if (!zu.has([x, y, z * 3].join())) felder.set([x, y, z * 3].join(), [x, y, z * 3]);
   const turm = { area: spec.namen[1], title: 'Turm', hint: '', satz: true, parts: [...felder.values()].map(([x, y, z]) => stein(['2x2', x, y, z / 3])) }, b = { ...p, level: 6, huegel: true, place: spec.place, steps: [...steps, turm] };
   const neu = [...verteilen(b, 999, steps.length)]; nr = Math.max(...neu.map(a => +a.uid.slice(1))); neu.push(...gitter.map(a => ({ ...a, uid: `p${++nr}` })));
   turm.parts.push(...gitter, ...oben);

@@ -67,17 +67,18 @@ rennen({
   bahnen: [{ name: 'Bergbahn', weg: 'R al ar S p S p S p S ar S R S yr R tl ar yl ar S S ar F- yl tr tr S p S p S p S al S S S S S S S S S S S', dreh: 0, ort: [0, 0] }],
   spots: ['Treppe oben', 'Treppe unten', 'Trichter', 'Blauer Kreisel', 'Im Tunnel', 'Säule wackelt', 'Herausgesprungen'],
 });
-// Drei Rampen Anlauf, zwei Hügel mit je einem Stein: höhere Hügel, mehr Anlauf oder ein flaches Stück im Tal schaffen springende Murmeln nicht sicher (flug in bauen.mjs)
+// Drei Rampen Anlauf, zwei Hügel mit je einem Stein, dazwischen zwei Rampen hinunter: ein Hügel mit zwei Steinen oder mehr Anlauf schaffen springende Murmeln nicht sicher (flug in bauen.mjs)
 achterbahn({
-  id: 'bahn-21', name: 'Fallturm', tags: ['Freier Fall', 'Hügel', 'Kreisel', 'Trichter', 'Wenden'], note, dir: N, rim: 13, namen: ['Achterbahn', 'Fallturm'],
-  weg: 'R yl S S S yr tl tl tl F+2 R R H S ar ar R H S al al R S S S S S G',
-  place: 'Nehmt die große Bauplatte (32x32) und fangt genau in der Ecke an. Die weiße Linie zeigt, wie viel Platz die fertige Bahn braucht. Drückt die Rampen am Hügel besonders gut fest: Schon eine kleine Kante bremst die Murmel.',
+  id: 'bahn-21', name: 'Fallturm', rev: 2, tags: ['Freier Fall', 'Hügel', 'Tunnel', 'Kreisel', 'Trichter', 'Wenden'], note, dir: N, rim: 18, namen: ['Achterbahn', 'Fallturm'],
+  weg: 'R yl S S S yr tl tl tl F+6 S R R H S ar ar R R H al al R S S S S S G',
+  place: 'Nehmt die große Bauplatte (32x32) und fangt genau in der Ecke an. Die weiße Linie zeigt, wie viel Platz die fertige Bahn braucht. Ihr braucht mehr normale Steine als in einem Set, schaut vorher in die Teileliste. Nehmt für den Turm möglichst lange Steine, sie halten alles zusammen. Drückt die Rampen am Hügel besonders gut fest: Schon eine kleine Kante bremst die Murmel.',
   stuecke: [
     ['Das Ziel und der Weg dahin', 'Damit geht es los. Ganz in die Ecke vorne rechts. Dann der Reihe nach weiter, wie im Bild.', [], 7],
-    ['Hohe Kurve mit Steinen', 'An die hohe Seite der Rampe.', [['2x2', -16, 0], ['2x4', -18, -4, 0, 90], ['2x4', -16, -6]], 3],
-    ['Der zweite Hügel', 'An die Gerade. Erst hoch, dann wieder runter.', [], 2],
-    ['Hohe Kurve mit Steinen', 'An die hohe Seite der Rampe.', [['2x2', -4, -6], ['2x4', -2, -10, 0, 90], ['2x4', -6, -12]], 3],
-    ['Der erste Hügel', 'An die Gerade. Ihr könnt schon testen: Eine Murmel vom Hügel rollen lassen.', [], 2]],
-  dazu: [[-8, -18, 11]],
-  spots: ['Im roten Kreisel', 'Im Trichter', 'Im freien Fall', 'Am ersten Hügel', 'Am zweiten Hügel', 'In der Kurve', 'Turm wackelt', 'Herausgesprungen'],
+    ['Kurve mit Steinen', 'An die hohe Seite der Rampe.', [['2x2', -16, 0], ['2x4', -18, -4, 0, 90], ['2x2', -16, -6]], 2],
+    ['Der zweite Hügel', 'An die Kurve. Erst hoch, dann wieder runter.', [], 2],
+    ['Rampe mit Stein', 'Die tiefe Seite kommt an die Rampe.', [['2x4', -6, -6]], 1],
+    ['Hohe Kurve mit Steinen', 'An die hohe Seite der Rampe.', [['2x2', -2, -6], ['2x2', -2, -6, 1], ['2x4', 0, -10, 0, 90], ['2x4', 0, -10, 1, 90], ['2x4', -4, -12], ['2x4', -4, -12, 1]], 3],
+    ['Der erste Hügel', 'An die Gerade. Ihr könnt schon testen: Eine Murmel von ganz oben rollen lassen.', [['2x4', -8, -12]], 1]],
+  dazu: [[-8, -18, 15]], tunnel: [5, 5, 5, 4, 4],
+  spots: ['Im roten Kreisel', 'Im Trichter', 'Im freien Fall', 'Im Tunnel', 'Am ersten Hügel', 'Am zweiten Hügel', 'In der Kurve', 'Turm wackelt', 'Herausgesprungen'],
 });

@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, cpSync } from 'nod
 import { fileURLToPath } from 'node:url';
 const dir = fileURLToPath(new URL('.', import.meta.url)), read = f => readFileSync(dir + f, 'utf8');
 const kern = read('kern.js');
-const { T, LINE, foot, turnXY, route, track, launch, step, crash, GAP, H, ways } = new Function(kern + ';return{T,LINE,foot,turnXY,route,track,launch,step,crash,GAP,H,ways}')();
+const { T, LINE, foot, turnXY, route, track, launch, step, crash, GAP, BR, H, ways } = new Function(kern + ';return{T,LINE,foot,turnXY,route,track,launch,step,crash,GAP,BR,H,ways}')();
 
 for (const k in LINE) { const f = LINE[k]; let l; LINE[k] = () => (l ??= f()).map(p => [...p]); } // Mittellinien nur einmal berechnen
 const cells = (a, [x, y, w, d]) => { // gedrehtes Feld als Noppenliste
@@ -96,28 +96,39 @@ export function check(b) {
   // R18: Freier Fall. Fällt die Murmel tiefer als 2 Steine unter die Füße des Trichters, ist der Schacht zu, Lücken sind höchstens 1 Stein hoch. Nur vorne ist über der Rampe Platz für die Murmel
   for (const r of rs) for (const f of r.used.filter(a => a.part === 'funnel')) {
     const u = r.used[r.used.indexOf(f) + 1], [x, y] = turnXY(f, 3, 3).map(Math.round), fuss = f.pos[2] / 3, rand = u ? u.pos[2] / 3 + T[u.part].h : fuss; if (fuss - rand <= 2) continue;
-    if (fuss - rand > 4) fail('R18', last, 'die Murmel fällt zu tief');
+    if (fuss - rand > 8) fail('R18', last, 'die Murmel fällt zu tief');
     const zu = (a, z) => a.every(c => (uber.get(c.join()) || []).some(o => o.z <= z && o.z + o.h > z)), offen = [[-2, 0], [1, 0], [0, -2], [0, 1]].map(([i, j]) => { const c = [0, 1].map(k => i ? [x + i, y - 1 + k] : [x - 1 + k, y + j]); let n = 0, m = 0; for (let z = rand - 1; z < fuss; z++) m = Math.max(m, n = zu(c, z) ? 0 : n + 1); return m; }).sort((p, q) => q - p);
     if (offen[0] > 2 || offen[1] > 1) fail('R18', last, 'der Schacht ist nicht dicht');
   }
   // R6: Hügel nur mit genug Schwung, auch für leichte Murmeln, die abheben und springen
-  if (b.huegel && rs.every(r => r.ok)) for (const r of rs) { const q = flug(r); if (q.an < .95 || q.hoch > .75) fail('R6', last, `über die Hügel kommen nur ${Math.round(q.an * 100)} % der Murmeln, Sprung ${q.hoch.toFixed(2)} Noppen`); }
+  if (b.huegel && rs.every(r => r.ok)) for (const r of rs) {
+    const dach = (x, y, z) => Math.min(99, ...(uber.get([Math.floor(x + 1e-6), Math.floor(y + 1e-6)].join()) || []).filter(o => o.z > z / H + .5 && !r.used.includes(o.a)).map(o => o.z)) * H, [m, s] = flug(r, dach);
+    if (m.an < .98 || m.gut < .98 || s.an < .85 || s.gut < .7) fail('R6', last, `über die Hügel kommen ${JSON.stringify([m, s])}`);
+  }
   const span = [, [10, 20], [21, 40], [36, 60], [61, 100], [81, 150], [151, 450]][b.level];
   if (parts.length < span[0] || parts.length > span[1]) fail('R8', last, `${parts.length} Teile passen nicht zu Stufe ${b.level}`);
   return { err, parts, rs };
 }
-// Längsschnitt ab der letzten Landung: Rollen, Abheben an Kuppen, Aufprall. Viele Murmeln mit verschiedener Reibung, Sprungkraft und Startgeschwindigkeit
-export function flug(r) {
-  const von = r.pts.findLastIndex(p => p[4]), l = r.pts.slice(Math.max(0, von)), dx = .02, z = []; let s = 0;
-  for (let i = 1; i < l.length; i++) { const d = Math.hypot(l[i][0] - l[i - 1][0], l[i][1] - l[i - 1][1]); if (d < 1e-9) continue; while (z.length * dx <= s + d) z.push(l[i - 1][2] + (l[i][2] - l[i - 1][2]) * (z.length * dx - s) / d); s += d; }
-  const n = z.length - 1, hoehe = x => { const i = Math.min(n - 1, Math.max(0, Math.floor(x / dx))), f = x / dx - i; return z[i] * (1 - f) + z[i + 1] * f; }, sl = x => (hoehe(x + .16) - hoehe(x - .16)) / .32, kr = x => (sl(x + .06) - sl(x - .06)) / .12;
-  const lauf = (mu, e, v) => { let x = .02, y, vx, vy, luft = false, hoch = 0; const dt = .004; // Schwerkraft 1, Längen in Noppen
-    for (let t = 0; t < 300; t += dt) { if (x > n * dx - 1.5) return { an: true, hoch }; const a = sl(x), c = 1 / Math.hypot(1, a);
-      if (!luft) { const druck = c + v * v * kr(x) * c ** 3; if (druck < 0) { luft = true; vx = v * c; vy = v * a * c; y = hoehe(x); continue; } v += (-5 / 7 * a * c - 5 / 7 * mu * druck) * dt; x += v * c * dt; if (v <= 0) return { an: false, x, hoch }; }
-      else { vy -= dt; x += vx * dt; y += vy * dt; if (x < 0) return { an: false, x, hoch }; hoch = Math.max(hoch, y - hoehe(x)); if (y <= hoehe(x)) { const a = sl(x), c = 1 / Math.hypot(1, a), w = -e * (vy * c - vx * a * c), q = vx * c + vy * a * c; y = hoehe(x); if (w < .12) { luft = false; v = q; } else { vx = q * c - w * a * c; vy = q * a * c + w * c; } } } }
+// Längsschnitt vom Loch im Trichter bis ins Ziel: Fall, Abprallen im Schacht und unter dem Dach (dach: Unterkante über einer Stelle), Rollen, Drall, Abheben an Kuppen
+// Zwei Gruppen von Murmeln: normale und stark springende. an = im Ziel, gut = dabei nie höher als 0,7 Noppen über der offenen Rinne
+export function flug(r, dach) {
+  const von = r.pts.findLastIndex(p => p[4]), l = r.pts.slice(von), dx = .02, z = [], o = []; let s = 0;
+  for (let i = 1; i < l.length; i++) { const d = Math.hypot(l[i][0] - l[i - 1][0], l[i][1] - l[i - 1][1]); if (d < 1e-9) continue; while (z.length * dx <= s + d) { const f = (z.length * dx - s) / d, m = [0, 1, 2].map(k => l[i - 1][k] + (l[i][k] - l[i - 1][k]) * f); z.push(m[2]); o.push(dach(...m) - BR + GAP); } s += d; }
+  // x = 0 ist die Mitte des Schachts, er reicht 1 Noppe weit, dahinter liegt die Rampe unter dem Gitter
+  const n = z.length - 1, hoehe = x => { if (x < 0) return z[0] - x * .25; /* auch hinter der Mitte ist die Rampe schräg */ const i = Math.min(n - 1, Math.floor(x / dx)), f = x / dx - i; return z[i] * (1 - f) + z[i + 1] * f; }, oben = x => x < 1 ? 1e3 : o[Math.min(n, Math.floor(x / dx))];
+  const sl = x => (hoehe(x + .16) - hoehe(x - .16)) / .32, kr = x => (sl(x + .06) - sl(x - .06)) / .12, fall = r.pts[von - 39][2], tunnel = (() => { let x = 1; while (oben(x) < 500 && x < n * dx) x += .1; return x + BR; })(), wand = 1 - BR;
+  const lauf = (mu, e, v0, x0) => { let x = x0, y = fall, vx = v0, vy = 0, v = 0, w = 0, luft = true, hoch = 0; const dt = .003; // Schwerkraft 1, Längen in Noppen
+    for (let t = 0; t < 300; t += dt) {
+      if (x > n * dx - 1.5) return { an: true, hoch };
+      if (!luft) { const a = sl(x), c = 1 / Math.hypot(1, a), druck = c + v * v * kr(x) * c ** 3; if (druck < 0) { luft = true; w = v; vx = v * c; vy = v * a * c; y = hoehe(x); continue; }
+        v += (-5 / 7 * a * c - 5 / 7 * mu * druck) * dt; x += v * c * dt; y = hoehe(x); if (v <= 0 && x > .5 && Math.abs(a) < .02 && Math.abs(v) < .02) break; if (v < 0 && x < -wand) { x = -wand; v = -v * e; } continue; }
+      vy -= dt; const u = x + vx * dt; y += vy * dt;
+      if (u < -wand) { x = -wand; vx = Math.abs(vx) * e; } else if (u > wand && u < 1 && y > oben(1) + BR) { x = wand; vx = -Math.abs(vx) * e; } else if (vx > 0 && u < tunnel && y > oben(u + BR) + BR && y <= oben(x + .6) + BR) vx = -vx * e; else x = u;
+      if (x >= 1 && y > oben(x) && vy > 0) { vy = -vy * e; y = oben(x); } if (x > tunnel) hoch = Math.max(hoch, y - hoehe(x));
+      if (y <= hoehe(x)) { const a = sl(x), c = 1 / Math.hypot(1, a), k = -e * (vy * c - vx * a * c), q = (5 * (vx * c + vy * a * c) + 2 * w) / 7; w = q; y = hoehe(x); if (k < .12) { luft = false; v = q; } else { vx = q * c - k * a * c; vy = q * a * c + k * c; } } }
     return { an: false, x, hoch }; };
-  const alle = []; for (const mu of [.02, .03, .04]) for (const e of [.3, .45, .6, .7]) for (const v of [.3, .6, .9, 1.2, 1.5]) alle.push(lauf(mu, e, v));
-  return { an: alle.filter(q => q.an).length / alle.length, hoch: Math.max(...alle.map(q => q.hoch)), alle };
+  let sd = 11; const w = () => (sd = sd * 16807 % 2147483647) / 2147483647;
+  return [[.25, .5], [.5, .75]].map(([a, b]) => { const l = Array.from({ length: 150 }, () => lauf(.015 + w() * .03, a + w() * (b - a), w() - .5, w() * .4 - .2)); return { an: l.filter(q => q.an).length / 150, gut: l.filter(q => q.an && q.hoch < .7).length / 150, wo: l.filter(q => !q.an).map(q => Math.round(q.x)).sort((a, b) => a - b) }; });
 }
 export function simulate(r, knall) { // nur für die Animation, ersetzt keinen Realtest
   const k = track(r.pts.map(([x, y, z, k, l]) => [x, y, z - GAP, k, l])), q = launch(); if (knall) crash(k); let t = 0, vmin = 99, vmax = 0, da = false;

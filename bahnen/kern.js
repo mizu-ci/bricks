@@ -71,9 +71,9 @@ function route(parts,start,goal,dir){
  let c=L.find(e=>e.a.uid===start),l=c&&c.l;
  while(c){used.push(c.a);pts.push(...l);if(c.a.uid===goal)return{used,pts,ok:true};
   const e=l[l.length-1];L.splice(L.indexOf(c),1);const from=c.a;c=null;
-  if(from.part==='funnel'){ // Fall durch das Loch: unter den Füßen muss eine Rinne mit Gefälle liegen, 1 bis 2 Steine tiefer, beim freien Fall bis 6 (R18)
+  if(from.part==='funnel'){ // Fall durch das Loch: unter den Füßen muss eine Rinne mit Gefälle liegen, 1 bis 2 Steine tiefer, beim freien Fall bis 9 (R18)
    for(const n of L){const i=n.l.findIndex(p=>Math.hypot(p[0]-e[0],p[1]-e[1])<.011),f=from.pos[2]/3*H;if(i<0)continue;const z=n.l[i][2],a=n.l[0][2],b=n.l[n.l.length-1][2];
-    if(z<=f-H+1e-6&&z>=f-6*H-1e-6&&Math.abs(a-b)>1e-6){c=n;l=a>b?n.l.slice(i):n.l.slice(0,i+1).reverse();
+    if(z<=f-H+1e-6&&z>=f-9*H-1e-6&&Math.abs(a-b)>1e-6){c=n;l=a>b?n.l.slice(i):n.l.slice(0,i+1).reverse();
      for(let k=1;k<40;k++)pts.push([e[0],e[1],e[2]+(z-e[2])*k/40,1]);l[0]=[...l[0].slice(0,4),true];break}}
    continue}
   for(const n of L){if(same(n.l[0],e)){c=n;l=n.l}else if(same(n.l[n.l.length-1],e)){c=n;l=[...n.l].reverse()}if(c)break}
