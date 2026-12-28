@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Entwurf |
 | **Owner** | Mizu |
-| **Version** | 0.73 |
+| **Version** | 0.74 |
 | **Referenzen** | Foto der Teileliste aus dem Anleitungsheft (504er-Set) |
 
 > Mit **[Annahme]** markierte Punkte sind Vorschläge und noch nicht bestätigt.
@@ -82,6 +82,7 @@ Als Elternteil möchte ich vorab sehen, welche Teile nötig sind, damit ich wei�
 | D37 | Seite `hinweise.html` mit Murmel-Warnung, Herstellerhinweis, Datenschutz und Lizenzen, verlinkt auf dem Startbildschirm. Kein Impressum | Privates Projekt ohne Werbung, Owner trägt das Restrisiko | Impressum mit Name und Anschrift |
 | D38 | Die App heißt „Murmelbricks“. Repo und Adresse bleiben `bricks` | Wunsch vom Owner, in kurzer Websuche kein gleichnamiges Produkt gefunden, Markenregister nicht geprüft | Murmelix, Murmelbau, Rollimurmel, Murmelkurve |
 | D39 | Der Startbildschirm zeigt die Bahnen nach Stufe 1 bis 6, innerhalb einer Stufe nach Teilezahl, kleine zuerst | Wunsch vom Owner, vom Leichten zum Schweren | Reihenfolge nach Nummer |
+| D40 | Jeder Schritt zeigt nur Titel und Teilebox (D33 gilt jetzt für alle Schritte), beim Einbauen Titel und Bild des Objekts. Die Erklärungen, auch die Hinweise für Eltern zum Bauplatz, öffnen sich über den runden Knopf „?“. Beim nächsten Schritt sind sie wieder zu | Zu viel Text, Kinder können nicht lesen | Text kürzen, Text immer zeigen |
 
 ## 5. Struktur
 
@@ -363,6 +364,7 @@ S1 bis S5 laufen nur in der Testumgebung. In S2 wird eine Bahn real nachgebaut, 
 
 | Datum | Version | Änderung | Grund |
 |---|---|---|---|
+| 2026-12-28 | 0.74 | D40: Schritte ohne Text, Erklärungen hinter dem Knopf „?“, Teilebox in allen Schritten | Rückmeldung vom Owner: viel zu viel Text |
 | 2026-12-27 | 0.73 | D39: Bahnen auf dem Startbildschirm nach Stufe und Teilezahl sortiert | Wunsch vom Owner |
 | 2026-12-27 | 0.72 | `bahn-13` heißt „Kreiselbrücke“ statt „Blau und Rot“ | Rückmeldung vom Owner: Name passte nicht mehr zur Bahn |
 | 2026-12-27 | 0.71 | D38: Name „Murmelbricks“, F6 beantwortet | Entscheidung vom Owner |
