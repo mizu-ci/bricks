@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Entwurf |
 | **Owner** | Mizu |
-| **Version** | 0.74 |
+| **Version** | 0.75 |
 | **Referenzen** | Foto der Teileliste aus dem Anleitungsheft (504er-Set) |
 
 > Mit **[Annahme]** markierte Punkte sind Vorschläge und noch nicht bestätigt.
@@ -83,6 +83,7 @@ Als Elternteil möchte ich vorab sehen, welche Teile nötig sind, damit ich wei�
 | D38 | Die App heißt „Murmelbricks“. Repo und Adresse bleiben `bricks` | Wunsch vom Owner, in kurzer Websuche kein gleichnamiges Produkt gefunden, Markenregister nicht geprüft | Murmelix, Murmelbau, Rollimurmel, Murmelkurve |
 | D39 | Der Startbildschirm zeigt die Bahnen nach Stufe 1 bis 6, innerhalb einer Stufe nach Teilezahl, kleine zuerst | Wunsch vom Owner, vom Leichten zum Schweren | Reihenfolge nach Nummer |
 | D40 | Jeder Schritt zeigt nur Titel und Teilebox (D33 gilt jetzt für alle Schritte), beim Einbauen Titel und Bild des Objekts. Die Erklärungen, auch die Hinweise für Eltern zum Bauplatz, öffnen sich über den runden Knopf „?“. Beim nächsten Schritt sind sie wieder zu | Zu viel Text, Kinder können nicht lesen | Text kürzen, Text immer zeigen |
+| D41 | Nebeneinander stehende Säulen werden verzahnt (R13) | Realtest vom Owner an der Bergbahn: Türme ohne Verbindung wackeln | Jede Lage im Wechsel verlegen: stabiler, aber zu unübersichtlich für Kinder |
 
 ## 5. Struktur
 
@@ -219,6 +220,7 @@ Alle Felder sind Pflicht, Listen dürfen leer sein. `role` ist `in`, `out` oder 
 | R10 | Große Steine zuerst: Ergeben zwei benachbarte Steine zusammen genau einen größeren, wird der größere verwendet, solange der Bestand reicht. Reihen wie 2er, 4er, 2er sind nur erlaubt, wenn sonst Fugen übereinanderliegen oder die langen Steine ausgehen (nur die Zweierregel prüft `bauen.mjs`, den Rest der Entwurf). Gilt nicht für Bahnen mit `bridge: true`, dort stehen Säulen einzeln |
 | R11 | Über jeder Rinne ist mindestens 1 Stein Höhe frei, auch wenn die Bahn unter sich selbst durchläuft. Gleiche blaue oder rote Wendekurven dürfen direkt übereinander stecken (Kreisel, vom Owner bestätigt), eine Runde ist 2 Steine hoch |
 | R12 | An die Murmel im Ziel kommt eine Hand heran: Über dem Ziel liegt kein Teil, und auf einer Seite sind 4x4 Noppen frei von Teilen, die mehr als 2 Steine höher reichen. Gilt nicht für Bahnen mit `crash` |
+| R13 | Säulen ab 4 Steinen, die sich berühren, werden möglichst verzahnt: Oben liegt eine Lage langer Steine quer über beide, ab 9 Steinen auch eine in der Mitte (nicht bei Schritten ab 40 Teilen, sonst wird das Bild zu voll). Ab Stufe 5 kommen solche Säulen dafür in denselben Schritt (höchstens zwei Bahnteile, drei bei weniger als 29 Teilen, Treppen bis vier). Bis Stufe 4 gilt das für zwei gleich hohe Säulen unter einer Kurve. Ausnahme: Säulen aus verschiedenen Schritten bleiben lose. Regel für den Entwurf (`strecke.mjs`), wird von `bauen.mjs` nicht geprüft |
 
 Die Regeln prüfen Baubarkeit, sie beweisen nicht, dass die Murmel rollt. Das klärt der Realtest (D7).
 
@@ -364,6 +366,7 @@ S1 bis S5 laufen nur in der Testumgebung. In S2 wird eine Bahn real nachgebaut, 
 
 | Datum | Version | Änderung | Grund |
 |---|---|---|---|
+| 2026-12-28 | 0.75 | R13 und D41: Säulen verzahnt in `bahn-13`, `bahn-15`, `bahn-18`, `bahn-19` und `bahn-20`, Schritte dafür neu aufgeteilt, Weg der Murmel unverändert | Realtest vom Owner: Türme ohne Verbindung wackeln |
 | 2026-12-28 | 0.74 | D40: Schritte ohne Text, Erklärungen hinter dem Knopf „?“, Teilebox in allen Schritten | Rückmeldung vom Owner: viel zu viel Text |
 | 2026-12-27 | 0.73 | D39: Bahnen auf dem Startbildschirm nach Stufe und Teilezahl sortiert | Wunsch vom Owner |
 | 2026-12-27 | 0.72 | `bahn-13` heißt „Kreiselbrücke“ statt „Blau und Rot“ | Rückmeldung vom Owner: Name passte nicht mehr zur Bahn |

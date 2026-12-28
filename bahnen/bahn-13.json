@@ -186,27 +186,32 @@
    ]
   },
   {
-   "title": "Säule aus sechs kleinen Steinen",
+   "title": "Säule aus fünf kleinen Steinen",
    "hint": "Steckt sie aufeinander. Neben die hohe Seite der Wendekurve.",
    "parts": [
     { "uid": "p37", "part": "brick-2x2", "pos": [11,16,0], "rot": 0 },
     { "uid": "p38", "part": "brick-2x2", "pos": [11,16,3], "rot": 0 },
     { "uid": "p39", "part": "brick-2x2", "pos": [11,16,6], "rot": 0 },
     { "uid": "p40", "part": "brick-2x2", "pos": [11,16,9], "rot": 0 },
-    { "uid": "p41", "part": "brick-2x2", "pos": [11,16,12], "rot": 0 },
-    { "uid": "p42", "part": "brick-2x2", "pos": [11,16,15], "rot": 0 }
+    { "uid": "p41", "part": "brick-2x2", "pos": [11,16,12], "rot": 0 }
    ]
   },
   {
-   "title": "Säule aus sechs kleinen Steinen",
+   "title": "Säule aus fünf kleinen Steinen",
    "hint": "Steckt sie aufeinander. Direkt daneben, genauso hoch.",
    "parts": [
     { "uid": "p43", "part": "brick-2x2", "pos": [11,18,0], "rot": 0 },
     { "uid": "p44", "part": "brick-2x2", "pos": [11,18,3], "rot": 0 },
     { "uid": "p45", "part": "brick-2x2", "pos": [11,18,6], "rot": 0 },
     { "uid": "p46", "part": "brick-2x2", "pos": [11,18,9], "rot": 0 },
-    { "uid": "p47", "part": "brick-2x2", "pos": [11,18,12], "rot": 0 },
-    { "uid": "p48", "part": "brick-2x2", "pos": [11,18,15], "rot": 0 }
+    { "uid": "p47", "part": "brick-2x2", "pos": [11,18,12], "rot": 0 }
+   ]
+  },
+  {
+   "title": "Ein langer Stein",
+   "hint": "Quer über beide Säulen. Er hält sie zusammen.",
+   "parts": [
+    { "uid": "p42", "part": "brick-2x4", "pos": [11,16,15], "rot": 90 }
    ]
   },
   {
@@ -268,5 +273,39 @@
   "Im roten Kreisel",
   "Herausgesprungen"
  ],
- "realTest": null
+ "realTest": null,
+ "umzug": [
+  [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   27,
+   28,
+   29,
+   30,
+   31
+  ]
+ ]
 }

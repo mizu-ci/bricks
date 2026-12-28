@@ -175,10 +175,11 @@ export function buendeln(b) {
   const st = b.steps, out = [], neu = [], stein = a => /^(brick|plate)/.test(a.part), nurStein = s => s.parts.every(stein), bahn = s => s.parts.filter(a => !stein(a)), wort2 = n => zahl(n).toLowerCase();
   const weg = s => nurStein(s) && s.parts.every(a => a.pos[2] === 0) && /^(Direkt daran|Ein Wegstein|Flach auf die Platte: nach|Damit geht es los\. Ganz in die Ecke)/.test(s.hint);
   const boden = s => !s.gruppe && s.parts.every(a => !stein(a) && a.pos[2] === 0 && a.part !== 'track-cross'), dran = s => /^(An |Die tiefe Seite kommt an)/.test(s.hint);
-  const gerade = s => s.gruppe && bahn(s).length === 1 && bahn(s)[0].part === 'track-straight', saeule = s => nurStein(s) && !s.gruppe && !weg(s) && s.title !== 'Stopper' && !/Turm$|turm$/.test(s.area || '');
+  const gerade = s => s.gruppe && !s.fest && bahn(s).length === 1 && bahn(s)[0].part === 'track-straight', saeule = s => !s.fest && nurStein(s) && !s.gruppe && !weg(s) && s.title !== 'Stopper' && !/Turm$|turm$/.test(s.area || '');
   const teile = l => l.reduce((n, s) => n + s.parts.length, 0), folge = (i, ok, max, menge) => { let e = i + 1; while (e < st.length && e - i < max && st[e].area === st[i].area && ok(st[e]) && teile(st.slice(i, e + 1)) <= menge) e++; return e; };
   for (let i = 0; i < st.length;) {
     const s = st[i], t = st[i + 1]; let e = i + 1, m = null;
+    if (s.fest) { neu.push(out.length + 1); out.push(s); i++; continue; }
     if (weg(s)) { e = folge(i, x => weg(x) && /^Direkt daran/.test(x.hint), 6, 6); const l = st.slice(i, e), r = l.flatMap(x => x.hint.match(/nach \w+/g) || []).filter((x, k, q) => x !== q[k - 1]).join(', dann '), los = /Ganz in die Ecke/.test(s.hint);
       m = { title: `${zahl(teile(l))} Wegsteine`, hint: los ? `${s.hint} Von dort weiter: ${r}.` : /Wegstein|Sie zeigen/.test(s.hint) ? `Flach auf die Platte: ${r}. Sie zeigen, wo das Ziel hinkommt.` : `Direkt daran: ${r}.` }; }
     else if (boden(s)) { e = folge(i, x => boden(x) && dran(x), 5, 18); m = { title: s.title === 'Das Ziel' ? 'Das Ziel und der Weg dahin' : 'Ein Stück Bahn', hint: `${s.hint.replace(' Alle hintereinander.', '')} Dann der Reihe nach weiter, wie im Bild.`, satz: true }; }
@@ -194,8 +195,79 @@ export function buendeln(b) {
   }
   return { ...b, ...(b.umzug && { umzug: [...b.umzug, neu] }), steps: out };
 }
+// Nebeneinander stehende Säulen halten sich gegenseitig (R13): Sie kommen in denselben Schritt, einige Lagen liegen quer über beide
+const HOCH = 4, block = a => { const [w, d] = foot(a), o = []; for (let x = 0; x < w; x += 2) for (let y = 0; y < d; y += 2) o.push([a.pos[0] + x, a.pos[1] + y]); return o; };
+const gross = a => /^brick-2x[24]$/.test(a.part), ort = q => q.join();
+function saeulen(parts) { // Stapel gleicher Grundfläche ab der Platte
+  const m = new Map(); for (const a of parts.filter(gross)) { const k = [a.pos[0], a.pos[1], ...foot(a)].join(); m.has(k) ? m.get(k).push(a) : m.set(k, [a]); }
+  return [...m.values()].filter(l => l.length >= HOCH && l.some(a => !a.pos[2])).map(l => ({ l, felder: block(l[0]), h: l.length }));
+}
+const kanten = (a, b) => a.felder.flatMap(p => b.felder.filter(q => Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]) === 2 && (p[0] === q[0] || p[1] === q[1])).map(q => [p, q]));
+function verzahnen(parts, frei, uid) {
+  const S = saeulen(parts), paare = []; S.forEach((a, i) => S.slice(i + 1).forEach(b => { const k = kanten(a, b); if (k.length) paare.push({ k, h: Math.min(a.h, b.h) }); }));
+  if (!paare.length) return parts;
+  let rest = [...parts]; const oben = Math.min(...paare.map(p => p.h)) - 1;
+  // Paare auf zwei Sorten Lagen verteilen, damit auch eine lange Reihe durchgehend verbunden ist
+  const sorte = [[], []]; for (const p of paare) { const n = l => l.some(q => q.k.flat().some(f => p.k.flat().some(g => ort(f) === ort(g)))); sorte[!n(sorte[0]) ? 0 : 1].push(p); }
+  // Ganz oben, sehr hohe Säulen (ab 9 Steinen) auch in der Mitte. So bleiben darunter glatte Stapel, die man zählen kann
+  const lagen = [oben, ...(oben > 7 && parts.length < 40 ? [oben >> 1] : [])].flatMap(z => [[z, sorte[0]], [z - 1, sorte[1]]]);
+  for (const [z, l] of lagen) {
+    if (!l.length) continue;
+    const lage = rest.filter(a => gross(a) && a.pos[2] === z * 3 && S.some(s => s.l.includes(a))), offen = new Map(lage.flatMap(a => block(a).map(f => [ort(f), f]))), neu = [];
+    const lang = (p, q) => { offen.delete(ort(p)); offen.delete(ort(q)); neu.push({ part: 'brick-2x4', pos: [Math.min(p[0], q[0]), Math.min(p[1], q[1]), z * 3], rot: p[1] === q[1] ? 0 : 90 }); };
+    for (const { k } of l) for (const [p, q] of k) if (offen.has(ort(p)) && offen.has(ort(q))) lang(p, q);
+    if (!neu.length) continue;
+    for (const a of lage) { const f = block(a); if (f.length === 2 && f.every(q => offen.has(ort(q)))) { f.forEach(q => offen.delete(ort(q))); neu.push({ part: a.part, pos: a.pos, rot: a.rot }); } }
+    for (const f of [...offen.values()]) if (offen.has(ort(f))) { const q = [[2, 0], [0, 2], [-2, 0], [0, -2]].map(([x, y]) => [f[0] + x, f[1] + y]).find(q => offen.has(ort(q))); if (q) lang(f, q); else { offen.delete(ort(f)); neu.push({ part: 'brick-2x2', pos: [...f, z * 3], rot: 0 }); } }
+    const mehr = neu.filter(a => a.part === 'brick-2x4').length - lage.filter(a => a.part === 'brick-2x4').length; if (mehr > frei.n) continue; // nicht genug lange Steine im Set
+    frei.n -= mehr; rest = rest.filter(a => !lage.includes(a)).concat(neu.map(a => ({ uid: uid(), ...a })));
+  }
+  return rest;
+}
+export function verbund(b) {
+  const st = b.steps, n = st.length, S = st.map(s => s.gruppe ? saeulen(s.parts) : []), nah = (i, j) => S[i].some(a => S[j].some(c => kanten(a, c).length));
+  // Günstigste Aufteilung: möglichst keine Säule ohne verbundenen Nachbarn, aber nicht zu viele Teile auf einmal
+  const kosten = (i, j) => {
+    const l = st.slice(i, j), t = l.flatMap(s => s.parts).length;
+    if (l.length > 1 && (l.length > (l.every(s => /^Gerade/.test(s.title)) ? 4 : t < 29 ? 3 : 2) || t > 46 || l.some((s, k) => !s.gruppe || s.area !== l[0].area || k && !nah(i + k - 1, i + k)) || new Set(l.flatMap(s => s.parts.map(a => a.part))).size > 6)) return 1e9;
+    const innen = S.slice(i, j).flat(), nachbar = [...(S[i - 1] || []), ...innen, ...(S[j] || [])];
+    return 1 + Math.max(0, t - 26) * .06 + innen.filter(a => nachbar.some(c => c !== a && kanten(a, c).length) && !innen.some(c => c !== a && kanten(a, c).length)).length * 2;
+  };
+  const best = [0], von = []; for (let j = 1; j <= n; j++) { best[j] = 1e9; for (let i = Math.max(0, j - 4); i < j; i++) { const k = best[i] + kosten(i, j); if (k < best[j] - 1e-9) { best[j] = k; von[j] = i; } } }
+  const teile = []; for (let j = n; j; j = von[j]) teile.unshift([von[j], j]);
+  const alle = st.flatMap(s => s.parts), frei = { n: b.level > 5 ? 999 : T['brick-2x4'].q - alle.filter(a => a.part === 'brick-2x4').length };
+  let nr = Math.max(...alle.map(a => +a.uid.slice(1))); const uid = () => `p${++nr}`, neu = [], steps = [];
+  for (const [i, j] of teile) {
+    const l = st.slice(i, j); for (let k = i; k < j; k++) neu.push(steps.length + 1);
+    const parts = verzahnen(l.flatMap(s => s.parts), frei, uid), fest = parts.some(a => !l.some(s => s.parts.includes(a)));
+    if (l.length < 2 && !fest) { steps.push(l[0]); continue; }
+    parts.sort((a, c) => a.pos[2] - c.pos[2]);
+    const kurz = l.map(s => s.title.replace(/ mit .*/, '')), gerade = kurz.every(k => k === 'Gerade'), stufe = l.some(s => /Stufe/.test(s.hint)), hint = l[0].hint.replace(' Hier ist eine kleine Stufe.', '');
+    const title = l.length < 2 ? l[0].title : gerade ? (stufe ? `Treppe aus ${zahl(l.length).toLowerCase()} Geraden` : `${zahl(l.length)} Geraden mit Säulen`) : l.length < 3 ? `${kurz[0]} und ${kurz[1]}` : `${zahl(l.length)} Bahnteile mit Säulen`;
+    steps.push({ ...(l[0].area && { area: l[0].area }), title, hint: `${hint}${stufe ? ' Es geht in kleinen Stufen nach oben.' : ''}${fest ? ' Einige Steine liegen quer über zwei Säulen, damit nichts wackelt.' : ''}`, satz: true, fest: true, parts });
+  }
+  return { b: { ...b, steps }, neu };
+}
+// Fertige Schritte ab Stufe 5. Der gespeicherte Stand wird von der alten Aufteilung auf die neue umgerechnet
+function fertig(b) {
+  const g = gruppen(b), alt = buendeln({ ...g, umzug: g.umzug || [] }); if (b.id === 'bahn-17') return buendeln(g);
+  const v = verbund(g), neu = buendeln({ ...v.b, umzug: [] }), a = alt.umzug.at(-1), z = v.neu.map(k => neu.umzug[0][k - 1]);
+  if (!v.b.steps.some(s => s.fest)) return buendeln(g);
+  const um = alt.steps.map((_, k) => Math.min(...z.filter((_, i) => a[i] === k + 1)));
+  for (const s of neu.steps) delete s.fest;
+  return { ...neu, umzug: g.umzug ? [...alt.umzug, um] : [um] };
+}
+// Bis Stufe 4: Zwei hohe gleiche Säulen direkt nebeneinander bekommen oben einen langen Stein quer darüber (R13)
+function quer(b) {
+  const k = b.steps.findIndex((s, i) => /genauso hoch/.test(s.hint) && s.parts.length > 4 && s.parts.length === b.steps[i - 1].parts.length && [s, b.steps[i - 1]].every(x => x.parts.every(a => a.part === 'brick-2x2')));
+  if (k < 0 || b.steps.flatMap(s => s.parts).filter(a => a.part === 'brick-2x4').length >= T['brick-2x4'].q) return b;
+  const l = [b.steps[k - 1], b.steps[k]].map(s => ({ ...s, title: `Säule aus ${zahl(s.parts.length - 1).toLowerCase()} kleinen Steinen`, parts: s.parts.slice(0, -1) })), [p, q] = [k - 1, k].map(i => b.steps[i].parts.at(-1));
+  const stein = { uid: p.uid, part: 'brick-2x4', pos: [Math.min(p.pos[0], q.pos[0]), Math.min(p.pos[1], q.pos[1]), p.pos[2]], rot: p.pos[1] === q.pos[1] ? 0 : 90 };
+  const steps = [...b.steps.slice(0, k - 1), ...l, { title: 'Ein langer Stein', hint: 'Quer über beide Säulen. Er hält sie zusammen.', parts: [stein] }, ...b.steps.slice(k + 1)];
+  return { ...b, umzug: [b.steps.map((_, i) => i <= k ? i + 1 : i + 2)], steps };
+}
 function save(b) {
-  if (b.level > 4) b = buendeln(gruppen(b));
+  b = b.level > 4 ? fertig(b) : quer(b);
   const t = JSON.stringify(b, null, 1).replace(/\{\s+"uid": ("p\d+"),\s+"part": ("[^"]+"),\s+"pos": \[\s+(\d+),\s+(\d+),\s+(\d+)\s+\],\s+"rot": (\d+)\s+\}/g, '{ "uid": $1, "part": $2, "pos": [$3,$4,$5], "rot": $6 }');
   writeFileSync(new URL(`${b.id}.json`, import.meta.url), t + '\n');
 }
