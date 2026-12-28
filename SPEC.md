@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Entwurf |
 | **Owner** | Mizu |
-| **Version** | 0.86 |
+| **Version** | 0.87 |
 | **Referenzen** | Foto der Teileliste aus dem Anleitungsheft (504er-Set) |
 
 > Mit **[Annahme]** markierte Punkte sind Vorschläge und noch nicht bestätigt.
@@ -93,6 +93,7 @@ Als Elternteil möchte ich vorab sehen, welche Teile nötig sind, damit ich wei�
 | D48 | Das Duell der Türme wird Ebene für Ebene gebaut: erst die Mitte, dann je Ebene ein Schritt für den blauen und einer für den roten Turm. Am Boden ist jeder freistehende Turmfuß ein eigener Schritt | Wunsch vom Owner. So hat jeder Turmfuß zwei Abstände am selben Stein (D45) | Beide Türme in einem Schritt: zu viele Teile, zu weit auseinander |
 | D49 | Die Karten zeigen nicht, ob eine Bahn real getestet ist. Ein allgemeiner Satz steht auf der Hinweisseite | Wunsch vom Owner: Die Info braucht es in der App nicht | Vermerk auf jeder Karte |
 | D50 | Die Riesenbahn (Stufe 4) wird ab den Säulen Ebene für Ebene gebaut, der Weg am Boden bleibt in Einzelschritten. Freistehende Gruppen am Boden sind eigene Schritte und beginnen an dem Stein, der schon anliegt | Wunsch vom Owner | Alle Bahnen der Stufe 4 umstellen: nur auf Wunsch |
+| D51 | Im Vierkreuz wächst jede der vier Bahnen für sich Ebene für Ebene, eine nach der anderen. Kreuzungsfeld und Ziele bleiben wie bisher. In Ebenen zeigt die Kamera nur den Bau, an dem gerade gebaut wird, mindestens 15 Noppen breit | Wunsch vom Owner. Die vier Bauten stehen in den vier Ecken | Alle vier zusammen Ebene für Ebene: ständiges Springen um die Platte |
 
 ## 5. Struktur
 
@@ -379,6 +380,7 @@ S1 bis S5 laufen nur in der Testumgebung. In S2 wird eine Bahn real nachgebaut, 
 
 | Datum | Version | Änderung | Grund |
 |---|---|---|---|
+| 2026-12-28 | 0.87 | D51: `bahn-16` Ebene für Ebene, 34 statt 32 Schritte, ab Schritt 13 höchstens 9 Teile je Schritt, 117 statt 119 Teile. 12 statt 10 lange Steine, lose Säulenpaare 1 statt 4. Bahnteile unverändert. Ausschnitt auch in `bahn-18` näher | Wunsch vom Owner |
 | 2026-12-28 | 0.86 | D50, R7, R17: `bahn-15` Ebene für Ebene, 22 statt 35 Schritte, höchstens 8 Teile je Schritt, 87 statt 89 Teile. 12 statt 10 lange Steine, lose Säulenpaare 2 statt 11. Bahnteile unverändert | Wunsch vom Owner |
 | 2026-12-28 | 0.85 | D49, AC3: Vermerk „Neu, noch nicht getestet“ auf den Karten entfällt | Wunsch vom Owner |
 | 2026-12-28 | 0.84 | D48, R17: `bahn-18` Ebene für Ebene, 31 statt 19 Schritte, höchstens 9 statt 21 Teile je Schritt. Lange Steine neu verteilt, lose Säulenpaare 2 statt 9. Bahnteile unverändert | Wunsch vom Owner |
@@ -953,44 +955,46 @@ Start auf 8 Steinen, Rampe, gelbe Wendekurve, Kreisel aus 3 blauen Wendekurven, 
 | 21 | Ebene 8 | Stein 2x3, Rampe, Gelbe Wendekurve | (12, 24, 21) | 0° |
 | 22 | Ebene 9 | Endstück | (13, 24, 24) | 0° |
 
-## Anhang: Bahn 16 „Vierkreuz“ (Stufe 5, 119 Teile, Entwurf, noch nicht real getestet)
+## Anhang: Bahn 16 „Vierkreuz“ (Stufe 5, 117 Teile, Entwurf, noch nicht real getestet)
 
 Der Bau beginnt in der Ecke hinten rechts mit zwei langen Steinen am Rand, danach folgt das erste Ziel. Vier verschiedene Bahnen kreuzen sich in einem Feld aus vier Kreuzungen in der Mitte: blaue Wendekurven von links, Trichter von hinten, Schlängelbrücke von rechts, roter Kreisel von vorne. Zwei Ziele sind Endstücke, zwei sind Geraden mit Stopper, weil es nur 6 Endstücke gibt. In der Simulation kommen sich vier gleichzeitig gestartete Murmeln nie näher als 2,9 Noppen (Kugel 1,46). Entworfen mit `bahnen/bahnen-bauen.mjs`. Daten in `bahnen/bahn-16.json`, dort gilt im Zweifel der Stand.
 
 | Schritt | Bereich | Teile | Position des ersten Teils (x, y, z) | Drehung |
 |---|---|---|---|---|
-| 1 | Anfang in der Ecke | 2x Stein 2x4 | (30, 0, 0) | 90° |
-| 2 | Ziel 1 von 4 | Endstück, Großer Bogen, 4x Gerade | (30, 8, 0) | 90° |
-| 3 | Kreuzungsfeld | Kreuzung | (18, 12, 0) | 0° |
-| 4 | Kreuzungsfeld | 2x Gerade | (16, 12, 0) | 0° |
-| 5 | Kreuzungsfeld | 2x Kreuzung | (14, 12, 0) | 0° |
-| 6 | Kreuzungsfeld | 2x Gerade | (14, 14, 0) | 90° |
-| 7 | Kreuzungsfeld | Kreuzung | (14, 16, 0) | 0° |
-| 8 | Ziel 2 von 4 | 4x Gerade, Großer Bogen, Endstück | (18, 18, 0) | 90° |
-| 9 | Ziel 3 von 4 | 4x Gerade, Großer Bogen | (12, 16, 0) | 0° |
-| 10 | Ziel 3 von 4 | 2x Stein 2x2 | (4, 22, 0) | 0° |
-| 11 | Ziel 4 von 4 | 4x Gerade, 2x Großer Bogen | (14, 10, 0) | 90° |
-| 12 | Ziel 4 von 4 | 2x Stein 2x2 | (24, 0, 0) | 0° |
-| 13 | Bahn 1 von 4: Blaue Kurven | 2x Gerade, 2x Großer Bogen, Blaue Wendekurve | (12, 12, 0) | 0° |
-| 14 | Bahn 1 von 4: Blaue Kurven | Stein 2x4, Blaue Wendekurve | (10, 0, 0) | 90° |
-| 15 | Bahn 1 von 4: Blaue Kurven | 2x Stein 2x4, Gelbe Wendekurve | (12, 6, 0) | 90° |
-| 16 | Bahn 1 von 4: Blaue Kurven | 2x Stein 2x2, Rampe | (10, 8, 0) | 0° |
-| 17 | Bahn 1 von 4: Blaue Kurven | 3x Stein 2x2, Endstück | (6, 8, 0) | 0° |
-| 18 | Bahn 2 von 4: Trichter | Großer Bogen, Gerade, Rampe | (18, 8, 0) | 270° |
-| 19 | Bahn 2 von 4: Trichter | 9x Stein 2x2, Trichter | (28, 8, 0) | 0° |
-| 20 | Bahn 2 von 4: Trichter | 4x Stein 2x2, Rampe | (28, 4, 0) | 0° |
-| 21 | Bahn 2 von 4: Trichter | 5x Stein 2x2, Endstück | (28, 0, 0) | 0° |
-| 22 | Bahn 3 von 4: Schlängelbrücke | Gerade, Rampe | (20, 16, 0) | 0° |
-| 23 | Bahn 3 von 4: Schlängelbrücke | Stein 2x4, Rote Wendekurve | (26, 16, 0) | 90° |
-| 24 | Bahn 3 von 4: Schlängelbrücke | 4x Stein 2x2, Großer Bogen | (24, 20, 0) | 0° |
-| 25 | Bahn 3 von 4: Schlängelbrücke | 2x Stein 2x2, 2x Stein 2x4, Großer Bogen | (22, 24, 0) | 0° |
-| 26 | Bahn 3 von 4: Schlängelbrücke | Rampe, 3x Stein 2x2, Endstück | (26, 26, 6) | 180° |
-| 27 | Bahn 4 von 4: Roter Kreisel | 3x Gerade, Rote Wendekurve | (14, 18, 0) | 90° |
-| 28 | Bahn 4 von 4: Roter Kreisel | Stein 2x4, Rote Wendekurve | (10, 22, 0) | 0° |
-| 29 | Bahn 4 von 4: Roter Kreisel | Rote Wendekurve | (10, 24, 6) | 90° |
-| 30 | Bahn 4 von 4: Roter Kreisel | 6x Stein 2x2, Gelbe Wendekurve | (8, 22, 0) | 0° |
-| 31 | Bahn 4 von 4: Roter Kreisel | 3x Stein 2x2, Rampe | (6, 24, 0) | 0° |
-| 32 | Bahn 4 von 4: Roter Kreisel | 4x Stein 2x2, Endstück | (6, 28, 0) | 0° |
+| 1 | Anfang in der Ecke: Zwei Steine | 2x Stein 2x4 | (30, 0, 0) | 90° |
+| 2 | Ziel 1 von 4: Das Ziel und der Weg dahin | Endstück, Großer Bogen, 4x Gerade | (30, 8, 0) | 90° |
+| 3 | Kreuzungsfeld: Die erste Kreuzung | Kreuzung | (18, 12, 0) | 0° |
+| 4 | Kreuzungsfeld: Zwei Geraden | 2x Gerade | (16, 12, 0) | 0° |
+| 5 | Kreuzungsfeld: Zwei Kreuzungen | 2x Kreuzung | (14, 12, 0) | 0° |
+| 6 | Kreuzungsfeld: Zwei Geraden | 2x Gerade | (14, 14, 0) | 90° |
+| 7 | Kreuzungsfeld: Die letzte Kreuzung | Kreuzung | (14, 16, 0) | 0° |
+| 8 | Ziel 2 von 4: Ein Stück Bahn | 4x Gerade, Großer Bogen, Endstück | (18, 18, 0) | 90° |
+| 9 | Ziel 3 von 4: Ein Stück Bahn | 4x Gerade, Großer Bogen | (12, 16, 0) | 0° |
+| 10 | Ziel 3 von 4: Stopper | 2x Stein 2x2 | (4, 22, 0) | 0° |
+| 11 | Ziel 4 von 4: Ein Stück Bahn | 4x Gerade, 2x Großer Bogen | (14, 10, 0) | 90° |
+| 12 | Ziel 4 von 4: Stopper | 2x Stein 2x2 | (24, 0, 0) | 0° |
+| 13 | Bahn 1 von 4: Blaue Kurven: Ebene 1 | 2x Stein 2x4, 2x Stein 2x2, 2x Großer Bogen, 2x Gerade, Blaue Wendekurve | (10, 8, 0) | 0° |
+| 14 | Bahn 1 von 4: Blaue Kurven: Ebene 2 | Stein 2x4, 2x Stein 2x2, Blaue Wendekurve | (12, 6, 3) | 90° |
+| 15 | Bahn 1 von 4: Blaue Kurven: Ebene 3 | Stein 2x2, Rampe, Gelbe Wendekurve | (6, 8, 6) | 0° |
+| 16 | Bahn 1 von 4: Blaue Kurven: Ebene 4 | Endstück | (6, 8, 9) | 0° |
+| 17 | Bahn 2 von 4: Trichter: Ebene 1, 1 von 2 | Stein 2x3, 3x Stein 2x2, Rampe, Gerade, Großer Bogen | (27, 4, 0) | 0° |
+| 18 | Bahn 2 von 4: Trichter: Ebene 1, 2 von 2 | Stein 2x3 | (27, 0, 0) | 0° |
+| 19 | Bahn 2 von 4: Trichter: Ebene 2 | 2x Stein 2x3, 3x Stein 2x2 | (27, 4, 3) | 0° |
+| 20 | Bahn 2 von 4: Trichter: Ebene 3 | 2x Stein 2x3, 3x Stein 2x2 | (27, 4, 6) | 0° |
+| 21 | Bahn 2 von 4: Trichter: Ebene 4 | 2x Stein 2x3, Trichter | (27, 4, 9) | 0° |
+| 22 | Bahn 2 von 4: Trichter: Ebene 5 | Stein 2x3, Rampe | (27, 0, 12) | 0° |
+| 23 | Bahn 2 von 4: Trichter: Ebene 6 | Endstück | (28, 0, 15) | 90° |
+| 24 | Bahn 3 von 4: Schlängelbrücke: Ebene 1, 1 von 2 | 2x Stein 2x4, 3x Stein 2x2, Rampe, Gerade | (22, 22, 0) | 90° |
+| 25 | Bahn 3 von 4: Schlängelbrücke: Ebene 1, 2 von 2 | Stein 2x2 | (30, 26, 0) | 0° |
+| 26 | Bahn 3 von 4: Schlängelbrücke: Ebene 2 | Stein 2x4, 4x Stein 2x2, Rote Wendekurve | (24, 26, 3) | 0° |
+| 27 | Bahn 3 von 4: Schlängelbrücke: Ebene 3 | Stein 2x2, Rampe, 2x Großer Bogen | (30, 26, 6) | 0° |
+| 28 | Bahn 3 von 4: Schlängelbrücke: Ebene 4 | Endstück | (30, 26, 9) | 180° |
+| 29 | Bahn 4 von 4: Roter Kreisel: Ebene 1, 1 von 2 | 2x Stein 2x4, Stein 2x2, Rote Wendekurve, 3x Gerade | (6, 22, 0) | 90° |
+| 30 | Bahn 4 von 4: Roter Kreisel: Ebene 1, 2 von 2 | Stein 2x2 | (6, 28, 0) | 0° |
+| 31 | Bahn 4 von 4: Roter Kreisel: Ebene 2 | Stein 2x4, 2x Stein 2x2, Rote Wendekurve | (6, 22, 3) | 90° |
+| 32 | Bahn 4 von 4: Roter Kreisel: Ebene 3 | Stein 2x4, 2x Stein 2x2, Rote Wendekurve | (6, 22, 6) | 0° |
+| 33 | Bahn 4 von 4: Roter Kreisel: Ebene 4 | Stein 2x2, Rampe, Gelbe Wendekurve | (6, 28, 9) | 0° |
+| 34 | Bahn 4 von 4: Roter Kreisel: Ebene 5 | Endstück | (6, 28, 12) | 270° |
 
 ## Anhang: Bahn 17 „Hochhaus“ (Stufe 5, 135 Teile, Entwurf, noch nicht real getestet)
 

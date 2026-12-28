@@ -407,9 +407,9 @@ function make3d(){
   // Objekt einbauen: erst Überblick, dann näher an die Einbaustelle, damit man die Noppen zählen kann
   nah=null;traeg=90;if(i>0&&i<DONE&&(objekt(S[i-1])||S[i-1].ebene||B.abstand&&B.abstand[i-1].length)){const l=[],u=[99,99],o=[0,0],c=(x,y,z,t)=>{l.push([x,z,y],[x,t,y]);u[0]=Math.min(u[0],x);u[1]=Math.min(u[1],y);o[0]=Math.max(o[0],x);o[1]=Math.max(o[1],y)};
    // Mauer: ganze Ebene zeigen. Ist sie fast so breit wie die Platte, nach dem Überblick nah an den Abschnitt
-   const eb=S[i-1].ebene?S.filter(s=>s.ebene===S[i-1].ebene).flatMap(s=>s.parts):S[i-1].parts,xs=eb.flatMap(q=>[q.pos[0],q.pos[0]+foot(q)[0]]),riesig=S[i-1].ebene&&Math.max(...xs)-Math.min(...xs)>28;
+   const eb=S[i-1].ebene?S.filter(s=>s.ebene===S[i-1].ebene&&s.area===S[i-1].area).flatMap(s=>s.parts):S[i-1].parts,xs=eb.flatMap(q=>[q.pos[0],q.pos[0]+foot(q)[0]]),riesig=S[i-1].ebene&&Math.max(...xs)-Math.min(...xs)>28;
    (riesig?S[i-1].parts:eb).forEach(q=>{const f=foot(q),z=q.pos[2]/3*H,t=z+T[q.part].h*H+.3;for(const x of[0,f[0]])for(const y of[0,f[1]])c(q.pos[0]+x,q.pos[1]+y,z,t)});mitteNeu.set((u[0]+o[0])/2,0,(u[1]+o[1])/2);
-   (B.abstand&&B.abstand[i-1]||[]).forEach(g=>g.forEach(([x,y])=>{c(x,y,0,.3);c(x+1,y+1,0,.3)}));const r0=riesig?4:S[i-1].ebene?(o[0]-u[0]>17?.5:2.5):3;for(const x of[u[0]-r0,o[0]+r0])for(const y of[u[1]-r0,o[1]+r0])l.push([x,0,y]);nah={l,t:t0+1500}}
+   (B.abstand&&B.abstand[i-1]||[]).forEach(g=>g.forEach(([x,y])=>{c(x,y,0,.3);c(x+1,y+1,0,.3)}));const r0=riesig?4:S[i-1].ebene?(o[0]-u[0]>17?.5:Math.max(2.5,(15-Math.max(o[0]-u[0],o[1]-u[1]))/2)):3;for(const x of[u[0]-r0,o[0]+r0])for(const y of[u[1]-r0,o[1]+r0])l.push([x,0,y]);nah={l,t:t0+1500}}
   moved();dirty=true};
  let nah=null,traeg=90;const moved=()=>{$('#reset').hidden=(!!soll||v.a===ruhe.a&&v.b===ruhe.b)&&v.z===1};
  const loop=t=>{if(dead)return;requestAnimationFrame(loop);
