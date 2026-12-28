@@ -449,7 +449,7 @@ function querlagen(b) {
   return b;
 }
 function save(b) {
-  b = b.level > 4 ? fertig(b) : quer(b); if (b.id === 'bahn-20') b = ebenen(b, 'Auf dem Gipfel'); if (b.id === 'bahn-19') b = ebenen(b, 'Das Schloss', 2); if (b.id === 'bahn-17') b = stockwerke(b); b = querlagen(stark(b)); if (b.id === 'bahn-18') b = stockwerke(b, 4, verteilen(b)); if (b.id === 'bahn-16') b = stockwerke(b, 12, verteilen(b, T['brick-2x4'].q - 2, 12), true); if (b.id === 'bahn-15') b = stockwerke(b, 6, verteilen(b, T['brick-2x4'].q));
+  b = b.level > 4 ? fertig(b) : quer(b); if (b.id === 'bahn-20') b = ebenen(b, 'Auf dem Gipfel'); if (b.id === 'bahn-19') b = ebenen(b, 'Das Schloss', 2); if (b.id === 'bahn-17') b = stockwerke(b); b = querlagen(stark(b)); if (b.id === 'bahn-18') b = stockwerke(b, 4, verteilen(b)); if (b.id === 'bahn-16') b = stockwerke(b, 12, verteilen(b, T['brick-2x4'].q - 2, 12), true); if (b.id === 'bahn-15' || b.id === 'bahn-13') b = stockwerke(b, 6, verteilen(b, T['brick-2x4'].q));
   const t = JSON.stringify(b, null, 1).replace(/\{\s+"uid": ("p\d+"),\s+"part": ("[^"]+"),\s+"pos": \[\s+(\d+),\s+(\d+),\s+(\d+)\s+\],\s+"rot": (\d+)\s+\}/g, '{ "uid": $1, "part": $2, "pos": [$3,$4,$5], "rot": $6 }');
   writeFileSync(new URL(`${b.id}.json`, import.meta.url), t + '\n');
 }

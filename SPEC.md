@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Entwurf |
 | **Owner** | Mizu |
-| **Version** | 0.87 |
+| **Version** | 0.88 |
 | **Referenzen** | Foto der Teileliste aus dem Anleitungsheft (504er-Set) |
 
 > Mit **[Annahme]** markierte Punkte sind Vorschläge und noch nicht bestätigt.
@@ -94,6 +94,7 @@ Als Elternteil möchte ich vorab sehen, welche Teile nötig sind, damit ich wei�
 | D49 | Die Karten zeigen nicht, ob eine Bahn real getestet ist. Ein allgemeiner Satz steht auf der Hinweisseite | Wunsch vom Owner: Die Info braucht es in der App nicht | Vermerk auf jeder Karte |
 | D50 | Die Riesenbahn (Stufe 4) wird ab den Säulen Ebene für Ebene gebaut, der Weg am Boden bleibt in Einzelschritten. Freistehende Gruppen am Boden sind eigene Schritte und beginnen an dem Stein, der schon anliegt | Wunsch vom Owner | Alle Bahnen der Stufe 4 umstellen: nur auf Wunsch |
 | D51 | Im Vierkreuz wächst jede der vier Bahnen für sich Ebene für Ebene, eine nach der anderen. Kreuzungsfeld und Ziele bleiben wie bisher. In Ebenen zeigt die Kamera nur den Bau, an dem gerade gebaut wird, mindestens 15 Noppen breit | Wunsch vom Owner. Die vier Bauten stehen in den vier Ecken | Alle vier zusammen Ebene für Ebene: ständiges Springen um die Platte |
+| D52 | Die Kreiselbrücke (Stufe 4) wird wie die Riesenbahn (D50) ab den Säulen Ebene für Ebene gebaut. Liegt der erste Stein bündig oder in einer Ecke an, steht kein Abstand dabei | Wunsch vom Owner | Keine |
 
 ## 5. Struktur
 
@@ -234,7 +235,7 @@ Alle Felder sind Pflicht, Listen dürfen leer sein. `role` ist `in`, `out` oder 
 | R14 | Säulen, die allein stehen, bekommen möglichst lange Steine statt 2x2 (2x4, sonst 2x3), wo Platz ist und bis Stufe 5 der Bestand reicht. Regel für den Entwurf (`stark` in `strecke.mjs`), wird von `bauen.mjs` nicht geprüft |
 | R15 | Mauer (`ebene`, ab Stufe 6, beim Hochhaus nur die Reihenfolge, siehe D46): Alle Säulen eines Abschnitts sind eine zusammenhängende Mauer. Kleine Lücken werden gefüllt, die Fugen liegen in jeder Ebene anders. Eine Ebene wird in Abschnitte mit höchstens 10 Steinen geteilt, jeder Abschnitt ist ein Schritt, seine Steine hängen möglichst zusammen (in Ebene 1 immer). Die Kamera zeigt in allen Abschnitten die ganze Ebene (Ausnahme D45). Bei `bahn-19` werden zusätzlich niedrige Lücken gefüllt und schmale Einzelsäulen verbreitert, Wegsteine ohne Funktion fallen weg. Eine Ebene unter 3 Steinen kommt zur vorigen. In Ebene 1 darf ein Stein bis zu 2 Noppen Abstand zu früheren Teilen haben (Ausnahme zu R9), der Abstand wird gelb angezeigt. Entworfen mit `ebenen` in `strecke.mjs` |
 | R16 | Berühren sich ab Stufe 5 Säulen im selben Schritt, liegen Steine quer über die Fugen: oben, ab 6 Steinen Höhe auch in der Mitte. Reichen die langen Steine im Set nicht (Stufe 5), bleibt es bei Säulen, zurzeit in `bahn-18` Schritt 17 und 18. Regel für den Entwurf (`querlagen` in `strecke.mjs`), wird von `bauen.mjs` nicht geprüft |
-| R17 | Sind lange Steine knapp (Stufe 5, dazu `bahn-15`), werden sie so verteilt, dass sie möglichst viele Nachbarsäulen verbinden, möglichst weit oben und an zwei Stellen. Raum und Bahnteile bleiben gleich, freie lange Steine aus dem Set dürfen kleine ersetzen (`verteilen`) |
+| R17 | Sind lange Steine knapp (Stufe 5, dazu `bahn-13` und `bahn-15`), werden sie so verteilt, dass sie möglichst viele Nachbarsäulen verbinden, möglichst weit oben und an zwei Stellen. Raum und Bahnteile bleiben gleich, freie lange Steine aus dem Set dürfen kleine ersetzen (`verteilen`) |
 
 Die Regeln prüfen Baubarkeit, sie beweisen nicht, dass die Murmel rollt. Das klärt der Realtest (D7).
 
@@ -380,6 +381,7 @@ S1 bis S5 laufen nur in der Testumgebung. In S2 wird eine Bahn real nachgebaut, 
 
 | Datum | Version | Änderung | Grund |
 |---|---|---|---|
+| 2026-12-28 | 0.88 | D52: `bahn-13` Ebene für Ebene, 18 statt 31 Schritte, höchstens 10 Teile je Schritt, 62 statt 63 Teile. 12 statt 11 lange Steine, lose Säulenpaare 0 statt 8. Bahnteile unverändert | Wunsch vom Owner |
 | 2026-12-28 | 0.87 | D51: `bahn-16` Ebene für Ebene, 34 statt 32 Schritte, ab Schritt 13 höchstens 9 Teile je Schritt, 117 statt 119 Teile. 12 statt 10 lange Steine, lose Säulenpaare 1 statt 4. Bahnteile unverändert. Ausschnitt auch in `bahn-18` näher | Wunsch vom Owner |
 | 2026-12-28 | 0.86 | D50, R7, R17: `bahn-15` Ebene für Ebene, 22 statt 35 Schritte, höchstens 8 Teile je Schritt, 87 statt 89 Teile. 12 statt 10 lange Steine, lose Säulenpaare 2 statt 11. Bahnteile unverändert | Wunsch vom Owner |
 | 2026-12-28 | 0.85 | D49, AC3: Vermerk „Neu, noch nicht getestet“ auf den Karten entfällt | Wunsch vom Owner |
@@ -870,42 +872,30 @@ Start auf 5 Steinen, eine rote Wendekurve, fünf große Bögen, vier Rampen, die
 | 26 | 5x Stein 2x2 übereinander | (9, 16, 0) | 0° |
 | 27 | Endstück | (9, 16, 15) | 0° |
 
-## Anhang: Bahn 13 „Kreiselbrücke“ (Stufe 4, 64 Teile, Entwurf, noch nicht real getestet)
+## Anhang: Bahn 13 „Kreiselbrücke“ (Stufe 4, 62 Teile, Entwurf, noch nicht real getestet)
 
 Start auf 7 Steinen, blauer Kreisel (3 Kurven), Brücke, roter Kreisel (2 Kurven). Ein großer Bogen führt die Murmel nach vorne ins frei liegende Ziel. Entworfen mit `bahnen/bahnen-bauen.mjs`. Daten in `bahnen/bahn-13.json`, dort gilt im Zweifel der Stand.
 
-| Schritt | Teil | Position (x, y, z) | Drehung |
-|---|---|---|---|
-| 1 | Endstück | (13, 20, 0) | 270° |
-| 2 | Gerade | (13, 18, 0) | 90° |
-| 3 | Großer Bogen | (13, 14, 0) | 270° |
-| 4 | Gerade | (17, 14, 0) | 0° |
-| 5 | Gerade | (19, 14, 0) | 0° |
-| 6 | Rote Wendekurve | (21, 14, 0) | 0° |
-| 7 | Stein 2x4 | (19, 16, 0) | 90° |
-| 8 | Rote Wendekurve | (16, 14, 3) | 180° |
-| 9 | 2x Stein 2x4 übereinander | (21, 10, 0) | 90° |
-| 10 | Gelbe Wendekurve | (21, 10, 6) | 0° |
-| 11 | 2x Stein 2x2 übereinander | (19, 10, 0) | 0° |
-| 12 | Rampe | (17, 10, 6) | 0° |
-| 13 | 3x Stein 2x2 übereinander | (15, 10, 0) | 0° |
-| 14 | Gerade | (15, 10, 9) | 0° |
-| 15 | 3x Stein 2x2 übereinander | (13, 10, 0) | 0° |
-| 16 | Gerade | (13, 10, 9) | 0° |
-| 17 | 3x Stein 2x2 übereinander | (11, 10, 0) | 0° |
-| 18 | Gerade | (11, 10, 9) | 0° |
-| 19 | 3x Stein 2x4 übereinander | (9, 10, 0) | 90° |
-| 20 | Blaue Wendekurve | (6, 10, 9) | 180° |
-| 21 | 4x Stein 2x4 übereinander | (11, 12, 0) | 90° |
-| 22 | Blaue Wendekurve | (11, 10, 12) | 0° |
-| 23 | Blaue Wendekurve | (6, 10, 15) | 180° |
-| 24 | 6x Stein 2x2 übereinander | (11, 16, 0) | 0° |
-| 25 | 6x Stein 2x2 übereinander | (11, 18, 0) | 0° |
-| 26 | Gelbe Wendekurve | (11, 14, 18) | 0° |
-| 27 | 6x Stein 2x2 übereinander | (9, 18, 0) | 0° |
-| 28 | Rampe | (7, 18, 18) | 0° |
-| 29 | 7x Stein 2x2 übereinander | (5, 18, 0) | 0° |
-| 30 | Endstück | (5, 18, 21) | 0° |
+| Schritt | Titel | Teile | Position des ersten Teils (x, y, z) | Drehung |
+|---|---|---|---|---|
+| 1 | Das Ziel | Endstück | (13, 20, 0) | 270° |
+| 2 | Gerade | Gerade | (13, 18, 0) | 90° |
+| 3 | Großer Bogen | Großer Bogen | (13, 14, 0) | 270° |
+| 4 | Gerade | Gerade | (17, 14, 0) | 0° |
+| 5 | Gerade | Gerade | (19, 14, 0) | 0° |
+| 6 | Rote Wendekurve | Rote Wendekurve | (21, 14, 0) | 0° |
+| 7 | Ebene 1, 1 von 4 | Stein 2x4 | (19, 16, 0) | 90° |
+| 8 | Ebene 1, 2 von 4 | Stein 2x2, Stein 2x4 | (21, 12, 0) | 0° |
+| 9 | Ebene 1, 3 von 4 | 10x Stein 2x2 | (11, 14, 0) | 0° |
+| 10 | Ebene 1, 4 von 4 | Stein 2x3 | (4, 18, 0) | 0° |
+| 11 | Ebene 2, 1 von 2 | Stein 2x3, 3x Stein 2x2, 2x Stein 2x4 | (4, 18, 3) | 0° |
+| 12 | Ebene 2, 2 von 2 | 2x Stein 2x4, 2x Stein 2x2, Rote Wendekurve | (11, 10, 3) | 0° |
+| 13 | Ebene 3 | Stein 2x3, 4x Stein 2x2, 3x Stein 2x4, Rampe, Gelbe Wendekurve | (4, 18, 6) | 0° |
+| 14 | Ebene 4 | Stein 2x3, 3x Stein 2x2, Stein 2x4, Blaue Wendekurve, 3x Gerade | (4, 18, 9) | 0° |
+| 15 | Ebene 5 | Stein 2x3, Stein 2x2, Stein 2x4, Blaue Wendekurve | (4, 18, 12) | 0° |
+| 16 | Ebene 6 | Stein 2x3, Stein 2x4, Stein 2x2, Blaue Wendekurve | (4, 18, 15) | 0° |
+| 17 | Ebene 7 | Stein 2x3, Rampe, Gelbe Wendekurve | (4, 18, 18) | 0° |
+| 18 | Ebene 8 | Endstück | (5, 18, 21) | 0° |
 
 ## Anhang: Bahn 14 „Kleine Schleife“ (Stufe 1, 18 Teile, Entwurf 2, noch nicht real getestet)
 

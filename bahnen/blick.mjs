@@ -60,7 +60,8 @@ export function blicke(b, T, foot) {
     // Frei stehendes Teil: längere Strecke oder Blick steiler von oben, wenn nur so beide Richtungen zu sehen sind
     for (const [max, blick] of [[15, out[nr]], [10, [out[nr][0], 1.25]], [15, [out[nr][0], 1.25]], [15, [out[nr][0], 1.45]]]) { const { paar } = suche(blick, max, .7); if (paar) { out[nr] = blick; return paar; } }
     // Liegt in Stufe 4 ein Stein schon an, zählt an ihm nur die andere Richtung
-    return (stoesst && b.level < 5 && suche(out[nr], 15, .7, null, true).eine) || erst.eine || [];
+    if (stoesst && b.level < 5) return suche(out[nr], 15, .7, null, true).eine || suche(out[nr], 10, .7, fest).eine || [];
+    return erst.eine || [];
   });
   return { abstand, blick: out, vorher: verlust.reduce((n, l) => n + (l[start] > .3), 0), nachher: verlust.reduce((n, l, k) => n + (l[kand.findIndex(q => +q[0].toFixed(2) === out[k][0] && q[1] === out[k][1])] > .3), 0) };
 }
