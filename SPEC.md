@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Entwurf |
 | **Owner** | Mizu |
-| **Version** | 0.80 |
+| **Version** | 0.81 |
 | **Referenzen** | Foto der Teileliste aus dem Anleitungsheft (504er-Set) |
 
 > Mit **[Annahme]** markierte Punkte sind Vorschläge und noch nicht bestätigt.
@@ -87,6 +87,7 @@ Als Elternteil möchte ich vorab sehen, welche Teile nötig sind, damit ich wei�
 | D42 | Die Säulen am Gipfel der Bergbahn werden zusammen Ebene für Ebene gebaut, wie eine Hausmauer (R15). Eine Ebene besteht aus Schritten mit höchstens 10 Steinen, die Kamera schaut dabei von oben wie auf einen Bauplan. Die Bahnteile kommen danach oben drauf | Vorschlag vom Owner beim Bauen: Die Säulen stehen ohnehin nebeneinander. Alles hängt zusammen, nichts wackelt | Säule für Säule mit Querlagen (R13): einzelne Säulen bleiben lose |
 | D43 | Objekte (Baugruppen) drehen sich nicht von allein, weder im Fenster „Erst bauen“ noch im kleinen Bild bei „Jetzt einbauen“. Sie stehen wie im großen Bild und drehen sich nur mit dem Finger. Auseinanderziehen und Zusammenstecken bleibt | Hinweis vom Owner: Kinder verstehen ein drehendes Objekt beim Nachbauen schwer | Langsame Drehung (18 s je Runde, 0.67) |
 | D44 | Säulen, die sich in einem Objekt berühren, bekommen Querlagen (R16). Im Bild „Erst bauen“ haben die Steine dann weiße Kanten und mehr Abstand zwischen den Lagen | Hinweis vom Owner am Trichter der Bergbahn: nicht nur drei Säulen nebeneinander | Jede Lage im Wechsel: noch fester, aber keine gleichen Lagen mehr zum Nachbauen |
+| D45 | Das ganze Murmelschloss wird wie ein Haus gebaut (R15): erst der Weg aus der Ecke, dann alle Säulen als Mauer Ebene für Ebene, zum Schluss die Bahnteile Turm für Turm. Spannt eine Ebene über mehr als 28 Noppen, fährt die Kamera nach dem Überblick an den Abschnitt heran | Wunsch vom Owner, die Mauer der Bergbahn hat sich bewährt | Jeden Turm für sich als Mauer: Türme bleiben untereinander lose |
 
 ## 5. Struktur
 
@@ -225,7 +226,7 @@ Alle Felder sind Pflicht, Listen dürfen leer sein. `role` ist `in`, `out` oder 
 | R12 | An die Murmel im Ziel kommt eine Hand heran: Über dem Ziel liegt kein Teil, und auf einer Seite sind 4x4 Noppen frei von Teilen, die mehr als 2 Steine höher reichen. Gilt nicht für Bahnen mit `crash` |
 | R13 | Säulen ab 4 Steinen, die sich berühren, werden möglichst verzahnt: Oben liegt eine Lage langer Steine quer über beide, ab 9 Steinen auch eine in der Mitte (nicht bei Schritten ab 40 Teilen, sonst wird das Bild zu voll). Ab Stufe 5 kommen solche Säulen dafür in denselben Schritt (höchstens zwei Bahnteile, drei bei weniger als 29 Teilen, Treppen bis vier). Bis Stufe 4 gilt das für zwei gleich hohe Säulen unter einer Kurve. Ausnahme: Säulen aus verschiedenen Schritten bleiben lose. Regel für den Entwurf (`strecke.mjs`), wird von `bauen.mjs` nicht geprüft |
 | R14 | Säulen, die allein stehen, bekommen möglichst lange Steine statt 2x2 (2x4, sonst 2x3), wo Platz ist und bis Stufe 5 der Bestand reicht. Regel für den Entwurf (`stark` in `strecke.mjs`), wird von `bauen.mjs` nicht geprüft |
-| R15 | Mauer (`ebene`, ab Stufe 6): Alle Säulen eines Abschnitts sind eine zusammenhängende Mauer. Kleine Lücken werden gefüllt, die Fugen liegen in jeder Ebene anders. Eine Ebene wird in Abschnitte mit höchstens 10 Steinen geteilt, jeder Abschnitt ist ein Schritt, seine Steine hängen möglichst zusammen (in Ebene 1 immer). Die Kamera zeigt in allen Abschnitten die ganze Ebene. Eine Ebene unter 3 Steinen kommt zur vorigen. In Ebene 1 darf ein Stein bis zu 2 Noppen Abstand zu früheren Teilen haben (Ausnahme zu R9), der Abstand wird gelb angezeigt. Entworfen mit `ebenen` in `strecke.mjs` |
+| R15 | Mauer (`ebene`, ab Stufe 6): Alle Säulen eines Abschnitts sind eine zusammenhängende Mauer. Kleine Lücken werden gefüllt, die Fugen liegen in jeder Ebene anders. Eine Ebene wird in Abschnitte mit höchstens 10 Steinen geteilt, jeder Abschnitt ist ein Schritt, seine Steine hängen möglichst zusammen (in Ebene 1 immer). Die Kamera zeigt in allen Abschnitten die ganze Ebene (Ausnahme D45). Bei `bahn-19` werden zusätzlich niedrige Lücken gefüllt und schmale Einzelsäulen verbreitert, Wegsteine ohne Funktion fallen weg. Eine Ebene unter 3 Steinen kommt zur vorigen. In Ebene 1 darf ein Stein bis zu 2 Noppen Abstand zu früheren Teilen haben (Ausnahme zu R9), der Abstand wird gelb angezeigt. Entworfen mit `ebenen` in `strecke.mjs` |
 | R16 | Berühren sich ab Stufe 5 Säulen im selben Schritt, liegen Steine quer über die Fugen: oben, ab 6 Steinen Höhe auch in der Mitte. Reichen die langen Steine im Set nicht (Stufe 5), bleibt es bei Säulen, zurzeit in `bahn-18` Schritt 17 und 18. Regel für den Entwurf (`querlagen` in `strecke.mjs`), wird von `bauen.mjs` nicht geprüft |
 
 Die Regeln prüfen Baubarkeit, sie beweisen nicht, dass die Murmel rollt. Das klärt der Realtest (D7).
@@ -372,6 +373,7 @@ S1 bis S5 laufen nur in der Testumgebung. In S2 wird eine Bahn real nachgebaut, 
 
 | Datum | Version | Änderung | Grund |
 |---|---|---|---|
+| 2026-12-28 | 0.81 | D45: `bahn-19` als Mauer Ebene für Ebene, 420 Teile (vorher 434), 62 Schritte (vorher 57), höchstens 10 Steine je Schritt. Alte Zwischenstände ab Schritt 3 beginnen bei Ebene 1. Weg der Murmeln unverändert | Wunsch vom Owner |
 | 2026-12-28 | 0.80 | D35: Zwei Abstände gehören in allen Bahnen immer zum selben Stein, Schilder liegen neben den neuen Steinen | Hinweis vom Owner zu Ebene 1 der `bahn-20`: sitzt ein Stein richtig, kann man den Rest anbauen |
 | 2026-12-28 | 0.79 | D35: Beide Abstände führen möglichst zum selben Stein, bei der Mauer der `bahn-20` vom Rand der Platte gezählt. Auch `bahn-18` Schritt 17 | Hinweis vom Owner: Abstand von oben fehlte, der erste Stein war nicht eindeutig |
 | 2026-12-28 | 0.78 | D44 und R16: Querlagen in `bahn-16` (1 Schritt), `bahn-19` (8 Schritte) und `bahn-20` (Trichter). Weg der Murmel und Schrittzahl unverändert | Hinweis vom Owner: Säulen unter dem Trichter verbinden |
@@ -1089,77 +1091,74 @@ Beide Starts liegen auf der 9. Steinlage. Blauer Turm: Rampe, Trichter, gelbe We
 | 21 | Roter Turm | 7x Stein 2x2, Rampe | (24, 12, 0) | 0° |
 | 22 | Roter Turm | 8x Stein 2x2, Endstück | (20, 12, 0) | 0° |
 
-## Anhang: Bahn 19 „Murmelschloss“ (Stufe 6, 434 Teile, Entwurf, noch nicht real getestet)
+## Anhang: Bahn 19 „Murmelschloss“ (Stufe 6, 420 Teile, Entwurf 2, noch nicht real getestet)
 
-Ein Weg aus Steinen führt aus der Ecke vorne links zum Schlossturm in der Mitte (6 Steine hoch, Ringe aus langen Steinen im Verband). Oben liegen vier Kreuzungen. Vier Türme mit Start auf Lage 7, 7, 8 und 11 speisen das Feld, jede Bahn läuft gegenüber durch einen Trichter zum Boden. Der Kreiselturm hat zwei gelbe und vier rote Wendekurven. Säulen ab 7 Steinen sind doppelt so dick, wo Platz ist. Entworfen mit `schloss` in `bahnen/strecke.mjs`, Suche in `entwurf-stufe6/`. Daten in `bahnen/bahn-19.json`, dort gilt im Zweifel der Stand.
+Ein Weg aus Steinen führt aus der Ecke vorne links zum Schlossturm in der Mitte (6 Steine hoch, Ringe aus langen Steinen im Verband). Oben liegen vier Kreuzungen. Vier Türme mit Start auf Lage 7, 7, 8 und 11 speisen das Feld, jede Bahn läuft gegenüber durch einen Trichter zum Boden. Der Kreiselturm hat zwei gelbe und vier rote Wendekurven. Alle Säulen sind eine Mauer im Verband (R15), nur der Fuß des Trichters vorne links steht für sich. Entworfen mit `schloss` in `bahnen/strecke.mjs`, Suche in `entwurf-stufe6/`. Daten in `bahnen/bahn-19.json`, dort gilt im Zweifel der Stand.
 
 | Schritt | Bereich | Teile | Position des ersten Teils (x, y, z) | Drehung |
 |---|---|---|---|---|
-| 1 | Der Schlossweg | 3x Stein 2x4, Stein 2x3 | (0, 28, 0) | 90° |
-| 2 | Der Schlossweg | 3x Stein 2x4, Stein 2x3, Stein 2x2 | (2, 19, 0) | 0° |
-| 3 | Der Schlossturm | 4x Stein 2x4 | (13, 15, 0) | 90° |
-| 4 | Der Schlossturm | 4x Stein 2x4 | (13, 13, 3) | 90° |
-| 5 | Der Schlossturm | 4x Stein 2x4 | (13, 13, 6) | 0° |
-| 6 | Der Schlossturm | 4x Stein 2x4 | (13, 13, 9) | 90° |
-| 7 | Der Schlossturm | 4x Stein 2x4 | (13, 13, 12) | 0° |
-| 8 | Der Schlossturm | 4x Stein 2x4 | (13, 13, 15) | 90° |
-| 9 | Der Schlossturm | 2x Kreuzung | (13, 13, 18) | 0° |
-| 10 | Der Schlossturm | 2x Kreuzung | (17, 13, 18) | 0° |
-| 11 | Der Schlossturm | 2x Gerade | (15, 13, 18) | 0° |
-| 12 | Der Schlossturm | 2x Gerade | (13, 15, 18) | 90° |
-| 13 | Kreiselturm: der Weg ins Ziel | 2x Stein 2x2, 2x Stein 2x4 | (7, 15, 0) | 0° |
-| 14 | Kreiselturm: der Weg ins Ziel | Endstück, Rampe | (3, 7, 0) | 90° |
-| 15 | Kreiselturm: der Weg ins Ziel | Stein 2x2, Rampe | (3, 13, 0) | 0° |
-| 16 | Kreiselturm: der Weg ins Ziel | 12x Stein 2x2, Trichter | (3, 17, 0) | 0° |
-| 17 | Kreiselturm: der Weg ins Ziel | 5x Stein 2x2, Rampe | (7, 17, 0) | 0° |
-| 18 | Kreiselturm: der Weg ins Ziel | 6x Stein 2x2, Gerade | (11, 17, 0) | 0° |
-| 19 | Brückenturm: der Weg ins Ziel | Stein 2x3 | (0, 7, 0) | 0° |
-| 20 | Brückenturm: der Weg ins Ziel | Endstück, Rampe | (1, 5, 0) | 0° |
-| 21 | Brückenturm: der Weg ins Ziel | Stein 2x2, Gerade | (7, 5, 0) | 0° |
-| 22 | Brückenturm: der Weg ins Ziel | Stein 2x2, Rampe | (9, 5, 0) | 0° |
-| 23 | Brückenturm: der Weg ins Ziel | 2x Stein 2x2, Rampe | (13, 5, 0) | 0° |
-| 24 | Brückenturm: der Weg ins Ziel | 15x Stein 2x2 | (17, 5, 0) | 0° |
-| 25 | Rampenturm: der Weg ins Ziel | Stein 2x4 | (19, 5, 0) | 0° |
-| 26 | Rampenturm: der Weg ins Ziel | Gerade | (19, 3, 0) | 0° |
-| 27 | Rampenturm: der Weg ins Ziel | 2x Stein 2x2 | (17, 3, 0) | 0° |
-| 28 | Rampenturm: der Weg ins Ziel | Rampe | (21, 3, 0) | 180° |
-| 29 | Rampenturm: der Weg ins Ziel | Stein 2x2, Rampe | (25, 3, 0) | 0° |
-| 30 | Rampenturm: der Weg ins Ziel | 12x Stein 2x2, Trichter | (29, 3, 0) | 0° |
-| 31 | Rampenturm: der Weg ins Ziel | 5x Stein 2x2, Rampe | (25, 7, 0) | 0° |
-| 32 | Rampenturm: der Weg ins Ziel | 12x Stein 2x2, Großer Bogen | (25, 11, 0) | 0° |
-| 33 | Rampenturm: der Weg ins Ziel | 12x Stein 2x2, 2x Gerade | (21, 13, 0) | 0° |
-| 34 | Brückenturm: der Weg ins Ziel | Trichter | (13, 3, 15) | 180° |
-| 35 | Brückenturm: der Weg ins Ziel | 12x Stein 2x2, 2x Gerade | (13, 9, 0) | 0° |
-| 36 | Rampenturm: der Turm | 12x Stein 2x2, Großer Bogen | (11, 13, 0) | 0° |
-| 37 | Rampenturm: der Turm | 6x Stein 2x2, Gerade | (9, 9, 0) | 0° |
-| 38 | Rampenturm: der Turm | 6x Stein 2x2, Rampe | (9, 7, 0) | 0° |
-| 39 | Rampenturm: der Turm | 14x Stein 2x4, Großer Bogen | (9, 3, 0) | 0° |
-| 40 | Rampenturm: der Turm | Rampe, 8x Stein 2x2, Endstück | (3, 1, 21) | 0° |
-| 41 | Kurventurm: der Turm | 12x Stein 2x2, Großer Bogen | (17, 11, 0) | 0° |
-| 42 | Kurventurm: der Turm | 6x Stein 2x2, 6x Stein 2x4, Großer Bogen | (21, 9, 0) | 0° |
-| 43 | Kurventurm: der Turm | Rampe, 7x Stein 2x2, Endstück | (23, 3, 18) | 90° |
-| 44 | Kreiselturm: der Turm | 12x Stein 2x2, Großer Bogen | (19, 17, 0) | 0° |
-| 45 | Kreiselturm: der Turm | 12x Stein 2x2, Großer Bogen | (21, 21, 0) | 0° |
-| 46 | Kreiselturm: der Turm | 6x Stein 2x4, Rote Wendekurve | (25, 23, 0) | 90° |
-| 47 | Kreiselturm: der Turm | 7x Stein 2x4, Rote Wendekurve | (23, 25, 0) | 90° |
-| 48 | Kreiselturm: der Turm | Rote Wendekurve | (25, 23, 24) | 0° |
-| 49 | Kreiselturm: der Turm | Rote Wendekurve | (20, 23, 27) | 180° |
-| 50 | Kreiselturm: der Turm | 10x Stein 2x4, Gelbe Wendekurve | (25, 19, 0) | 90° |
-| 51 | Kreiselturm: der Turm | 10x Stein 2x4, Gelbe Wendekurve | (23, 15, 0) | 90° |
-| 52 | Kreiselturm: der Turm | 10x Stein 2x4, Rampe | (25, 15, 0) | 90° |
-| 53 | Kreiselturm: der Turm | 11x Stein 2x4, Endstück | (29, 15, 0) | 90° |
-| 54 | Kurventurm: der Weg ins Ziel | Gerade | (23, 29, 0) | 180° |
-| 55 | Kurventurm: der Weg ins Ziel | 2x Stein 2x2 | (25, 29, 0) | 0° |
-| 56 | Kurventurm: der Weg ins Ziel | Gerade, Rampe | (21, 29, 0) | 0° |
-| 57 | Kurventurm: der Weg ins Ziel | 2x Stein 2x2, 2x Gerade | (15, 29, 0) | 0° |
-| 58 | Kurventurm: der Weg ins Ziel | Stein 2x4, Rote Wendekurve | (11, 27, 0) | 90° |
-| 59 | Kurventurm: der Weg ins Ziel | 2x Stein 2x2, Rampe | (13, 25, 0) | 0° |
-| 60 | Kurventurm: der Weg ins Ziel | 15x Stein 2x2, Trichter | (17, 25, 0) | 0° |
-| 61 | Kurventurm: der Weg ins Ziel | 12x Stein 2x2, 2x Gerade | (17, 21, 0) | 0° |
-| 62 | Brückenturm: der Turm | 12x Stein 2x2, Großer Bogen | (13, 19, 0) | 0° |
-| 63 | Brückenturm: der Turm | 6x Stein 2x2, Gerade | (9, 21, 0) | 0° |
-| 64 | Brückenturm: der Turm | 6x Stein 2x2, 6x Stein 2x4, Großer Bogen | (7, 21, 0) | 0° |
-| 65 | Brückenturm: der Turm | Rampe, 7x Stein 2x4, Endstück | (5, 25, 18) | 270° |
+| 1 | Der Schlossweg: Vier Wegsteine | 3x Stein 2x4, Stein 2x3 | (0, 28, 0) | 90° |
+| 2 | Der Schlossweg: Fünf Wegsteine | 3x Stein 2x4, Stein 2x3, Stein 2x2 | (2, 19, 0) | 0° |
+| 3 | Das Schloss: Ebene 1, 1 von 8 | 3x Stein 2x2, 2x Stein 2x4 | (3, 13, 0) | 0° |
+| 4 | Das Schloss: Ebene 1, 2 von 8 | 3x Stein 2x2, 7x Stein 2x4 | (13, 5, 0) | 0° |
+| 5 | Das Schloss: Ebene 1, 3 von 8 | 3x Stein 2x2, 6x Stein 2x4 | (13, 15, 0) | 0° |
+| 6 | Das Schloss: Ebene 1, 4 von 8 | 10x Stein 2x4 | (29, 15, 0) | 90° |
+| 7 | Das Schloss: Ebene 1, 5 von 8 | 4x Stein 2x4, 2x Stein 2x2 | (1, 1, 0) | 0° |
+| 8 | Das Schloss: Ebene 1, 6 von 8 | 5x Stein 2x2, 5x Stein 2x4 | (29, 3, 0) | 0° |
+| 9 | Das Schloss: Ebene 1, 7 von 8 | 5x Stein 2x4, 2x Stein 2x2 | (17, 19, 0) | 90° |
+| 10 | Das Schloss: Ebene 1, 8 von 8 | 3x Stein 2x4, Stein 2x2 | (23, 23, 0) | 0° |
+| 11 | Das Schloss: Ebene 2, 1 von 7 | 3x Stein 2x2, Stein 2x4 | (3, 17, 3) | 0° |
+| 12 | Das Schloss: Ebene 2, 2 von 7 | 7x Stein 2x4, 3x Stein 2x2 | (21, 19, 3) | 90° |
+| 13 | Das Schloss: Ebene 2, 3 von 7 | 3x Stein 2x2, 5x Stein 2x4 | (9, 11, 3) | 0° |
+| 14 | Das Schloss: Ebene 2, 4 von 7 | 3x Stein 2x2, 7x Stein 2x4 | (3, 29, 3) | 0° |
+| 15 | Das Schloss: Ebene 2, 5 von 7 | 4x Stein 2x2, 6x Stein 2x4 | (27, 5, 3) | 0° |
+| 16 | Das Schloss: Ebene 2, 6 von 7 | 2x Stein 2x2, 6x Stein 2x4 | (29, 17, 3) | 0° |
+| 17 | Das Schloss: Ebene 2, 7 von 7 | 3x Stein 2x4, 4x Stein 2x2 | (1, 1, 3) | 0° |
+| 18 | Das Schloss: Ebene 3, 1 von 6 | 3x Stein 2x4, 6x Stein 2x2 | (9, 3, 6) | 0° |
+| 19 | Das Schloss: Ebene 3, 2 von 6 | 6x Stein 2x2, 4x Stein 2x4 | (15, 7, 6) | 0° |
+| 20 | Das Schloss: Ebene 3, 3 von 6 | 4x Stein 2x2, 5x Stein 2x4 | (19, 9, 6) | 0° |
+| 21 | Das Schloss: Ebene 3, 4 von 6 | 4x Stein 2x2, 6x Stein 2x4 | (17, 25, 6) | 0° |
+| 22 | Das Schloss: Ebene 3, 5 von 6 | 7x Stein 2x4, 3x Stein 2x2 | (21, 19, 6) | 90° |
+| 23 | Das Schloss: Ebene 3, 6 von 6 | 4x Stein 2x2, 4x Stein 2x4 | (7, 17, 6) | 0° |
+| 24 | Das Schloss: Ebene 4, 1 von 6 | 5x Stein 2x2, 5x Stein 2x4 | (3, 29, 9) | 0° |
+| 25 | Das Schloss: Ebene 4, 2 von 6 | 4x Stein 2x2, 6x Stein 2x4 | (15, 23, 9) | 0° |
+| 26 | Das Schloss: Ebene 4, 3 von 6 | 6x Stein 2x2, 4x Stein 2x4 | (13, 15, 9) | 0° |
+| 27 | Das Schloss: Ebene 4, 4 von 6 | 7x Stein 2x4, 3x Stein 2x2 | (27, 5, 9) | 90° |
+| 28 | Das Schloss: Ebene 4, 5 von 6 | Stein 2x2, 6x Stein 2x4 | (23, 27, 9) | 0° |
+| 29 | Das Schloss: Ebene 4, 6 von 6 | 3x Stein 2x4, 4x Stein 2x2 | (1, 1, 9) | 0° |
+| 30 | Das Schloss: Ebene 5, 1 von 6 | 3x Stein 2x4, 4x Stein 2x2 | (9, 3, 12) | 0° |
+| 31 | Das Schloss: Ebene 5, 2 von 6 | 5x Stein 2x2, 5x Stein 2x4 | (11, 13, 12) | 0° |
+| 32 | Das Schloss: Ebene 5, 3 von 6 | 4x Stein 2x2, 6x Stein 2x4 | (19, 9, 12) | 0° |
+| 33 | Das Schloss: Ebene 5, 4 von 6 | 4x Stein 2x4, 5x Stein 2x2 | (21, 19, 12) | 90° |
+| 34 | Das Schloss: Ebene 5, 5 von 6 | 5x Stein 2x4, Stein 2x2 | (11, 21, 12) | 0° |
+| 35 | Das Schloss: Ebene 5, 6 von 6 | 2x Stein 2x2, 5x Stein 2x4 | (29, 17, 12) | 0° |
+| 36 | Das Schloss: Ebene 6, 1 von 5 | 5x Stein 2x4, 2x Stein 2x2 | (1, 1, 15) | 0° |
+| 37 | Das Schloss: Ebene 6, 2 von 5 | 5x Stein 2x2, 5x Stein 2x4 | (11, 17, 15) | 0° |
+| 38 | Das Schloss: Ebene 6, 3 von 5 | 7x Stein 2x4, 3x Stein 2x2 | (21, 19, 15) | 90° |
+| 39 | Das Schloss: Ebene 6, 4 von 5 | 7x Stein 2x4, 2x Stein 2x2 | (23, 5, 15) | 90° |
+| 40 | Das Schloss: Ebene 6, 5 von 5 | Stein 2x2, 3x Stein 2x4 | (3, 29, 15) | 0° |
+| 41 | Das Schloss: Ebene 7, 1 von 2 | 3x Stein 2x4, 2x Stein 2x2 | (9, 3, 18) | 0° |
+| 42 | Das Schloss: Ebene 7, 2 von 2 | Stein 2x2, 6x Stein 2x4 | (29, 17, 18) | 0° |
+| 43 | Das Schloss: Ebene 8 | 2x Stein 2x2, 4x Stein 2x4 | (25, 21, 21) | 0° |
+| 44 | Das Schloss: Ebene 9 | Stein 2x2, 4x Stein 2x4 | (29, 17, 24) | 0° |
+| 45 | Das Schloss: Ebene 10 und 11 | 5x Stein 2x4, Stein 2x2 | (29, 15, 27) | 90° |
+| 46 | Der Schlossturm: Vier Bahnteile | 4x Kreuzung | (13, 13, 18) | 0° |
+| 47 | Der Schlossturm: Vier Bahnteile | 4x Gerade | (15, 13, 18) | 0° |
+| 48 | Kreiselturm: Vier Bahnteile | Endstück, 2x Rampe, Trichter | (3, 7, 0) | 90° |
+| 49 | Kreiselturm: Vier Bahnteile | Rampe, Gerade, 2x Großer Bogen | (7, 17, 15) | 180° |
+| 50 | Kreiselturm: Vier Bahnteile | 4x Rote Wendekurve | (25, 23, 18) | 0° |
+| 51 | Kreiselturm: Vier Bahnteile | 2x Gelbe Wendekurve, Rampe, Endstück | (25, 19, 30) | 0° |
+| 52 | Brückenturm: Vier Bahnteile | Endstück, 2x Rampe, Gerade | (1, 5, 0) | 0° |
+| 53 | Brückenturm: Vier Bahnteile | Rampe, Trichter, 2x Gerade | (13, 5, 6) | 180° |
+| 54 | Brückenturm: Fünf Bahnteile | 2x Großer Bogen, Gerade, Rampe, Endstück | (11, 19, 18) | 90° |
+| 55 | Rampenturm: Vier Bahnteile | Gerade, 2x Rampe, Trichter | (19, 3, 0) | 0° |
+| 56 | Rampenturm: Vier Bahnteile | Rampe, Großer Bogen, 2x Gerade | (25, 7, 15) | 270° |
+| 57 | Rampenturm: Vier Bahnteile | 2x Großer Bogen, Gerade, Rampe | (9, 11, 18) | 180° |
+| 58 | Rampenturm: Zwei Bahnteile | Rampe, Endstück | (3, 1, 21) | 0° |
+| 59 | Kurventurm: Vier Bahnteile | 2x Großer Bogen, Rampe, Endstück | (17, 9, 18) | 270° |
+| 60 | Kurventurm: Vier Bahnteile | 3x Gerade, Rampe | (23, 29, 0) | 180° |
+| 61 | Kurventurm: Vier Bahnteile | Gerade, Rote Wendekurve, Rampe, Trichter | (13, 29, 3) | 0° |
+| 62 | Kurventurm: Zwei Bahnteile | 2x Gerade | (17, 21, 18) | 90° |
 
 ## Anhang: Bahn 20 „Bergbahn“ (Stufe 6, 353 Teile, Entwurf 4, noch nicht real getestet)
 

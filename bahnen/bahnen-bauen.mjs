@@ -52,7 +52,7 @@ duell({
 });
 schloss({
   id: 'bahn-19', name: 'Murmelschloss', tags: ['Kreuzung', 'Rennen', 'Kreisel', 'Trichter', 'Brücke', 'Wenden', 'Tunnel'], note, h: 6, folge: [0, 1, 2, 3],
-  place: 'Nehmt die große Bauplatte (32x32), die Bahn braucht fast alles davon. Ihr braucht mehr normale Steine als in einem Set, schaut vorher in die Teileliste. Ein langer Stein geht auch als zwei kleine. Drückt jeden Stein fest und verteilt den Bau auf mehrere Tage.',
+  place: 'Nehmt die große Bauplatte (32x32), die Bahn braucht fast alles davon. Ihr braucht mehr normale Steine als in einem Set, schaut vorher in die Teileliste. Nehmt für die Mauer möglichst lange Steine, sie halten alles zusammen. Drückt jeden Stein fest und verteilt den Bau auf mehrere Tage.',
   bahnen: [
     { name: 'Rampenturm', ein: 'R ar R S al', aus: 'S S al R F+ R', stopp: true },
     { name: 'Kurventurm', ein: 'R ar al', aus: 'S S F- tl S S R S', stopp: true },
