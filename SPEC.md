@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Entwurf |
 | **Owner** | Mizu |
-| **Version** | 0.76 |
+| **Version** | 0.77 |
 | **Referenzen** | Foto der Teileliste aus dem Anleitungsheft (504er-Set) |
 
 > Mit **[Annahme]** markierte Punkte sind Vorschläge und noch nicht bestätigt.
@@ -84,7 +84,8 @@ Als Elternteil möchte ich vorab sehen, welche Teile nötig sind, damit ich wei�
 | D39 | Der Startbildschirm zeigt die Bahnen nach Stufe 1 bis 6, innerhalb einer Stufe nach Teilezahl, kleine zuerst | Wunsch vom Owner, vom Leichten zum Schweren | Reihenfolge nach Nummer |
 | D40 | Jeder Schritt zeigt nur Titel und Teilebox (D33 gilt jetzt für alle Schritte), beim Einbauen Titel und Bild des Objekts. Die Erklärungen, auch die Hinweise für Eltern zum Bauplatz, öffnen sich über den runden Knopf „?“. Beim nächsten Schritt sind sie wieder zu | Zu viel Text, Kinder können nicht lesen | Text kürzen, Text immer zeigen |
 | D41 | Nebeneinander stehende Säulen werden verzahnt (R13) | Realtest vom Owner an der Bergbahn: Türme ohne Verbindung wackeln | Jede Lage im Wechsel verlegen: stabiler, aber zu unübersichtlich für Kinder |
-| D42 | Die Säulen am Gipfel der Bergbahn werden zusammen Ebene für Ebene gebaut, wie eine Hausmauer (R15). Eine Ebene ist ein Schritt, die Kamera schaut dabei von oben wie auf einen Bauplan. Die Bahnteile kommen danach oben drauf | Vorschlag vom Owner beim Bauen: Die Säulen stehen ohnehin nebeneinander. Alles hängt zusammen, nichts wackelt | Säule für Säule mit Querlagen (R13): einzelne Säulen bleiben lose |
+| D42 | Die Säulen am Gipfel der Bergbahn werden zusammen Ebene für Ebene gebaut, wie eine Hausmauer (R15). Eine Ebene besteht aus Schritten mit höchstens 10 Steinen, die Kamera schaut dabei von oben wie auf einen Bauplan. Die Bahnteile kommen danach oben drauf | Vorschlag vom Owner beim Bauen: Die Säulen stehen ohnehin nebeneinander. Alles hängt zusammen, nichts wackelt | Säule für Säule mit Querlagen (R13): einzelne Säulen bleiben lose |
+| D43 | Objekte (Baugruppen) drehen sich nicht von allein, weder im Fenster „Erst bauen“ noch im kleinen Bild bei „Jetzt einbauen“. Sie stehen wie im großen Bild und drehen sich nur mit dem Finger. Auseinanderziehen und Zusammenstecken bleibt | Hinweis vom Owner: Kinder verstehen ein drehendes Objekt beim Nachbauen schwer | Langsame Drehung (18 s je Runde, 0.67) |
 
 ## 5. Struktur
 
@@ -223,7 +224,7 @@ Alle Felder sind Pflicht, Listen dürfen leer sein. `role` ist `in`, `out` oder 
 | R12 | An die Murmel im Ziel kommt eine Hand heran: Über dem Ziel liegt kein Teil, und auf einer Seite sind 4x4 Noppen frei von Teilen, die mehr als 2 Steine höher reichen. Gilt nicht für Bahnen mit `crash` |
 | R13 | Säulen ab 4 Steinen, die sich berühren, werden möglichst verzahnt: Oben liegt eine Lage langer Steine quer über beide, ab 9 Steinen auch eine in der Mitte (nicht bei Schritten ab 40 Teilen, sonst wird das Bild zu voll). Ab Stufe 5 kommen solche Säulen dafür in denselben Schritt (höchstens zwei Bahnteile, drei bei weniger als 29 Teilen, Treppen bis vier). Bis Stufe 4 gilt das für zwei gleich hohe Säulen unter einer Kurve. Ausnahme: Säulen aus verschiedenen Schritten bleiben lose. Regel für den Entwurf (`strecke.mjs`), wird von `bauen.mjs` nicht geprüft |
 | R14 | Säulen, die allein stehen, bekommen möglichst lange Steine statt 2x2 (2x4, sonst 2x3), wo Platz ist und bis Stufe 5 der Bestand reicht. Regel für den Entwurf (`stark` in `strecke.mjs`), wird von `bauen.mjs` nicht geprüft |
-| R15 | Mauer (`ebene`, ab Stufe 6): Alle Säulen eines Abschnitts sind eine zusammenhängende Mauer. Kleine Lücken werden gefüllt, die Fugen liegen in jeder Ebene anders. Eine Ebene ist ein Schritt mit bis zu 50 Steinen, eine Ebene unter 3 Steinen kommt zur vorigen. In Ebene 1 darf ein Stein bis zu 2 Noppen Abstand zu früheren Teilen haben (Ausnahme zu R9), der Abstand wird gelb angezeigt. Entworfen mit `ebenen` in `strecke.mjs` |
+| R15 | Mauer (`ebene`, ab Stufe 6): Alle Säulen eines Abschnitts sind eine zusammenhängende Mauer. Kleine Lücken werden gefüllt, die Fugen liegen in jeder Ebene anders. Eine Ebene wird in Abschnitte mit höchstens 10 Steinen geteilt, jeder Abschnitt ist ein Schritt, seine Steine hängen möglichst zusammen (in Ebene 1 immer). Die Kamera zeigt in allen Abschnitten die ganze Ebene. Eine Ebene unter 3 Steinen kommt zur vorigen. In Ebene 1 darf ein Stein bis zu 2 Noppen Abstand zu früheren Teilen haben (Ausnahme zu R9), der Abstand wird gelb angezeigt. Entworfen mit `ebenen` in `strecke.mjs` |
 
 Die Regeln prüfen Baubarkeit, sie beweisen nicht, dass die Murmel rollt. Das klärt der Realtest (D7).
 
@@ -265,7 +266,7 @@ Gespeichert werden nur im Browser: Ton an/aus, letzter Schritt je Bahn, gebaute 
 
 - Ein Finger dreht, zwei Finger zoomen. Das Modell lässt sich nicht aus dem Bild schieben oder von unten ansehen.
 - Beim Weiterblättern schweben neue Teile von oben ein, höchstens 1 Sekunde. Die Kamera wählt eine Ansicht, in der sie sichtbar sind.
-- Die Teilebilder beim Sammeln und im Bauschritt drehen sich langsam (6 Sekunden je Umdrehung), damit die Form von allen Seiten erkennbar ist. Das Teil im Bauplatz dreht sich nicht, damit die Ausrichtung eindeutig bleibt.
+- Die Teilebilder beim Sammeln und im Bauschritt drehen sich langsam (6 Sekunden je Umdrehung), damit die Form von allen Seiten erkennbar ist. Das gilt nur für einzelne Teile, Objekte stehen still (D43). Das Teil im Bauplatz dreht sich nicht, damit die Ausrichtung eindeutig bleibt.
 - Die Murmel am Ende rollt nach vereinfachter Physik: Hangabtrieb, Rollreibung, Fliehkraft in Kurven, Aufprall im Ziel, sichtbare Drehung. Sie läuft in Zeitlupe und sagt nicht voraus, ob die echte Murmel ankommt.
 - Die Ansage startet mit dem Schritt. Ein neuer Schritt bricht die alte ab.
 - Ansagen sind Bausteine nach Teiltyp und Anzahl, zum Beispiel „Nimm zwei Rampen“.
@@ -369,6 +370,7 @@ S1 bis S5 laufen nur in der Testumgebung. In S2 wird eine Bahn real nachgebaut, 
 
 | Datum | Version | Änderung | Grund |
 |---|---|---|---|
+| 2026-12-28 | 0.77 | R15: Ebenen der `bahn-20` in Abschnitte mit höchstens 10 Steinen geteilt (48 Schritte). D43: Objekte drehen sich nicht mehr von allein | Hinweise vom Owner: zu viele Steine je Schritt, drehende Objekte sind für Kinder schwer zu verstehen |
 | 2026-12-28 | 0.76 | D42, R14 und R15: Gipfel der `bahn-20` als Mauer Ebene für Ebene (351 Teile, 24 Schritte), Blick von oben, neue Steine immer mit weißer Naht getrennt. Einzelne Säulen in `bahn-10`, `bahn-12` bis `bahn-16`, `bahn-18` und `bahn-19` mit längeren Steinen. Weg der Murmel überall unverändert | Vorschlag vom Owner: Säulen zusammen bauen wie beim Hausbau |
 | 2026-12-28 | 0.75 | R13 und D41: Säulen verzahnt in `bahn-13`, `bahn-15`, `bahn-18`, `bahn-19` und `bahn-20`, Schritte dafür neu aufgeteilt, Weg der Murmel unverändert | Realtest vom Owner: Türme ohne Verbindung wackeln |
 | 2026-12-28 | 0.74 | D40: Schritte ohne Text, Erklärungen hinter dem Knopf „?“, Teilebox in allen Schritten | Rückmeldung vom Owner: viel zu viel Text |

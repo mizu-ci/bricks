@@ -301,8 +301,24 @@ function ebenen(b, area) {
   const c = bau(mauer());
   for (let i = c.steps.length - 1; i > von; i--) { const s = c.steps[i], v = c.steps[i - 1]; if (s.ebene > 1 && s.parts.length < 3) { v.title += ` und ${s.ebene}`; v.parts.push(...s.parts); c.steps.splice(i, 1); } } // winzige Ebene kommt zur vorigen
   console.log(`${b.id}: Mauer mit ${hoehe.size} Feldern in ${gruppe().n} Stück, ${c.steps.map(s => s.parts.length)}`);
-  // Alter Stand: wer schon an den Säulen baute, beginnt bei Ebene 1
-  return { ...c, umzug: [...(b.umzug || []), b.steps.map((_, i) => Math.min(i, von) + 1)] };
+  // Höchstens 10 Steine auf einmal: Ebene in Abschnitte teilen, die nah beieinander liegen
+  const mitte = a => { const f = block(a); return [0, 1].map(k => f.reduce((n, q) => n + q[k], 0) / f.length); }, weit = (p, q) => (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2;
+  const inseln = l => { const f = new Map(l.flatMap(a => block(a).map(q => [ort(q), a]))), offen = new Set(l); let n = 0; while (offen.size) { n++; const w = [offen.values().next().value]; offen.delete(w[0]); while (w.length) for (const q of block(w.pop()).flatMap(q => nachbarn(ort(q)))) { const a = f.get(q); if (a && offen.delete(a)) w.push(a); } } return n; };
+  const teilen = (l, n = Math.ceil(l.length / 10)) => { const voll = 10; if (n < 2) return [l]; let best = null;
+    for (let v = 0; v < 400; v++) { let z = l.map(a => [wuerfel(), mitte(a)]).sort((a, c) => a[0] - c[0]).slice(0, n).map(a => a[1]), g;
+      for (let r = 0; r < 6; r++) { g = z.map(() => []); const wo = new Set();
+        for (const [, a, k] of l.flatMap(a => z.map((m, k) => [weit(mitte(a), m), a, k])).sort((a, c) => a[0] - c[0])) if (!wo.has(a) && g[k].length < voll) { wo.add(a); g[k].push(a); }
+        z = g.map((q, k) => q.length ? [0, 1].map(i => q.reduce((s, a) => s + mitte(a)[i], 0) / q.length) : z[k]); }
+      const note = g.reduce((s, q, k) => s + q.reduce((t, a) => t + weit(mitte(a), z[k]), 0) + (q.length && inseln(q) - 1) * 500 + Math.max(0, 5 - q.length) * 100, 0); if (g.every(q => q.length) && (!best || note < best.note)) best = { note, g, z }; }
+    if (l[0].pos[2] === 0 && best.g.some(q => inseln(q) > 1) && n < 6) return teilen(l, n + 1); // Grundriss: jeder Abschnitt hängt zusammen, kein Stein liegt einsam
+    return best.g.map((q, k) => [best.z[k][0] + best.z[k][1] / 9, q]).sort((a, d) => a[0] - d[0]).map(a => a[1]); };
+  const folgen = l => l.length < 2 ? [l] : l.flatMap((a, i) => folgen(l.filter((_, j) => j !== i)).map(r => [a, ...r]));
+  const setze = wahl => { const neu = [], start = []; for (const s of c.steps) { start.push(neu.length + 1); if (!s.ebene) { neu.push(s); continue; } const g = s.ebene === 1 ? wahl : stuecke.get(s); g.forEach((parts, k) => neu.push({ ...s, title: g.length > 1 ? `${s.title}, ${k + 1} von ${g.length}` : s.title, parts })); } return { neu, start }; };
+  const stuecke = new Map(c.steps.filter(s => s.ebene).map(s => [s, teilen(s.parts)])), ordnung = folgen(stuecke.get(c.steps[von])).find(w => w.every((q, i) => !i || inseln(w.slice(0, i + 1).flat()) === 1) && !check({ ...c, steps: setze(w).neu }).err.length);
+  if (!ordnung) throw Error(`${b.id}: ${check({ ...c, steps: setze(stuecke.get(c.steps[von])).neu }).err.slice(0, 4).join(' | ')}`);
+  const { neu, start } = setze(ordnung); console.log(`${b.id}: Abschnitte ${neu.map(s => s.parts.length + (s.ebene && inseln(s.parts) > 1 ? '!' : ''))}`);
+  // Alter Stand: wer schon an den Säulen baute, beginnt bei Ebene 1. Danach wurden die Ebenen geteilt
+  return { ...c, steps: neu, umzug: [...(b.umzug || []), b.steps.map((_, i) => Math.min(i, von) + 1), start] };
 }
 // Einzeln stehende Säulen (R14): breitere Steine, sehr hohe bekommen einen Fuß. Jede Änderung muss die Prüfregeln bestehen
 function stark(b) {
